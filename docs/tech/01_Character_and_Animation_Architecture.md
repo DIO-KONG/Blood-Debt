@@ -1,6 +1,6 @@
 # 01 角色与动作技术实现架构（Character & Animation Architecture）
 
-> **文档范围声明**：本文档仅规划角色与怪物的**资产生产管线、运动控制、状态机与战斗判定技术架构**。具体的美术风格、角色与怪物设定、世界观及叙事背景均留白待后续填充。  
+> **文档范围声明**：本文档仅规划角色与怪物的**资产生产管线、运动控制、状态机与战斗判定技术架构**。具体的美术风格、角色与怪物视觉定标均留白待后续填充。  
 > **目标引擎**：Unity 6（URP 2D Renderer）  
 > **协作定位**：面向单人主导美术管线 + AI Coding Agent 按接口契约实现 C# 逻辑。
 
@@ -55,7 +55,7 @@
 - **土狼时间（Coyote Time）**：离开平台后 `0.10s` 内仍允许触发起跳。
 - **预输入缓冲（Input Buffer）**：落地前或动作硬直结束前 `0.12s` 内的跳跃、攻击、冲刺输入自动缓存并在可行动首帧立即消费。
 - **可变跳跃高度**：松开跳跃键时施加额外向下的速度截断系数（Jump Cut Multiplier）。
-- **攻击微突进与穿透**：近战挥击附带短距离水平速度补偿；特定形态冲刺撞击可破坏障碍物（`IBreakable`）时保持零减速穿透。
+- **攻击微突进与破门速度补偿**：近战挥击附带短距离水平速度补偿；冲刺撞碎 `IBreakable` 障碍触发局部时间减速时，自动对角色水平速度乘以时间缩放倒数以维持穿墙恒定高速。
 
 ### 2.2 双形态解耦架构（`DualFormController` + HFSM）
 底层共享同一 `Rigidbody2D`、`BoxCollider2D` 与坐标原点，切换形态时不销毁对象，仅切换逻辑策略与视觉表现层：
@@ -65,10 +65,10 @@ PlayerRoot (Rigidbody2D, BoxCollider2D, PlayerMotor2D, DualFormController)
 ├── VisualRoot (SpriteRenderer [Sprite-Lit-Default], Animator, HitFlashController)
 ├── ContactShadow (脚底接触阴影组件，详见文档 03)
 ├── HitboxPivot (随朝向自动翻转 X 缩放，挂载攻击判定盒)
-└── LightAnchor (角色自带 2D 点光源挂点)
+└── LightAnchor (角色自带 2D 提灯点光源挂点)
 ```
 
-- **形态抽象接口**：使用 `FormType` 枚举（`FormA_Suppressed` / `FormB_Unleashed`，具体命名随叙事设定填充）与 `PlayerFormConfigSO`：
+- **形态抽象接口**：使用 `FormType` 枚举（`FormA_Suppressed` / `FormB_Unleashed`）与 `PlayerFormConfigSO`：
   - `PlayerFormConfigSO` 封装：基础移速、跳跃力、冲刺参数、主/副攻击配置、受击/持续生命变化策略、动画覆盖控制器（`AnimatorOverrideController`）。
 - **动作子状态机（`ActionStateMachine`）**：
   - 基础状态集合：`Idle`, `Run`, `Jump`, `Fall`, `Dash`, `PrimaryAttack`, `SecondaryAttack`, `FormTransition`, `Hurt`, `Dead`。
@@ -81,9 +81,10 @@ PlayerRoot (Rigidbody2D, BoxCollider2D, PlayerMotor2D, DualFormController)
 ### 3.1 纯 C# 风险/资源数值引擎（`RiskResourceSystem`）
 为方便单元测试与 AI 独立迭代，核心风险博弈数值模型实现为**不继承 `MonoBehaviour` 的纯 C# 类**，所有系数来自 `RiskBalanceConfigSO`：
 - 维护当前风险层数 $N \in [0, N_{\max}]$ 与当前形态状态。
-- 提供实时倍率查询属性：`AttackMultiplier`、`MoveSpeedMultiplier`、`DrainRatePerSecond`。
+- 提供实时倍率查询属性：`AttackMultiplier`（低血债 $N < 8$ 处于羸弱区间）、`MoveSpeedMultiplier`、`DrainRatePerSecond`。
 - 内置手感保护机制接口：
-  - **击杀止血锁（`TriggerKillGrace(float duration)`）**：击杀敌人时回复指定比例生命值并暂停持续掉血计时器。
+  - **击杀止血锁（`TriggerKillGrace(float duration)`）**：击杀敌人时回复指定比例生命值并暂停持续掉血计时器（`0.65s`）。
+  - **击中缓流（`TriggerHitPause(float duration)`）**：狂暴态近战命中高血量/精英怪时暂停掉血（`0.30s`）。
   - **濒死强制切换（`TryTriggerLastStand()`）**：处于压制态受到致死伤害时，拦截死亡并强制触发形态切换与锁血。
 - 事件出口：`event Action<int> OnStacksChanged`、`event Action<FormType, int> OnFormShifted`。
 
@@ -109,14 +110,18 @@ public struct DamagePayload
     public float KnockbackForce;
     public float HitstopDuration;
     public float CameraShakeIntensity;
+    public bool CanBreakShield;
     public bool IsLethalTrigger;
 }
 ```
 
 ### 3.3 数据驱动的通用敌人框架（`EnemyBase`）
-MVP 阶段抽象为 **2 套通用 AI 行为基类**，所有具体敌人仅通过配置不同的 `EnemyConfigSO` 与 `AnimatorOverrideController` 实例化：
+抽象为 **5 套模块化 AI 行为基类**，所有具体敌人均通过配置不同的 `EnemyConfigSO` 与 `AnimatorOverrideController` 实例化，确保玩法策略纵深与代码高度复用：
 1. **`MeleeChaserAI`**（近战追击型）：巡逻/待机 $\rightarrow$ 视野探测 $\rightarrow$ 贴近 $\rightarrow$ 前摇预警（Telegraph） $\rightarrow$ 近战判定 $\rightarrow$ 后摇恢复。
-2. **`RangedTurretAI`**（远程/高台压制型）：索敌瞄准（带预警指示） $\rightarrow$ 发射通用投射物（对象池复用） $\rightarrow$ 冷却位移。
+2. **`RangedTurretAI`**（远程/高台压制型）：索敌瞄准（带红线预警指示） $\rightarrow$ 发射通用投射物（对象池复用） $\rightarrow$ 冷却位移。
+3. **`ShieldedGuardAI`**（正面持盾破甲型）：继承近战框架并挂载前方盾牌判定区，常规近战正面攻击触发弹刀/减伤，需 `CanBreakShield == true`（火铳破盾或高血债狂暴重击）或绕背击破。
+4. **`FlyingSkirmisherAI`**（空中骚扰俯冲型）：忽略地面重力，按平滑俯冲曲线切入攻击后拉升脱离。
+5. **`SupportBufferAI`**（后排增幅型）：保持与玩家安全距离，周期性对半径内友军施加护盾或移速 Buff（挂接 `StatusEffect` 组件）。
 - 精英变体不重写独立 AI 类，而是通过 `EnemyConfigSO` 启用霸体（SuperArmor）、缩放比例与多段攻击参数实现。
 
 ---
@@ -129,11 +134,11 @@ Assets/_Project/
 │   ├── RawVideos/            # Google Flow 导出的原始动作视频（不打入包体）
 │   └── Sheets/               # Python 脚本输出的对偶 Albedo + Normal Sprite Sheets
 ├── Configs/Actors/           # PlayerMotorConfigSO, PlayerFormConfigSO, RiskBalanceConfigSO, EnemyConfigSO
-├── Prefabs/Actors/           # Player.prefab, Enemy_MeleeBase.prefab, Enemy_RangedBase.prefab
+├── Prefabs/Actors/           # Player.prefab 及 5 类战术敌人 + 精英 Prefab
 └── Scripts/
     ├── Player/               # PlayerMotor2D, DualFormController, ActionStateMachine, States/
     ├── Combat/               # IDamageable, IBreakable, RiskResourceSystem, Hitbox2D, Projectile2D
-    ├── Enemies/              # EnemyBase, MeleeChaserAI, RangedTurretAI
+    ├── Enemies/              # EnemyBase, MeleeChaserAI, RangedTurretAI, ShieldedGuardAI, FlyingSkirmisherAI, SupportBufferAI
     └── Editor/               # PixelSpriteAutoImporter.cs
 ```
 
@@ -142,6 +147,4 @@ Assets/_Project/
 ## 5. 待填充内容清单（美术与策划占位）
 
 - [ ] **角色视觉风格与像素分辨率定标**：确定最终单帧像素规格（`64×64` vs `96×96`）与全项目限定色板。
-- [ ] **主角双形态外观与动作列表**：确定 FormA / FormB 的具体角色设定、武器类型与核心动作帧清单。
-- [ ] **怪物阵容与叙事设定**：填充基础近战怪、远程怪及精英怪的名称、外观设定与数值参数。
-- [ ] **风险机制命名与数值曲线**：确定核心风险层数在世界观中的正式名称及具体倍率公式。
+- [ ] **主角与 5 类敌人的具体动作帧清单**：按中世纪黑火药写实风补全 Google Flow 动作生成提示词表。
