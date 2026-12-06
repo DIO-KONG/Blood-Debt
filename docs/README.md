@@ -1,18 +1,17 @@
 # 《血债》（*Blood Debt*）项目文档目录索引
 
-本目录按**游戏总览 / 技术细节 / 游戏设定**三层结构组织，面向单人主导美术管线 + AI Coding Agent 协同施工：
+本目录按 **游戏总览 / 主美与 AIGC 方案 / 游戏设定** 三层结构组织（60% 美术把控 / 20% 企划设计 / 20% AI 派单协同）：
 
 ## 1. 游戏总览（`docs/overview/`）
-- [`Gameplay_Design.md`](overview/Gameplay_Design.md) —— 核心玩法循环、圣油提灯双形态、低血债羸弱、3 发火铳近战回弹、破门局部时间减速、3 个质变圣物与 12.6–12.16 单飞 60/20/20 排期
+- [`Gameplay_Design.md`](overview/Gameplay_Design.md) —— 核心玩法循环、双重死局策略支柱（宝箱补给 vs 血债苏醒）、3 发火铳近战回弹、破门局部时间减速、3 个质变圣物、双势力敌人阵容与 12.6–12.16 排期
 
-## 2. 技术实现细节（`docs/tech/`）
-- [`01_Character_and_Animation_Architecture.md`](tech/01_Character_and_Animation_Architecture.md) —— Google Flow + NormalCrafter + Python 像素化管线、高响应 2D 控制器、双形态 HFSM、通用敌人契约
-- [`02_VFX_and_Juice_Architecture.md`](tech/02_VFX_and_Juice_Architecture.md) —— CC0 像素特效 + 程序化残影/闪白、`CombatFeedbackBus` 打击感总线、零 GC 对象池与环形持久贴花池
-- [`03_Map_and_Lighting_Architecture.md`](tech/03_Map_and_Lighting_Architecture.md) —— LDtk 房间模板契约 + 《死亡细胞》式 Graph 拼接、`BiomeThemeSO` 4 层换皮、URP 2D 光影与假 AO 渲染栈
+## 2. 主美与 AIGC 生产方案（`docs/art/`）
+- [`01_Character_and_Animation.md`](art/01_Character_and_Animation.md) —— 双形态主角与双势力敌人剪影定标、Google Flow 立绘与动作分流生成工作流、NormalCrafter 语义法线、像素洗版与对齐流程
+- [`02_VFX.md`](art/02_VFX.md) —— 黑火药圣银 vs 猩红血焰双色视觉体系、开源像素特效色带洗版重塑、Google Flow 专有大招特效生成、持久血迹与多层次视觉冲击设计
+- [`03_Map_and_Lighting.md`](art/03_Map_and_Lighting.md) —— 《死亡细胞》式四层空间视觉剥离、三大中世纪主题色彩脚本、Google Flow 无缝视差远景 + 同系砖块洗版工作流、LDtk 自动铺陈与纯 2D 光影体积感塑造
 
 ## 3. 游戏设定（`docs/setting/`）
-- [`Narrative_and_Worldbuilding.md`](setting/Narrative_and_Worldbuilding.md) —— 中世纪黑火药基调、伊利丹式猎人 × 弗拉基米尔/佛耶戈式疯王双人传记、敌对共生契约、三主题交叉线与战中双色低语文案
-- 美术风格规范与角色/怪物视觉定标（待补充）
+- [`Narrative_and_Worldbuilding.md`](setting/Narrative_and_Worldbuilding.md) —— 中世纪黑火药写实基调、莫德凯·阿什福德 × 佛耶戈·冯·卡斯坦因双人传记、敌对共生契约、三主题交叉线与战中双色低语文案
 
 ## 归档参考
 - [`../GDD_and_Tech_Architecture.md`](../GDD_and_Tech_Architecture.md) —— 早期 4 人小组设计初稿（仅参考）

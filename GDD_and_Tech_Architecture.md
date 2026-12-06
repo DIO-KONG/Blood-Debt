@@ -1,10 +1,10 @@
 > **[仅参考 / ARCHIVED DRAFT]**  
 > 本文档为早期 4 人小组阶段的设计初稿，仅保留作玩法灵感与历史参考。  
-> 单飞 MVP 的最新文档已按总览 / 技术 / 设定分层迁移至 `docs/` 目录（详见 `docs/README.md`）：  
-> - `docs/overview/`（游戏玩法与 MVP 总览，待写入）  
-> - `docs/tech/01_Character_and_Animation_Architecture.md`（角色与动作技术架构）  
-> - `docs/tech/02_VFX_and_Juice_Architecture.md`（特效与打击感技术架构）  
-> - `docs/tech/03_Map_and_Lighting_Architecture.md`（地图与光影技术架构）  
+> 单飞 MVP 的最新文档已按总览 / 主美方案 / 设定分层迁移至 `docs/` 目录（详见 `docs/README.md`）：  
+> - `docs/overview/Gameplay_Design.md`（核心玩法与单飞 MVP 总览）  
+> - `docs/art/01_Character_and_Animation.md`（角色与动作主美与 AIGC 方案）  
+> - `docs/art/02_VFX.md`（特效与视觉冲击主美方案）  
+> - `docs/art/03_Map_and_Lighting.md`（地图与光影主美方案）  
 > - `docs/setting/Narrative_and_Worldbuilding.md`（《血债》叙事背景与人物传记）  
 
 # 游戏设计企划与技术实现文档（GDD & Technical Architecture）
