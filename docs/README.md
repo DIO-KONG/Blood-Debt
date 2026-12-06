@@ -3,7 +3,7 @@
 本目录按**游戏总览 / 技术细节 / 游戏设定**三层结构组织，面向单人主导美术管线 + AI Coding Agent 协同施工：
 
 ## 1. 游戏总览（`docs/overview/`）
-- `Gameplay_Design.md`（待写入：核心玩法循环、低血债羸弱与破门局部时间减速机制、火铳与血债数值、3 个质变圣物、8 天 MVP 排期）
+- [`Gameplay_Design.md`](overview/Gameplay_Design.md) —— 核心玩法循环、圣油提灯双形态、低血债羸弱、3 发火铳近战回弹、破门局部时间减速、3 个质变圣物与 12.6–12.16 单飞 60/20/20 排期
 
 ## 2. 技术实现细节（`docs/tech/`）
 - [`01_Character_and_Animation_Architecture.md`](tech/01_Character_and_Animation_Architecture.md) —— Google Flow + NormalCrafter + Python 像素化管线、高响应 2D 控制器、双形态 HFSM、通用敌人契约
