@@ -1,0 +1,94 @@
+# `design/raw_assets/` 原始美术资产目录与统一命名规范
+
+> **对应生产手册**：[`docs/art/04_AIGC_Prompt_Bible.md`](../../docs/art/04_AIGC_Prompt_Bible.md)
+
+---
+
+## 1. 目录结构
+
+```text
+design/raw_assets/
+├── characters/                    # 双主角（Ch 1.1, Ch 2, Ch 3.1–3.2, Ch 4）
+│   ├── mordecai/                  # 莫德凯 · 阿什福德（持灯压制态）
+│   │   ├── refs/                  # 基准设定图（turnaround / side_profile）
+│   │   ├── anchors/               # 按需极值/起始锚点图（16:9 绿幕）
+│   │   └── motions/               # Omni 1.2 原始绿幕动作母片（.mp4）
+│   └── viego/                     # 佛耶戈 · 冯 · 卡斯坦因（狂暴接管态）
+│       ├── refs/
+│       ├── anchors/
+│       └── motions/
+├── enemies/                       # 6 类双势力敌人（Ch 1.2, Ch 3.3, Ch 4）
+│   ├── blood_thrall/              # [P0] 血奴杂兵 / 狂热教徒
+│   ├── inquisitor/                # [P0] 教廷火铳手 / 高台弩手
+│   ├── silver_sentinel/           # [P0] 圣银重盾卫兵
+│   ├── blood_knight/              # [P1] 重甲血骑（守关精英）
+│   ├── blood_bat/                 # [P1] 血蝠斥候（空怪）
+│   └── blood_priest/              # [P2] 猩红血祭司
+│       └── (各目录下统一包含 refs/ 与 motions/)
+├── props/                         # 核心交互物（Ch 5.1：宝箱 / 可撞碎木门 / 圣油祭坛）
+├── vfx/                           # 专有黑底特效（Ch 5.2：.mp4，#000000 纯黑底）
+└── environments/                  # 三大中世纪主题无缝视差背景（Ch 5.3）
+    ├── t01_outer_wall/            # [P0] Theme 01：雨夜外城刑场与城垛
+    ├── t02_blood_fortress/        # [P1] Theme 02：血染要塞回廊与钟楼
+    └── t03_alchemical_crypt/      # [P2] Theme 03：地下炼金地窖与旧王陵
+```
+
+---
+
+## 2. 统一命名逻辑
+
+全目录严格遵守 **全小写 `snake_case`**，禁用空格、点号（`.`）、中文、省略号及平台随机哈希后缀，确保文件即便拖入 Google Flow / Blender / 后处理脚本也能自解释：
+
+```text
+<entity_id>_<asset_type>_<name>[_<variant>].<ext>
+```
+
+| 字段 | 取值规则 | 说明 |
+| :--- | :--- | :--- |
+| **`<entity_id>`** | `mordecai`, `viego`, `blood_thrall`, `inquisitor`, `silver_sentinel`, `blood_knight`, `blood_bat`, `blood_priest`, `prop`, `vfx`, `env` | 角色/怪物用实体 ID；交互物/特效/场景用域前缀 |
+| **`<asset_type>`** | `ref` / `anchor` / `anim`（角色与怪物）；`prop` / `vfx` / `env` 已在前缀体现 | `ref`=基准设定图，`anchor`=Ch2极值锚点图，`anim`=动作母片（`.mp4` 或 `1x4` 胶片条） |
+| **`<name>`** | 简短动作或部件名，如 `side_profile`, `turnaround`, `idle`, `run`, `slash_a`, `door_bash` | 动作名去掉冗余词（不用 `holding_lantern` / `in_place` / `stance`） |
+| **`[_<variant>]`** | 可选，如 `_1x4`（Ch 4.5 胶片条）、`_far` / `_mid`（视差层）、`_cracked` / `_shatter`（交互物状态） | 仅在存在多版本/多层时追加 |
+
+---
+
+## 3. 全资产命名清单与当前状态（对齐 `04_AIGC_Prompt_Bible.md`）
+
+### 3.1 双主角（`characters/`）
+| 角色 | 类型 | 目标文件名 | 优先级 | 状态 |
+| :--- | :--- | :--- | :---: | :---: |
+| 莫德凯 | 三视图 | `mordecai/refs/mordecai_ref_turnaround.jpg` | P0 | ✅ |
+| 莫德凯 | 绿幕正侧面基图 | `mordecai/refs/mordecai_ref_side_profile.jpg` | P0 | ✅ |
+| 莫德凯 | 极值锚点（开火后坐 / 砸灯变身） | `mordecai/anchors/mordecai_anchor_shoot_recoil.jpg`<br>`mordecai/anchors/mordecai_anchor_lantern_slam.jpg` | P0 / P1 | ⬜ |
+| 莫德凯 | 动作母片（`.mp4`） | `mordecai/motions/mordecai_anim_idle.mp4` ✅<br>`mordecai/motions/mordecai_anim_run.mp4` ✅<br>待产 P0：`slash_a`, `slash_b`, `shoot`, `roll`, `jump`, `hit`, `death`<br>待产 P1：`transform`, `interact` ｜ P2：`reload`, `stop` | P0–P2 | 进行中 |
+| 佛耶戈 | 三视图 | `viego/refs/viego_ref_turnaround.jpg` | P0 | ✅ |
+| 佛耶戈 | 绿幕正侧面基图 | `viego/refs/viego_ref_side_profile.jpg` | P0 | ✅ |
+| 佛耶戈 | 极值锚点（血影冲刺 / 45°疾跑备选） | `viego/anchors/viego_anchor_blood_dash.jpg`<br>`viego/anchors/viego_anchor_sprint_peak.jpg` | P0 / 备选 | ⬜ |
+| 佛耶戈 | 动作母片（`.mp4`） | `viego/motions/viego_anim_idle.mp4` ✅<br>待产 P0：`run`, `claw_1`, `claw_2`, `claw_3`, `dash`, `door_bash`, `jump`, `hit`<br>待产 P1：`death`, `roar` ｜ P2：`slam` | P0–P2 | 进行中 |
+
+### 3.2 六类敌人（`enemies/`）
+| 敌人 | 实体 ID | 优先级 | 基准图（`refs/`） | 规划动作母片（`motions/<id>_anim_<action>.mp4`） |
+| :--- | :--- | :---: | :--- | :--- |
+| 血奴杂兵 / 狂热教徒 | `blood_thrall` | 🔴 P0 | `blood_thrall_ref_side_profile.jpg` ✅ | `run`, `attack`, `hit`, `death` |
+| 教廷火铳手 | `inquisitor` | 🔴 P0 | `inquisitor_ref_side_profile.jpg` ✅ | `walk`, `shoot`, `hit`, `death` |
+| 圣银重盾卫兵 | `silver_sentinel` | 🔴 P0 | `silver_sentinel_ref_side_profile.jpg` ✅ | `walk`, `shield_bash`, `hit`, `death` |
+| 重甲血骑（精英） | `blood_knight` | 🟡 P1 | `blood_knight_ref_side_profile.jpg` ✅ | `walk`, `cleave`, `hit`, `death` |
+| 血蝠斥候（空怪） | `blood_bat` | 🟡 P1 | `blood_bat_ref_side_profile.jpg` ✅ | `hover`, `dive`, `hit`, `death` |
+| 猩红血祭司 | `blood_priest` | 🟢 P2 | `blood_priest_ref_side_profile.jpg` ✅ | `idle`, `cast`, `hit`, `death` |
+
+*(注：若某杂兵动作走 Ch 4.5 节 1×4 胶片条，命名追加 `_1x4`，如 `blood_thrall_anim_death_1x4.jpg`。)*
+
+### 3.3 交互物、VFX 与三主题场景
+- **交互物（`props/`，🔴 P0）**：
+  - `prop_chest_closed.jpg`
+  - `prop_wooden_door_cracked.jpg`
+  - `prop_wooden_door_shatter.mp4`
+  - `prop_sacred_altar_idle.jpg`
+- **专有特效（`vfx/`，#000000 纯黑底）**：
+  - `vfx_lantern_shatter.mp4`（🔴 P0）
+  - `vfx_silver_bullet.mp4`（🟡 P1）
+  - `vfx_blood_wave.mp4`（🟡 P1）
+- **视差背景（`environments/`）**：
+  - `t01_outer_wall/env_t01_outer_wall_far.jpg` & `env_t01_outer_wall_mid.jpg`（🔴 P0）
+  - `t02_blood_fortress/env_t02_blood_fortress_far.jpg`（🟡 P1）
+  - `t03_alchemical_crypt/env_t03_alchemical_crypt_far.jpg`（🟢 P2）
