@@ -153,20 +153,22 @@ Based strictly on the attached pale white-haired fallen vampire king reference. 
 | 🟢 **P2** | 急停刹车 / 受击大击飞 | Mixamo 迁移 | — | `Run To Stop`, `Knocked Back` | `--inplace detrend` |
 
 ### 3.2 佛耶戈（狂暴疯王）动作矩阵
-| 优先级 | 动作名称 | 状态 / 方式 | Mixamo 精确检索关键字（建议优先级从左到右） | `mixamo_to_omni_ref.py` 推荐参数 |
-| :---: | :--- | :--- | :--- | :--- |
-| 🔴 **P0** | 狂暴待机呼吸 | 纯 Ingredients | *(不需要 Mixamo，直接走第 4.2 节)* | — |
-| 🔴 **P0** | **45° 前倾极速疾跑** | **Mixamo 迁移（强推）** | `Fast Run`, `Mutant Run`, `Goofy Running`*(调快)*, `Ninja Sprint`, `Sprint` | `--inplace full --loop-to 2.8 --speed 1.25` |
-| 🔴 **P0** | **血爪连招 1（右爪横撕）** | Mixamo 迁移 | `Mutant Swiping`, `Zombie Attack`, `Standing Melee Attack Horizontal` | `--inplace full --speed 1.25` |
-| 🔴 **P0** | **血爪连招 2（反手斜撕）** | Mixamo 迁移 | `Mutant Punch`, `Cross Punch`, `Hurricane Kick`*(仅借鉴上身旋撕)* / `Slash` | `--inplace full --speed 1.25` |
-| 🔴 **P0** | **血爪连招 3（双爪前扑 X 撕裂）** | Mixamo 迁移 | `Mutant Jump Attack`, `Zombie Neck Bite`, `Standing Melee Attack 360 High` | `--inplace full --speed 1.15` |
-| 🔴 **P0** | **血影冲刺（Blood Dash）** | 锚点 2.1（静态/微动） | *(单张定格 + 残影最帅；如需参考视频可搜 `Flying` / `Superman`)* | — |
-| 🔴 **P0** | **撞击木门 / 破门冲撞（Door Bash）** | **Mixamo 迁移（强推）** | `Shoulder Tackle`, `Standing Melee Attack Kick Ver. 2`, `Ramming`, `Charge` | `--inplace detrend --speed 1.15` |
-| 🔴 **P0** | **二段跳 / 滞空下落** | Mixamo 迁移 | `Mutant Jumping`, `Flip`, `Jump Attack`, `Falling Idle` | `--inplace full` |
-| 🔴 **P0** | **受击硬直（Hit React）** | Mixamo 迁移 | `Mutant Hit`, `Reaction`, `Head Hit` | `--inplace detrend --speed 1.2` |
-| 🟡 **P1** | **失血死亡 / 跪倒化雾** | Mixamo 迁移 | `Mutant Dying`, `Falling Forward Death`, `Kneeling Down` | `--inplace detrend` |
-| 🟡 **P1** | **狂暴咆哮（Roar / 苏醒演出）** | Mixamo 迁移 | `Mutant Roaring`, `Zombie Scream`, `Taunt` | `--inplace full` |
-| 🟢 **P2** | 落地重砸 / 处决撕裂 | Mixamo 迁移 | `Hard Landing`, `Superhero Landing`, `Zombie Biting` | `--inplace full` |
+> **已下载 Mixamo FBX 模板目录**：[`design/raw_assets/characters/viego/mixamo/`](../../design/raw_assets/characters/viego/mixamo/)（攻击系已按实测手感从偏笨重的 `Mutant` 改用敏捷型 `Standing Melee` 系列；跳跃/滞空直接共用莫德凯 FBX 模板）
+
+| 优先级 | 动作名称 | 状态 / 方式 | 本地 FBX 模板引用 | Mixamo 精确检索关键字（建议优先级从左到右） | `mixamo_to_omni_ref.py` 推荐参数 |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| 🔴 **P0** | 狂暴待机呼吸 | ✅ 已有成品母片 | — | *(纯 Ingredients 已完成：`viego_anim_idle.mp4`)* | — |
+| 🔴 **P0** | **45° 前倾极速疾跑** | ✅ FBX 就绪（待转片） | [`viego_mixamo_run.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_run.fbx) | `Fast Run`, `Ninja Sprint`, `Sprint` | `--inplace full --loop-to 2.8 --speed 1.25` |
+| 🔴 **P0** | **血爪连招 1（右爪横撕）** | ✅ FBX 就绪（待转片） | [`viego_mixamo_claw_1.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_1.fbx) | `Standing Melee Attack Horizontal`, `Outward Slash` | `--inplace full --speed 1.25` |
+| 🔴 **P0** | **血爪连招 2（斜劈 / 组合撕裂）** | ✅ FBX 就绪（待转片） | [`viego_mixamo_claw_2.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_2.fbx)<br>[`viego_mixamo_claw_combo.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_combo.fbx) | `Standing Melee Attack Downward`, `Standing Melee Combo Attack Ver. 2`, `Inward Slash` | `--inplace full --speed 1.25` |
+| 🔴 **P0** | **血爪连招 3（疾跑跃扑撕裂）** | ✅ FBX 就绪（待转片） | [`viego_mixamo_claw_pounce.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_pounce.fbx) | `Standing Melee Run Jump Attack`, `Standing Melee Attack 360 High` | `--inplace full --speed 1.15` |
+| 🔴 **P0** | **血影冲刺（Blood Dash）** | 锚点 2.1（静态/微动） | — | *(单张定格 + 残影最帅；如需参考视频可搜 `Flying` / `Superman`)* | — |
+| 🔴 **P0** | **撞击木门 / 破门冲撞（Door Bash）** | ⬜ 待定（未搜到理想冲撞模板） | *(可先测试 [`viego_mixamo_claw_pounce.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_pounce.fbx) 或走 16:9 锚点图)* | `Tackling`, `Body Block`, `Flying Kick`, `Standing Melee Attack Kick Ver. 2` | `--inplace detrend --speed 1.15` |
+| 🔴 **P0** | **二段跳 / 滞空下落** | ✅ 共用莫德凯 FBX | [`mordecai_mixamo_jump.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_jump.fbx)<br>[`mordecai_mixamo_fall_idle.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_fall_idle.fbx)<br>[`mordecai_mixamo_land.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_land.fbx) | *(与莫德凯共用跳跃、滞空与落地模板)* | `--inplace full` |
+| 🔴 **P0** | **受击硬直（Hit React）** | Mixamo 迁移（可共用莫德凯） | *(备选共用 [`mordecai_mixamo_hit.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit.fbx))* | `Hit Reaction`, `Reaction`, `Head Hit` | `--inplace detrend --speed 1.2` |
+| 🟡 **P1** | **失血死亡 / 跪倒化雾** | ✅ FBX 就绪（待转片） | [`viego_mixamo_death.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_death.fbx) | `Sword And Shield Death`, `Falling Forward Death`, `Kneeling Down` | `--inplace detrend` |
+| 🟡 **P1** | **狂暴咆哮（Roar / 苏醒演出）** | ✅ FBX 就绪（待转片） | [`viego_mixamo_roar.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_roar.fbx) | `Standing Taunt Battlecry`, `Taunt`, `Zombie Scream` | `--inplace full` |
+| 🟢 **P2** | 落地重砸 / 处决撕裂 | Mixamo 迁移 | — | `Hard Landing`, `Superhero Landing`, `Zombie Biting` | `--inplace full` |
 
 ### 3.3 双势力敌人动作矩阵（按 P0 / P1 / P2 渐进产片）
 | 优先级 | 敌人 | 必做动作组 | Mixamo 精确检索关键字 | `mixamo_to_omni_ref.py` 推荐参数 |

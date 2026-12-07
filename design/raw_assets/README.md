@@ -17,6 +17,7 @@ design/raw_assets/
 │   └── viego/                     # 佛耶戈 · 冯 · 卡斯坦因（狂暴接管态）
 │       ├── refs/
 │       ├── anchors/
+│       ├── mixamo/
 │       └── motions/
 ├── enemies/                       # 6 类双势力敌人（Ch 1.2, Ch 3.3, Ch 4）
 │   ├── blood_thrall/              # [P0] 血奴杂兵 / 狂热教徒
@@ -66,6 +67,7 @@ design/raw_assets/
 | 佛耶戈 | 三视图 | `viego/refs/viego_ref_turnaround.jpg` | P0 | ✅ |
 | 佛耶戈 | 绿幕正侧面基图 | `viego/refs/viego_ref_side_profile.jpg` | P0 | ✅ |
 | 佛耶戈 | 极值锚点（血影冲刺 / 45°疾跑备选） | `viego/anchors/viego_anchor_blood_dash.jpg`<br>`viego/anchors/viego_anchor_sprint_peak.jpg` | P0 / 备选 | ⬜ |
+| 佛耶戈 | Mixamo 模板（`.fbx`） | `viego/mixamo/viego_mixamo_{run,claw_1,claw_2,claw_combo,claw_pounce,death,roar}.fbx`（共 7 份；跳跃/滞空共用 `mordecai/mixamo/{jump,fall_idle,land}.fbx`） | P0–P1 | ✅（待补破门） |
 | 佛耶戈 | 动作母片（`.mp4`） | `viego/motions/viego_anim_idle.mp4` ✅<br>待产 P0：`run`, `claw_1`, `claw_2`, `claw_3`, `dash`, `door_bash`, `jump`, `hit`<br>待产 P1：`death`, `roar` ｜ P2：`slam` | P0–P2 | 进行中 |
 
 ### 3.2 六类敌人（`enemies/`）
