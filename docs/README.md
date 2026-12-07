@@ -9,6 +9,7 @@
 - [`01_Character_and_Animation.md`](art/01_Character_and_Animation.md) —— 双形态主角与双势力敌人剪影定标、Google Flow 立绘与动作分流生成工作流、NormalCrafter 语义法线、像素洗版与对齐流程
 - [`02_VFX.md`](art/02_VFX.md) —— 黑火药圣银 vs 猩红血焰双色视觉体系、开源像素特效色带洗版重塑、Google Flow 专有大招特效生成、持久血迹与多层次视觉冲击设计
 - [`03_Map_and_Lighting.md`](art/03_Map_and_Lighting.md) —— 《死亡细胞》式四层空间视觉剥离、三大中世纪主题色彩脚本、Google Flow 无缝视差远景 + 同系砖块洗版工作流、LDtk 自动铺陈与纯 2D 光影体积感塑造
+- [`04_AIGC_Prompt_Bible.md`](art/04_AIGC_Prompt_Bible.md) —— 基于仓库定稿三视图画风的全套 Google Flow（Nano Banana / Veo）英文提示词手册（双主角动作、6 类敌人、3 个招牌 VFX、三主题视差背景与核心交互物）
 
 ## 3. 游戏设定（`docs/setting/`）
 - [`Narrative_and_Worldbuilding.md`](setting/Narrative_and_Worldbuilding.md) —— 中世纪黑火药写实基调、莫德凯·阿什福德 × 佛耶戈·冯·卡斯坦因双人传记、敌对共生契约、三主题交叉线与战中双色低语文案
