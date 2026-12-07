@@ -12,6 +12,7 @@ design/raw_assets/
 │   ├── mordecai/                  # 莫德凯 · 阿什福德（持灯压制态）
 │   │   ├── refs/                  # 基准设定图（turnaround / side_profile）
 │   │   ├── anchors/               # 按需极值/起始锚点图（16:9 绿幕）
+│   │   ├── mixamo/                # Mixamo 原始动作模板（.fbx）
 │   │   └── motions/               # Omni 1.2 原始绿幕动作母片（.mp4）
 │   └── viego/                     # 佛耶戈 · 冯 · 卡斯坦因（狂暴接管态）
 │       ├── refs/
@@ -46,7 +47,7 @@ design/raw_assets/
 | 字段 | 取值规则 | 说明 |
 | :--- | :--- | :--- |
 | **`<entity_id>`** | `mordecai`, `viego`, `blood_thrall`, `inquisitor`, `silver_sentinel`, `blood_knight`, `blood_bat`, `blood_priest`, `prop`, `vfx`, `env` | 角色/怪物用实体 ID；交互物/特效/场景用域前缀 |
-| **`<asset_type>`** | `ref` / `anchor` / `anim`（角色与怪物）；`prop` / `vfx` / `env` 已在前缀体现 | `ref`=基准设定图，`anchor`=Ch2极值锚点图，`anim`=动作母片（`.mp4` 或 `1x4` 胶片条） |
+| **`<asset_type>`** | `ref` / `anchor` / `mixamo` / `anim`（角色与怪物）；`prop` / `vfx` / `env` 已在前缀体现 | `ref`=基准设定图，`anchor`=Ch2极值锚点图，`mixamo`=Mixamo `.fbx`模板，`anim`=动作母片（`.mp4` 或 `1x4` 胶片条） |
 | **`<name>`** | 简短动作或部件名，如 `side_profile`, `turnaround`, `idle`, `run`, `slash_a`, `door_bash` | 动作名去掉冗余词（不用 `holding_lantern` / `in_place` / `stance`） |
 | **`[_<variant>]`** | 可选，如 `_1x4`（Ch 4.5 胶片条）、`_far` / `_mid`（视差层）、`_cracked` / `_shatter`（交互物状态） | 仅在存在多版本/多层时追加 |
 
@@ -60,6 +61,7 @@ design/raw_assets/
 | 莫德凯 | 三视图 | `mordecai/refs/mordecai_ref_turnaround.jpg` | P0 | ✅ |
 | 莫德凯 | 绿幕正侧面基图 | `mordecai/refs/mordecai_ref_side_profile.jpg` | P0 | ✅ |
 | 莫德凯 | 极值锚点（开火后坐 / 砸灯变身） | `mordecai/anchors/mordecai_anchor_shoot_recoil.jpg`<br>`mordecai/anchors/mordecai_anchor_lantern_slam.jpg` | P0 / P1 | ⬜ |
+| 莫德凯 | Mixamo 模板（`.fbx`） | `mordecai/mixamo/mordecai_mixamo_{slash_a,slash_b,shoot,roll,fall_to_roll,jump,fall_idle,land,hit,death,interact}.fbx`（共 11 份） | P0–P1 | ✅ |
 | 莫德凯 | 动作母片（`.mp4`） | `mordecai/motions/mordecai_anim_idle.mp4` ✅<br>`mordecai/motions/mordecai_anim_run.mp4` ✅<br>待产 P0：`slash_a`, `slash_b`, `shoot`, `roll`, `jump`, `hit`, `death`<br>待产 P1：`transform`, `interact` ｜ P2：`reload`, `stop` | P0–P2 | 进行中 |
 | 佛耶戈 | 三视图 | `viego/refs/viego_ref_turnaround.jpg` | P0 | ✅ |
 | 佛耶戈 | 绿幕正侧面基图 | `viego/refs/viego_ref_side_profile.jpg` | P0 | ✅ |

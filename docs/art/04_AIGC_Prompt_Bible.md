@@ -32,10 +32,10 @@
 2. **本地一键批处理（自动去位移、转正侧面朝右、适配 ≤3s）**：
    ```bash
    # 常规动作（疾跑/翻滚/挥砍/跳跃）：完全锁定原地（默认 --inplace full）
-   python3 tools/mixamo_to_omni_ref.py design/mixamo_raw -o design/mixamo_videos
+   python3 tools/mixamo_to_omni_ref.py design/raw_assets/characters/mordecai/mixamo -o design/mixamo_videos
 
    # 受击击退 / 撞木门冲撞 / 死亡倒地：保留瞬间后仰或前撞重心偏移但绝不出画
-   python3 tools/mixamo_to_omni_ref.py design/mixamo_raw/hit_react.fbx --inplace detrend
+   python3 tools/mixamo_to_omni_ref.py design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit.fbx --inplace detrend
 
    # 短循环疾跑（如 0.6s 循环）：无缝循环拼满 2.8s + 提速 20%
    python3 tools/mixamo_to_omni_ref.py design/mixamo_raw/fast_run.fbx --loop-to 2.8 --speed 1.2
@@ -134,21 +134,23 @@ Based strictly on the attached pale white-haired fallen vampire king reference. 
 > **使用方法**：按 `🔴 P0 → 🟡 P1 → 🟢 P2` 顺序在 Mixamo 搜索栏输入下方英文关键字，选节奏最干脆的一条用 `Y Bot / X Bot` 下载 `.fbx`，按表格最后一列参数运行 `tools/mixamo_to_omni_ref.py` 转出 `3s` 侧身绿幕 `.mp4`，再进入第 4 章套用统一提示词送进 Omni 1.2！
 
 ### 3.1 莫德凯（持灯猎人）动作矩阵
-| 优先级 | 动作名称 | 状态 / 方式 | Mixamo 精确检索关键字（建议优先级从左到右） | `mixamo_to_omni_ref.py` 推荐参数 |
-| :---: | :--- | :--- | :--- | :--- |
-| 🔴 **P0** | 持灯待机呼吸 | ✅ 已有 | *(纯 Ingredients 已完成)* | — |
-| 🔴 **P0** | 持灯战术奔跑 | ✅ 已有 | *(纯 Ingredients 已完成)* | — |
-| 🔴 **P0** | **短剑斩击 A（斜下劈）** | Mixamo 迁移 | `Sword And Shield Slash`, `Standing Melee Attack Downward`, `Outward Slash` | `--inplace full --speed 1.2` |
-| 🔴 **P0** | **短剑斩击 B（反手上撩）** | Mixamo 迁移 | `Standing Melee Attack Horizontal`, `Sword And Shield Attack`, `Inward Slash` | `--inplace full --speed 1.2` |
-| 🔴 **P0** | **燧发火铳瞄准开火** | Mixamo 或 锚点 2.2 | `Shooting`, `Gunplay`, `Pistol Idle` + `Shooting Pistol` | `--inplace detrend` |
-| 🔴 **P0** | **战术前滚翻（Roll）** | Mixamo 迁移 | `Stand To Roll`, `Sprinting Forward Roll`, `Dive Roll` | `--inplace full --speed 1.15` |
-| 🔴 **P0** | **起跳 / 滞空 / 下落** | Mixamo 迁移 | `Jump`, `Running Jump`, `Falling Idle` | `--inplace full` |
-| 🔴 **P0** | **人物受击硬直（Hit React）** | Mixamo 迁移 | `Hit Reaction`, `Standing React Large From Front`, `Stomach Hit` | `--inplace detrend` |
-| 🔴 **P0** | **死亡倒地（Death）** | Mixamo 迁移 | `Standing Death Backward 01`, `Dying Backwards`, `Falling Back Death` | `--inplace detrend` |
-| 🟡 **P1** | **主动摔碎提灯变身** | 锚点 2.3 + Omni 5s | *(走第 4.4 节专属 5s Multi-Ingredient 提示词；若想动作更猛可辅以 `Standing Melee Attack Downward`)* | — |
-| 🟡 **P1** | **开宝箱 / 点燃祭坛交互** | Mixamo 迁移 | `Picking Up`, `Taking Item`, `Kneeling Inspecting` | `--inplace full` |
-| 🟢 **P2** | 火铳换弹（Reload） | Mixamo 迁移 | `Reloading`, `Pistol Reload` | `--inplace full` |
-| 🟢 **P2** | 急停刹车 / 受击大击飞 | Mixamo 迁移 | `Run To Stop`, `Knocked Back` | `--inplace detrend` |
+> **已下载 Mixamo FBX 模板目录**：[`design/raw_assets/characters/mordecai/mixamo/`](../../design/raw_assets/characters/mordecai/mixamo/)
+
+| 优先级 | 动作名称 | 状态 / 方式 | 本地 FBX 模板引用 | Mixamo 精确检索关键字（建议优先级从左到右） | `mixamo_to_omni_ref.py` 推荐参数 |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| 🔴 **P0** | 持灯待机呼吸 | ✅ 已有成品母片 | — | *(纯 Ingredients 已完成：`mordecai_anim_idle.mp4`)* | — |
+| 🔴 **P0** | 持灯战术奔跑 | ✅ 已有成品母片 | — | *(纯 Ingredients 已完成：`mordecai_anim_run.mp4`)* | — |
+| 🔴 **P0** | **短剑斩击 A（斜下劈）** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_slash_a.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_slash_a.fbx) | `Sword And Shield Slash`, `Standing Melee Attack Downward`, `Outward Slash` | `--inplace full --speed 1.2` |
+| 🔴 **P0** | **短剑斩击 B（反手上撩）** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_slash_b.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_slash_b.fbx) | `Standing Melee Attack Horizontal`, `Sword And Shield Attack`, `Inward Slash` | `--inplace full --speed 1.2` |
+| 🔴 **P0** | **燧发火铳瞄准开火** | ✅ FBX 就绪 / 锚点 2.2 | [`mordecai_mixamo_shoot.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_shoot.fbx) | `Shooting`, `Gunplay`, `Pistol Idle` + `Shooting Pistol` | `--inplace detrend` |
+| 🔴 **P0** | **战术前滚翻（Roll）** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_roll.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_roll.fbx)<br>[`mordecai_mixamo_fall_to_roll.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_fall_to_roll.fbx) | `Stand To Roll`, `Sprinting Forward Roll`, `Dive Roll`, `Falling To Roll` | `--inplace full --speed 1.15` |
+| 🔴 **P0** | **起跳 / 滞空 / 下落落地** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_jump.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_jump.fbx)<br>[`mordecai_mixamo_fall_idle.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_fall_idle.fbx)<br>[`mordecai_mixamo_land.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_land.fbx) | `Jump`, `Running Jump`, `Falling Idle`, `Falling To Landing` | `--inplace full` |
+| 🔴 **P0** | **人物受击硬直（Hit React）** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_hit.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit.fbx) | `Hit Reaction`, `Standing React Large From Front`, `Stomach Hit` | `--inplace detrend` |
+| 🔴 **P0** | **死亡倒地（Death）** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_death.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_death.fbx) | `Standing Death Backward 01`, `Dying Backwards`, `Falling Back Death` | `--inplace detrend` |
+| 🟡 **P1** | **主动摔碎提灯变身** | 锚点 2.3 + Omni 5s | — | *(走第 4.4 节专属 5s Multi-Ingredient 提示词；若想动作更猛可辅以 `Standing Melee Attack Downward`)* | — |
+| 🟡 **P1** | **开宝箱 / 点燃祭坛交互** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_interact.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_interact.fbx) | `Picking Up`, `Taking Item`, `Kneeling Inspecting` | `--inplace full` |
+| 🟢 **P2** | 火铳换弹（Reload） | Mixamo 迁移 | — | `Reloading`, `Pistol Reload` | `--inplace full` |
+| 🟢 **P2** | 急停刹车 / 受击大击飞 | Mixamo 迁移 | — | `Run To Stop`, `Knocked Back` | `--inplace detrend` |
 
 ### 3.2 佛耶戈（狂暴疯王）动作矩阵
 | 优先级 | 动作名称 | 状态 / 方式 | Mixamo 精确检索关键字（建议优先级从左到右） | `mixamo_to_omni_ref.py` 推荐参数 |
