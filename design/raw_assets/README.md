@@ -76,7 +76,7 @@ design/raw_assets/
 | 血奴杂兵 / 狂热教徒 | `blood_thrall` | 🔴 P0 | `blood_thrall_ref_side_profile.jpg` ✅ | `blood_thrall_mixamo_{run,attack,death}.fbx` ✅ | `run`, `attack`, `hit`, `death` |
 | 教廷火铳手 | `inquisitor` | 🔴 P0 | `inquisitor_ref_side_profile.jpg` ✅ | `inquisitor_mixamo_{walk,shoot,death}.fbx` ✅ | `walk`, `shoot`, `hit`, `death` |
 | 圣银重盾卫兵 | `silver_sentinel` | 🔴 P0 | `silver_sentinel_ref_side_profile.jpg` ✅ | `silver_sentinel_mixamo_{walk,attack,death}.fbx` ✅ | `walk`, `attack`, `hit`, `death` |
-| 重甲血骑（精英） | `blood_knight` | 🟡 P1 | `blood_knight_ref_side_profile.jpg` ✅ | ⬜ 待补充 | `walk`, `cleave`, `hit`, `death` |
+| 重甲血骑（精英） | `blood_knight` | 🟡 P1 | `blood_knight_ref_side_profile.jpg` ✅ | ✅ 共用 `silver_sentinel/mixamo/{walk,attack,death}.fbx` | `walk`, `cleave`, `hit`, `death` |
 | 血蝠斥候（空怪） | `blood_bat` | 🟡 P1 | `blood_bat_ref_side_profile.jpg` ✅ | — *(非人形)* | `hover`, `dive`, `hit`, `death` |
 | 猩红血祭司 | `blood_priest` | 🟢 P2 | `blood_priest_ref_side_profile.jpg` ✅ | ⬜ 待补充 | `idle`, `cast`, `hit`, `death` |
 
