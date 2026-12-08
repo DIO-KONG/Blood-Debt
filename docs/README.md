@@ -1,28 +1,34 @@
-# 《血债》（*Blood Debt*）项目文档目录索引
+# 《血债》（*Blood Debt*）项目文档总控导航
 
-本目录按 **游戏总览 / 主美与 AIGC 方案 / 游戏设定** 三层结构组织（60% 美术把控 / 20% 企划设计 / 20% AI 派单协同）：
+> **项目当前里程碑**：🎨 **前置人工智能与 CV 美术生产阶段已收口完毕**（全 8 实体 583 帧 HD 序列帧 ＋ 81 份 HD 地图图集/视差/交互件均以 **`PPU=64`** 就绪） $\rightarrow$ ⚙️ **正式进入 Unity `6000.6.9f1` (URP 2D) 工程研发阶段**。  
+> **阅读原则**：所有后续游戏设计与开发以 **`docs/gdd/`** 为唯一现行真值来源（Single Source of Truth）；**`docs/pipelines/`** 为配套资产生成手册；**`docs/archive/`** 为历史只读归档。
 
-## 1. 游戏总览（`docs/overview/`）
-- [`Gameplay_Design.md`](overview/Gameplay_Design.md) —— 核心玩法循环、双重死局策略支柱（宝箱补给 vs 血债苏醒）、3 发火铳近战回弹、破门局部时间减速、3 个质变圣物、双势力敌人阵容与 12.6–12.16 排期
+---
 
-## 2. 主美与 AIGC 生产方案（`docs/art/`）
-- [`01_Character_and_Animation.md`](art/01_Character_and_Animation.md) —— 双形态主角与双势力敌人剪影定标、Google Flow（Nano Banana 2.1 + Omni 1.2）联合 Mixamo 动作迁移三轨管线、P0/P1/P2 分级动作规划与后续法线/像素收口标准
-- [`02_VFX.md`](art/02_VFX.md) —— 黑火药圣银 vs 猩红血焰双色视觉体系、开源像素特效色带洗版重塑、Google Flow 专有大招特效生成、持久血迹与多层次视觉冲击设计
-- [`03_Map_and_Lighting.md`](art/03_Map_and_Lighting.md) —— 《死亡细胞》式四层空间视觉剥离、三大中世纪主题色彩脚本、Google Flow 无缝视差远景 + 同系砖块洗版工作流、LDtk 自动铺陈与纯 2D 光影体积感塑造
-- [`04_AIGC_Prompt_Bible.md`](art/04_AIGC_Prompt_Bible.md) —— 按章节与 P0/P1/P2 开发优先级组织的 AIGC 生产执行手册（Nano Banana 2.1 人物/怪物设定、按需极值锚点、全角色 Mixamo 检索词与本地转片参数、Omni 1.2 动作迁移统一模板、VFX 与三主题场景）
-- [`05_Omni12_Production_Queue.md`](art/05_Omni12_Production_Queue.md) —— 按角色与怪物分类的 Omni 1.2 逐条投喂生产清单（56 条顺序编号，含侧身图与 `*_ref.mp4` 链接、已填好全部槽位可直接复制的完整英文提示词，无 FBX 参考子类统一置于各分类末尾）
-- [`06_Sprite_Sheet_Pipeline.md`](art/06_Sprite_Sheet_Pipeline.md) —— Sprite Sheet 自动化后处理工程手册（`.fbx` 轨迹与摄影机反演、`3.125s` 拉伸回调、7 类棘手纯 Ingredients 旁路处理、CIELAB 主色盘与切线法线图集及 Unity 6 一键导入器）
-- [`07_HD_Continuous_Pixel_Rework_Guide.md`](art/07_HD_Continuous_Pixel_Rework_Guide.md) —— 序列帧风格升档返工指南（从 64px 离散像素无缝升档至 128px 高清连续像素的 Unity 世界尺寸不变量、50 份母片帧池/清晰度核算、五大算法调参法则与 `--profile hd_continuous` 一键 SOP）
-- [`08_Roguelike_Map_and_Tilemap_Pipeline.md`](art/08_Roguelike_Map_and_Tilemap_Pipeline.md) —— 肉鸽地图架构与 AIGC + CV 拓扑切砖全流程方案（单向双层 7 区块肉鸽拓扑、双分辨率世界尺寸契约、Dijkstra 砖缝缝合 + 双网格四象限 47-RuleTile 合成法线管线，以及按 P0/P1/P2 分批的 23 张 Google Flow 静态素材需求与即用提示词）
+## 1. 核心游戏企划（`docs/gdd/`）
 
-## 3. 配套本地生产工具（`tools/`）
-- [`../tools/mixamo_to_omni_ref.py`](../tools/mixamo_to_omni_ref.py) —— 基于本机 Blender 5.3 的 Mixamo `.fbx` / `.dae` 批量无头转片脚本（自动转 In-Place、正侧面朝右、16:9 宽边距绿幕、≤3s 适配 Omni 1.2 Motion Transfer）
-- [`../tools/extract_fbx_trajectories.py`](../tools/extract_fbx_trajectories.py) —— Blender 5.3 无头 `.fbx` 骨骼轨迹与摄影机 `ortho_h` 先验提取器（导出至 `design/spritesheets/_cache/mixamo_bone_trajectories.json`）
-- [`../tools/build_spritesheets.py`](../tools/build_spritesheets.py) —— 全 8 实体 50 份动作母片的自动化洗版工厂（拓扑抠图、3.125s 回调抽帧、3× HD 与护线像素降采样、CIELAB 主色盘、切线法线图集、真速 GIF 与 QA 审片表）
-- [`../tools/unity/BloodDebtSpriteSheetImporter.cs`](../tools/unity/BloodDebtSpriteSheetImporter.cs) —— Unity 6 URP 2D 一键切片、`_NormalMap` 次级纹理绑定与非均匀帧率 `.anim` 生成器
+| 卷号 | 文档 | 核心内容涵盖 |
+| :-: | :--- | :--- |
+| **01** | [`01_Narrative_and_Characters.md`](gdd/01_Narrative_and_Characters.md) | **叙事、世界观、角色与双语文本设定** —— 中世纪黑火药写实基调、莫德凯 × 佛耶戈敌对共生传记、6 类双势力敌人身份、玩法与叙事映射、关键人物正式命名定稿，以及含 `LocKey` 的中英双语文本总表。 |
+| **02** | [`02_Gameplay_Level_and_Roguelike.md`](gdd/02_Gameplay_Level_and_Roguelike.md) | **核心玩法、关卡流程与肉鸽设计** —— “双重死局”博弈支柱、全 50 条动画的操控映射、血债分层数值公式与 4 大保护阀、金币驱动的 `Lv.1–Lv.3` 质变圣物强化、6 类敌人 AI 状态机、7 区块肉鸽拓扑与自动验图门禁。 |
+| **03** | [`03_Unity_Assets_and_Scene_Architecture.md`](gdd/03_Unity_Assets_and_Scene_Architecture.md) | **Unity 6 游戏资产与场景架构** —— `unity/` 子目录隔离布局、UPM 依赖清单（含禁装警告）、`.asmdef` 模块拆分、Legacy Physics2D 碰撞矩阵、事件总线、局部时间减速与对象池设计。 |
+| **04** | [`04_Unity_Art_and_Rendering_Pipeline.md`](gdd/04_Unity_Art_and_Rendering_Pipeline.md) | **Unity 6 美术资产与渲染管线** —— 583 帧角色与 81 份地图资产实测台账、URP `PixelPerfectCamera (PPU=64)` 与 `8192` 导入规范、8 层渲染栈、`SpriteAtlas V2` 防缝打包、动态法线/Volume 导演，以及缺失 VFX 与音频的程序化/CC0 补齐管线。 |
+| **05** | [`05_Development_Roadmap.md`](gdd/05_Development_Roadmap.md) | **开发 Roadmap（M1–M5）** —— 里程碑驱动实施计划、每一阶段核心交付物与 DoD 验收门禁、风险熔断与降级预案。 |
 
-## 4. 游戏设定（`docs/setting/`）
-- [`Narrative_and_Worldbuilding.md`](setting/Narrative_and_Worldbuilding.md) —— 中世纪黑火药写实基调、莫德凯·阿什福德 × 佛耶戈·冯·卡斯坦因双人传记、敌对共生契约、三主题交叉线与战中双色低语文案
+---
 
-## 归档参考
-- [`../GDD_and_Tech_Architecture.md`](../GDD_and_Tech_Architecture.md) —— 早期 4 人小组设计初稿（仅参考）
+## 2. 活跃工程生产管线手册与工具（`docs/pipelines/` & `tools/`）
+
+- [`Sprite_Sheet_Pipeline.md`](pipelines/Sprite_Sheet_Pipeline.md) —— 角色/怪物 50 条原始 `.mp4` 母片自动化抠图、`.fbx` 轨迹锁定、非均匀抽帧、CIELAB 主色盘与切线法线图集生成手册。
+- [`HD_Continuous_Pixel_Rework_Guide.md`](pipelines/HD_Continuous_Pixel_Rework_Guide.md) —— 从低清离散（`PPU=32`）无缝升档至 **HD 连续像素（`PPU=64`）**的工程不变量与执行 SOP（已执行并锁定为当前正式资产标准）。
+- [`Roguelike_Map_and_Tilemap_Pipeline.md`](pipelines/Roguelike_Map_and_Tilemap_Pipeline.md) —— AIGC 母板 + Dijkstra 缝合 + 双网格四象限 47-RuleTile 合成、`0.5×` 暗墙与露天/立柱原则（含地图 Phase 0–3 实时施工进度看板）。
+- **核心本地脚本（`tools/`）**：
+  - [`tools/build_spritesheets.py`](../tools/build_spritesheets.py) · [`tools/extract_fbx_trajectories.py`](../tools/extract_fbx_trajectories.py) · [`tools/mixamo_to_omni_ref.py`](../tools/mixamo_to_omni_ref.py)
+  - [`tools/build_tilesets.py`](../tools/build_tilesets.py)
+  - [`tools/unity/BloodDebtSpriteSheetImporter.cs`](../tools/unity/BloodDebtSpriteSheetImporter.cs)
+
+---
+
+## 3. 历史与施工期文档归档（`docs/archive/`）
+
+- [`archive/README.md`](archive/README.md) —— 早期 4 人草案（[`GDD_and_Tech_Architecture.md`](archive/GDD_and_Tech_Architecture.md)）、旧版玩法/设定稿与 AIGC 生成期提示词手册（`01`–`05`）的只读归档目录。

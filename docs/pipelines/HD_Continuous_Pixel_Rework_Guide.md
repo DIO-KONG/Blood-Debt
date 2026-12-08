@@ -1,7 +1,8 @@
 # 07 序列帧返工指南：从低清离散像素升级至高清连续像素动画风格
 
 > **文档定位**：本文件为《血债》导入 Unity 6 URP 实机联调后的**美术风格升档工程手册**。当实机测试决定将当前的**低清离散像素风格（`low_discrete`）**变更为**高清连续像素动画风格（`hd_continuous`）**（提高精灵像素分辨率、倍增动画连续帧数）时，按本文档可直接一键重产全套序列帧，**零代码修改、零重新抽卡**，且游戏物理与场景比例保持 1:1 兼容。  
-> **前置工程基础**：[`06_Sprite_Sheet_Pipeline.md`](06_Sprite_Sheet_Pipeline.md) · [`tools/build_spritesheets.py`](../../tools/build_spritesheets.py) · [`tools/unity/BloodDebtSpriteSheetImporter.cs`](../../tools/unity/BloodDebtSpriteSheetImporter.cs)
+> **执行状态**：已完成 `--profile hd_continuous --all --out-dir design/spritesheets` 全量生产并锁定为当前正式工程基线（最新全量规格见 [`../gdd/04_Unity_Art_and_Rendering_Pipeline.md`](../gdd/04_Unity_Art_and_Rendering_Pipeline.md)）。  
+> **前置工程基础**：[`Sprite_Sheet_Pipeline.md`](Sprite_Sheet_Pipeline.md) · [`tools/build_spritesheets.py`](../../tools/build_spritesheets.py) · [`tools/unity/BloodDebtSpriteSheetImporter.cs`](../../tools/unity/BloodDebtSpriteSheetImporter.cs)
 
 ---
 

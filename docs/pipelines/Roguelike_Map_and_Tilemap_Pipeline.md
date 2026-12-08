@@ -1,7 +1,18 @@
 # 08 肉鸽地图架构与 AIGC + CV 拓扑切砖全流程工程方案
 
 > **文档定位**：本文件为《血债》（*Blood Debt*）地图子项目的**总控工程架构书与 Google Flow 素材需求清单**。针对传统免费 `16×16` 像素包“画风割裂、比例失调、廉价撞脸”的痛点，正式确立 **「Nano Banana 2.1 正交母板生成 $\rightarrow$ Python CV 无缝缝合与双档降采样 $\rightarrow$ 四象限 47-RuleTile 拓扑合成 $\rightarrow$ 语义区块校验与 Unity 6 动态拼接」** 的全栈自研地图方案。  
-> **关联前置文档**：[`../overview/Gameplay_Design.md`](../overview/Gameplay_Design.md) · [`03_Map_and_Lighting.md`](03_Map_and_Lighting.md) · [`04_AIGC_Prompt_Bible.md`](04_AIGC_Prompt_Bible.md) · [`06_Sprite_Sheet_Pipeline.md`](06_Sprite_Sheet_Pipeline.md) · [`07_HD_Continuous_Pixel_Rework_Guide.md`](07_HD_Continuous_Pixel_Rework_Guide.md)
+> **关联文档**：[`../gdd/02_Gameplay_Level_and_Roguelike.md`](../gdd/02_Gameplay_Level_and_Roguelike.md) · [`../gdd/04_Unity_Art_and_Rendering_Pipeline.md`](../gdd/04_Unity_Art_and_Rendering_Pipeline.md) · [`Sprite_Sheet_Pipeline.md`](Sprite_Sheet_Pipeline.md) · [`HD_Continuous_Pixel_Rework_Guide.md`](HD_Continuous_Pixel_Rework_Guide.md) · [`../archive/art_production/03_Map_and_Lighting.md`](../archive/art_production/03_Map_and_Lighting.md) · [`../archive/art_production/04_AIGC_Prompt_Bible.md`](../archive/art_production/04_AIGC_Prompt_Bible.md)
+
+---
+
+## 0. 当前施工进度看板（Progress Status）
+
+| 工程阶段 | 核心交付物与路径 | 当前状态 | 关键核验指标 |
+| :--- | :--- | :---: | :--- |
+| **Phase 0：AIGC 原始母图收集** | `design/raw_assets/{props,environments}/` 共 **23 张静态原图**（其中三主题 `far`/`mid` 视差层已拓宽至 **`21:9` (`1584×672`)**） | ✅ **已完成** | 23/23 全数到位 |
+| **Phase 1：Tilemap 与角色 HD 连续返工** | [`tools/build_tilesets.py`](../../tools/build_tilesets.py) + [`design/tilesets/`](../../design/tilesets/tileset_manifest.json)（`81` 份 **HD `64×64 @ PPU=64`** 地图资产）；同步升级 [`design/spritesheets/`](../../design/spritesheets/pipeline_manifest.json) 全 8 实体为 **HD Continuous `128px @ PPU=64`** + [`BloodDebtSpriteSheetImporter.cs`](../../tools/unity/BloodDebtSpriteSheetImporter.cs) `maxTextureSize=8192` | ✅ **已完成（HD 返工验收通过，当前暂停点）** | `empty_cells=0`，`bg/fg` 明度比 `0.37–0.43`，`1×2u` 门/`1×0.75u` 宝箱/无顶外城/`0.5×` 暗墙已核验 |
+| **Phase 2：肉鸽语义房间蓝图与验图** | `design/maps/chunks/*.json`（15–21 个区块）+ `tools/validate_map_chunks.py` | ⏸️ **暂停待命** | 等候整体游戏施工统筹后启动 |
+| **Phase 3：Unity 6 导入与运行时拼接** | `tools/unity/BloodDebtMapImporter.cs` + `Scripts/Level/{ChunkStitcher,ParallaxController,DestructibleDoor,HunterChest,SacredAltar,MapLightingDirector}.cs` | ⏸️ **暂停待命** | 等候整体游戏施工统筹后启动 |
 
 ---
 
@@ -21,22 +32,23 @@
   1. **满幅正交砌石母板（`1:1`）**：提供高细节、无透视的中世纪石砖内部肌理；
   2. **绿幕悬浮方石母块（`1:1` `#00FF00`）**：提供顶面压顶青石板、左右隅石立边与底部拱石底边的四向边缘轮廓；
   3. **绿幕分离结构/装饰套件（`16:9` `#00FF00`）**：提供单向木铁跳台、吊链、地刺、核心交互物与主题标志性装饰物；
-  4. **宽幅视差远景与中景（`16:9`）**：提供占画面 70% 情绪权重的宏大中世纪古堡纵深。
+  4. **宽幅视差远景与中景（`21:9` 宽银幕）**：提供占画面 70% 情绪权重的宏大中世纪古堡纵深（原生 `1584×672`，切分输出 `672×288 @ PPU=32` / `1344×576 @ PPU=64`）。
 - **本地 Python CV 工厂（`tools/build_tilesets.py`）接管全部严苛几何工序**：
   - 用 **2D 最短路径砖缝切割（Graph-Cut Seam Quilting）** 消除一切周期接缝；
   - 用 **双网格四象限微块合成（Dual-Grid Quadrant Synthesis）** 从母板与四向边缘确定性拼出 **100% 严丝合缝的 47 张标准 `RuleTile` 地形砖 + 16 张无缝随机内砖**；
   - 复用 `06` / `07` 号管线的**护线降采样、CIELAB 主色盘量化与砖缝凹陷切线法线（`_NormalMap`）生成**。
 
-### 1.3 双分辨率零返工世界尺寸契约（严格对齐 `07` 号返工文档）
-整套地图工程锁死 **`1 Grid Cell ≡ 1.0 × 1.0 Unity World Unit`**（恰好等于主角站高 `2.0 Units` 的一半，对标《死亡细胞》黄金头身砖块比）：
+### 1.3 双分辨率零返工世界尺寸契约（已锁定 HD 连续像素基线）
+整套地图工程锁死 **`1 Grid Cell ≡ 1.0 × 1.0 Unity World Unit`**（恰好等于主角站高 `2.0 Units` 的一半，对标《死亡细胞》黄金头身砖块比）；经视觉验片，**当前项目正式切换并产出 `hd_continuous`（`PPU=64`）为主基准**：
 
-| 规格维度 | 当前默认档：`low_discrete`（复古硬朗像素） | 升档返工档：`hd_continuous`（高清连续像素） | Unity 世界物理尺寸（不变量） |
+| 规格维度 | 当前正式基线：**`hd_continuous`（HD 连续像素）** | 备选回退档：`low_discrete`（低清离散像素） | Unity 世界物理尺寸（不变量） |
 | :--- | :---: | :---: | :---: |
-| **基础地形单格尺寸** | **`32 × 32 px`**（`3×` 母版 `96×96` 降采样） | **`64 × 64 px`**（`2×` 母版 `128×128` 降采样） | **`1.0 × 1.0 Unit`** |
-| **纹理 `PPU`** | **`32`** | **`64`** | 严格锁定角色 `PPU` |
-| **推荐正交相机参考视口** | **`480 × 270`**（`1080p` 整 `4×`）或 **`640 × 360`**（整 `3×`） | **`960 × 540`**（`1080p` 整 `2×`）或 **`1280 × 720`** | 同屏可见 **`15×8.4` ~ `20×11.25` 格** |
-| **可撞碎重木门尺寸** | `32 × 128 px` | `64 × 256 px` | **`1.0 × 4.0 Units`**（封死标准 4 格门洞） |
-| **猎人宝箱 / 圣油祭坛** | `64 × 48 px` / `96 × 96 px` | `128 × 96 px` / `192 × 192 px` | **`2.0 × 1.5 Units`** / **`3.0 × 3.0 Units`** |
+| **基础地形单格尺寸** | **`64 × 64 px`**（`2×` 母版 `128×128` 降采样，36 色） | `32 × 32 px`（`3×` 母版 `96×96` 降采样，24 色） | **`1.0 × 1.0 Unit`** |
+| **纹理与角色 `PPU`** | **`64`**（角色站高 `128 px`） | `32`（角色站高 `64 px`） | 严格锁定 **`1.0 Unit = PPU`** |
+| **推荐正交相机参考视口** | **`960 × 540`**（`1080p` 整 `2×`）或 **`1280 × 720`** | `480 × 270` 或 `640 × 360` | 同屏可见 **`15×8.4` ~ `20×11.25` 格** |
+| **可撞碎重木门尺寸** | **`64 × 128 px`**（纵向铆钉保真裁剪拼接，居中对齐门洞） | `32 × 64 px` | **`1.0 × 2.0 Units`**（严丝合缝封堵 2 格高门洞） |
+| **猎人宝箱 / 圣油祭坛** | **`64 × 48 px`**（开箱 `64×64`） / `192 × 192 px` | `32 × 24 px` / `96 × 96 px` | **`1.0 × 0.75 Units`** / **`3.0 × 3.0 Units`** |
+| **`BgWall` 模块砖瓦密度** | 平铺砖 **`2×` 密度** + 拱窗/壁龛模块 **`128 × 128 px` (`2×2`)** | 平铺砖 `2×` 密度 + 模块 `64 × 64 px` (`2×2`) | **`2.0 × 2.0 Units`**（旧版 `4×4` 缩小一半） |
 
 > **零返工收益**：后期若执行 `--profile hd_continuous` 升档，仅需重新生成高清 `64×64` 砖块图集并刷新 `RuleTile`，**所有已做好的肉鸽房间模板、碰撞体、刷怪点与跳跃距离一字不改**。
 
@@ -75,7 +87,8 @@
 | **常规走廊净高 / 精英厅净高** | **`>= 5 格`** / **`>= 8 格`** | 主角站高 `2.0 格`、跳跃弧顶需余量；重甲血骑高 `3.2 格` 且挥巨剑上劈 |
 | **垂直平台层高差（单跳 / 二段跳）** | 猎人常规层高 **`3 格`**；疯王专属高台 **`5 格`** | 莫德凯单段跳极限 `3.5 格`；佛耶戈二段跳极限 `6.0 格` |
 | **水平断崖跨度** | 常规跳台间距 **`2–3 格`**；冲刺沟壑 **`5–6 格`** | 莫德凯助跑跳极限 `4 格`；佛耶戈空中血影冲刺 `6.5 格` |
-| **标准门洞与拼接端口（Socket）** | 木门封堵口 **`1×4 格`**；房间衔接开口 **`5 格` 净高** | 区块左右边缘上下各封实墙 `>= 4 格`，杜绝正交相机拍到地图外黑边 |
+| **标准门洞与拼接端口（Socket）** | 木门封堵口 **`1×2 格`**（对齐 `64×128 px` 木门）；房间衔接开口 **`5 格` 净高** | 门洞上下实墙紧贴锁死 2 格高缺口；区块左右边缘各封实墙 `>= 4 格` 杜绝黑边 |
+| **露天不封顶与暗墙分隔铁律** | **Theme 01 外城禁止封顶**；室内 `.` 暗墙区必须有实墙立柱/门框与 `~` 视差厅隔开 | 避免高空砖顶压抑外城暴雨天空，同时杜绝暗墙在半空中生硬刀切截断远景 |
 | **佛耶戈防断血怪物间距上限** | 主干道相邻血包怪/破门点水平间距 **`<= 14 格`** | 佛耶戈疾跑速度约 `10–12 格/秒`，确保两次击杀止血锁（`0.65s`）之间空跑不超过 `1.3s` |
 
 ---
@@ -103,10 +116,10 @@ flowchart LR
    - 任意 8 邻域地形块均可精确拆解为 `TL / TR / BL / BR` 四个半格象限（`16×16 px @ PPU=32`），每个象限仅有 **5 种局部拓扑态**（纯内砖、水平压顶/底边、垂直隅石边、外凸角、内凹折角）。
    - 脚本在超采样分辨率下按 Unity `com.unity.2d.tilemap.extras` 标准 **47 邻域掩码表**自动拼装全部 47 张边缘过渡砖，在压顶石与内砖交界处强化 `1px` 黑墨结构线，并在内凹角自动叠乘 `0.68×` 角落暗化。**相邻 Tile 共享完全一致的周期边界像素，从数学上根绝拼接缝隙**。
 
-### 3.2 模块 B：近景背景墙明度压制与室内/镂空双语义（`.` vs `~`）
-- **42% 明度剥离铁律**：`bg_wall` 母图经无缝缝合后，脚本强制将其 CIELAB 明度上限压制在前景压顶石砖的 **`40%–48%`**，并向各主题冷暗环境色偏移（外城深靛蓝 `#141B29`、要塞烟熏暗褐 `#211316`、地窖玄武铜绿 `#101E1B`），确保角色、银弹轨迹与血爪刀光绝对醒目。
+### 3.2 模块 B：近景背景墙明度压制、0.5× 密砖缩放与室内/镂空隔断（`.` vs `~`）
+- **42%–44% 明度剥离与 0.5× 尺度铁律**：`bg_wall_plain_16` 将砖块尺度缩小至前景石砖的 **`0.5×`（`2×` 砖层密度）**，`bg_wall_panel_2x2` 将拱窗/花窗/壁龛模块同步缩小一半至 **`2×2` 格（`128×128 px @ PPU=64`）**，CIELAB 明度上限压制在前景压顶石砖的 **`37%–44%`**，并向各主题冷暗环境色温和偏移（外城深靛蓝 `#141B29`、要塞烟熏暗褐 `#211316`、地窖玄武铜绿 `#101E1B`），配合 24 色 HD 色盘消除暗部断带。
 - **8 向假环境光遮蔽（Fake AO Overlay）**：脚本自动生成一套依附在实心墙体内侧边缘的半透明像素渐变黑边 Tile，铺设在背景墙与前景地形交界处，彻底消除 2D 砖墙的扁平贴纸感。
-- **建筑开窗透景机制**：房间蓝图中区分 **`.`（有背景暗墙的室内走廊）** 与 **`~`（无背景墙的城垛露台 / 破损巨型石拱窗）**——玩家在幽暗石廊中穿行时，每隔一段就能透过拱窗看到窗外暴雨闪电或血月钟楼视差远景，呼吸感极强。
+- **露天不封顶与立柱框景原则**：Theme 01（`t01_outer_wall`）作为露天城垛战场**顶部全敞开、不封顶砖且不做突兀的半截暗墙**，完整展现暴雨天空视差；Theme 02 / Theme 03 室内关卡中，凡使用 `.` 背景暗墙的封闭偏厅与 `~` 镂空大殿之间**必须使用实心石砌立柱或门框收口分隔**，严禁无框直切遮挡视差远景。
 
 ### 3.3 模块 C：单向平台视觉语法、连通域道具拆包与破门碎屑切片
 1. **单向平台严格视觉区分**：**厚重石砖 = 100% 实心阻挡墙体；薄型铆钉橡木铁梁 = 100% 可下穿/上跳单向平台**。脚本从 `env_common_structural_kit.jpg` 自动切出单向平台 `[左托架 / 中段随机木板×3 / 右托架]` 3-Slice 横向 `RuleTile`、纵向无缝吊链与地面铁刺陷阱。
@@ -114,7 +127,7 @@ flowchart LR
 3. **可撞碎重木门零视频积分物理碎屑方案**：除生成完好裂纹门 Sprite 外，脚本自动沿 `prop_wooden_door_cracked.jpg` 裂纹切出 **8 块带独立黑墨描边的碎木板与断铁箍子图**。佛耶戈冲刺撞门触发 `0.8s` 局部时间减速时，由引擎直接给 8 块碎木赋予向右爆散的慢动作旋转刚体与灰尘粒子（若额外提供了 `prop_wooden_door_shatter.mp4` 亦可直接叠加播放）。
 
 ### 3.4 模块 D：视差背景水平圆柱无缝修补与石砖立体法线生成
-- **水平无限循环修补（Cylindrical Seam Healing）**：AI 生成的 `16:9` 视差图即便写了 `seamlessly tileable`，左右边缘仍常有 `2–8px` 断层。脚本自动将图像水平循环移位 `W/2`，在接缝带执行最短梯度路径切割 + `24px` 多频段余弦融合，实现 **100% 零接缝无限横滚**。
+- **水平无限循环修补（Cylindrical Seam Healing）**：AI 生成的 `21:9`（`1584×672`）视差图左右边缘常有 `2–8px` 断层。脚本将其缩放到 `21×9` 逻辑格（`672×288 @ PPU=32` 或 `1344×576 @ PPU=64`）并附带 `10%–12%` 重叠带宽，在接缝带执行带 Alpha 轮廓惩罚的 **DP 最短梯度路径切割 + 柔化融合**，实现 **100% 零接缝无限横滚**。
 - **建筑专用凹凸法线（`_NormalMap`）**：不同于角色圆顶法线，砖块法线将**暗黑砖缝识别为凹陷沟槽（`Height = 0`）**，将石块表面映射为粗糙微斜面，并把**可站立顶面青石板赋予强朝上法线分量（`+Y = 0.85`）**——莫德凯提灯走过或火铳击发瞬间，脚下每一块石砖缝隙与台阶边缘都会亮起真实的琥珀色立体火光。
 
 ---
@@ -139,11 +152,13 @@ flowchart LR
 - **佛耶戈 · 狂暴接管态**：摔灯瞬间提灯暖光熄灭；全局光切为高反差冷紫暗红底光，平滑推满 `Berserk Global Volume`（随血量呼吸脉动的猩红暗角 Vignette + 红通道微 Bloom）；同时为视野内的敌人与**可撞碎木门 `D`** 激活鲜明猩红轮廓提示，并在屏幕右缘叠加指向终点圣油祭坛的血光脉冲指引。
 
 ### 4.3 地图项目接管后的四步交付计划（无需人工手摆砖块）
-素材到位后，我将按以下 4 个工程模块直接完成从洗版到可玩肉鸽关卡的全部落地：
-1. **资产洗版工厂（`tools/build_tilesets.py`）**：一键将 Google Flow 原图转化为 `design/tilesets/` 下的三主题 `47+16` 地形图集、背景暗墙、Fake AO、单向跳台、拆包道具、无缝视差图、配套 `_NormalMap` 与 QA 拼接预览图。
-2. **结构化房间蓝图库与自动验图器（`design/maps/chunks/*.json` + `tools/validate_map_chunks.py`）**：直接由我编写 `15–21` 个覆盖三大主题的语义网格房间模板（含地形 `#`、室内墙 `.`、拱窗透景 `~`、单向台 `=`、木门 `D`、宝箱 `C`、祭坛 `A`、光源 `L` 与双势力怪物刷点），自动跑通跳跃可达性与佛耶戈血线间距校验。
-3. **Unity 6 一键地图资产导入器（`tools/unity/BloodDebtMapImporter.cs`）**：自动在 Unity 6 中创建 `RuleTile`、`TilePalette`（保留随时在编辑器内手改地图的自由度）并批量烘出全部 `Chunk Prefab`。
-4. **运行时肉鸽拼接与交互系统（`Scripts/Level/`）**：交付 `ChunkStitcher`（随机种子抽样 + 端口对齐拼接）、`ParallaxController`、`DestructibleDoor`（联动 `0.8s` 局部时间减速与碎木刚体）、`HunterChest`（猎人开箱掉落 vs 疯王碰撞撞毁）与 `SacredAltar`（重燃提灯与跨关切换）。
+1. **✅ [已完成 · HD 返工] 资产洗版工厂（[`tools/build_tilesets.py`](../../tools/build_tilesets.py)）**：已将全部 23 张 Google Flow 原图转化为 [`design/tilesets/`](../../design/tilesets/tileset_manifest.json) 下的 81 份 **HD (`PPU=64`)** 资产：
+   - `common/`：`prop_chest_{closed,opened,smashed}`（`64×48` / `64×64`，`1×0.75u`）、`prop_wooden_door_cracked`（`64×128`，`1×2u`）+ `8` 块物理碎片 `prop_wooden_door_debris`、`prop_sacred_altar_idle`（`192×192`）、`oneway_platform_sheet`（`5×1` 含独栋 `1×1`）、`chain_vertical_sheet`（`3×1`）、`floor_spikes_sheet`（`3×1`）、`bg_fake_ao_sheet`（`4×3`）及配套 `_normal.png`；
+   - `t01_outer_wall/` · `t02_blood_fortress/` · `t03_alchemical_crypt/`：每主题包含 `terrain_ruletile_47`（`512×384`、`8×6`）、`terrain_fill_16`（`256×256`、`4×4`）、`bg_wall_plain_16`（`256×256`、`0.5×` 密砖）、`bg_wall_panel_2x2`（`128×128`、`2×2` 盲拱/花窗/壁龛模块）、`4` 件独立场景装饰 `props/*.png`、21:9 无缝纵深衰减视差 `parallax_{far,mid}.png`（`1344×576`）、配套 `_normal.png`；
+   - `previews/`：`qa_common_kit.png`、三主题 `qa_*_tileset.png` 及含真实 **HD `1:1` 莫德凯像素帧（`128px @ PPU=64`）**、无顶外城/立柱室内隔离与模拟提灯法线渲染的 `qa_*_mock_room.png`。
+2. **⏸️ [待启动] 结构化房间蓝图库与自动验图器（`design/maps/chunks/*.json` + `tools/validate_map_chunks.py`）**：待整体游戏施工统筹确认后，编写 `15–21` 个覆盖三大主题的语义网格房间模板（含地形 `#`、室内墙 `.`、拱窗透景 `~`、单向台 `=`、木门 `D`、宝箱 `C`、祭坛 `A`、光源 `L` 与双势力怪物刷点），自动跑通跳跃可达性与佛耶戈血线间距校验。
+3. **⏸️ [待启动] Unity 6 一键地图资产导入器（`tools/unity/BloodDebtMapImporter.cs`）**：待整体游戏施工统筹确认后，在 Unity 6 中自动创建 `RuleTile`、`TilePalette`（保留随时在编辑器内手改地图的自由度）并批量烘出全部 `Chunk Prefab`。
+4. **⏸️ [待启动] 运行时肉鸽拼接与交互系统（`Scripts/Level/`）**：待整体游戏施工统筹确认后，交付 `ChunkStitcher`（随机种子抽样 + 端口对齐拼接）、`ParallaxController`、`DestructibleDoor`（联动 `0.8s` 局部时间减速与碎木刚体）、`HunterChest`（猎人开箱掉落 vs 疯王碰撞撞毁）与 `SacredAltar`（重燃提灯与跨关切换）。
 
 ---
 
@@ -208,14 +223,14 @@ Dark European late-medieval comic-book 2D game art style inspired by Hellboy and
 ### 5.3 【🔴 P0 必做 · 批次一 B】Theme 01：雨夜外城刑场与城垛（共 6 张静态图）
 
 #### `T1-01` Theme 01 极远景视差层（暴雨乌云与巨型要塞剪影）
-- **比例**：`16:9`（满幅无绿幕） ｜ **参考图**：无（纯文生图）
+- **比例**：`21:9`（实收 `1584×672`，满幅无绿幕） ｜ **参考图**：无（纯文生图） ｜ **状态**：✅ 已收集并切分 (`672×288`)
 - **保存路径**：✅ [`design/raw_assets/environments/t01_outer_wall/env_t01_outer_wall_far.jpg`](../../design/raw_assets/environments/t01_outer_wall/env_t01_outer_wall_far.jpg)
 ```text
 Wide 16:9 horizontal seamless tileable 2D game parallax far background layer in a dark European late-medieval comic-book art style inspired by Hellboy and Darkest Dungeon, crisp dark ink silhouettes, flat muted layered cel-shaded tones, zero photorealism, no characters, no people, no human figures. Strict orthographic side-view, no foreground playable floor. Distant looming silhouette of a colossal medieval stone fortress and jagged battlements under heavy storm clouds, muted deep indigo-blue and wet dark slate-gray palette, faint pale distant lightning glow behind the towers, low-contrast atmospheric rain mist. Left and right edges match in horizon height for horizontal tiling.
 ```
 
 #### `T1-02` Theme 01 中景建筑视差层（绿幕镂空：断拱、远景绞刑架与拒马）
-- **比例**：`16:9`（上半部天空为 `#00FF00` 纯绿镂空） ｜ **参考图**：无（纯文生图）
+- **比例**：`21:9`（实收 `1584×672`，上半部天空为 `#00FF00` 纯绿镂空） ｜ **参考图**：无（纯文生图） ｜ **状态**：✅ 已收集并切分 (`672×288`)
 - **保存路径**：✅ [`design/raw_assets/environments/t01_outer_wall/env_t01_outer_wall_mid.jpg`](../../design/raw_assets/environments/t01_outer_wall/env_t01_outer_wall_mid.jpg)
 ```text
 Wide 16:9 horizontal seamless tileable 2D game parallax midground architecture layer in a dark European late-medieval comic-book art style inspired by Hellboy and Darkest Dungeon, crisp heavy dark ink outlines, flat muted cel-shaded silhouettes, zero photorealism, no characters, no people, no human figures. Strict orthographic side-view, no foreground playable ground floor. Silhouetted ruined medieval outer castle wall arches, distant empty wooden gallows, tattered rain-soaked banners, and iron-spiked palisades shrouded in cold deep indigo-blue rain fog along the lower two-thirds of the frame. Muted low-brightness dark slate palette so foreground characters stand out clearly. Upper sky area isolated on a completely flat solid chromakey green background (#00FF00) for transparency, left and right edges aligned for horizontal tiling.
@@ -256,13 +271,13 @@ Dark European late-medieval comic-book 2D game art style inspired by Hellboy and
 ### 5.4 【🟡 P1 扩展 · 批次二】Theme 02：血染要塞回廊与钟楼（共 6 张静态图）
 
 #### `T2-01` Theme 02 极远景视差层（肋架石拱大殿、冷紫高窗与巨钟齿轮）
-- **比例**：`16:9`（满幅） ｜ **参考图**：无（纯文生图） ｜ **保存路径**：✅ [`design/raw_assets/environments/t02_blood_fortress/env_t02_blood_fortress_far.jpg`](../../design/raw_assets/environments/t02_blood_fortress/env_t02_blood_fortress_far.jpg)
+- **比例**：`21:9`（实收 `1584×672`，满幅） ｜ **参考图**：无（纯文生图） ｜ **状态**：✅ 已收集并切分 (`672×288`) ｜ **保存路径**：✅ [`design/raw_assets/environments/t02_blood_fortress/env_t02_blood_fortress_far.jpg`](../../design/raw_assets/environments/t02_blood_fortress/env_t02_blood_fortress_far.jpg)
 ```text
 Wide 16:9 horizontal seamless tileable 2D game parallax far background layer (interior grand hall) in a dark European late-medieval comic-book art style inspired by Hellboy and Darkest Dungeon, crisp dark ink silhouettes, flat muted layered cel-shaded tones, zero photorealism, no characters, no people, no human figures. Strict orthographic side-view, no foreground ground floor. Cavernous dark medieval fortress nave interior with towering ribbed stone arches, tall narrow lancet windows letting in faint cold violet moonlight, distant massive iron clocktower gears in deep shadow, smoky dark charcoal-brown and muted deep burgundy palette, low-contrast atmospheric dust haze. Left and right edges aligned for horizontal tiling.
 ```
 
 #### `T2-02` Theme 02 中景建筑视差层（绿幕镂空：回廊石柱、残破酒红挂毯与吊灯铁架）
-- **比例**：`16:9`（镂空区为 `#00FF00`） ｜ **参考图**：无（纯文生图） ｜ **保存路径**：✅ [`design/raw_assets/environments/t02_blood_fortress/env_t02_blood_fortress_mid.jpg`](../../design/raw_assets/environments/t02_blood_fortress/env_t02_blood_fortress_mid.jpg)
+- **比例**：`21:9`（实收 `1584×672`，镂空区为 `#00FF00`） ｜ **参考图**：无（纯文生图） ｜ **状态**：✅ 已收集并切分 (`672×288`) ｜ **保存路径**：✅ [`design/raw_assets/environments/t02_blood_fortress/env_t02_blood_fortress_mid.jpg`](../../design/raw_assets/environments/t02_blood_fortress/env_t02_blood_fortress_mid.jpg)
 ```text
 Wide 16:9 horizontal seamless tileable 2D game parallax midground architecture layer in a dark European late-medieval comic-book art style inspired by Hellboy and Darkest Dungeon, crisp heavy dark ink outlines, flat muted cel-shaded silhouettes, zero photorealism, no characters, no people, no human figures. Strict orthographic side-view, no playable floor. Row of heavy smoky-brown Gothic colonnade stone pillars and pointed archways spanning the frame, draped with torn deep burgundy velvet tapestries and wrought-iron chandelier chains in muted shadow. Open arch cutouts filled with completely flat solid chromakey green (#00FF00) so the far background shows through cleanly, low brightness and low contrast, left and right edges aligned for seamless horizontal tiling.
 ```
@@ -296,13 +311,13 @@ Dark European late-medieval comic-book 2D game art style inspired by Hellboy and
 ### 5.5 【🟢 P2 扩展 · 批次三】Theme 03：地下炼金地窖与旧王陵（共 6 张静态图）
 
 #### `T3-01` Theme 03 极远景视差层（幽暗地下王陵拱券与铜绿毒雾）
-- **比例**：`16:9`（满幅） ｜ **参考图**：无（纯文生图） ｜ **保存路径**：✅ [`design/raw_assets/environments/t03_alchemical_crypt/env_t03_alchemical_crypt_far.jpg`](../../design/raw_assets/environments/t03_alchemical_crypt/env_t03_alchemical_crypt_far.jpg)
+- **比例**：`21:9`（实收 `1584×672`，满幅） ｜ **参考图**：无（纯文生图） ｜ **状态**：✅ 已收集并切分 (`672×288`) ｜ **保存路径**：✅ [`design/raw_assets/environments/t03_alchemical_crypt/env_t03_alchemical_crypt_far.jpg`](../../design/raw_assets/environments/t03_alchemical_crypt/env_t03_alchemical_crypt_far.jpg)
 ```text
 Wide 16:9 horizontal seamless tileable 2D game parallax far background layer (underground crypt) in a dark European late-medieval comic-book art style inspired by Hellboy and Darkest Dungeon, crisp dark ink silhouettes, flat muted layered cel-shaded tones, zero photorealism, no characters, no people, no human figures. Strict orthographic side-view, no foreground ground floor. Oppressive subterranean medieval stone crypt and sewer vaults, damp dark basalt arches, distant corroded copper alchemical pipes, hanging empty rusted iron cages and ancient stone sarcophagi obscured by faint murky verdigris-green low mist, very dark moody low-contrast palette. Left and right edges aligned for horizontal tiling.
 ```
 
 #### `T3-02` Theme 03 中景建筑视差层（绿幕镂空：玄武岩地下水道柱、炼金铜管与吊笼）
-- **比例**：`16:9`（镂空区为 `#00FF00`） ｜ **参考图**：无（纯文生图） ｜ **保存路径**：✅ [`design/raw_assets/environments/t03_alchemical_crypt/env_t03_alchemical_crypt_mid.jpg`](../../design/raw_assets/environments/t03_alchemical_crypt/env_t03_alchemical_crypt_mid.jpg)
+- **比例**：`21:9`（实收 `1584×672`，镂空区为 `#00FF00`） ｜ **参考图**：无（纯文生图） ｜ **状态**：✅ 已收集并切分 (`672×288`) ｜ **保存路径**：✅ [`design/raw_assets/environments/t03_alchemical_crypt/env_t03_alchemical_crypt_mid.jpg`](../../design/raw_assets/environments/t03_alchemical_crypt/env_t03_alchemical_crypt_mid.jpg)
 ```text
 Wide 16:9 horizontal seamless tileable 2D game parallax midground architecture layer in a dark European late-medieval comic-book art style inspired by Hellboy and Darkest Dungeon, crisp heavy dark ink outlines, flat muted cel-shaded silhouettes, zero photorealism, no characters, no people, no human figures. Strict orthographic side-view, no playable floor. Damp black basalt subterranean vault pillars connected by corroded verdigris copper distillation pipes and hanging empty rusted iron prisoner cages shrouded in dark verdigris haze. Vault openings isolated on completely flat solid chromakey green (#00FF00) for far-layer transparency, very low brightness and low contrast, left and right edges aligned for horizontal tiling.
 ```

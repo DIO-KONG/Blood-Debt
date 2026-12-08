@@ -1,12 +1,13 @@
 # 06 Sprite Sheet 自动化生产管线与 QA 验收手册
 
 > **文档定位**：本文件记录《血债》角色与怪物序列帧工程（从 50 份 Omni 1.2 原始绿幕 `.mp4` 到 Unity 6 URP 可直连的像素图集、法线贴图与非均匀帧率 `.anim`）的**架构设计、核心算法、7 类棘手母片旁路方案、本地命令与调参入口**。  
+> **当前正式版本说明**：当前正式资产已按 [`HD_Continuous_Pixel_Rework_Guide.md`](HD_Continuous_Pixel_Rework_Guide.md) 升档至 **HD 连续像素（`PPU=64`，全 8 实体 50 动作 583 帧）**，最新正式规格与 Unity 渲染管线见 [`../gdd/04_Unity_Art_and_Rendering_Pipeline.md`](../gdd/04_Unity_Art_and_Rendering_Pipeline.md)（下文第 4 节表格保留为初版 `PPU=32` 基准记录）。  
 > **配套脚本与配置**：  
 > - FBX 3D 轨迹与摄影机先验提取：[`tools/extract_fbx_trajectories.py`](../../tools/extract_fbx_trajectories.py) ＋ [`tools/mixamo_jobs_config.json`](../../tools/mixamo_jobs_config.json)  
 > - 主工程批处理流水线：[`tools/build_spritesheets.py`](../../tools/build_spritesheets.py)  
 > - 全局参数清单（可直接微调重跑单条）：[`design/spritesheets/pipeline_manifest.json`](../../design/spritesheets/pipeline_manifest.json)  
 > - Unity 6 一键切图与法线绑定导入器：[`tools/unity/BloodDebtSpriteSheetImporter.cs`](../../tools/unity/BloodDebtSpriteSheetImporter.cs)  
-> - 后期升级至高清连续像素动画风格返工方法：[`07_HD_Continuous_Pixel_Rework_Guide.md`](07_HD_Continuous_Pixel_Rework_Guide.md)
+> - 后期升级至高清连续像素动画风格返工方法：[`HD_Continuous_Pixel_Rework_Guide.md`](HD_Continuous_Pixel_Rework_Guide.md)
 
 ---
 
