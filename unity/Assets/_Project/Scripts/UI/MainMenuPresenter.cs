@@ -23,6 +23,7 @@ namespace BloodDebt.UI
 
         [Header("Bilingual M4 Labels")]
         [SerializeField] private TextMeshProUGUI titleText;
+        [SerializeField] private TextMeshProUGUI subtitleText;
         [SerializeField] private TextMeshProUGUI fullRunLabel;
         [SerializeField] private TextMeshProUGUI showcaseLabel;
         [SerializeField] private TextMeshProUGUI[] showcaseThemeLabels;
@@ -33,6 +34,8 @@ namespace BloodDebt.UI
         [SerializeField] private TextMeshProUGUI quitButtonLabel;
         [SerializeField] private UnityEngine.UI.Button languageToggleButton;
         [SerializeField] private TextMeshProUGUI languageToggleLabel;
+        [SerializeField] private Sprite activeButtonSprite;
+        [SerializeField] private Sprite inactiveButtonSprite;
 
         private TMP_FontAsset _clonedFont;
         private TMP_FontAsset _cjkFallback;
@@ -41,8 +44,10 @@ namespace BloodDebt.UI
         public ThemeId SelectedShowcaseTheme { get; private set; } = ThemeId.T01_OuterWall;
         public int CurrentSeed { get; private set; } = RunLaunchConfig.DefaultSeed;
 
-        private static readonly Color ActiveBtnColor = new Color(0.76f, 0.20f, 0.26f, 1f);
-        private static readonly Color InactiveBtnColor = new Color(0.18f, 0.20f, 0.26f, 0.92f);
+        private static readonly Color ActiveBtnColor = new Color(1.0f, 0.96f, 0.94f, 1.0f);
+        private static readonly Color InactiveBtnColor = new Color(0.84f, 0.80f, 0.76f, 0.96f);
+        private static readonly Color ActiveFallbackColor = new Color(0.56f, 0.11f, 0.16f, 1f);
+        private static readonly Color InactiveFallbackColor = new Color(0.14f, 0.12f, 0.16f, 0.95f);
 
         private void Awake()
         {
@@ -88,7 +93,10 @@ namespace BloodDebt.UI
             TextMeshProUGUI startLbl = null,
             TextMeshProUGUI quitLbl = null,
             UnityEngine.UI.Button langBtn = null,
-            TextMeshProUGUI langLbl = null)
+            TextMeshProUGUI langLbl = null,
+            TextMeshProUGUI subTitleTxt = null,
+            Sprite activeBtnSp = null,
+            Sprite inactiveBtnSp = null)
         {
             fullRunModeButton = fullBtn;
             showcaseModeButton = showcaseBtn;
@@ -101,6 +109,7 @@ namespace BloodDebt.UI
             modeSummaryText = summaryTxt;
 
             titleText = titleTxt;
+            subtitleText = subTitleTxt;
             fullRunLabel = fullLbl;
             showcaseLabel = showcaseLbl;
             showcaseThemeLabels = themeLbls;
@@ -111,6 +120,8 @@ namespace BloodDebt.UI
             quitButtonLabel = quitLbl;
             languageToggleButton = langBtn;
             languageToggleLabel = langLbl;
+            activeButtonSprite = activeBtnSp;
+            inactiveButtonSprite = inactiveBtnSp;
 
             BindListeners();
             RefreshVisuals();
@@ -234,6 +245,7 @@ namespace BloodDebt.UI
             }
 
             if (titleText != null) titleText.text = LocalizationService.Get("MENU_TITLE");
+            if (subtitleText != null) subtitleText.text = LocalizationService.Get("MENU_SUBTITLE");
             if (fullRunLabel != null) fullRunLabel.text = LocalizationService.Get("MENU_MODE_FULL");
             if (showcaseLabel != null) showcaseLabel.text = LocalizationService.Get("MENU_MODE_SHOWCASE");
             if (seedLabelText != null) seedLabelText.text = LocalizationService.Get("MENU_SEED_LABEL");
@@ -271,13 +283,23 @@ namespace BloodDebt.UI
             }
         }
 
-        private static void SetButtonHighlight(UnityEngine.UI.Button btn, bool active)
+        private void SetButtonHighlight(UnityEngine.UI.Button btn, bool active)
         {
             if (btn == null) return;
             UnityEngine.UI.Image img = btn.GetComponent<UnityEngine.UI.Image>();
             if (img != null)
             {
-                img.color = active ? ActiveBtnColor : InactiveBtnColor;
+                Sprite targetSprite = active ? activeButtonSprite : inactiveButtonSprite;
+                if (targetSprite != null)
+                {
+                    img.sprite = targetSprite;
+                    img.type = UnityEngine.UI.Image.Type.Sliced;
+                    img.color = active ? ActiveBtnColor : InactiveBtnColor;
+                }
+                else
+                {
+                    img.color = active ? ActiveFallbackColor : InactiveFallbackColor;
+                }
             }
         }
     }

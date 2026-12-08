@@ -547,9 +547,10 @@ namespace BloodDebt.Editor
                     lightGo.transform.localPosition = new Vector3(0f, 1.8f, 0f);
                     var light2d = lightGo.AddComponent<Light2D>();
                     light2d.lightType = Light2D.LightType.Point;
-                    light2d.pointLightOuterRadius = 6.0f;
-                    light2d.pointLightInnerRadius = 1.2f;
-                    light2d.intensity = 1.15f;
+                    light2d.pointLightOuterRadius = 4.5f;
+                    light2d.pointLightInnerRadius = 0.45f;
+                    light2d.intensity = 0.56f;
+                    light2d.falloffIntensity = 0.66f;
                     light2d.color = new Color(1.0f, 0.706f, 0.329f, 1f);
                 }
 
@@ -696,6 +697,59 @@ namespace BloodDebt.Editor
                     }
                 }
 
+                // Uniform non-random bottom foundation & indoor solid top masonry + outer stage seals
+                const int IndoorUniformTopY = 32;
+                const int BottomFoundationMinY = -4;
+                for (int x = 0; x < w; x++)
+                {
+                    for (int y = BottomFoundationMinY; y < 0; y++)
+                    {
+                        tmSolid.SetTile(new Vector3Int(x, y, 0), ta.terrainRuleTile);
+                    }
+                    if (!isOutdoor)
+                    {
+                        for (int y = h; y < IndoorUniformTopY; y++)
+                        {
+                            var cellPos = new Vector3Int(x, y, 0);
+                            tmSolid.SetTile(cellPos, ta.terrainRuleTile);
+                            tmBgWall.SetTile(cellPos, ta.bgWallPlainTiles[(Mathf.Abs(y) % 4) * 4 + (x % 4)]);
+                        }
+                    }
+                }
+
+                if (desc.slotType == ChunkSlotType.StartPorch)
+                {
+                    int sealTopY = isOutdoor ? 13 : IndoorUniformTopY;
+                    for (int x = -10; x <= -1; x++)
+                    {
+                        for (int y = BottomFoundationMinY; y < sealTopY; y++)
+                        {
+                            var cellPos = new Vector3Int(x, y, 0);
+                            tmSolid.SetTile(cellPos, ta.terrainRuleTile);
+                            if (!isOutdoor && y >= floorY)
+                            {
+                                tmBgWall.SetTile(cellPos, ta.bgWallPlainTiles[(Mathf.Abs(y) % 4) * 4 + (Mathf.Abs(x) % 4)]);
+                            }
+                        }
+                    }
+                }
+                else if (desc.slotType == ChunkSlotType.AltarSanctuary)
+                {
+                    int sealTopY = isOutdoor ? 13 : IndoorUniformTopY;
+                    for (int x = w; x < w + 10; x++)
+                    {
+                        for (int y = BottomFoundationMinY; y < sealTopY; y++)
+                        {
+                            var cellPos = new Vector3Int(x, y, 0);
+                            tmSolid.SetTile(cellPos, ta.terrainRuleTile);
+                            if (!isOutdoor && y >= floorY)
+                            {
+                                tmBgWall.SetTile(cellPos, ta.bgWallPlainTiles[(Mathf.Abs(y) % 4) * 4 + (Mathf.Abs(x) % 4)]);
+                            }
+                        }
+                    }
+                }
+
                 // Child object containers
                 var propsRoot = new GameObject("_Props");
                 propsRoot.transform.SetParent(root.transform, false);
@@ -783,9 +837,10 @@ namespace BloodDebt.Editor
                             lGo.transform.localPosition = new Vector3(sx + 0.5f, sy + 0.5f, 0f);
                             var l2d = lGo.AddComponent<Light2D>();
                             l2d.lightType = Light2D.LightType.Point;
-                            l2d.pointLightOuterRadius = rad;
-                            l2d.pointLightInnerRadius = rad * 0.25f;
-                            l2d.intensity = inten;
+                            l2d.pointLightOuterRadius = rad * 0.80f;
+                            l2d.pointLightInnerRadius = rad * 0.12f;
+                            l2d.intensity = Mathf.Clamp(inten * 0.46f, 0.28f, 0.50f);
+                            l2d.falloffIntensity = 0.68f;
                             l2d.color = ParseHexColor(colHex, new Color(1f, 0.706f, 0.329f, 1f));
                         }
                         else if (stype == "player_start" || stype == "enemy" || stype == "exit_portal")

@@ -136,7 +136,24 @@ namespace BloodDebt.Tests.PlayMode
             Assert.AreEqual(0.25f, activePs.main.simulationSpeed, 0.01f, "Weather simulationSpeed must sync to 0.25x dilation.");
             LocalTimeScaleService.Reset();
 
-            // 3. Stage advance clears blood pool & swaps weather to T02 Embers
+            // 3. Parallax full window coverage at 2nd/3rd-floor camera jump height
+            ParallaxController parallax = Object.FindAnyObjectByType<ParallaxController>();
+            Assert.IsNotNull(parallax, "ParallaxController missing");
+            Camera mainCam = Camera.main;
+            Assert.IsNotNull(mainCam);
+            var prevTarget = mainCam.transform.position;
+            var cmBrain = mainCam.GetComponent<Unity.Cinemachine.CinemachineBrain>();
+            if (cmBrain != null) cmBrain.enabled = false;
+            mainCam.transform.position = new Vector3(24f, 16.5f, -10f);
+            yield return null;
+            Assert.GreaterOrEqual(parallax.CurrentFarTopY, 16.5f + mainCam.orthographicSize - 0.01f,
+                "Parallax background must cover top of window at 2nd/3rd-floor camera height.");
+            Assert.LessOrEqual(parallax.CurrentFarBottomY, 16.5f - mainCam.orthographicSize + 0.01f,
+                "Parallax background must remain below viewport bottom when lifted.");
+            mainCam.transform.position = prevTarget;
+            if (cmBrain != null) cmBrain.enabled = true;
+
+            // 4. Stage advance clears blood pool & swaps weather to T02 Embers
             _session.AdvanceAfterAltar();
             yield return null;
             Assert.AreEqual(0, _bloodPool.ActiveCount, "Stage advance must clear all 300 persistent blood decals.");
@@ -201,6 +218,9 @@ namespace BloodDebt.Tests.PlayMode
         {
             TMP_Text[] allTexts = root.GetComponentsInChildren<TMP_Text>(false);
             Assert.Greater(allTexts.Length, 0, $"[{contextLabel}] Expected active TMP_Text components");
+            bool checkPureZh = contextLabel.EndsWith("ZH", System.StringComparison.Ordinal);
+            string[] forbiddenZhLeaks = { "Seed", "Showcase", "Theme ", "Relics:", "Gold:", "Lv.", "MaxHP", "LMB", "RMB" };
+
             foreach (TMP_Text tmp in allTexts)
             {
                 if (tmp == null || !tmp.gameObject.activeInHierarchy || string.IsNullOrEmpty(tmp.text))
@@ -210,6 +230,14 @@ namespace BloodDebt.Tests.PlayMode
                 tmp.ForceMeshUpdate(true, true);
                 Assert.IsFalse(tmp.isTextOverflowing, $"[{contextLabel}] Text overflowing on '{tmp.name}': '{tmp.text}'");
                 Assert.IsFalse(tmp.text.Contains("[MISSING:"), $"[{contextLabel}] Unresolved LocKey on '{tmp.name}': '{tmp.text}'");
+
+                if (checkPureZh)
+                {
+                    foreach (string leak in forbiddenZhLeaks)
+                    {
+                        Assert.IsFalse(tmp.text.Contains(leak), $"[{contextLabel}] Mixed English leak '{leak}' in ZH text '{tmp.name}': '{tmp.text}'");
+                    }
+                }
 
                 if (tmp.font != null)
                 {

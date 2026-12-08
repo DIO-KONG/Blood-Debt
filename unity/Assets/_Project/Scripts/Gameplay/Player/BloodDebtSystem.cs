@@ -59,7 +59,7 @@ namespace BloodDebt.Gameplay.Player
 
                 if (!wasAwakened && IsAwakened)
                 {
-                    GameEventBus.RaisePromptChanged("血债已达 8 层！黄金转折点达成 — 按 [F] 摔灯破防碾碎防线！", 3.0f);
+                    GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_DEBT_GOLDEN_8"), 3.0f);
                 }
             }
         }

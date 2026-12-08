@@ -134,7 +134,7 @@ namespace BloodDebt.Gameplay.Enemies
             TriggerFlash(new Color(0.96f, 0.22f, 0.34f, 1f), 0.18f);
             if (buffed > 0)
             {
-                GameEventBus.RaisePromptChanged("猩红血祭司吟唱献祭：周边敌军获得 +35% 血盾与加速！", 1.8f);
+                GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_PRIEST_BUFF"), 1.8f);
             }
         }
 

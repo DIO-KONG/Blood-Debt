@@ -455,22 +455,22 @@ def build_weather_particles() -> tuple[Image.Image, dict]:
     cw, ch, count = 16, 16, 3
     sheet = make_grid(cw * count, ch)
 
-    # Cell 0: diagonal rain streak
+    # Cell 0: subtle 1px diagonal rain streak
     c0 = make_grid(cw, ch)
-    draw_thick_line(c0, 11, 1, 5, 14, 0.6, (215, 232, 255, 235))
+    draw_thick_line(c0, 11, 2, 6, 13, 0.45, (170, 192, 220, 155))
     sheet[:, 0:cw] = c0
 
-    # Cell 1: glowing ember / ash pixel cluster
+    # Cell 1: restrained dark-amber cinder / dim ash
     c1 = make_grid(cw, ch)
-    draw_disk(c1, 8, 8, 2.5, (255, 235, 190, 255))
-    put_px(c1, 5, 6, (255, 160, 64, 220))
-    put_px(c1, 11, 10, (255, 140, 48, 200))
+    draw_disk(c1, 8, 8, 1.3, (230, 122, 46, 175))
+    put_px(c1, 6, 7, (160, 72, 28, 130))
+    put_px(c1, 10, 9, (160, 72, 28, 120))
     sheet[:, cw:cw * 2] = c1
 
-    # Cell 2: dithered soft alchemical mist puff
+    # Cell 2: sparse dithered crypt mist wisp
     c2 = make_grid(cw, ch)
-    draw_disk(c2, 8, 8, 6.2, (190, 255, 215, 120), dither=True)
-    draw_disk(c2, 8, 8, 3.6, (220, 255, 230, 165), dither=False)
+    draw_disk(c2, 8, 8, 5.8, (125, 185, 148, 68), dither=True)
+    draw_disk(c2, 8, 8, 3.2, (125, 185, 148, 95), dither=False)
     sheet[:, cw * 2:cw * 3] = c2
 
     return Image.fromarray(sheet, "RGBA"), {

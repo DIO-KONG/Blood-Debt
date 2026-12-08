@@ -112,7 +112,7 @@ namespace BloodDebt.Gameplay.Player
             string themeName = firstTheme != null
                 ? (LocalizationService.CurrentLanguage == GameLanguage.En ? firstTheme.displayNameEn : firstTheme.displayNameZh)
                 : LocalizationService.Get("ACT_01_NAME");
-            GameEventBus.RaisePromptChanged($"{modeLabel} · {themeName} (Seed {CurrentRunSeed})", 4.0f);
+            GameEventBus.RaisePromptChanged(LocalizationService.Format("PROMPT_RUN_START_FMT", modeLabel, themeName, CurrentRunSeed), 4.0f);
         }
 
         public bool AdvanceAfterAltar()

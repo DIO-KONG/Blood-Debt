@@ -449,7 +449,7 @@ namespace BloodDebt.UI
                     {
                         string tierTxt = lv == 0
                             ? LocalizationService.Get("ALTAR_TIER_LOCKED")
-                            : (lv >= 3 ? LocalizationService.Get("ALTAR_TIER_MAX") : $"Lv.{lv} -> Lv.{lv + 1}");
+                            : (lv >= 3 ? LocalizationService.Get("ALTAR_TIER_MAX") : LocalizationService.Format("ALTAR_TIER_STEP_FMT", lv, lv + 1));
                         string nextDesc = cfg != null ? cfg.GetLevelDesc(Mathf.Min(3, Mathf.Max(1, lv + 1)), lang) : string.Empty;
                         forgeRelicLabels[i].text = $"{rName} ({tierTxt})\n<size=14>{nextDesc}</size>";
                     }

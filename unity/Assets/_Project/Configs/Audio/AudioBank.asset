@@ -15,20 +15,20 @@ MonoBehaviour:
   optionalMixer: {fileID: 0}
   bgmHunterAmbience: {fileID: 8300000, guid: 384141a3e6db8494294a63cb29e9c2fb, type: 3}
   bgmViegoFrenzy: {fileID: 8300000, guid: 10d967c3081cf4bae8aa5fcf7451eac9, type: 3}
-  sfxFlintlockCock: {fileID: 8300000, guid: 6e2d16b7385d240bc93ed4f9f1e22955, type: 3}
-  sfxFlintlockBlast: {fileID: 8300000, guid: 4be2e616d1f8c405888df94d31c2fde1, type: 3}
-  sfxPiercingSilver: {fileID: 8300000, guid: c05f1a18a7009475a91c749a098f1a6c, type: 3}
-  sfxSwordSlash: {fileID: 8300000, guid: a2b2ace0cdf034bd7a50338b2b950c0e, type: 3}
-  sfxShieldClang: {fileID: 8300000, guid: ba27ae832a9574b75bc38d37820a1d15, type: 3}
-  sfxBloodClaw: {fileID: 8300000, guid: 78d1d1d21600e4e6c8ba8157f29d6726, type: 3}
-  sfxBloodwaveCast: {fileID: 8300000, guid: aa2723b8e9e984875a932695fad457fb, type: 3}
-  sfxLanternShatter: {fileID: 8300000, guid: f8ea7c696966b44558784b7e21240bf9, type: 3}
-  sfxHitFlesh: {fileID: 8300000, guid: 85a9db423316446c7a5f4060643655fd, type: 3}
-  sfxKillBurst: {fileID: 8300000, guid: 682a7dc2cc9764f04a5e7a1ff36135cb, type: 3}
-  sfxDoorBreachSlowmo: {fileID: 8300000, guid: 9137ee2ad5b0c4acbb01cf76b15eb4f1, type: 3}
-  sfxChestOpen: {fileID: 8300000, guid: 1fe28f33386dd49d1b015b454deca5c0, type: 3}
-  sfxChestSmash: {fileID: 8300000, guid: 73bc53263ddd54e0e8a250331e59bfd2, type: 3}
-  sfxAltarRekindle: {fileID: 8300000, guid: 55db80d6052b343c5a278001c4880c5d, type: 3}
-  sfxThunderDistant: {fileID: 8300000, guid: 55869f2e9c8fd407aa1ebeb5a1653473, type: 3}
+  sfxFlintlockCock: {fileID: 8300000, guid: b7cfea028094449a8a37d8a8945bde2f, type: 3}
+  sfxFlintlockBlast: {fileID: 8300000, guid: fff3d05f2b4c9429a9beb3a33804403c, type: 3}
+  sfxPiercingSilver: {fileID: 8300000, guid: 74a44be1750da4a6fbac4e608155e6e4, type: 3}
+  sfxSwordSlash: {fileID: 8300000, guid: c2321014225574030bf1b82b10dce853, type: 3}
+  sfxShieldClang: {fileID: 8300000, guid: ad209e3fd429f47218b1abab17fc3371, type: 3}
+  sfxBloodClaw: {fileID: 8300000, guid: 8d73f719369164b319addc7635f69420, type: 3}
+  sfxBloodwaveCast: {fileID: 8300000, guid: 7c20efdee888e4e9a8d4b5a197f2ecdd, type: 3}
+  sfxLanternShatter: {fileID: 8300000, guid: 45eaebe0fb2874f35ab021aa6dc3c4bd, type: 3}
+  sfxHitFlesh: {fileID: 8300000, guid: 6f157a37924304dccb6d4cd2fbaa8d6f, type: 3}
+  sfxKillBurst: {fileID: 8300000, guid: 007b73d7dd71f47a6aee413e10e5fc96, type: 3}
+  sfxDoorBreachSlowmo: {fileID: 8300000, guid: 87058b7975cab4e44a1e3c57c1fa53e3, type: 3}
+  sfxChestOpen: {fileID: 8300000, guid: c6502c6a72a2d491db82dd2597583949, type: 3}
+  sfxChestSmash: {fileID: 8300000, guid: 40ea5ade5b45441258c4fa6b8c480b04, type: 3}
+  sfxAltarRekindle: {fileID: 8300000, guid: c775e8cacf0814dd0abf21a7c32699f3, type: 3}
+  sfxThunderDistant: {fileID: 8300000, guid: d6623f58e7a6f4595b22b68dc818c9ee, type: 3}
   sfxHeartbeatLowHp: {fileID: 8300000, guid: a9eec6fc6e9aa4ed693faa2b00b2452c, type: 3}
-  sfxUiClick: {fileID: 8300000, guid: b82fe7aa26ee040bcb478c7cd9ab1c5e, type: 3}
+  sfxUiClick: {fileID: 8300000, guid: 6171e9beb0c39472da64cf26c6685740, type: 3}

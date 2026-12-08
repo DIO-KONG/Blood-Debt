@@ -499,9 +499,10 @@ namespace BloodDebt.Editor
                 lanternGo.transform.localPosition = new Vector3(0.32f, 1.05f, 0f);
                 var lanternLight = lanternGo.AddComponent<Light2D>();
                 lanternLight.lightType = Light2D.LightType.Point;
-                lanternLight.pointLightOuterRadius = 5.5f;
-                lanternLight.pointLightInnerRadius = 1.2f;
-                lanternLight.intensity = 1.15f;
+                lanternLight.pointLightOuterRadius = 4.5f;
+                lanternLight.pointLightInnerRadius = 0.45f;
+                lanternLight.intensity = 0.66f;
+                lanternLight.falloffIntensity = 0.65f;
                 lanternLight.color = new Color(1.0f, 0.706f, 0.329f, 1f);
 
                 var muzzleGo = new GameObject("MuzzleFlashLight2D");
@@ -509,9 +510,10 @@ namespace BloodDebt.Editor
                 muzzleGo.transform.localPosition = new Vector3(0.75f, 1.15f, 0f);
                 var muzzleLight = muzzleGo.AddComponent<Light2D>();
                 muzzleLight.lightType = Light2D.LightType.Point;
-                muzzleLight.pointLightOuterRadius = 10.0f;
-                muzzleLight.pointLightInnerRadius = 2.0f;
-                muzzleLight.intensity = 2.6f;
+                muzzleLight.pointLightOuterRadius = 4.6f;
+                muzzleLight.pointLightInnerRadius = 0.50f;
+                muzzleLight.intensity = 1.05f;
+                muzzleLight.falloffIntensity = 0.72f;
                 muzzleLight.color = new Color(1.0f, 0.86f, 0.62f, 1f);
                 muzzleLight.enabled = false;
 
@@ -545,9 +547,10 @@ namespace BloodDebt.Editor
                 auraGo.transform.localPosition = new Vector3(0f, 1.0f, 0f);
                 var auraLight = auraGo.AddComponent<Light2D>();
                 auraLight.lightType = Light2D.LightType.Point;
-                auraLight.pointLightOuterRadius = 3.2f;
-                auraLight.pointLightInnerRadius = 0.6f;
-                auraLight.intensity = 0.95f;
+                auraLight.pointLightOuterRadius = 2.8f;
+                auraLight.pointLightInnerRadius = 0.35f;
+                auraLight.intensity = 0.48f;
+                auraLight.falloffIntensity = 0.68f;
                 auraLight.color = new Color(0.863f, 0.149f, 0.220f, 1f);
                 auraLight.enabled = false;
                 vGo.SetActive(false);
@@ -636,9 +639,10 @@ namespace BloodDebt.Editor
                 eyeLightGo.transform.localPosition = new Vector3(0f, 1.35f, 0f);
                 var eyeLight = eyeLightGo.AddComponent<Light2D>();
                 eyeLight.lightType = Light2D.LightType.Point;
-                eyeLight.pointLightOuterRadius = 1.6f;
-                eyeLight.pointLightInnerRadius = 0.2f;
-                eyeLight.intensity = 0.45f;
+                eyeLight.pointLightOuterRadius = cfg.isElite ? 1.50f : 1.05f;
+                eyeLight.pointLightInnerRadius = 0.15f;
+                eyeLight.intensity = cfg.isElite ? 0.32f : 0.20f;
+                eyeLight.falloffIntensity = 0.72f;
                 eyeLight.color = new Color(0.9f, 0.18f, 0.24f, 1f);
 
                 return PrefabUtility.SaveAsPrefabAsset(go, path);
@@ -682,7 +686,7 @@ namespace BloodDebt.Editor
             mainCam.orthographic = true;
             mainCam.orthographicSize = BloodDebtConstants.ReferenceHeight / 2f / BloodDebtConstants.PixelsPerUnit;
             mainCam.clearFlags = CameraClearFlags.SolidColor;
-            mainCam.backgroundColor = new Color(12f / 255f, 16f / 255f, 24f / 255f, 1f);
+            mainCam.backgroundColor = new Color(0.012f, 0.015f, 0.024f, 1f);
             mainCam.allowHDR = true;
             mainCam.allowMSAA = false;
             mainCam.allowDynamicResolution = false;
@@ -741,8 +745,8 @@ namespace BloodDebt.Editor
             glGo.transform.SetParent(camLightingRoot.transform, false);
             var globalLight = glGo.AddComponent<Light2D>();
             globalLight.lightType = Light2D.LightType.Global;
-            globalLight.intensity = 0.24f;
-            globalLight.color = new Color(0.60f, 0.68f, 0.80f, 1f);
+            globalLight.intensity = 0.055f;
+            globalLight.color = new Color(0.42f, 0.50f, 0.66f, 1f);
 
             var volGo = new GameObject("PostProcessVolume");
             volGo.transform.SetParent(camLightingRoot.transform, false);

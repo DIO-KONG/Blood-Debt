@@ -263,7 +263,7 @@ namespace BloodDebt.Editor
                 tonemapping = profile.Add<Tonemapping>(true);
             }
             tonemapping.mode.overrideState = true;
-            tonemapping.mode.value = TonemappingMode.Neutral;
+            tonemapping.mode.value = TonemappingMode.ACES;
             EnsureSubAsset(tonemapping, profile);
 
             if (!profile.TryGet<Bloom>(out var bloom))
@@ -271,11 +271,13 @@ namespace BloodDebt.Editor
                 bloom = profile.Add<Bloom>(true);
             }
             bloom.threshold.overrideState = true;
-            bloom.threshold.value = 0.95f;
+            bloom.threshold.value = 1.02f;
             bloom.intensity.overrideState = true;
-            bloom.intensity.value = 0.4f;
+            bloom.intensity.value = 0.24f;
             bloom.scatter.overrideState = true;
-            bloom.scatter.value = 0.65f;
+            bloom.scatter.value = 0.58f;
+            bloom.tint.overrideState = true;
+            bloom.tint.value = new Color(1.0f, 0.82f, 0.78f, 1f);
             EnsureSubAsset(bloom, profile);
 
             if (!profile.TryGet<Vignette>(out var vignette))
@@ -283,27 +285,69 @@ namespace BloodDebt.Editor
                 vignette = profile.Add<Vignette>(true);
             }
             vignette.intensity.overrideState = true;
-            vignette.intensity.value = 0.28f;
+            vignette.intensity.value = 0.46f;
             vignette.smoothness.overrideState = true;
-            vignette.smoothness.value = 0.35f;
+            vignette.smoothness.value = 0.44f;
+            vignette.color.overrideState = true;
+            vignette.color.value = new Color(0.02f, 0.01f, 0.03f, 1f);
             EnsureSubAsset(vignette, profile);
 
             if (!profile.TryGet<ColorAdjustments>(out var colorAdj))
             {
                 colorAdj = profile.Add<ColorAdjustments>(true);
             }
+            colorAdj.postExposure.overrideState = true;
+            colorAdj.postExposure.value = -0.36f;
             colorAdj.contrast.overrideState = true;
-            colorAdj.contrast.value = 6f;
+            colorAdj.contrast.value = 26f;
             colorAdj.saturation.overrideState = true;
-            colorAdj.saturation.value = -6f;
+            colorAdj.saturation.value = -28f;
+            colorAdj.colorFilter.overrideState = true;
+            colorAdj.colorFilter.value = new Color(0.88f, 0.91f, 0.98f, 1f);
             EnsureSubAsset(colorAdj, profile);
+
+            if (!profile.TryGet<FilmGrain>(out var grain))
+            {
+                grain = profile.Add<FilmGrain>(true);
+            }
+            grain.type.overrideState = true;
+            grain.type.value = FilmGrainLookup.Medium3;
+            grain.intensity.overrideState = true;
+            grain.intensity.value = 0.32f;
+            grain.response.overrideState = true;
+            grain.response.value = 0.80f;
+            EnsureSubAsset(grain, profile);
+
+            if (!profile.TryGet<SplitToning>(out var split))
+            {
+                split = profile.Add<SplitToning>(true);
+            }
+            split.shadows.overrideState = true;
+            split.shadows.value = new Color(0.34f, 0.40f, 0.52f, 1f);
+            split.highlights.overrideState = true;
+            split.highlights.value = new Color(0.62f, 0.50f, 0.44f, 1f);
+            split.balance.overrideState = true;
+            split.balance.value = -18f;
+            EnsureSubAsset(split, profile);
+
+            if (!profile.TryGet<LiftGammaGain>(out var lgg))
+            {
+                lgg = profile.Add<LiftGammaGain>(true);
+            }
+            lgg.lift.overrideState = true;
+            lgg.lift.value = new Vector4(0.96f, 0.97f, 1.02f, -0.032f);
+            lgg.gamma.overrideState = true;
+            lgg.gamma.value = new Vector4(0.98f, 0.97f, 1.00f, -0.038f);
+            lgg.gain.overrideState = true;
+            lgg.gain.value = new Vector4(1.02f, 0.98f, 0.95f, 0.0f);
+            EnsureSubAsset(lgg, profile);
 
             if (!profile.TryGet<ChromaticAberration>(out var chromatic))
             {
                 chromatic = profile.Add<ChromaticAberration>(true);
             }
             chromatic.intensity.overrideState = true;
-            chromatic.intensity.value = 0f;
+            chromatic.intensity.value = 0.035f;
             EnsureSubAsset(chromatic, profile);
 
             EditorUtility.SetDirty(profile);
@@ -347,7 +391,7 @@ namespace BloodDebt.Editor
             cam.orthographic = true;
             cam.orthographicSize = BloodDebtConstants.ReferenceHeight / 2f / BloodDebtConstants.PixelsPerUnit;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(12f / 255f, 16f / 255f, 24f / 255f, 1f);
+            cam.backgroundColor = new Color(0.012f, 0.015f, 0.024f, 1f);
             cam.allowHDR = true;
             cam.allowMSAA = false;
             cam.allowDynamicResolution = false;
@@ -370,8 +414,8 @@ namespace BloodDebt.Editor
             lightGo.transform.SetParent(camLightingRoot.transform, false);
             var globalLight = lightGo.AddComponent<Light2D>();
             globalLight.lightType = Light2D.LightType.Global;
-            globalLight.intensity = 0.25f;
-            globalLight.color = new Color(0.62f, 0.70f, 0.80f, 1f);
+            globalLight.intensity = 0.055f;
+            globalLight.color = new Color(0.42f, 0.50f, 0.66f, 1f);
 
             // PostProcessVolume
             var volGo = new GameObject("PostProcessVolume");

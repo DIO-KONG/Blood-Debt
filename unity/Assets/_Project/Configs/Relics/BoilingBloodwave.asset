@@ -18,9 +18,9 @@ MonoBehaviour:
   accentColor: {r: 0.95, g: 0.16, b: 0.3, a: 1}
   upgradeCostLv2: 60
   upgradeCostLv3: 110
-  descLv1Zh: "\u4F5B\u8036\u6208 HP<50% \u65F6\u8840\u722A\u53D1\u5C04 7.5u \u7329\u7EA2\u5251\u6C14\uFF0865% \u4F24\uFF0C\u89E6\u53D1\u7CBE\u82F1 0.30s \u7F13\u6D41\uFF09"
-  descLv2Zh: "\u9608\u503C\u653E\u5BBD\u81F3 <65%\uFF1B\u5C04\u7A0B\u6269\u81F3 10.0u\uFF0885% \u4F24\uFF09\uFF0C\u5251\u6C14\u81EA\u5E26\u6B63\u9762\u7834\u76FE"
-  descLv3Zh: "\u9608\u503C\u653E\u5BBD\u81F3 <80%\uFF1B\u5251\u6C14\u51FB\u6740\u5C06\u6B62\u8840\u9501\u5EF6\u81F3 0.90s \u5E76\u6B8B\u7559 2.0s \u71C3\u70E7\u8840\u5F84"
+  descLv1Zh: "\u4F5B\u8036\u6208\u751F\u547D\u4F4E\u4E8E 50% \u65F6\uFF0C\u8840\u722A\u6325\u51FA 7.5 \u7C73\u7329\u7EA2\u5251\u6C14\uFF0865% \u4F24\u5BB3\uFF0C\u547D\u4E2D\u7CBE\u82F1\u89E6\u53D1 0.3 \u79D2\u6B62\u8840\uFF09"
+  descLv2Zh: "\u89E6\u53D1\u9608\u503C\u653E\u5BBD\u81F3 65% \u4EE5\u4E0B\uFF1B\u5251\u6C14\u5C04\u7A0B\u6269\u81F3 10 \u7C73\uFF0885% \u4F24\u5BB3\uFF09\uFF0C\u5E76\u53EF\u6B63\u9762\u5288\u788E\u91CD\u76FE"
+  descLv3Zh: "\u89E6\u53D1\u9608\u503C\u653E\u5BBD\u81F3 80% \u4EE5\u4E0B\uFF1B\u5251\u6C14\u51FB\u6740\u5C06\u6B62\u8840\u9501\u5EF6\u957F\u81F3 0.9 \u79D2\uFF0C\u5E76\u6B8B\u7559 2 \u79D2\u71C3\u70E7\u8840\u5F84"
   descLv1En: While Viego HP < 50%, blood claws launch 7.5u crimson waves (65% dmg, triggers 0.30s elite Hit Stanch).
   descLv2En: Threshold relaxes to < 65%; range expands to 10.0u (85% dmg) with frontal shield-break.
   descLv3En: Threshold relaxes to < 80%; wave kills extend Kill Grace to 0.90s and leave a 2.0s burning trail.

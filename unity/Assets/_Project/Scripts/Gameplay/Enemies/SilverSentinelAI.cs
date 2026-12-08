@@ -66,7 +66,7 @@ namespace BloodDebt.Gameplay.Enemies
                     TriggerFlash(new Color(1f, 0.85f, 0.35f, 1f), 0.14f);
                     DamageReport report = base.ReceiveDamage(request);
                     report.ShieldWasBroken = true;
-                    GameEventBus.RaisePromptChanged("圣银银弹击碎重盾防御！(3秒破防窗口)", 1.8f);
+                    GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_SENTINEL_SILVER_BREAK"), 1.8f);
                     return report;
                 }
 
@@ -80,8 +80,8 @@ namespace BloodDebt.Gameplay.Enemies
                     report.ShieldWasBroken = true;
                     GameEventBus.RaisePromptChanged(
                         request.Kind == AttackKind.RelicBoilingBloodwave
-                            ? "沸血剑气正面劈碎圣银重盾！"
-                            : "狂暴血爪正面撕碎圣银重盾！",
+                            ? LocalizationService.Get("PROMPT_SENTINEL_WAVE_SHATTER")
+                            : LocalizationService.Get("PROMPT_SENTINEL_CLAW_SHATTER"),
                         1.8f);
                     return report;
                 }
@@ -89,7 +89,7 @@ namespace BloodDebt.Gameplay.Enemies
                 // Frontal clang block: 0 damage, immune to frontal knockback
                 HitstopTimerSec = Mathf.Max(HitstopTimerSec, 0.04f);
                 TriggerFlash(new Color(0.75f, 0.90f, 1.0f, 1f), 0.08f);
-                GameEventBus.RaisePromptChanged("圣银重盾正面弹刀！用 [K/RMB] 银弹破防、翻滚绕背，或攒满 8 层血债狂暴撕碎！", 2.2f);
+                GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_SENTINEL_CLANG"), 2.2f);
                 return new DamageReport
                 {
                     Outcome = DamageOutcome.BlockedClang,

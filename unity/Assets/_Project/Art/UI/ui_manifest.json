@@ -1,0 +1,95 @@
+{
+  "ppu": 64,
+  "assets": [
+    {
+      "file": "ui_gothic_panel_9s.png",
+      "name": "ui_gothic_panel_9s",
+      "border": [
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "file": "ui_gothic_card_9s.png",
+      "name": "ui_gothic_card_9s",
+      "border": [
+        22,
+        22,
+        22,
+        22
+      ]
+    },
+    {
+      "file": "ui_gothic_btn_9s.png",
+      "name": "ui_gothic_btn_9s",
+      "border": [
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "file": "ui_gothic_btn_crimson_9s.png",
+      "name": "ui_gothic_btn_crimson_9s",
+      "border": [
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "file": "ui_bar_frame_9s.png",
+      "name": "ui_bar_frame_9s",
+      "border": [
+        10,
+        6,
+        10,
+        6
+      ]
+    },
+    {
+      "file": "ui_bar_fill.png",
+      "name": "ui_bar_fill",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "ui_silver_bullet_pip.png",
+      "name": "ui_silver_bullet_pip",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "ui_emblem_coin.png",
+      "name": "ui_emblem_coin",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "ui_divider_ornament.png",
+      "name": "ui_divider_ornament",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

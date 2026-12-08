@@ -189,16 +189,16 @@ namespace BloodDebt.Editor
             RelicHazardZone zonePrefab = BuildRelicHazardZonePrefab(unlitMat);
             WireRelicsOntoPlayerPrefab(relicConfigs, wavePrefab, zonePrefab);
 
-            // 6. Build 3 ThemeConfigSO assets (T01, T02, T03)
+            // 6. Build 3 ThemeConfigSO assets (T01, T02, T03) with deeply darkened gothic horror ambience
             ThemeConfigSO t01 = BuildThemeConfig(
                 "T01_OuterWall",
                 ThemeId.T01_OuterWall,
                 "t01_outer_wall",
                 "第一幕 · 雨夜外城",
                 "Act I · Rain-Swept Outer Wall",
-                new Color(12f / 255f, 16f / 255f, 24f / 255f, 1f),
-                new Color(0.60f, 0.68f, 0.80f, 1f), 0.24f,
-                new Color(0.76f, 0.42f, 0.50f, 1f), 0.35f,
+                new Color(0.012f, 0.015f, 0.024f, 1f),
+                new Color(0.42f, 0.50f, 0.66f, 1f), 0.055f,
+                new Color(0.62f, 0.22f, 0.30f, 1f), 0.085f,
                 40f, 45f, 110f, 35f, 75f, 280f);
 
             ThemeConfigSO t02 = BuildThemeConfig(
@@ -207,9 +207,9 @@ namespace BloodDebt.Editor
                 "t02_blood_fortress",
                 "第二幕 · 血染要塞",
                 "Act II · Crimson Fortress",
-                new Color(24f / 255f, 12f / 255f, 16f / 255f, 1f),
-                new Color(0.70f, 0.56f, 0.58f, 1f), 0.24f,
-                new Color(0.84f, 0.34f, 0.42f, 1f), 0.38f,
+                new Color(0.016f, 0.008f, 0.011f, 1f),
+                new Color(0.52f, 0.38f, 0.42f, 1f), 0.048f,
+                new Color(0.68f, 0.18f, 0.26f, 1f), 0.080f,
                 55f, 60f, 140f, 50f, 95f, 360f);
 
             ThemeConfigSO t03 = BuildThemeConfig(
@@ -218,9 +218,9 @@ namespace BloodDebt.Editor
                 "t03_alchemical_crypt",
                 "第三幕 · 炼金地窖",
                 "Act III · Alchemical Crypt",
-                new Color(10f / 255f, 22f / 255f, 20f / 255f, 1f),
-                new Color(0.50f, 0.72f, 0.66f, 1f), 0.24f,
-                new Color(0.72f, 0.44f, 0.58f, 1f), 0.38f,
+                new Color(0.008f, 0.015f, 0.014f, 1f),
+                new Color(0.36f, 0.54f, 0.48f, 1f), 0.042f,
+                new Color(0.58f, 0.20f, 0.34f, 1f), 0.075f,
                 70f, 75f, 175f, 65f, 120f, 450f);
 
             ThemeConfigSO[] allThemes = { t01, t02, t03 };
@@ -255,9 +255,9 @@ namespace BloodDebt.Editor
                 so.accentColor = new Color(1.0f, 0.34f, 0.22f, 1f);
                 so.upgradeCostLv2 = 60;
                 so.upgradeCostLv3 = 110;
-                so.descLv1Zh = "主动摔灯引爆 14u 血焰冲击波（80+18×N 伤害），每命中 1 敌获 8% MaxHP 护盾（上限 40%）";
-                so.descLv2Zh = "半径扩至 18u（110+24×N），精英施加 1.0s 破防硬直，护盾上限升至 55%";
-                so.descLv3Zh = "残留 4.0s 灼烧血焰领域，变身后前 3.0s 免疫持续失血，护盾上限 70%";
+                so.descLv1Zh = "主动摔灯引爆 14 米血焰冲击波（80+18×层数 伤害），每命中一名敌军获得 8% 生命上限血盾（上限 40%）";
+                so.descLv2Zh = "冲击半径扩至 18 米（110+24×层数 伤害），对精英施加 1 秒破防硬直，血盾上限提升至 55%";
+                so.descLv3Zh = "原地残留 4 秒灼烧血焰领域，化形后前 3 秒免疫失血，血盾上限提升至 70%";
                 so.lv1 = new RelicLevelParams
                 {
                     radiusOrRange = 14f,
@@ -297,9 +297,9 @@ namespace BloodDebt.Editor
                 so.accentColor = new Color(0.84f, 0.94f, 1.0f, 1f);
                 so.upgradeCostLv2 = 60;
                 so.upgradeCostLv3 = 110;
-                so.descLv1Zh = "火铳升级为贯穿直线上全敌人的穿甲银弹，每次命中双倍叠加血债（+2 层/人）";
-                so.descLv2Zh = "贯穿伤害 +25%；单发贯穿命中 >=2 名敌人立即免费返还 1 发银弹";
-                so.descLv3Zh = "弹道残留 1.5s 炽银灼烧火线；击杀触发 2.5u 银屑二次爆散（+3 层血债）";
+                so.descLv1Zh = "火铳升级为贯穿直线全体敌军的穿甲银弹，每次命中双倍叠加血债（每人 +2 层）";
+                so.descLv2Zh = "贯穿伤害提升 25%；单发贯穿命中两名以上敌军时，立即返还 1 枚银弹";
+                so.descLv3Zh = "弹道残留 1.5 秒炽银灼烧火线；击杀目标触发 2.5 米银屑爆散（额外 +3 层血债）";
                 so.lv1 = new RelicLevelParams
                 {
                     stackDamageScale = 2f,
@@ -331,9 +331,9 @@ namespace BloodDebt.Editor
                 so.accentColor = new Color(0.95f, 0.16f, 0.30f, 1f);
                 so.upgradeCostLv2 = 60;
                 so.upgradeCostLv3 = 110;
-                so.descLv1Zh = "佛耶戈 HP<50% 时血爪发射 7.5u 猩红剑气（65% 伤，触发精英 0.30s 缓流）";
-                so.descLv2Zh = "阈值放宽至 <65%；射程扩至 10.0u（85% 伤），剑气自带正面破盾";
-                so.descLv3Zh = "阈值放宽至 <80%；剑气击杀将止血锁延至 0.90s 并残留 2.0s 燃烧血径";
+                so.descLv1Zh = "佛耶戈生命低于 50% 时，血爪挥出 7.5 米猩红剑气（65% 伤害，命中精英触发 0.3 秒止血）";
+                so.descLv2Zh = "触发阈值放宽至 65% 以下；剑气射程扩至 10 米（85% 伤害），并可正面劈碎重盾";
+                so.descLv3Zh = "触发阈值放宽至 80% 以下；剑气击杀将止血锁延长至 0.9 秒，并残留 2 秒燃烧血径";
                 so.lv1 = new RelicLevelParams
                 {
                     radiusOrRange = 7.5f,
@@ -473,9 +473,10 @@ namespace BloodDebt.Editor
                 eyeLightGo.transform.localPosition = eyeGlowLocalPos;
                 var eyeLight = eyeLightGo.AddComponent<Light2D>();
                 eyeLight.lightType = Light2D.LightType.Point;
-                eyeLight.pointLightOuterRadius = cfg.isElite ? 2.4f : 1.6f;
-                eyeLight.pointLightInnerRadius = 0.25f;
-                eyeLight.intensity = cfg.isElite ? 0.65f : 0.45f;
+                eyeLight.pointLightOuterRadius = cfg.isElite ? 1.50f : 1.05f;
+                eyeLight.pointLightInnerRadius = 0.15f;
+                eyeLight.intensity = cfg.isElite ? 0.32f : 0.20f;
+                eyeLight.falloffIntensity = 0.72f;
                 eyeLight.color = new Color(0.95f, 0.16f, 0.24f, 1f);
 
                 return PrefabUtility.SaveAsPrefabAsset(go, path);

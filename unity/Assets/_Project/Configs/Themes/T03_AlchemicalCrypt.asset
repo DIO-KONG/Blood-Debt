@@ -17,11 +17,11 @@ MonoBehaviour:
   displayNameEn: "Act III \xB7 Alchemical Crypt"
   parallaxFarSprite: {fileID: 21300000, guid: 1c79b233b3014416e98209c91101671a, type: 3}
   parallaxMidSprite: {fileID: 21300000, guid: 6c796f408f89d42568224f3526e2c470, type: 3}
-  cameraBackgroundColor: {r: 0.039215688, g: 0.08627451, b: 0.078431375, a: 1}
-  mordecaiAmbientColor: {r: 0.5, g: 0.72, b: 0.66, a: 1}
-  mordecaiAmbientIntensity: 0.24
-  viegoAmbientColor: {r: 0.72, g: 0.44, b: 0.58, a: 1}
-  viegoAmbientIntensity: 0.38
+  cameraBackgroundColor: {r: 0.008, g: 0.015, b: 0.014, a: 1}
+  mordecaiAmbientColor: {r: 0.36, g: 0.54, b: 0.48, a: 1}
+  mordecaiAmbientIntensity: 0.042
+  viegoAmbientColor: {r: 0.58, g: 0.2, b: 0.34, a: 1}
+  viegoAmbientIntensity: 0.075
   slotPools:
   - slotType: 0
     variantPrefabs:

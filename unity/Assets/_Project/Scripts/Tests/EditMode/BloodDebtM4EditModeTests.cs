@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using BloodDebt.Core;
 using BloodDebt.Editor;
 using BloodDebt.Gameplay.Animation;
+using BloodDebt.Level;
 using BloodDebt.Presentation;
 using NUnit.Framework;
 using TMPro;
@@ -10,6 +11,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.Tilemaps;
 
 namespace BloodDebt.Tests.EditMode
 {
@@ -33,7 +35,10 @@ namespace BloodDebt.Tests.EditMode
                 "BARK_CHEST_SMASH_01", "BARK_CHEST_SMASH_02",
                 "BARK_DOOR_SLOWMO", "BARK_LAST_STAND", "BARK_ALTAR_RECLAIM",
                 "ALTAR_NOTE_01", "ALTAR_NOTE_02", "ALTAR_NOTE_03",
-                "UI_PROMPT_SHATTER_HINT", "UI_ALTAR_TITLE"
+                "UI_PROMPT_SHATTER_HINT", "UI_ALTAR_TITLE",
+                "PROMPT_PRIEST_BUFF", "PROMPT_SENTINEL_SILVER_BREAK", "PROMPT_SENTINEL_WAVE_SHATTER",
+                "PROMPT_SENTINEL_CLAW_SHATTER", "PROMPT_SENTINEL_CLANG", "PROMPT_DEBT_GOLDEN_8",
+                "PROMPT_RUN_START_FMT", "HUD_RELICS_ITEM_FMT", "ALTAR_TIER_STEP_FMT", "MENU_SUBTITLE"
             };
             foreach (string k in requiredKeys)
             {
@@ -131,11 +136,53 @@ namespace BloodDebt.Tests.EditMode
 
             VolumeProfile profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(BloodDebtProjectSetup.DefaultVolumeProfilePath);
             Assert.IsNotNull(profile);
-            Assert.IsTrue(profile.TryGet<Tonemapping>(out _));
+            Assert.IsTrue(profile.TryGet<Tonemapping>(out var tone));
+            Assert.AreEqual(TonemappingMode.ACES, tone.mode.value, "Dark gothic profile must use ACES Tonemapping.");
             Assert.IsTrue(profile.TryGet<Bloom>(out _));
             Assert.IsTrue(profile.TryGet<Vignette>(out _));
             Assert.IsTrue(profile.TryGet<ColorAdjustments>(out _));
             Assert.IsTrue(profile.TryGet<ChromaticAberration>(out _));
+            Assert.IsTrue(profile.TryGet<FilmGrain>(out var grain) && grain.intensity.overrideState);
+            Assert.IsTrue(profile.TryGet<SplitToning>(out var split) && split.shadows.overrideState);
+            Assert.IsTrue(profile.TryGet<LiftGammaGain>(out var lgg) && lgg.lift.overrideState);
+        }
+
+        [Test]
+        public void IndoorThemeChunks_HaveSolidUniformCeilingSlabAndRestrainedAmbientLighting()
+        {
+            string[] themePaths =
+            {
+                "Assets/_Project/Configs/Themes/T01_OuterWall.asset",
+                "Assets/_Project/Configs/Themes/T02_BloodFortress.asset",
+                "Assets/_Project/Configs/Themes/T03_AlchemicalCrypt.asset"
+            };
+            foreach (string tp in themePaths)
+            {
+                ThemeConfigSO theme = AssetDatabase.LoadAssetAtPath<ThemeConfigSO>(tp);
+                Assert.IsNotNull(theme);
+                Assert.LessOrEqual(theme.mordecaiAmbientIntensity, 0.08f, $"{theme.name} Mordecai ambient too bright");
+                Assert.LessOrEqual(theme.viegoAmbientIntensity, 0.12f, $"{theme.name} Viego ambient too bright");
+            }
+
+            string[] chunkDirs =
+            {
+                "Assets/_Project/Prefabs/Chunks/t01_outer_wall",
+                "Assets/_Project/Prefabs/Chunks/t02_blood_fortress",
+                "Assets/_Project/Prefabs/Chunks/t03_alchemical_crypt"
+            };
+            for (int i = 0; i < chunkDirs.Length; i++)
+            {
+                bool expectCeiling = i > 0;
+                foreach (string g in AssetDatabase.FindAssets("t:Prefab", new[] { chunkDirs[i] }))
+                {
+                    string p = AssetDatabase.GUIDToAssetPath(g);
+                    GameObject go = AssetDatabase.LoadAssetAtPath<GameObject>(p);
+                    var desc = go.GetComponent<ChunkDescriptor>();
+                    var tm = go.transform.Find("Terrain_Solid").GetComponent<Tilemap>();
+                    bool hasTopTile = tm.HasTile(new Vector3Int(desc.widthCells / 2, 31, 0));
+                    Assert.AreEqual(expectCeiling, hasTopTile, $"Chunk {desc.chunkId} top ceiling mismatch at y=31");
+                }
+            }
         }
     }
 }

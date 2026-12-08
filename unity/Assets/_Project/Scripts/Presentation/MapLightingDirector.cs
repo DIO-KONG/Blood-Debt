@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using BloodDebt.Core;
 using BloodDebt.Gameplay.Player;
+using BloodDebt.Level;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -9,9 +10,9 @@ using UnityEngine.Rendering.Universal;
 namespace BloodDebt.Presentation
 {
     /// <summary>
-    /// Directs URP 2D dynamic lighting, Mordecai lantern sway & shatter shockwave,
-    /// Theme 01 periodic pale lightning silhouettes, chunk prop light flicker,
-    /// Berserk Volume (Contrast/Bloom/HP-breathing Crimson Vignette/0.08s ChromaticAberration pulses),
+    /// Directs URP 2D dark-horror dynamic lighting, Mordecai lantern sway &amp; shatter shockwave,
+    /// Theme 01 periodic pale lightning silhouettes, deduplicated chunk prop light flicker,
+    /// ACES dark-gothic Post-Processing Volume (exposure/contrast/grain/split-toning/HP vignette/chromatic pulses),
     /// and the global _GlobalBloodScent rim-outline shader uniform.
     /// </summary>
     [DefaultExecutionOrder(120)]
@@ -22,6 +23,7 @@ namespace BloodDebt.Presentation
         [SerializeField] private Volume postProcessVolume;
         [SerializeField] private DualFormHFSM player;
         [SerializeField] private Light2D playerLanternLight;
+        [SerializeField] private ParallaxController parallaxController;
 
         [Header("Theme 01 Lightning")]
         [SerializeField] private float lightningMinIntervalSec = 12f;
@@ -40,18 +42,20 @@ namespace BloodDebt.Presentation
         private ColorAdjustments _colorAdj;
         private Vignette _vignette;
         private ChromaticAberration _chromatic;
+        private FilmGrain _filmGrain;
+        private SplitToning _splitToning;
 
         private ThemeId _activeTheme = ThemeId.T01_OuterWall;
         private PlayerForm _currentForm = PlayerForm.Mordecai;
         private RunPhase _runPhase = RunPhase.Playing;
         private float _hpFraction = 1f;
 
-        private Color _mordecaiAmbientCol = new Color(0.60f, 0.68f, 0.80f, 1f);
-        private float _mordecaiAmbientInt = 0.24f;
-        private Color _viegoAmbientCol = new Color(0.76f, 0.42f, 0.50f, 1f);
-        private float _viegoAmbientInt = 0.35f;
+        private Color _mordecaiAmbientCol = new Color(0.42f, 0.50f, 0.66f, 1f);
+        private float _mordecaiAmbientInt = 0.055f;
+        private Color _viegoAmbientCol = new Color(0.62f, 0.22f, 0.30f, 1f);
+        private float _viegoAmbientInt = 0.085f;
 
-        private float _lanternBaseIntensity = 1.15f;
+        private float _lanternBaseIntensity = 0.66f;
         private Vector3 _lanternRestLocalPos = new Vector3(0.32f, 1.05f, 0f);
         private float _chromaticTimerSec;
         private float _chromaticDurationSec = 0.08f;
@@ -101,14 +105,19 @@ namespace BloodDebt.Presentation
             CombatFeedbackBus.OnCombatHit -= HandleCombatHit;
             CombatFeedbackBus.OnDoorBreached -= HandleDoorBreached;
             CombatFeedbackBus.OnFlintlockFired -= HandleFlintlockFired;
+            if (parallaxController != null)
+            {
+                parallaxController.SetLightningFlashFactor(0f);
+            }
             Shader.SetGlobalFloat(GlobalBloodScentShaderId, 0f);
         }
 
-        public void Configure(Light2D globalLight, Volume volume, DualFormHFSM playerHfsm)
+        public void Configure(Light2D globalLight, Volume volume, DualFormHFSM playerHfsm, ParallaxController parallax = null)
         {
             globalLight2D = globalLight;
             postProcessVolume = volume;
             player = playerHfsm;
+            if (parallax != null) parallaxController = parallax;
             ResolveReferences();
             CacheVolumeOverrides();
         }
@@ -135,6 +144,10 @@ namespace BloodDebt.Presentation
             {
                 player = FindAnyObjectByType<DualFormHFSM>();
             }
+            if (parallaxController == null)
+            {
+                parallaxController = FindAnyObjectByType<ParallaxController>();
+            }
             if (playerLanternLight == null && player != null)
             {
                 Transform lanternTf = player.transform.Find("MordecaiVisual/LanternLight2D");
@@ -145,7 +158,7 @@ namespace BloodDebt.Presentation
             }
             if (playerLanternLight != null)
             {
-                _lanternBaseIntensity = Mathf.Max(0.5f, playerLanternLight.intensity);
+                _lanternBaseIntensity = Mathf.Max(0.35f, playerLanternLight.intensity);
                 _lanternRestLocalPos = playerLanternLight.transform.localPosition;
             }
         }
@@ -159,12 +172,18 @@ namespace BloodDebt.Presentation
             profile.TryGet(out _colorAdj);
             profile.TryGet(out _vignette);
             profile.TryGet(out _chromatic);
+            profile.TryGet(out _filmGrain);
+            profile.TryGet(out _splitToning);
         }
 
         private void HandleThemeStageStarted(ThemeId themeId, int stageIndex, int totalStages, int seed)
         {
             _activeTheme = themeId;
             _lightningPulseTimerSec = 0f;
+            if (parallaxController != null)
+            {
+                parallaxController.SetLightningFlashFactor(0f);
+            }
             _lightningRng = new System.Random(unchecked(seed ^ ((stageIndex + 1) * 919)));
             _nextLightningCountdownSec = NextLightningInterval();
             CollectChunkPropLights();
@@ -206,7 +225,7 @@ namespace BloodDebt.Presentation
 
         private void HandleLanternShattered(int stacks, bool isForcedLastStand)
         {
-            TriggerChromaticPulse(0.32f, 0.11f);
+            TriggerChromaticPulse(0.34f, 0.12f);
             _breachFlashTimerSec = 0.16f;
         }
 
@@ -221,13 +240,13 @@ namespace BloodDebt.Presentation
 
         private void HandleDoorBreached(DoorBreachContext ctx)
         {
-            TriggerChromaticPulse(0.30f, 0.14f);
+            TriggerChromaticPulse(0.32f, 0.14f);
             _breachFlashTimerSec = 0.22f;
         }
 
         private void HandleFlintlockFired(Vector2 muzzlePos, Vector2 dir)
         {
-            TriggerChromaticPulse(0.14f, 0.06f);
+            TriggerChromaticPulse(0.16f, 0.07f);
         }
 
         private void TriggerChromaticPulse(float peak, float durationSec)
@@ -238,6 +257,20 @@ namespace BloodDebt.Presentation
                 _chromaticDurationSec = Mathf.Max(0.04f, durationSec);
                 _chromaticTimerSec = _chromaticDurationSec;
             }
+        }
+
+        private bool HasNearbyChunkLight(Vector3 pos, float minDist)
+        {
+            for (int i = 0; i < _chunkPropLights.Count; i++)
+            {
+                Light2D existing = _chunkPropLights[i].Light;
+                if (existing == null) continue;
+                if (Vector2.Distance(existing.transform.position, pos) <= minDist)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private void CollectChunkPropLights()
@@ -258,7 +291,7 @@ namespace BloodDebt.Presentation
                 });
             }
 
-            // Ensure wall_lantern / brazier / phosphor_lantern props cast atmospheric point pools if none came from JSON
+            // Ensure unlit wall_lantern / brazier / phosphor_lantern props cast atmospheric point pools without stacking
             SpriteRenderer[] propSrs = activeChunks.GetComponentsInChildren<SpriteRenderer>(true);
             for (int i = 0; i < propSrs.Length; i++)
             {
@@ -271,14 +304,18 @@ namespace BloodDebt.Presentation
                 if (!isLantern && !isBrazier && !isPhosphor) continue;
                 if (sr.GetComponentInChildren<Light2D>(true) != null) continue;
 
+                Vector3 worldPos = sr.transform.TransformPoint(new Vector3(0f, isBrazier ? 0.65f : -0.35f, 0f));
+                if (HasNearbyChunkLight(worldPos, 2.8f)) continue;
+
                 var lGo = new GameObject("AutoPropLight2D");
                 lGo.transform.SetParent(sr.transform, false);
                 lGo.transform.localPosition = new Vector3(0f, isBrazier ? 0.65f : -0.35f, 0f);
                 var l2d = lGo.AddComponent<Light2D>();
                 l2d.lightType = Light2D.LightType.Point;
-                l2d.pointLightOuterRadius = isBrazier ? 4.2f : 3.4f;
-                l2d.pointLightInnerRadius = 0.45f;
-                l2d.intensity = isBrazier ? 0.88f : 0.72f;
+                l2d.pointLightOuterRadius = isBrazier ? 3.1f : 2.5f;
+                l2d.pointLightInnerRadius = 0.25f;
+                l2d.intensity = isBrazier ? 0.40f : 0.32f;
+                l2d.falloffIntensity = 0.68f;
                 l2d.color = isPhosphor
                     ? new Color(0.45f, 0.96f, 0.68f, 1f)
                     : (isBrazier ? new Color(1.0f, 0.56f, 0.24f, 1f) : new Color(1.0f, 0.72f, 0.36f, 1f));
@@ -373,19 +410,24 @@ namespace BloodDebt.Presentation
             float baseInt = _currentForm == PlayerForm.Mordecai ? _mordecaiAmbientInt : _viegoAmbientInt;
             Color baseCol = _currentForm == PlayerForm.Mordecai ? _mordecaiAmbientCol : _viegoAmbientCol;
 
+            float lightningFactor = 0f;
+            if (_lightningPulseTimerSec > 0f)
+            {
+                float norm = _lightningPulseTimerSec / 0.24f;
+                // Double-stroke silhouette lightning curve
+                lightningFactor = (norm > 0.65f || (norm < 0.40f && norm > 0.08f)) ? 1f : 0.25f;
+            }
+
+            if (parallaxController != null)
+            {
+                parallaxController.SetLightningFlashFactor(lightningFactor);
+            }
+
             if (globalLight2D != null)
             {
-                float lightningFactor = 0f;
-                if (_lightningPulseTimerSec > 0f)
-                {
-                    float norm = _lightningPulseTimerSec / 0.24f;
-                    // Double-stroke silhouette lightning curve
-                    lightningFactor = (norm > 0.65f || (norm < 0.40f && norm > 0.08f)) ? 1f : 0.25f;
-                }
-
-                float breachBoost = _breachFlashTimerSec > 0f ? 0.18f : 0f;
-                globalLight2D.intensity = Mathf.Lerp(baseInt + breachBoost, 1.15f, lightningFactor);
-                globalLight2D.color = Color.Lerp(baseCol, new Color(0.86f, 0.93f, 1.0f, 1f), lightningFactor);
+                float breachBoost = _breachFlashTimerSec > 0f ? 0.08f : 0f;
+                globalLight2D.intensity = Mathf.Lerp(baseInt + breachBoost, 0.50f, lightningFactor);
+                globalLight2D.color = Color.Lerp(baseCol, new Color(0.80f, 0.88f, 0.98f, 1f), lightningFactor);
             }
 
             float targetScent = _currentForm == PlayerForm.Viego
@@ -399,20 +441,54 @@ namespace BloodDebt.Presentation
                 CacheVolumeOverrides();
             }
 
+            float lowHp = 1f - _hpFraction;
+
             if (_colorAdj != null)
             {
+                _colorAdj.postExposure.overrideState = true;
                 _colorAdj.contrast.overrideState = true;
                 _colorAdj.saturation.overrideState = true;
-                _colorAdj.contrast.value = _currentForm == PlayerForm.Viego ? 20f : 6f;
-                _colorAdj.saturation.value = _currentForm == PlayerForm.Viego ? -14f : -6f;
+                _colorAdj.colorFilter.overrideState = true;
+                _colorAdj.postExposure.value = _currentForm == PlayerForm.Viego ? -0.24f : -0.36f;
+                _colorAdj.contrast.value = _currentForm == PlayerForm.Viego ? 36f : 26f;
+                _colorAdj.saturation.value = _currentForm == PlayerForm.Viego ? -20f : -28f;
+                _colorAdj.colorFilter.value = _currentForm == PlayerForm.Viego
+                    ? new Color(0.98f, 0.84f, 0.88f, 1f)
+                    : new Color(0.88f, 0.91f, 0.98f, 1f);
+            }
+
+            if (_splitToning != null)
+            {
+                _splitToning.shadows.overrideState = true;
+                _splitToning.highlights.overrideState = true;
+                _splitToning.balance.overrideState = true;
+                _splitToning.shadows.value = new Color(0.34f, 0.40f, 0.52f, 1f);
+                _splitToning.highlights.value = _currentForm == PlayerForm.Viego
+                    ? new Color(0.68f, 0.36f, 0.40f, 1f)
+                    : new Color(0.62f, 0.50f, 0.44f, 1f);
+                _splitToning.balance.value = -18f;
             }
 
             if (_bloom != null)
             {
                 _bloom.threshold.overrideState = true;
                 _bloom.intensity.overrideState = true;
-                _bloom.threshold.value = _currentForm == PlayerForm.Viego ? 0.84f : 0.95f;
-                _bloom.intensity.value = _currentForm == PlayerForm.Viego ? 0.68f : 0.40f;
+                _bloom.scatter.overrideState = true;
+                _bloom.threshold.value = _currentForm == PlayerForm.Viego ? 0.92f : 1.02f;
+                _bloom.intensity.value = _currentForm == PlayerForm.Viego ? 0.38f : 0.24f;
+                _bloom.scatter.value = 0.58f;
+            }
+
+            if (_filmGrain != null)
+            {
+                _filmGrain.type.overrideState = true;
+                _filmGrain.intensity.overrideState = true;
+                _filmGrain.response.overrideState = true;
+                _filmGrain.type.value = FilmGrainLookup.Medium3;
+                _filmGrain.intensity.value = _currentForm == PlayerForm.Viego
+                    ? Mathf.Lerp(0.38f, 0.54f, lowHp)
+                    : 0.32f;
+                _filmGrain.response.value = 0.80f;
             }
 
             if (_vignette != null)
@@ -420,33 +496,36 @@ namespace BloodDebt.Presentation
                 _vignette.color.overrideState = true;
                 _vignette.intensity.overrideState = true;
                 _vignette.smoothness.overrideState = true;
-                _vignette.smoothness.value = 0.35f;
+                _vignette.smoothness.value = 0.44f;
 
                 if (_currentForm == PlayerForm.Mordecai)
                 {
-                    _vignette.color.value = Color.black;
-                    CurrentVignetteIntensity = 0.28f;
+                    _vignette.color.value = Color.Lerp(
+                        new Color(0.02f, 0.01f, 0.03f, 1f),
+                        new Color(0.24f, 0.01f, 0.03f, 1f),
+                        lowHp);
+                    CurrentVignetteIntensity = Mathf.Lerp(0.46f, 0.54f, lowHp);
                 }
                 else
                 {
-                    float lowHp = 1f - _hpFraction;
                     float breathSpeed = Mathf.Lerp(4.5f, 8.5f, lowHp);
                     float breath = 0.045f * Mathf.Sin(Time.time * breathSpeed);
                     float breach = _breachFlashTimerSec > 0f ? 0.09f : 0f;
-                    _vignette.color.value = new Color(0.58f, 0.03f, 0.08f, 1f);
-                    CurrentVignetteIntensity = Mathf.Clamp(0.38f + lowHp * 0.18f + breath + breach, 0.36f, 0.60f);
+                    _vignette.color.value = new Color(0.42f, 0.015f, 0.045f, 1f);
+                    CurrentVignetteIntensity = Mathf.Clamp(0.50f + lowHp * 0.15f + breath + breach, 0.46f, 0.68f);
                 }
                 _vignette.intensity.value = CurrentVignetteIntensity;
             }
 
-            float chromVal = (_chromaticTimerSec > 0f && _chromaticDurationSec > 0.001f)
+            float pulseChrom = (_chromaticTimerSec > 0f && _chromaticDurationSec > 0.001f)
                 ? _chromaticPeakIntensity * (_chromaticTimerSec / _chromaticDurationSec)
                 : 0f;
-            CurrentChromaticAberration = chromVal;
+            float baseChrom = _currentForm == PlayerForm.Viego ? (0.075f + lowHp * 0.06f) : 0.035f;
+            CurrentChromaticAberration = Mathf.Max(baseChrom, pulseChrom);
             if (_chromatic != null)
             {
                 _chromatic.intensity.overrideState = true;
-                _chromatic.intensity.value = chromVal;
+                _chromatic.intensity.value = CurrentChromaticAberration;
             }
         }
     }

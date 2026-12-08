@@ -91,6 +91,12 @@ namespace BloodDebt.UI
             GameEventBus.OnPromptChanged += HandlePromptChanged;
             GameEventBus.OnRunPhaseChanged += HandleRunPhaseChanged;
             LocalizationService.OnLanguageChanged += HandleLanguageChanged;
+            RefreshAllLocalizedLabels();
+        }
+
+        private void Start()
+        {
+            RefreshAllLocalizedLabels();
         }
 
         private void OnDisable()
@@ -371,19 +377,22 @@ namespace BloodDebt.UI
             if (lv0 > 0)
             {
                 RelicConfigSO c = inv.GetConfig(RelicId.OverloadShatter);
-                txt += $"{(c != null ? c.GetDisplayName(lang) : "Overload")} Lv.{lv0}";
+                string rName = c != null ? c.GetDisplayName(lang) : RelicId.OverloadShatter.ToString();
+                txt += LocalizationService.Format("HUD_RELICS_ITEM_FMT", rName, lv0);
                 first = false;
             }
             if (lv1 > 0)
             {
                 RelicConfigSO c = inv.GetConfig(RelicId.PiercingSilver);
-                txt += (first ? "" : " · ") + $"{(c != null ? c.GetDisplayName(lang) : "Piercing")} Lv.{lv1}";
+                string rName = c != null ? c.GetDisplayName(lang) : RelicId.PiercingSilver.ToString();
+                txt += (first ? "" : " · ") + LocalizationService.Format("HUD_RELICS_ITEM_FMT", rName, lv1);
                 first = false;
             }
             if (lv2 > 0)
             {
                 RelicConfigSO c = inv.GetConfig(RelicId.BoilingBloodwave);
-                txt += (first ? "" : " · ") + $"{(c != null ? c.GetDisplayName(lang) : "Bloodwave")} Lv.{lv2}";
+                string rName = c != null ? c.GetDisplayName(lang) : RelicId.BoilingBloodwave.ToString();
+                txt += (first ? "" : " · ") + LocalizationService.Format("HUD_RELICS_ITEM_FMT", rName, lv2);
             }
             relicsText.text = txt;
         }

@@ -17,11 +17,11 @@ MonoBehaviour:
   displayNameEn: "Act II \xB7 Crimson Fortress"
   parallaxFarSprite: {fileID: 21300000, guid: 8365ccc792a5340809d4173fa0de839c, type: 3}
   parallaxMidSprite: {fileID: 21300000, guid: d89d2daa04db0488d9c8663f3b68e1e3, type: 3}
-  cameraBackgroundColor: {r: 0.09411765, g: 0.047058824, b: 0.0627451, a: 1}
-  mordecaiAmbientColor: {r: 0.7, g: 0.56, b: 0.58, a: 1}
-  mordecaiAmbientIntensity: 0.24
-  viegoAmbientColor: {r: 0.84, g: 0.34, b: 0.42, a: 1}
-  viegoAmbientIntensity: 0.38
+  cameraBackgroundColor: {r: 0.016, g: 0.008, b: 0.011, a: 1}
+  mordecaiAmbientColor: {r: 0.52, g: 0.38, b: 0.42, a: 1}
+  mordecaiAmbientIntensity: 0.048
+  viegoAmbientColor: {r: 0.68, g: 0.18, b: 0.26, a: 1}
+  viegoAmbientIntensity: 0.08
   slotPools:
   - slotType: 0
     variantPrefabs:

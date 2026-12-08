@@ -20,10 +20,10 @@ namespace BloodDebt.Presentation
         private PlayerForm _currentForm = PlayerForm.Mordecai;
         private float _hpFraction = 1f;
         private float _breachPulseTimerSec;
-        private Color _mordecaiAmbientCol = new Color(0.60f, 0.68f, 0.80f, 1f);
-        private float _mordecaiAmbientInt = 0.24f;
-        private Color _viegoAmbientCol = new Color(0.76f, 0.42f, 0.50f, 1f);
-        private float _viegoAmbientInt = 0.35f;
+        private Color _mordecaiAmbientCol = new Color(0.42f, 0.50f, 0.66f, 1f);
+        private float _mordecaiAmbientInt = 0.055f;
+        private Color _viegoAmbientCol = new Color(0.62f, 0.22f, 0.30f, 1f);
+        private float _viegoAmbientInt = 0.085f;
 
         private MapLightingDirector _lightingDirector;
 

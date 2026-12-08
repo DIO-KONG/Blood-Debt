@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.RegularExpressions;
 using BloodDebt.Core;
 using BloodDebt.Gameplay.Animation;
 using BloodDebt.Gameplay.Player;
@@ -29,6 +30,7 @@ namespace BloodDebt.Editor
         private const string VfxArtDir = "Assets/_Project/Art/VFX";
         private const string VfxManifestPath = VfxArtDir + "/vfx_manifest.json";
         private const string UiArtDir = "Assets/_Project/Art/UI";
+        private const string UiManifestPath = UiArtDir + "/ui_manifest.json";
         private const string ShadersDir = "Assets/_Project/Art/Shaders";
         private const string AudioDir = "Assets/_Project/Audio";
         private const string ConfigsDir = "Assets/_Project/Configs";
@@ -46,6 +48,19 @@ namespace BloodDebt.Editor
         public const string AudioBankAssetPath = AudioConfigDir + "/AudioBank.asset";
         public const string LocalizationTableAssetPath = LocConfigDir + "/LocalizationTable.asset";
 
+        private class UiSpriteKit
+        {
+            public Sprite Panel;
+            public Sprite Card;
+            public Sprite BtnDark;
+            public Sprite BtnCrimson;
+            public Sprite BarFrame;
+            public Sprite BarFill;
+            public Sprite BulletPip;
+            public Sprite CoinEmblem;
+            public Sprite Divider;
+        }
+
         [MenuItem("Blood Debt/Setup/Build M4 Polish")]
         public static void MenuBuildAll()
         {
@@ -60,16 +75,17 @@ namespace BloodDebt.Editor
             EnsureFolder(LocConfigDir);
             EnsureFolder(VfxPrefabDir);
 
-            // 1. Refresh & Import generated procedural VFX + Audio clips
+            // 1. Refresh & Import generated procedural VFX, Gothic UI Kit + CC0 Audio clips
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             Dictionary<string, Sprite[]> vfxSprites = ImportAllVfxSheets();
+            UiSpriteKit uiKit = ImportAllUiSprites();
             ConfigureAllAudioClips();
 
-            // 2. Materials & VolumeProfile
+            // 2. Materials & Dark Gothic Horror VolumeProfile
             Material actorLitMat = CreateOrUpdateMaterial(
                 BloodDebtProjectSetup.ActorLitMatPath,
                 "BloodDebt/2D/Sprite-Lit-Actor",
-                m => m.SetColor("_OutlineColor", new Color(1.50f, 0.14f, 0.24f, 1f)));
+                m => m.SetColor("_OutlineColor", new Color(0.95f, 0.10f, 0.18f, 1f)));
             Texture2D weatherTex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{VfxArtDir}/vfx_weather_particles.png");
             Material weatherMat = CreateOrUpdateMaterial(
                 BloodDebtProjectSetup.WeatherParticleMatPath,
@@ -88,7 +104,7 @@ namespace BloodDebt.Editor
             LocalizationTableSO locTable = BuildLocalizationTable();
             UpdateRelicEnglishTextsAndLore();
 
-            // 4. Static Subset CJK TMP_FontAsset (Zero Tofu, Zero built-in Fallback dirtied)
+            // 4. Static Subset CJK TMP_FontAsset (4096x4096 SDFAA, 0 missing glyphs, 0 built-in Fallback dirtied)
             TMP_FontAsset cjkFont = BuildStaticCjkFontAsset(locTable);
 
             // 5. AudioBankSO + Pooled VFX Prefabs + Contact Shadows & Custom Shader Assignment
@@ -102,14 +118,106 @@ namespace BloodDebt.Editor
 
             // 6. Upgrade Boot, MainMenu & Gameplay_Run
             UpgradeBootScene(locTable);
-            UpgradeMainMenuScene(locTable, cjkFont);
-            UpgradeGameplayRunScene(locTable, cjkFont, audioBank, pixelVfxPrefab, ghostPrefab, weatherMat, litMat, vfxSprites);
+            UpgradeMainMenuScene(locTable, cjkFont, audioBank, uiKit);
+            UpgradeGameplayRunScene(locTable, cjkFont, audioBank, pixelVfxPrefab, ghostPrefab, weatherMat, litMat, vfxSprites, uiKit);
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             EditorSceneManager.OpenScene($"{ScenesDir}/Gameplay_Run.unity", OpenSceneMode.Single);
 
-            return $"M4 Polish Built | VFX={vfxSprites.Count} Audio=19 LocKeys={locTable.entries.Length} Font={cjkFont.name}";
+            return $"M4 Polish Built | VFX={vfxSprites.Count} UI=9 Audio=19 LocKeys={locTable.entries.Length} Font={cjkFont.name}";
+        }
+
+        private static UiSpriteKit ImportAllUiSprites()
+        {
+            if (!File.Exists(UiManifestPath))
+            {
+                throw new Exception($"Missing UI manifest at {UiManifestPath}. Run tools/build_ui_art.py first.");
+            }
+
+            JObject manifest = JObject.Parse(File.ReadAllText(UiManifestPath));
+            JArray assets = (JArray)manifest["assets"];
+            var byName = new Dictionary<string, Sprite>(StringComparer.Ordinal);
+
+            foreach (JObject entry in assets)
+            {
+                string file = (string)entry["file"];
+                string spName = (string)entry["name"];
+                JArray bArr = (JArray)entry["border"];
+                Vector4 border = new Vector4((float)bArr[0], (float)bArr[1], (float)bArr[2], (float)bArr[3]);
+                string path = $"{UiArtDir}/{file}";
+                byName[spName] = ImportSingleUiSprite(path, spName, border);
+            }
+
+            return new UiSpriteKit
+            {
+                Panel = byName["ui_gothic_panel_9s"],
+                Card = byName["ui_gothic_card_9s"],
+                BtnDark = byName["ui_gothic_btn_9s"],
+                BtnCrimson = byName["ui_gothic_btn_crimson_9s"],
+                BarFrame = byName["ui_bar_frame_9s"],
+                BarFill = byName["ui_bar_fill"],
+                BulletPip = byName["ui_silver_bullet_pip"],
+                CoinEmblem = byName["ui_emblem_coin"],
+                Divider = byName["ui_divider_ornament"]
+            };
+        }
+
+        private static Sprite ImportSingleUiSprite(string assetPath, string spriteName, Vector4 border)
+        {
+            TextureImporter imp = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            if (imp == null)
+            {
+                throw new Exception($"Missing UI TextureImporter at {assetPath}");
+            }
+
+            imp.textureType = TextureImporterType.Sprite;
+            imp.spriteImportMode = SpriteImportMode.Single;
+            imp.spritePixelsPerUnit = BloodDebtConstants.PixelsPerUnit;
+            imp.filterMode = FilterMode.Point;
+            imp.mipmapEnabled = false;
+            imp.textureCompression = TextureImporterCompression.Uncompressed;
+            imp.npotScale = TextureImporterNPOTScale.None;
+            imp.alphaIsTransparency = true;
+            imp.spriteBorder = border;
+
+            var settings = new TextureImporterSettings();
+            imp.ReadTextureSettings(settings);
+            settings.spriteMeshType = SpriteMeshType.FullRect;
+            settings.spriteAlignment = (int)SpriteAlignment.Center;
+            settings.spritePivot = new Vector2(0.5f, 0.5f);
+            settings.spriteBorder = border;
+            imp.SetTextureSettings(settings);
+
+            EditorUtility.SetDirty(imp);
+            imp.SaveAndReimport();
+
+            // Also ensure SpriteDataProvider reflects exact border in SpriteMetaData
+            var factories = new SpriteDataProviderFactories();
+            factories.Init();
+            ISpriteEditorDataProvider dataProvider = factories.GetSpriteEditorDataProviderFromObject(imp);
+            if (dataProvider != null)
+            {
+                dataProvider.InitSpriteEditorDataProvider();
+                var rects = dataProvider.GetSpriteRects();
+                if (rects != null && rects.Length > 0)
+                {
+                    rects[0].name = spriteName;
+                    rects[0].border = border;
+                    rects[0].alignment = SpriteAlignment.Center;
+                    rects[0].pivot = new Vector2(0.5f, 0.5f);
+                    dataProvider.SetSpriteRects(rects);
+                    dataProvider.Apply();
+                    imp.SaveAndReimport();
+                }
+            }
+
+            Sprite sp = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+            if (sp == null)
+            {
+                throw new Exception($"Failed to load UI Sprite at {assetPath}");
+            }
+            return sp;
         }
 
         private static Dictionary<string, Sprite[]> ImportAllVfxSheets()
@@ -249,7 +357,7 @@ namespace BloodDebt.Editor
                 var s = imp.defaultSampleSettings;
                 s.loadType = AudioClipLoadType.Streaming;
                 s.compressionFormat = AudioCompressionFormat.Vorbis;
-                s.quality = 0.75f;
+                s.quality = 0.78f;
                 imp.defaultSampleSettings = s;
                 EditorUtility.SetDirty(imp);
                 imp.SaveAndReimport();
@@ -265,7 +373,9 @@ namespace BloodDebt.Editor
                 imp.loadInBackground = false;
                 var s = imp.defaultSampleSettings;
                 s.loadType = AudioClipLoadType.DecompressOnLoad;
-                s.compressionFormat = AudioCompressionFormat.PCM;
+                bool isOgg = path.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase);
+                s.compressionFormat = isOgg ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.PCM;
+                if (isOgg) s.quality = 0.85f;
                 imp.defaultSampleSettings = s;
                 EditorUtility.SetDirty(imp);
                 imp.SaveAndReimport();
@@ -318,27 +428,52 @@ namespace BloodDebt.Editor
                 EditorUtility.SetDirty(comp);
             }
 
-            EnsureComp<Tonemapping>(t => { t.mode.overrideState = true; t.mode.value = TonemappingMode.Neutral; });
+            EnsureComp<Tonemapping>(t =>
+            {
+                t.mode.overrideState = true;
+                t.mode.value = TonemappingMode.ACES;
+            });
             EnsureComp<Bloom>(b =>
             {
-                b.threshold.overrideState = true; b.threshold.value = 0.95f;
-                b.intensity.overrideState = true; b.intensity.value = 0.40f;
-                b.scatter.overrideState = true; b.scatter.value = 0.65f;
+                b.threshold.overrideState = true; b.threshold.value = 1.02f;
+                b.intensity.overrideState = true; b.intensity.value = 0.24f;
+                b.scatter.overrideState = true; b.scatter.value = 0.58f;
+                b.tint.overrideState = true; b.tint.value = new Color(1.0f, 0.82f, 0.78f, 1f);
             });
             EnsureComp<Vignette>(v =>
             {
-                v.intensity.overrideState = true; v.intensity.value = 0.28f;
-                v.smoothness.overrideState = true; v.smoothness.value = 0.35f;
-                v.color.overrideState = true; v.color.value = Color.black;
+                v.intensity.overrideState = true; v.intensity.value = 0.46f;
+                v.smoothness.overrideState = true; v.smoothness.value = 0.44f;
+                v.color.overrideState = true; v.color.value = new Color(0.02f, 0.01f, 0.03f, 1f);
             });
             EnsureComp<ColorAdjustments>(c =>
             {
-                c.contrast.overrideState = true; c.contrast.value = 6f;
-                c.saturation.overrideState = true; c.saturation.value = -6f;
+                c.postExposure.overrideState = true; c.postExposure.value = -0.36f;
+                c.contrast.overrideState = true; c.contrast.value = 26f;
+                c.saturation.overrideState = true; c.saturation.value = -28f;
+                c.colorFilter.overrideState = true; c.colorFilter.value = new Color(0.88f, 0.91f, 0.98f, 1f);
+            });
+            EnsureComp<FilmGrain>(g =>
+            {
+                g.type.overrideState = true; g.type.value = FilmGrainLookup.Medium3;
+                g.intensity.overrideState = true; g.intensity.value = 0.32f;
+                g.response.overrideState = true; g.response.value = 0.80f;
+            });
+            EnsureComp<SplitToning>(st =>
+            {
+                st.shadows.overrideState = true; st.shadows.value = new Color(0.34f, 0.40f, 0.52f, 1f);
+                st.highlights.overrideState = true; st.highlights.value = new Color(0.62f, 0.50f, 0.44f, 1f);
+                st.balance.overrideState = true; st.balance.value = -18f;
+            });
+            EnsureComp<LiftGammaGain>(lgg =>
+            {
+                lgg.lift.overrideState = true; lgg.lift.value = new Vector4(0.96f, 0.97f, 1.02f, -0.032f);
+                lgg.gamma.overrideState = true; lgg.gamma.value = new Vector4(0.98f, 0.97f, 1.00f, -0.038f);
+                lgg.gain.overrideState = true; lgg.gain.value = new Vector4(1.02f, 0.98f, 0.95f, 0.0f);
             });
             EnsureComp<ChromaticAberration>(ca =>
             {
-                ca.intensity.overrideState = true; ca.intensity.value = 0f;
+                ca.intensity.overrideState = true; ca.intensity.value = 0.035f;
             });
 
             EditorUtility.SetDirty(profile);
@@ -420,8 +555,8 @@ namespace BloodDebt.Editor
                     "<i>“沸腾血潮里，伊苏尔德·冯·卡斯坦因的手仍朝我伸出。”</i>",
                     "<i>\"Within the boiling crimson tide, Isolde von Carstein still reaches for my hand.\"</i>"),
                 E("UI_PROMPT_SHATTER_HINT", BarkSpeaker.None,
-                    "「圣油提灯束缚未解——按 [F] 摔碎提灯并 [Shift/L] 冲刺破门」",
-                    "\"Lantern seal intact — Press [F] to shatter lantern & [Shift/L] to breach\""),
+                    "「圣油提灯封印未解——按【F】摔碎提灯，再以【左Shift / L】血影破门」",
+                    "\"Lantern seal intact — Press [F] to shatter & [Shift / L] to breach\""),
                 E("UI_ALTAR_TITLE", BarkSpeaker.None,
                     "「圣油重燃 · 抉择残响」",
                     "\"Sacred Oil Relit · Choose Your Echo\""),
@@ -429,7 +564,7 @@ namespace BloodDebt.Editor
                     "「圣油祭坛 · 金币锻造强化」",
                     "\"Sacred Oil Altar · Gold Relic Forge\""),
                 E("UI_INTRO_SKIP", BarkSpeaker.None,
-                    "任意操作或点击 [跳过演出]",
+                    "任意操作或点击【跳过演出】",
                     "Move / Attack or Click [Skip]"),
 
                 // Speaker Tags
@@ -437,90 +572,100 @@ namespace BloodDebt.Editor
                 E("SPEAKER_VIEGO", BarkSpeaker.Viego, "佛耶戈", "VIEGO"),
                 E("SPEAKER_MIRROR", BarkSpeaker.Mirror, "双魂共鸣", "DUAL ECHO"),
 
-                // MainMenu
-                E("MENU_TITLE", BarkSpeaker.None, "血  债    BLOOD DEBT", "BLOOD DEBT"),
-                E("MENU_MODE_FULL", BarkSpeaker.None, "完整三主题肉鸽征途 (T01 → T02 → T03)", "Full Three-Theme Run (T01 → T02 → T03)"),
-                E("MENU_MODE_SHOWCASE", BarkSpeaker.None, "单关速通演示模式 (Showcase)", "Single-Stage Showcase Mode"),
-                E("MENU_THEME_01", BarkSpeaker.None, "Theme 01 · 雨夜外城", "Act I · Outer Wall"),
-                E("MENU_THEME_02", BarkSpeaker.None, "Theme 02 · 血染要塞", "Act II · Blood Fortress"),
-                E("MENU_THEME_03", BarkSpeaker.None, "Theme 03 · 炼金地窖", "Act III · Alchemical Crypt"),
-                E("MENU_SEED_LABEL", BarkSpeaker.None, "随机种子 (Seed):", "Run Seed:"),
-                E("MENU_SEED_PLACEHOLDER", BarkSpeaker.None, "输入数字种子...", "Enter Seed..."),
-                E("MENU_RANDOM_SEED", BarkSpeaker.None, "随机", "Roll"),
-                E("MENU_START_GAME", BarkSpeaker.None, "踏入血夜 · 开始游戏", "Enter the Blood Night"),
-                E("MENU_QUIT_GAME", BarkSpeaker.None, "退出游戏", "Quit"),
-                E("MENU_LANG_BTN", BarkSpeaker.None, "语言: 中文 (切至 EN)", "Language: English (Switch ZH)"),
-                E("MENU_SUMMARY_FULL", BarkSpeaker.None, "模式：完整三主题征途（外城 → 要塞 → 地窖） | 种子: {0}", "Mode: Full 3-Theme Run (Ramparts → Cloister → Crypt) | Seed: {0}"),
-                E("MENU_SUMMARY_SHOWCASE", BarkSpeaker.None, "模式：单关演示（{0}） | 种子: {1}", "Mode: Single-Stage Showcase ({0}) | Seed: {1}"),
+                // MainMenu (100% Pure Chinese / Pure English)
+                E("MENU_TITLE", BarkSpeaker.None, "血   债", "BLOOD DEBT"),
+                E("MENU_SUBTITLE", BarkSpeaker.None, "—— 卡斯坦因血夜讨债录 ——", "— VENGEANCE OF HOUSE VON CARSTEIN —"),
+                E("MENU_MODE_FULL", BarkSpeaker.None, "完整三幕征途（外城 → 要塞 → 地窖）", "Full Three-Act Pilgrimage (Wall → Fortress → Crypt)"),
+                E("MENU_MODE_SHOWCASE", BarkSpeaker.None, "单幕试炼模式", "Single-Act Trial Mode"),
+                E("MENU_THEME_01", BarkSpeaker.None, "第一幕 · 雨夜外城", "Act I · Rain-Swept Outer Wall"),
+                E("MENU_THEME_02", BarkSpeaker.None, "第二幕 · 血染要塞", "Act II · Crimson Fortress"),
+                E("MENU_THEME_03", BarkSpeaker.None, "第三幕 · 炼金地窖", "Act III · Alchemical Crypt"),
+                E("MENU_SEED_LABEL", BarkSpeaker.None, "命定火印：", "Fate Seed:"),
+                E("MENU_SEED_PLACEHOLDER", BarkSpeaker.None, "输入数字火印…", "Enter numeric seed..."),
+                E("MENU_RANDOM_SEED", BarkSpeaker.None, "重铸", "Roll"),
+                E("MENU_START_GAME", BarkSpeaker.None, "踏入血夜 · 开启征途", "Enter the Blood Night"),
+                E("MENU_QUIT_GAME", BarkSpeaker.None, "暂离尘世", "Quit"),
+                E("MENU_LANG_BTN", BarkSpeaker.None, "界面语言：简体中文", "Language: English"),
+                E("MENU_SUMMARY_FULL", BarkSpeaker.None, "当前征途：完整三幕（雨夜外城 → 血染要塞 → 炼金地窖）  ｜  火印：{0}", "Pilgrimage: Full Three-Act Run (Outer Wall → Fortress → Crypt)  |  Seed: {0}"),
+                E("MENU_SUMMARY_SHOWCASE", BarkSpeaker.None, "当前征途：单幕试炼（{0}）  ｜  火印：{1}", "Pilgrimage: Single-Act Trial ({0})  |  Seed: {1}"),
 
-                // HUD
-                E("HUD_LANG_BTN", BarkSpeaker.None, "中 / EN", "EN / 中"),
+                // HUD (100% Pure Chinese / Pure English)
+                E("HUD_LANG_BTN", BarkSpeaker.None, "切换英文", "中文界面"),
                 E("HUD_ACT_01", BarkSpeaker.None, "雨夜外城", "Outer Wall"),
                 E("HUD_ACT_02", BarkSpeaker.None, "血染要塞", "Blood Fortress"),
                 E("HUD_ACT_03", BarkSpeaker.None, "炼金地窖", "Alchemical Crypt"),
-                E("HUD_STAGE_SEED_FMT", BarkSpeaker.None, "第 {0}/{1} 幕 · {2} | Seed: {3}", "Act {0}/{1} · {2} | Seed: {3}"),
+                E("HUD_STAGE_SEED_FMT", BarkSpeaker.None, "第 {0}/{1} 幕 · {2}  ｜  火印 {3}", "Act {0}/{1} · {2}  |  Seed {3}"),
                 E("HUD_FORM_MORDECAI", BarkSpeaker.None, "莫德凯 · 持灯压制", "MORDECAI · Lantern Seal"),
-                E("HUD_FORM_VIEGO_AWAKENED", BarkSpeaker.None, "佛耶戈 · 狂暴苏醒 ({0}层)", "VIEGO · Awakened ({0})"),
-                E("HUD_FORM_VIEGO_WEAK", BarkSpeaker.None, "佛耶戈 · 残魂羸弱 ({0}层)", "VIEGO · Weakened ({0})"),
-                E("HUD_SHIELD_SUFFIX", BarkSpeaker.None, " (+护盾{0})", " (+{0} Shield)"),
-                E("HUD_HP_FROZEN", BarkSpeaker.None, " [止血锁]", " [Stanched]"),
-                E("HUD_HP_BLEED", BarkSpeaker.None, " [失血中]", " [Bleeding]"),
-                E("HUD_DEBT_AWAKENED", BarkSpeaker.None, "【已苏醒·可破盾】", "[AWAKENED · Pierce]"),
-                E("HUD_DEBT_LOCKED", BarkSpeaker.None, "(需>=8层)", "(Need >=8)"),
+                E("HUD_FORM_VIEGO_AWAKENED", BarkSpeaker.None, "佛耶戈 · 狂暴苏醒（{0}层）", "VIEGO · Awakened ({0})"),
+                E("HUD_FORM_VIEGO_WEAK", BarkSpeaker.None, "佛耶戈 · 残魂羸弱（{0}层）", "VIEGO · Weakened ({0})"),
+                E("HUD_SHIELD_SUFFIX", BarkSpeaker.None, "（+{0} 血盾）", " (+{0} Shield)"),
+                E("HUD_HP_FROZEN", BarkSpeaker.None, " 【止血锁】", " [Stanched]"),
+                E("HUD_HP_BLEED", BarkSpeaker.None, " 【失血中】", " [Bleeding]"),
+                E("HUD_DEBT_AWAKENED", BarkSpeaker.None, "【已苏醒 · 可破盾】", "[AWAKENED · Pierce]"),
+                E("HUD_DEBT_LOCKED", BarkSpeaker.None, "（满八层苏醒）", "(Awakens at 8)"),
                 E("HUD_DEBT_FMT", BarkSpeaker.None, "血债 {0}/{1} {2}", "Blood Debt {0}/{1} {2}"),
-                E("HUD_GOLD_FMT", BarkSpeaker.None, "金币: {0} G", "Gold: {0} G"),
-                E("HUD_RELICS_NONE", BarkSpeaker.None, "圣物: 无", "Relics: None"),
-                E("HUD_RELICS_EMPTY", BarkSpeaker.None, "圣物: 未解锁（探索宝箱或祭坛）", "Relics: None (Seek Chests or Altar)"),
-                E("HUD_RELICS_PREFIX", BarkSpeaker.None, "圣物: ", "Relics: "),
-                E("HUD_ALTAR_PULSE", BarkSpeaker.None, "圣油祭坛 {0}m {1}", "SACRED ALTAR {0}m {1}"),
-                E("HUD_VICTORY_TITLE", BarkSpeaker.None, "圣油重燃 · 征途胜利", "Sacred Oil Relit · Victory"),
+                E("HUD_GOLD_FMT", BarkSpeaker.None, "金币：{0}", "Gold: {0}"),
+                E("HUD_RELICS_NONE", BarkSpeaker.None, "圣物：无", "Relics: None"),
+                E("HUD_RELICS_EMPTY", BarkSpeaker.None, "圣物：未解锁（搜寻秘匣或祭坛）", "Relics: None (Seek Chests or Altar)"),
+                E("HUD_RELICS_PREFIX", BarkSpeaker.None, "圣物：", "Relics: "),
+                E("HUD_RELICS_ITEM_FMT", BarkSpeaker.None, "{0}·{1}阶", "{0} Lv.{1}"),
+                E("HUD_ALTAR_PULSE", BarkSpeaker.None, "圣油祭坛 {0}米 {1}", "SACRED ALTAR {0}m {1}"),
+                E("HUD_VICTORY_TITLE", BarkSpeaker.None, "圣油重燃 · 征途凯旋", "Sacred Oil Relit · Victory"),
                 E("HUD_DEFEAT_TITLE", BarkSpeaker.None, "血竭而亡 · 重陷长夜", "Bled Dry · Consumed by Night"),
-                E("HUD_VICTORY_SUB", BarkSpeaker.None, "种子 {0} 通关成功！按 [R] 再战或点击下方按钮", "Seed {0} Cleared! Press [R] or choose below"),
-                E("HUD_DEFEAT_SUB", BarkSpeaker.None, "种子 {0} 征途中断 — 按 [R] 立即重置", "Seed {0} Fallen — Press [R] to Retry"),
-                E("HUD_BTN_RESTART", BarkSpeaker.None, "再战一局 [R]", "Play Again [R]"),
+                E("HUD_VICTORY_SUB", BarkSpeaker.None, "火印 {0} 净化完成！按【R】再战或点击下方按钮", "Seed {0} Cleared! Press [R] or choose below"),
+                E("HUD_DEFEAT_SUB", BarkSpeaker.None, "火印 {0} 征途中断——按【R】立即重铸再战", "Seed {0} Fallen — Press [R] to Retry"),
+                E("HUD_BTN_RESTART", BarkSpeaker.None, "再战一局【R】", "Play Again [R]"),
                 E("HUD_BTN_MENU", BarkSpeaker.None, "返回主菜单", "Main Menu"),
 
                 // Altar Draft & Forge
-                E("ALTAR_VITALS_FMT", BarkSpeaker.None, "当前金币: {0} G   |   当前生命: {1} / {2}", "Gold: {0} G   |   HP: {1} / {2}"),
+                E("ALTAR_VITALS_FMT", BarkSpeaker.None, "持有金币：{0}   ｜   当前血气：{1} / {2}", "Gold: {0}   |   Vitality: {1} / {2}"),
                 E("ALTAR_TIER_LOCKED", BarkSpeaker.None, "未解锁", "Locked"),
-                E("ALTAR_TIER_MAX", BarkSpeaker.None, "Lv.3 [满级]", "Lv.3 [MAX]"),
-                E("ALTAR_COST_UNOWNED", BarkSpeaker.None, "未拥有", "Unowned"),
-                E("ALTAR_COST_MAXED", BarkSpeaker.None, "已满级", "Maxed"),
-                E("ALTAR_COST_FORGE", BarkSpeaker.None, "锻造 ({0} G)", "Forge ({0} G)"),
-                E("ALTAR_HEAL_FULL", BarkSpeaker.None, "生命已满 (100%)", "HP Full (100%)"),
-                E("ALTAR_HEAL_BUY", BarkSpeaker.None, "圣油愈合至 100% ({0} G)", "Restore 100% HP ({0} G)"),
-                E("ALTAR_PROCEED_NEXT", BarkSpeaker.None, "踏入雾门 · 进入第 {0} 幕", "Enter Mist Gate · Act {0}"),
-                E("ALTAR_PROCEED_FINAL", BarkSpeaker.None, "完成最终净化 · 进入凯旋结算", "Complete Final Purge · Victory"),
-                E("ALTAR_DRAFT_UNLOCK_FMT", BarkSpeaker.None, "{0} [Lv.1 解锁]", "{0} [Unlock Lv.1]"),
-                E("ALTAR_DRAFT_FREE_UP_FMT", BarkSpeaker.None, "{0} [免费升至 Lv.{1}]", "{0} [Free -> Lv.{1}]"),
-                E("ALTAR_DRAFT_GOLD_TITLE", BarkSpeaker.None, "圣油赏金 [+60 金币]", "Sacred Bounty [+60 Gold]"),
-                E("ALTAR_DRAFT_GOLD_DESC", BarkSpeaker.None, "立即获得 60 金币，可在下一步圣火锻造中强化主力圣物。", "Gain 60 Gold immediately to forge your equipped Relics."),
+                E("ALTAR_TIER_MAX", BarkSpeaker.None, "三阶【登峰】", "Lv.3 [MAX]"),
+                E("ALTAR_TIER_STEP_FMT", BarkSpeaker.None, "{0}阶 → {1}阶", "Lv.{0} -> Lv.{1}"),
+                E("ALTAR_COST_UNOWNED", BarkSpeaker.None, "未持有", "Unowned"),
+                E("ALTAR_COST_MAXED", BarkSpeaker.None, "已登峰", "Maxed"),
+                E("ALTAR_COST_FORGE", BarkSpeaker.None, "锻造升阶（{0} 金币）", "Forge ({0} Gold)"),
+                E("ALTAR_HEAL_FULL", BarkSpeaker.None, "血气已盈满", "Vitality Full"),
+                E("ALTAR_HEAL_BUY", BarkSpeaker.None, "圣油沐血 · 痊愈（{0} 金币）", "Anoint Wounds · Full Heal ({0} Gold)"),
+                E("ALTAR_PROCEED_NEXT", BarkSpeaker.None, "踏入雾门 · 前往第 {0} 幕", "Enter Mist Gate · Act {0}"),
+                E("ALTAR_PROCEED_FINAL", BarkSpeaker.None, "完成最终净化 · 血夜终结", "Complete Final Purge · Victory"),
+                E("ALTAR_DRAFT_UNLOCK_FMT", BarkSpeaker.None, "【初阶赐福】{0}", "{0} [Unlock Lv.1]"),
+                E("ALTAR_DRAFT_FREE_UP_FMT", BarkSpeaker.None, "【升阶赐福】{0}（升至{1}阶）", "{0} [Ascend -> Lv.{1}]"),
+                E("ALTAR_DRAFT_GOLD_TITLE", BarkSpeaker.None, "圣油赏金【金币 +60】", "Sacred Bounty [+60 Gold]"),
+                E("ALTAR_DRAFT_GOLD_DESC", BarkSpeaker.None, "立即获得 60 枚金币，可在随后的圣火锻造中强化主力圣物。", "Gain 60 Gold immediately to forge your equipped Relics."),
 
                 // Runtime Prompts
-                E("MODE_FULL_SHORT", BarkSpeaker.None, "完整三幕肉鸽", "Full 3-Act Run"),
-                E("MODE_SHOWCASE_SHORT", BarkSpeaker.None, "单关速通演示", "Showcase"),
+                E("MODE_FULL_SHORT", BarkSpeaker.None, "完整三幕征途", "Full 3-Act Run"),
+                E("MODE_SHOWCASE_SHORT", BarkSpeaker.None, "单幕试炼", "Trial Showcase"),
                 E("ACT_01_NAME", BarkSpeaker.None, "第一幕 · 雨夜外城", "Act I · Outer Wall"),
-                E("PROMPT_STAGE_ENTER", BarkSpeaker.None, "踏入雾门 · 进入 {0}（{1}/{2}）", "Crossed Mist Gate · {0} ({1}/{2})"),
-                E("PROMPT_VICTORY", BarkSpeaker.None, "圣油重燃 · 终结血债征途！按 [R] 开启新一轮征战", "Sacred Oil Relit · Blood Debt Settled! Press [R] to Restart"),
-                E("PROMPT_DEFEAT", BarkSpeaker.None, "鲜血流尽或陨落 — 按 [R] 重新开始本局", "Exsanguinated — Press [R] to Retry"),
-                E("PROMPT_NO_AMMO", BarkSpeaker.None, "银弹耗尽！用短剑 [LMB/J] 击杀敌人可回复 +1 银弹", "Out of Silver Bullets! Sword [LMB/J] kills refund +1"),
-                E("PROMPT_BULLET_REFUND", BarkSpeaker.None, "短剑处决：+1 银弹已回填", "Sword Execution: +1 Silver Bullet"),
-                E("PROMPT_PIERCE_REFUND", BarkSpeaker.None, "贯通银弹连穿 {0} 敌：+1 银弹立即返还！", "Piercing Silver x{0}: +1 Bullet Refunded!"),
-                E("PROMPT_LAST_STAND", BarkSpeaker.None, "【濒死强制接管】提灯碎裂！+5 血债 · 血量锁底 20%！", "[LAST STAND] Lantern Shattered! +5 Blood Debt · 20% HP Floor"),
-                E("PROMPT_SHATTER_AWAKENED", BarkSpeaker.None, "提灯碎裂！{0} 层血债苏醒 — 全速破门撕碎防线！", "Lantern Shattered! {0} Blood Debt Awakened — Tear Through!"),
-                E("PROMPT_SHATTER_WEAK", BarkSpeaker.None, "【过早变身警告】当前仅 {0} 层血债 (<8)，伤害打折且极难续航！", "[WARNING] Only {0} Blood Debt (<8) — Weakened & Rapid Bleed!"),
-                E("PROMPT_GREED_RELIC", BarkSpeaker.None, "【贪婪宝库】开启高危宝箱：解锁 Lv.1 圣物 [{0}] · 银弹补满！", "[GREED VAULT] Unlocked Lv.1 [{0}] · Ammo Refilled!"),
-                E("PROMPT_GREED_GOLD", BarkSpeaker.None, "【贪婪宝库】额外收获 +{0} 金币（用于圣坛锻造）！", "[GREED VAULT] Bonus +{0} Gold for Altar Forge!"),
+                E("PROMPT_RUN_START_FMT", BarkSpeaker.None, "{0} · {1}（火印 {2}）", "{0} · {1} (Seed {2})"),
+                E("PROMPT_STAGE_ENTER", BarkSpeaker.None, "踏入雾门 · 进入 {0}（第 {1}/{2} 幕）", "Crossed Mist Gate · {0} ({1}/{2})"),
+                E("PROMPT_VICTORY", BarkSpeaker.None, "圣油重燃 · 终结血债征途！按【R】开启新一轮征战", "Sacred Oil Relit · Blood Debt Settled! Press [R] to Restart"),
+                E("PROMPT_DEFEAT", BarkSpeaker.None, "鲜血流尽或陨落——按【R】重新开始本局", "Exsanguinated — Press [R] to Retry"),
+                E("PROMPT_NO_AMMO", BarkSpeaker.None, "银弹告罄！以短剑【左键 / J】处决敌军可回填 1 枚银弹", "Out of Silver Bullets! Sword [LMB / J] kills refund +1"),
+                E("PROMPT_BULLET_REFUND", BarkSpeaker.None, "短剑处决：已回填 1 枚银弹", "Sword Execution: +1 Silver Bullet"),
+                E("PROMPT_PIERCE_REFUND", BarkSpeaker.None, "贯通银弹连穿 {0} 敌：立即返还 1 枚银弹！", "Piercing Silver x{0}: +1 Bullet Refunded!"),
+                E("PROMPT_LAST_STAND", BarkSpeaker.None, "【濒死强行接管】提灯炸裂！血债 +5 · 血气锁底两成！", "[LAST STAND] Lantern Shattered! +5 Blood Debt · 20% Vitality Floor!"),
+                E("PROMPT_SHATTER_AWAKENED", BarkSpeaker.None, "提灯碎裂！{0} 层血债苏醒——全速破门撕碎防线！", "Lantern Shattered! {0} Blood Debt Awakened — Tear Through!"),
+                E("PROMPT_SHATTER_WEAK", BarkSpeaker.None, "【过早破封警告】当前仅 {0} 层血债（未满八层），伤害骤降且急速失血！", "[WARNING] Only {0} Blood Debt (<8) — Weakened Claws & Rapid Bleed!"),
+                E("PROMPT_GREED_RELIC", BarkSpeaker.None, "【贪婪秘匣】夺得初阶圣物【{0}】· 银弹已满装！", "[GREED VAULT] Claimed Relic [{0}] · Silver Bullets Refilled!"),
+                E("PROMPT_GREED_GOLD", BarkSpeaker.None, "【贪婪秘匣】额外收获 {0} 枚金币（可用于圣坛锻造）！", "[GREED VAULT] Bonus +{0} Gold for Altar Forge!"),
                 E("PROMPT_ALTAR_REKINDLE", BarkSpeaker.None, "圣油重燃！请在祭坛完成【圣火抉择与金币锻造】", "Sacred Oil Relit! Complete Echo Draft & Gold Forge"),
-                E("PROMPT_DOOR_BREACHED", BarkSpeaker.None, "血影破门！局部时间缓流激活 (0.25x)", "Blood-Dash Breach! Local Time Dilation (0.25x)"),
-                E("PROMPT_CHEST_OPEN", BarkSpeaker.None, "[E] 开启猎人宝箱 (金币 / +25%生命 / 补满银弹)", "[E] Open Hunter Chest (Gold / +25% HP / Refill Ammo)"),
-                E("PROMPT_CHEST_SMASH_WARN", BarkSpeaker.None, "狂暴态无法精细开箱：碰触将直接撞毁！", "Frenzy form smashes chests on contact!"),
-                E("PROMPT_CHEST_OPENED", BarkSpeaker.None, "开启宝箱：+{0} 金币 · +25% 生命 · 银弹补满", "Chest Opened: +{0} Gold · +25% HP · Ammo Full"),
-                E("PROMPT_CHEST_SMASHED", BarkSpeaker.None, "狂暴佛耶戈撞毁了未开启的猎人宝箱！（颗粒无收）", "Frenzied Viego smashed the chest to splinters! (0 Loot)"),
+                E("PROMPT_DOOR_BREACHED", BarkSpeaker.None, "血影破门！猎杀缓流降临", "Blood-Dash Breach! Time Dilation Active"),
+                E("PROMPT_CHEST_OPEN", BarkSpeaker.None, "按【E】开启猎人木匣（金币 / 恢复血气 / 补满银弹）", "[E] Open Hunter Chest (Gold / Restore Vitality / Refill Ammo)"),
+                E("PROMPT_CHEST_SMASH_WARN", BarkSpeaker.None, "狂暴态无法精细开匣：碰触将直接撞碎！", "Frenzy form smashes chests on contact!"),
+                E("PROMPT_CHEST_OPENED", BarkSpeaker.None, "开启猎人木匣：金币 +{0} · 血气恢复 · 银弹满装", "Chest Opened: +{0} Gold · Vitality Restored · Ammo Full"),
+                E("PROMPT_CHEST_SMASHED", BarkSpeaker.None, "狂暴佛耶戈撞碎了未开启的猎人木匣！（颗粒无收）", "Frenzied Viego smashed the chest to splinters! (0 Loot)"),
                 E("PROMPT_ALTAR_VIEGO", BarkSpeaker.None, "扑入圣油祭坛重燃提灯！", "Touch Sacred Altar to Relight Lantern!"),
-                E("PROMPT_ALTAR_MORDECAI", BarkSpeaker.None, "[E] 重燃圣油祭坛（开启圣火抉择与金币锻造）", "[E] Relight Sacred Altar (Draft & Gold Forge)"),
-                E("PROMPT_GOLD_NEEDED_UPGRADE", BarkSpeaker.None, "金币不足：升级需要 {0} G（当前 {1} G）", "Need {0} G to upgrade (Current: {1} G)"),
-                E("PROMPT_GOLD_NEEDED_HEAL", BarkSpeaker.None, "金币不足：完全恢复需要 {0} G", "Need {0} G for full restore")
+                E("PROMPT_ALTAR_MORDECAI", BarkSpeaker.None, "按【E】重燃圣油祭坛（抉择残响与圣火锻造）", "[E] Relight Sacred Altar (Echo Draft & Sacred Forge)"),
+                E("PROMPT_GOLD_NEEDED_UPGRADE", BarkSpeaker.None, "金币不足：锻造需 {0} 金币（当前 {1}）", "Insufficient Gold: need {0} (current {1})"),
+                E("PROMPT_GOLD_NEEDED_HEAL", BarkSpeaker.None, "金币不足：沐血痊愈需 {0} 金币", "Insufficient Gold: need {0} for full heal"),
+                E("PROMPT_PRIEST_BUFF", BarkSpeaker.None, "猩红血祭司吟唱献祭：周边敌军获得 35% 血盾与移速加成！", "Blood Priest sacrificial chant: nearby foes gain +35% Blood Shield & Haste!"),
+                E("PROMPT_SENTINEL_SILVER_BREAK", BarkSpeaker.None, "圣银弹击碎重盾防御！（开启 3 秒破防窗口）", "Silver slug shattered heavy guard! (3s vulnerability window)"),
+                E("PROMPT_SENTINEL_WAVE_SHATTER", BarkSpeaker.None, "沸血剑气正面劈碎圣银重盾！", "Boiling Bloodwave cleaved the Silver Shield apart!"),
+                E("PROMPT_SENTINEL_CLAW_SHATTER", BarkSpeaker.None, "狂暴血爪正面撕碎圣银重盾！", "Awakened Blood Claws tore the Silver Shield to pieces!"),
+                E("PROMPT_SENTINEL_CLANG", BarkSpeaker.None, "圣银重盾正面弹刀！用【右键 / K】火铳破防、翻滚绕背，或攒满 8 层血债狂暴撕碎！", "Frontal shield deflection! Break guard with Flintlock [RMB / K], roll behind, or awaken 8+ Blood Debt!"),
+                E("PROMPT_DEBT_GOLDEN_8", BarkSpeaker.None, "血债已满八层！黄金转折点达成——按【F】摔灯破防碾碎防线！", "8 Blood Debt Reached! Golden Turning Point — Press [F] to shatter lantern & tear through!")
             };
 
             LocalizationTableSO table = AssetDatabase.LoadAssetAtPath<LocalizationTableSO>(LocalizationTableAssetPath);
@@ -597,68 +742,81 @@ namespace BloodDebt.Editor
                 throw new Exception("No system CJK TrueType/TTC font found to bake BloodDebt_CJK_SDF.");
             }
 
-            var chars = new HashSet<char>();
-            // Printable ASCII
-            for (int c = 0x20; c <= 0x7E; c++) chars.Add((char)c);
-            // Common UI/narrative symbols & CJK punctuation
-            string symbols = "「」『』·—…→←↑↓▶◀【】（）《》“”‘’！？，。：；、≥≤×+−%™";
-            foreach (char ch in symbols) chars.Add(ch);
+            var requiredChars = new HashSet<char>();
+            // 1. Printable ASCII
+            for (int c = 0x20; c <= 0x7E; c++) requiredChars.Add((char)c);
+            // 2. Verified UI/narrative symbols & CJK punctuation
+            string symbols = "「」『』·—…→←↑↓▶◀【】（）《》“”‘’！？，。：；、×+%｜";
+            AddStringChars(requiredChars, symbols);
 
-            // All characters from LocalizationTableSO
+            // 3. All characters from LocalizationTableSO
             if (locTable != null && locTable.entries != null)
             {
                 for (int i = 0; i < locTable.entries.Length; i++)
                 {
-                    AddStringChars(chars, locTable.entries[i].zh);
-                    AddStringChars(chars, locTable.entries[i].en);
+                    AddStringChars(requiredChars, locTable.entries[i].zh);
+                    AddStringChars(requiredChars, locTable.entries[i].en);
                 }
             }
 
-            // All characters from Relics, Themes, Enemies SOs
+            // 4. All characters from Relics, Themes, Enemies SOs
             foreach (string g in AssetDatabase.FindAssets("t:RelicConfigSO t:ThemeConfigSO t:EnemyConfigSO", new[] { ConfigsDir }))
             {
                 string p = AssetDatabase.GUIDToAssetPath(g);
                 var relic = AssetDatabase.LoadAssetAtPath<RelicConfigSO>(p);
                 if (relic != null)
                 {
-                    AddStringChars(chars, relic.displayNameZh);
-                    AddStringChars(chars, relic.displayNameEn);
-                    AddStringChars(chars, relic.descLv1Zh);
-                    AddStringChars(chars, relic.descLv2Zh);
-                    AddStringChars(chars, relic.descLv3Zh);
-                    AddStringChars(chars, relic.descLv1En);
-                    AddStringChars(chars, relic.descLv2En);
-                    AddStringChars(chars, relic.descLv3En);
+                    AddStringChars(requiredChars, relic.displayNameZh);
+                    AddStringChars(requiredChars, relic.displayNameEn);
+                    AddStringChars(requiredChars, relic.descLv1Zh);
+                    AddStringChars(requiredChars, relic.descLv2Zh);
+                    AddStringChars(requiredChars, relic.descLv3Zh);
+                    AddStringChars(requiredChars, relic.descLv1En);
+                    AddStringChars(requiredChars, relic.descLv2En);
+                    AddStringChars(requiredChars, relic.descLv3En);
                 }
                 var theme = AssetDatabase.LoadAssetAtPath<ThemeConfigSO>(p);
                 if (theme != null)
                 {
-                    AddStringChars(chars, theme.displayNameZh);
-                    AddStringChars(chars, theme.displayNameEn);
+                    AddStringChars(requiredChars, theme.displayNameZh);
+                    AddStringChars(requiredChars, theme.displayNameEn);
                 }
                 var enemy = AssetDatabase.LoadAssetAtPath<EnemyConfigSO>(p);
                 if (enemy != null)
                 {
-                    AddStringChars(chars, enemy.displayName);
+                    AddStringChars(requiredChars, enemy.displayName);
                 }
             }
 
-            // Common Simplified Chinese subset supplement for dynamic text & runtime formatting
-            string extraCjk = "一二三四五六七八九十百千万零层幕第关胜利败亡重开始退出继续选择确定取消金币生命护盾弹药银弹提灯血债圣物锻造升级满级未解锁点击按空格移动跳跃冲刺攻击射击重燃开启撞毁敌人精英守卫重甲祭司血蝠杂兵火铳";
-            AddStringChars(chars, extraCjk);
+            // 5. Scan all runtime C# scripts (Core/Level/Gameplay/Presentation/UI) for literal characters
+            string runtimeScriptsRoot = Path.Combine(Application.dataPath, "_Project", "Scripts");
+            if (Directory.Exists(runtimeScriptsRoot))
+            {
+                Regex strLitRx = new Regex("\"((?:[^\"\\\\]|\\\\.)*)\"", RegexOptions.Compiled);
+                foreach (string csFile in Directory.GetFiles(runtimeScriptsRoot, "*.cs", SearchOption.AllDirectories))
+                {
+                    string normPath = csFile.Replace('\\', '/');
+                    if (normPath.Contains("/Editor/") || normPath.Contains("/Tests/")) continue;
+                    string src = File.ReadAllText(csFile);
+                    foreach (Match m in strLitRx.Matches(src))
+                    {
+                        AddStringChars(requiredChars, m.Groups[1].Value);
+                    }
+                }
+            }
 
-            char[] sorted = new char[chars.Count];
-            chars.CopyTo(sorted);
-            Array.Sort(sorted);
-            string charset = new string(sorted);
+            char[] sortedReq = new char[requiredChars.Count];
+            requiredChars.CopyTo(sortedReq);
+            Array.Sort(sortedReq);
+            string requiredCharset = new string(sortedReq);
 
-            // Recreate clean asset so sub-assets (atlas Texture2D + Material) are always owned cleanly inside CjkFontAssetPath
+            // Recreate clean 4096x4096 Static CJK asset so sub-assets (Texture2D + Material) are serialized cleanly inside CjkFontAssetPath
             if (AssetDatabase.LoadMainAssetAtPath(CjkFontAssetPath) != null)
             {
                 AssetDatabase.DeleteAsset(CjkFontAssetPath);
             }
 
-            TMP_FontAsset fa = TMP_FontAsset.CreateFontAsset(fontPath, 0, 36, 4, GlyphRenderMode.SDFAA, 2048, 2048);
+            TMP_FontAsset fa = TMP_FontAsset.CreateFontAsset(fontPath, 0, 34, 4, GlyphRenderMode.SDFAA, 4096, 4096);
             if (fa == null)
             {
                 throw new Exception($"TMP_FontAsset.CreateFontAsset failed for {fontPath}");
@@ -666,10 +824,26 @@ namespace BloodDebt.Editor
             fa.name = "BloodDebt_CJK_SDF";
             fa.isMultiAtlasTexturesEnabled = true;
 
-            bool addedAll = fa.TryAddCharacters(charset, out string missing);
-            if (!addedAll || !string.IsNullOrEmpty(missing))
+            bool addedAllReq = fa.TryAddCharacters(requiredCharset, out string missingReq);
+            if (!addedAllReq || !string.IsNullOrEmpty(missingReq))
             {
-                throw new Exception($"BloodDebt_CJK_SDF missing {missing?.Length ?? 0} glyphs: '{missing}'");
+                throw new Exception($"BloodDebt_CJK_SDF missing {missingReq?.Length ?? 0} required glyphs: '{missingReq}'");
+            }
+
+            // Extended common Simplified Chinese dark-fantasy / UI supplement so future/dynamic text never shows Tofu boxes
+            string extendedSupplement =
+                "的一是在不了有和人这中大为上个国我以要他时来用们生到作地于出就分对成会可主发年动同工也能下过子说产种面而方后多定行学法所民得经十三之进着等部度家电力里如水化高自二理起小物现实加量都两体制机当使点从业本去把性好应开它合还因由其些然前外天政四日那社义事平形相全表间样与关各重新线内数正心反你明看原又么利比或但质气第向道命此变条只没结解问意建月公无系军很情者最立代想已通并提直题党程展五果料象员革位入常文总次品式活设及管特件长求老头基资边流路级少图山统接知较将组见计别她手角期根论运农指几九区强放决西被干做必战先回则任取据处队南给色光门即保治北造百规热领七海口东导器压志世金增争济阶油思术极交受联什认六共权收证改清己美再采转更单风切打白教速花带安场身车例真务具万每目至达走积示议声报斗完类八离华名确才科张信马节话米整空元况今集温传土许步群广石记需段研界拉林律叫且究观越织装影算低持音众书布复容儿须际商非验连断深难近矿千周委素技备半办青省列习响约支般史感劳便团往酸历市克何除消构府称太准精值号率族维划选标写存候毛亲快效斯院查江型眼王按格养易置派层片始却专状育厂京识适属圆包火住调满县局照参红细引听该铁价严" +
+                "血债暗黑哥特夜雨城墙堡垒地窖祭坛圣油提灯火铳银弹短剑血爪狂暴觉醒苏醒残魂碎裂破防破盾护盾弹刀反击闪避翻滚冲刺跳跃二段跳击杀处决止血锁失血濒死狂热贪婪秘匣宝箱金币锻造升级初阶二阶三阶登峰圣物过载爆裂贯通沸血剑气波纹伤害暴击生命上限速度移速冷却时间持续领域灼烧银屑爆散敌军杂兵审讯官重盾守卫斥候血蝠祭司血骑精英头目王后伯爵主教叛徒背叛讨债复仇回廊石室棺椁铁闸钟楼火盆战旗绞刑架齿轮尸骨炼金药水微光幽暗恐怖压迫喘息心跳雷鸣闪电暴雨灰烬余烬毒雾";
+
+            var suppChars = new HashSet<char>();
+            AddStringChars(suppChars, extendedSupplement);
+            suppChars.ExceptWith(requiredChars);
+            if (suppChars.Count > 0)
+            {
+                char[] suppArr = new char[suppChars.Count];
+                suppChars.CopyTo(suppArr);
+                Array.Sort(suppArr);
+                fa.TryAddCharacters(new string(suppArr), out _);
             }
 
             fa.atlasPopulationMode = AtlasPopulationMode.Static;
@@ -701,7 +875,6 @@ namespace BloodDebt.Editor
             EditorUtility.SetDirty(fa);
             AssetDatabase.SaveAssets();
 
-            // Verify on-disk sub-assets per cjk-fonts checklist
             UnityEngine.Object[] savedSubs = AssetDatabase.LoadAllAssetsAtPath(CjkFontAssetPath);
             bool hasMat = false;
             bool hasTex = false;
@@ -729,10 +902,16 @@ namespace BloodDebt.Editor
 
         private static AudioBankSO BuildAudioBank()
         {
-            AudioClip LoadClip(string relPath)
+            AudioClip LoadClip(string relPathOrBase)
             {
-                AudioClip c = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioDir}/{relPath}");
-                if (c == null) throw new Exception($"Missing AudioClip at {AudioDir}/{relPath}");
+                string stem = relPathOrBase;
+                if (stem.EndsWith(".wav", StringComparison.OrdinalIgnoreCase) || stem.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase))
+                {
+                    stem = stem.Substring(0, stem.Length - 4);
+                }
+                AudioClip c = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioDir}/{stem}.ogg");
+                if (c == null) c = AssetDatabase.LoadAssetAtPath<AudioClip>($"{AudioDir}/{stem}.wav");
+                if (c == null) throw new Exception($"Missing AudioClip at {AudioDir}/{stem}.(ogg|wav)");
                 return c;
             }
 
@@ -751,28 +930,28 @@ namespace BloodDebt.Editor
             }
 
             bank.optionalMixer = optionalMixer;
-            bank.bgmHunterAmbience = LoadClip("BGM/BGM_Hunter_Ambience.wav");
-            bank.bgmViegoFrenzy = LoadClip("BGM/BGM_Viego_Frenzy.wav");
+            bank.bgmHunterAmbience = LoadClip("BGM/BGM_Hunter_Ambience");
+            bank.bgmViegoFrenzy = LoadClip("BGM/BGM_Viego_Frenzy");
 
-            bank.sfxFlintlockCock = LoadClip("SFX/sfx_flintlock_cock.wav");
-            bank.sfxFlintlockBlast = LoadClip("SFX/sfx_flintlock_blast.wav");
-            bank.sfxPiercingSilver = LoadClip("SFX/sfx_piercing_silver.wav");
-            bank.sfxSwordSlash = LoadClip("SFX/sfx_sword_slash.wav");
-            bank.sfxShieldClang = LoadClip("SFX/sfx_shield_clang.wav");
-            bank.sfxBloodClaw = LoadClip("SFX/sfx_blood_claw.wav");
-            bank.sfxBloodwaveCast = LoadClip("SFX/sfx_bloodwave_cast.wav");
-            bank.sfxLanternShatter = LoadClip("SFX/sfx_lantern_shatter.wav");
+            bank.sfxFlintlockCock = LoadClip("SFX/sfx_flintlock_cock");
+            bank.sfxFlintlockBlast = LoadClip("SFX/sfx_flintlock_blast");
+            bank.sfxPiercingSilver = LoadClip("SFX/sfx_piercing_silver");
+            bank.sfxSwordSlash = LoadClip("SFX/sfx_sword_slash");
+            bank.sfxShieldClang = LoadClip("SFX/sfx_shield_clang");
+            bank.sfxBloodClaw = LoadClip("SFX/sfx_blood_claw");
+            bank.sfxBloodwaveCast = LoadClip("SFX/sfx_bloodwave_cast");
+            bank.sfxLanternShatter = LoadClip("SFX/sfx_lantern_shatter");
 
-            bank.sfxHitFlesh = LoadClip("SFX/sfx_hit_flesh.wav");
-            bank.sfxKillBurst = LoadClip("SFX/sfx_kill_burst.wav");
-            bank.sfxDoorBreachSlowmo = LoadClip("SFX/sfx_door_breach_slowmo.wav");
-            bank.sfxChestOpen = LoadClip("SFX/sfx_chest_open.wav");
-            bank.sfxChestSmash = LoadClip("SFX/sfx_chest_smash.wav");
-            bank.sfxAltarRekindle = LoadClip("SFX/sfx_altar_rekindle.wav");
+            bank.sfxHitFlesh = LoadClip("SFX/sfx_hit_flesh");
+            bank.sfxKillBurst = LoadClip("SFX/sfx_kill_burst");
+            bank.sfxDoorBreachSlowmo = LoadClip("SFX/sfx_door_breach_slowmo");
+            bank.sfxChestOpen = LoadClip("SFX/sfx_chest_open");
+            bank.sfxChestSmash = LoadClip("SFX/sfx_chest_smash");
+            bank.sfxAltarRekindle = LoadClip("SFX/sfx_altar_rekindle");
 
-            bank.sfxThunderDistant = LoadClip("SFX/sfx_thunder_distant.wav");
-            bank.sfxHeartbeatLowHp = LoadClip("SFX/sfx_heartbeat_lowhp.wav");
-            bank.sfxUiClick = LoadClip("SFX/sfx_ui_click.wav");
+            bank.sfxThunderDistant = LoadClip("SFX/sfx_thunder_distant");
+            bank.sfxHeartbeatLowHp = LoadClip("SFX/sfx_heartbeat_lowhp");
+            bank.sfxUiClick = LoadClip("SFX/sfx_ui_click");
 
             EditorUtility.SetDirty(bank);
             return bank;
@@ -933,14 +1112,37 @@ namespace BloodDebt.Editor
             EditorSceneManager.SaveScene(scene, $"{ScenesDir}/Boot.unity");
         }
 
-        private static void UpgradeMainMenuScene(LocalizationTableSO locTable, TMP_FontAsset cjkFont)
+        private static void UpgradeMainMenuScene(LocalizationTableSO locTable, TMP_FontAsset cjkFont, AudioBankSO audioBank, UiSpriteKit uiKit)
         {
             Scene scene = EditorSceneManager.OpenScene($"{ScenesDir}/MainMenu.unity", OpenSceneMode.Single);
+
+            // Configure Main Camera HDR + URP PostFX + Global Horror Volume
+            Camera mainCam = Camera.main;
+            if (mainCam != null)
+            {
+                mainCam.backgroundColor = new Color(0.012f, 0.012f, 0.020f, 1f);
+                mainCam.allowHDR = true;
+                var camData = GetOrAddComponent<UniversalAdditionalCameraData>(mainCam.gameObject);
+                camData.renderPostProcessing = true;
+                camData.volumeLayerMask = -1;
+            }
+
+            GameObject oldVol = GameObject.Find("MenuPostProcessVolume");
+            if (oldVol != null) UnityEngine.Object.DestroyImmediate(oldVol);
+            VolumeProfile volumeProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(BloodDebtProjectSetup.DefaultVolumeProfilePath);
+            if (volumeProfile != null)
+            {
+                var volGo = new GameObject("MenuPostProcessVolume");
+                var vol = volGo.AddComponent<Volume>();
+                vol.isGlobal = true;
+                vol.sharedProfile = volumeProfile;
+            }
 
             GameObject oldSys = GameObject.Find("_MenuSystems");
             if (oldSys != null) UnityEngine.Object.DestroyImmediate(oldSys);
             var menuSys = new GameObject("_MenuSystems");
             menuSys.AddComponent<LocalizationBootstrap>().Configure(locTable);
+            menuSys.AddComponent<AudioDirector>().Configure(audioBank, null, null);
 
             GameObject oldCanvas = GameObject.Find("_UI_MainMenuCanvas");
             if (oldCanvas != null) UnityEngine.Object.DestroyImmediate(oldCanvas);
@@ -955,38 +1157,57 @@ namespace BloodDebt.Editor
             scaler.matchWidthOrHeight = 0.5f;
             canvasGo.AddComponent<GraphicRaycaster>();
 
-            CreateUiPanel(canvasGo.transform, "BgBackdrop", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.04f, 0.04f, 0.07f, 1f));
-            var panel = CreateUiPanel(canvasGo.transform, "MenuPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1100f, 760f), new Color(0.08f, 0.08f, 0.12f, 0.94f));
+            // Gothic Cathedral Backdrop from t01 parallax artwork + abyssal darkness veil
+            CreateUiPanel(canvasGo.transform, "BgBackdrop", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.020f, 0.016f, 0.024f, 1f));
+            Sprite farBgSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Tilesets/t01_outer_wall/parallax_far.png");
+            if (farBgSp != null)
+            {
+                var artBg = CreateUiSpriteBox(canvasGo.transform, "BackdropArtwork", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, farBgSp, UnityEngine.UI.Image.Type.Simple, new Color(0.24f, 0.22f, 0.28f, 0.92f));
+                artBg.GetComponent<UnityEngine.UI.Image>().preserveAspect = false;
+            }
+            CreateUiPanel(canvasGo.transform, "BgVeil", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.02f, 0.01f, 0.02f, 0.58f));
 
-            UnityEngine.UI.Button langBtn = CreateUiButton(canvasGo.transform, "BtnLangToggle", "语言: 中文 (切至 EN)", 20, new Vector2(0.87f, 0.93f), new Vector2(340f, 54f), new Color(0.16f, 0.18f, 0.24f, 0.95f), cjkFont, out TextMeshProUGUI langLbl);
+            // Center Reliquary Panel (9-sliced wrought iron & tarnished brass)
+            var panel = CreateUiSpriteBox(canvasGo.transform, "MenuPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1140f, 790f), uiKit.Panel, UnityEngine.UI.Image.Type.Sliced, new Color(0.96f, 0.94f, 0.92f, 0.96f));
 
-            TextMeshProUGUI titleTxt = CreateTmpText(panel.transform, "Title", "血  债    BLOOD DEBT", 56, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(30f, -104f), new Vector2(-30f, -24f), TextAlignmentOptions.Center, new Color(0.95f, 0.24f, 0.30f, 1f), cjkFont);
-            TextMeshProUGUI summaryTxt = CreateTmpText(panel.transform, "ModeSummary", "模式：完整三主题征途", 22, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(30f, -162f), new Vector2(-30f, -112f), TextAlignmentOptions.Center, new Color(0.92f, 0.84f, 0.65f, 1f), cjkFont);
+            UnityEngine.UI.Button langBtn = CreateGothicButton(canvasGo.transform, "BtnLangToggle", "界面语言：简体中文", 20, new Vector2(0.87f, 0.93f), new Vector2(310f, 54f), uiKit.BtnDark, new Color(0.92f, 0.88f, 0.80f, 1f), cjkFont, out TextMeshProUGUI langLbl);
 
-            UnityEngine.UI.Button fullBtn = CreateUiButton(panel.transform, "BtnFullRun", "完整三主题肉鸽征途 (T01 → T02 → T03)", 22, new Vector2(0.27f, 0.71f), new Vector2(450f, 68f), new Color(0.76f, 0.20f, 0.26f, 1f), cjkFont, out TextMeshProUGUI fullLbl);
-            UnityEngine.UI.Button showcaseBtn = CreateUiButton(panel.transform, "BtnShowcase", "单关速通演示模式 (Showcase)", 22, new Vector2(0.73f, 0.71f), new Vector2(450f, 68f), new Color(0.18f, 0.20f, 0.26f, 0.92f), cjkFont, out TextMeshProUGUI showcaseLbl);
+            Color parchmentColor = new Color(0.922f, 0.886f, 0.824f, 1f);
+            Color goldColor = new Color(0.847f, 0.698f, 0.408f, 1f);
+            Color bloodTitleColor = new Color(0.860f, 0.165f, 0.220f, 1f);
 
-            var themeGroup = CreateUiPanel(panel.transform, "ShowcaseThemeGroup", new Vector2(0.5f, 0.58f), new Vector2(0.5f, 0.58f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(960f, 68f), new Color(0f, 0f, 0f, 0f));
+            TextMeshProUGUI titleTxt = CreateTmpText(panel.transform, "Title", "血   债", 62, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(40f, -106f), new Vector2(-40f, -24f), TextAlignmentOptions.Center, bloodTitleColor, cjkFont);
+            TextMeshProUGUI subtitleTxt = CreateTmpText(panel.transform, "Subtitle", "—— 卡斯坦因血夜讨债录 ——", 20, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(40f, -138f), new Vector2(-40f, -104f), TextAlignmentOptions.Center, goldColor, cjkFont);
+
+            CreateUiSpriteBox(panel.transform, "TitleDivider", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -150f), new Vector2(620f, 18f), uiKit.Divider, UnityEngine.UI.Image.Type.Simple, new Color(1f, 0.95f, 0.90f, 0.95f));
+
+            TextMeshProUGUI summaryTxt = CreateTmpText(panel.transform, "ModeSummary", "当前征途：完整三幕（雨夜外城 → 血染要塞 → 炼金地窖）", 21, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(40f, -206f), new Vector2(-40f, -162f), TextAlignmentOptions.Center, parchmentColor, cjkFont);
+
+            UnityEngine.UI.Button fullBtn = CreateGothicButton(panel.transform, "BtnFullRun", "完整三幕征途（外城 → 要塞 → 地窖）", 21, new Vector2(0.28f, 0.68f), new Vector2(460f, 68f), uiKit.BtnCrimson, parchmentColor, cjkFont, out TextMeshProUGUI fullLbl);
+            UnityEngine.UI.Button showcaseBtn = CreateGothicButton(panel.transform, "BtnShowcase", "单幕试炼模式", 21, new Vector2(0.72f, 0.68f), new Vector2(460f, 68f), uiKit.BtnDark, parchmentColor, cjkFont, out TextMeshProUGUI showcaseLbl);
+
+            var themeGroup = CreateUiPanel(panel.transform, "ShowcaseThemeGroup", new Vector2(0.5f, 0.56f), new Vector2(0.5f, 0.56f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(980f, 68f), new Color(0f, 0f, 0f, 0f));
             var themeBtns = new UnityEngine.UI.Button[3];
             var themeLbls = new TextMeshProUGUI[3];
-            string[] themeNames = { "Theme 01 · 雨夜外城", "Theme 02 · 血染要塞", "Theme 03 · 炼金地窖" };
+            string[] themeNames = { "第一幕 · 雨夜外城", "第二幕 · 血染要塞", "第三幕 · 炼金地窖" };
             for (int i = 0; i < 3; i++)
             {
                 float ax = 0.17f + i * 0.33f;
-                themeBtns[i] = CreateUiButton(themeGroup.transform, $"BtnTheme_{i}", themeNames[i], 20, new Vector2(ax, 0.5f), new Vector2(290f, 56f), new Color(0.18f, 0.20f, 0.26f, 0.92f), cjkFont, out themeLbls[i]);
+                themeBtns[i] = CreateGothicButton(themeGroup.transform, $"BtnTheme_{i}", themeNames[i], 19, new Vector2(ax, 0.5f), new Vector2(300f, 56f), uiKit.BtnDark, parchmentColor, cjkFont, out themeLbls[i]);
             }
 
-            TextMeshProUGUI seedLbl = CreateTmpText(panel.transform, "SeedLabel", "随机种子 (Seed):", 22, new Vector2(0.08f, 0.41f), new Vector2(0.36f, 0.49f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Right, Color.white, cjkFont);
-            TMP_InputField seedInput = CreateTmpInputField(panel.transform, "SeedInputField", RunLaunchConfig.DefaultSeed.ToString(), new Vector2(0.52f, 0.45f), new Vector2(260f, 54f), cjkFont, out TextMeshProUGUI seedPlaceholder);
-            UnityEngine.UI.Button randBtn = CreateUiButton(panel.transform, "BtnRandSeed", "随机", 22, new Vector2(0.75f, 0.45f), new Vector2(140f, 54f), new Color(0.24f, 0.26f, 0.32f, 1f), cjkFont, out TextMeshProUGUI randLbl);
+            TextMeshProUGUI seedLbl = CreateTmpText(panel.transform, "SeedLabel", "命定火印：", 22, new Vector2(0.10f, 0.40f), new Vector2(0.36f, 0.48f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Right, goldColor, cjkFont);
+            TMP_InputField seedInput = CreateGothicInputField(panel.transform, "SeedInputField", RunLaunchConfig.DefaultSeed.ToString(), new Vector2(0.51f, 0.44f), new Vector2(270f, 56f), uiKit.BarFrame, cjkFont, parchmentColor, out TextMeshProUGUI seedPlaceholder);
+            UnityEngine.UI.Button randBtn = CreateGothicButton(panel.transform, "BtnRandSeed", "重铸", 21, new Vector2(0.73f, 0.44f), new Vector2(150f, 56f), uiKit.BtnDark, goldColor, cjkFont, out TextMeshProUGUI randLbl);
 
-            UnityEngine.UI.Button startBtn = CreateUiButton(panel.transform, "BtnStartGame", "踏入血夜 · 开始游戏", 30, new Vector2(0.5f, 0.26f), new Vector2(520f, 84f), new Color(0.80f, 0.18f, 0.24f, 1f), cjkFont, out TextMeshProUGUI startLbl);
-            UnityEngine.UI.Button quitBtn = CreateUiButton(panel.transform, "BtnQuit", "退出游戏", 22, new Vector2(0.5f, 0.11f), new Vector2(280f, 54f), new Color(0.18f, 0.18f, 0.22f, 0.90f), cjkFont, out TextMeshProUGUI quitLbl);
+            UnityEngine.UI.Button startBtn = CreateGothicButton(panel.transform, "BtnStartGame", "踏入血夜 · 开启征途", 29, new Vector2(0.5f, 0.26f), new Vector2(540f, 86f), uiKit.BtnCrimson, new Color(0.98f, 0.93f, 0.84f, 1f), cjkFont, out TextMeshProUGUI startLbl);
+            UnityEngine.UI.Button quitBtn = CreateGothicButton(panel.transform, "BtnQuit", "暂离尘世", 21, new Vector2(0.5f, 0.11f), new Vector2(290f, 54f), uiKit.BtnDark, new Color(0.78f, 0.72f, 0.68f, 1f), cjkFont, out TextMeshProUGUI quitLbl);
 
             var presenter = canvasGo.AddComponent<MainMenuPresenter>();
             presenter.WireReferences(
                 fullBtn, showcaseBtn, themeGroup, themeBtns, seedInput, randBtn, startBtn, quitBtn, summaryTxt,
-                titleTxt, fullLbl, showcaseLbl, themeLbls, seedLbl, seedPlaceholder, randLbl, startLbl, quitLbl, langBtn, langLbl);
+                titleTxt, fullLbl, showcaseLbl, themeLbls, seedLbl, seedPlaceholder, randLbl, startLbl, quitLbl,
+                langBtn, langLbl, subtitleTxt, uiKit.BtnCrimson, uiKit.BtnDark);
 
             EnsureEventSystem();
             EditorSceneManager.MarkSceneDirty(scene);
@@ -1001,7 +1222,8 @@ namespace BloodDebt.Editor
             AfterimageGhost ghostPrefab,
             Material weatherMat,
             Material litMat,
-            Dictionary<string, Sprite[]> vfxSprites)
+            Dictionary<string, Sprite[]> vfxSprites,
+            UiSpriteKit uiKit)
         {
             Scene scene = EditorSceneManager.OpenScene($"{ScenesDir}/Gameplay_Run.unity", OpenSceneMode.Single);
 
@@ -1010,6 +1232,7 @@ namespace BloodDebt.Editor
             GameObject camLightingRoot = GameObject.Find("_CameraAndLighting");
             GameObject uiCanvasGo = GameObject.Find("_UI_OverlayCanvas");
             GameObject playerGo = GameObject.Find("_Actors/PlayerRoot");
+            GameObject parallaxRigGo = GameObject.Find("_WorldRoot/ParallaxRig");
 
             if (systemsGo == null || vfxPoolsGo == null || camLightingRoot == null || uiCanvasGo == null || playerGo == null)
             {
@@ -1018,6 +1241,7 @@ namespace BloodDebt.Editor
 
             DualFormHFSM playerHfsm = playerGo.GetComponent<DualFormHFSM>();
             PoolManager poolMgr = systemsGo.GetComponent<PoolManager>();
+            ParallaxController parallaxCtrl = parallaxRigGo != null ? parallaxRigGo.GetComponent<ParallaxController>() : null;
             Light2D globalLight = GameObject.Find("GlobalLight2D")?.GetComponent<Light2D>();
             Volume postVol = GameObject.Find("PostProcessVolume")?.GetComponent<Volume>();
             Camera mainCam = Camera.main;
@@ -1027,7 +1251,7 @@ namespace BloodDebt.Editor
             locBoot.Configure(locTable);
 
             var lightingDir = GetOrAddComponent<MapLightingDirector>(systemsGo);
-            lightingDir.Configure(globalLight, postVol, playerHfsm);
+            lightingDir.Configure(globalLight, postVol, playerHfsm, parallaxCtrl);
 
             var vfxDir = GetOrAddComponent<CombatVfxDirector>(systemsGo);
             vfxDir.Configure(
@@ -1055,28 +1279,28 @@ namespace BloodDebt.Editor
             var bloodPool = GetOrAddComponent<PersistentBloodPool>(bloodPoolGo);
             bloodPool.Configure(vfxSprites["vfx_blood_decals"], litMat);
 
-            // 3. ThemeWeatherRig (T01 Rain, T02 Embers, T03 Mist) inside _CameraAndLighting
+            // 3. Restrained Gothic ThemeWeatherRig (T01 Rain, T02 Embers, T03 Mist) inside _CameraAndLighting
             Transform oldWeather = camLightingRoot.transform.Find("ThemeWeatherRig");
             if (oldWeather != null) UnityEngine.Object.DestroyImmediate(oldWeather.gameObject);
 
             var weatherRigGo = new GameObject("ThemeWeatherRig");
             weatherRigGo.transform.SetParent(camLightingRoot.transform, false);
             ParticleSystem psRain = CreateWeatherParticleSystem(weatherRigGo.transform, "Weather_T01_Rain", weatherMat, 0,
-                new Color(0.75f, 0.86f, 1.0f, 0.68f), 0.36f, 0.48f, 1.1f, new Vector3(24f, 1f, 1f), new Vector3(-5.5f, -15.5f, 0f), 95f, 240);
+                new Color(0.55f, 0.65f, 0.78f, 0.22f), 0.18f, 0.28f, 1.1f, new Vector3(24f, 1f, 1f), new Vector3(-5.5f, -15.5f, 0f), 38f, 96);
             ParticleSystem psEmbers = CreateWeatherParticleSystem(weatherRigGo.transform, "Weather_T02_Embers", weatherMat, 1,
-                new Color(1.0f, 0.56f, 0.20f, 0.88f), 0.24f, 0.44f, 3.2f, new Vector3(24f, 1.2f, 1f), new Vector3(0.45f, 2.8f, 0f), 45f, 160);
+                new Color(0.88f, 0.38f, 0.14f, 0.32f), 0.08f, 0.15f, 3.4f, new Vector3(24f, 1.2f, 1f), new Vector3(0.45f, 2.4f, 0f), 13f, 48);
             ParticleSystem psMist = CreateWeatherParticleSystem(weatherRigGo.transform, "Weather_T03_Mist", weatherMat, 2,
-                new Color(0.42f, 0.94f, 0.62f, 0.32f), 1.60f, 2.60f, 4.0f, new Vector3(24f, 2.2f, 1f), new Vector3(-1.1f, 0.25f, 0f), 24f, 100);
+                new Color(0.26f, 0.54f, 0.38f, 0.10f), 1.10f, 1.75f, 4.2f, new Vector3(24f, 2.2f, 1f), new Vector3(-0.9f, 0.22f, 0f), 7f, 32);
 
             var weatherDir = weatherRigGo.AddComponent<ThemeWeatherDirector>();
             weatherDir.Configure(mainCam, psRain, psEmbers, psMist);
 
-            // 4. Rebuild _UI_OverlayCanvas cleanly with full M4 bilingual HUD + Altar + MicroBarks + IntroCurtain
+            // 4. Rebuild _UI_OverlayCanvas cleanly with full Gothic Reliquary UI Kit + 100% localized defaults
             for (int i = uiCanvasGo.transform.childCount - 1; i >= 0; i--)
             {
                 UnityEngine.Object.DestroyImmediate(uiCanvasGo.transform.GetChild(i).gameObject);
             }
-            BuildM4OverlayUI(uiCanvasGo, cjkFont);
+            BuildM4OverlayUI(uiCanvasGo, cjkFont, uiKit);
             EnsureEventSystem();
 
             EditorUtility.SetDirty(systemsGo);
@@ -1131,6 +1355,20 @@ namespace BloodDebt.Editor
             vel.y = new ParticleSystem.MinMaxCurve(velocity.y * 0.85f, velocity.y * 1.15f);
             vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
 
+            var colOverLife = ps.colorOverLifetime;
+            colOverLife.enabled = true;
+            var grad = new Gradient();
+            grad.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[]
+                {
+                    new GradientAlphaKey(0f, 0f),
+                    new GradientAlphaKey(1f, 0.20f),
+                    new GradientAlphaKey(1f, 0.80f),
+                    new GradientAlphaKey(0f, 1f)
+                });
+            colOverLife.color = new ParticleSystem.MinMaxGradient(grad);
+
             var tsa = ps.textureSheetAnimation;
             tsa.enabled = true;
             tsa.mode = ParticleSystemAnimationMode.Grid;
@@ -1148,7 +1386,7 @@ namespace BloodDebt.Editor
             return ps;
         }
 
-        private static void BuildM4OverlayUI(GameObject canvasGo, TMP_FontAsset cjkFont)
+        private static void BuildM4OverlayUI(GameObject canvasGo, TMP_FontAsset cjkFont, UiSpriteKit uiKit)
         {
             var canvas = GetOrAddComponent<Canvas>(canvasGo);
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -1160,59 +1398,74 @@ namespace BloodDebt.Editor
             scaler.matchWidthOrHeight = 0.5f;
             GetOrAddComponent<GraphicRaycaster>(canvasGo);
 
-            // 1. Top-Left Vitals Panel (widened to fit bilingual EN + ZH with zero overflow)
-            var topLeft = CreateUiPanel(canvasGo.transform, "TopLeftVitals", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(28f, -24f), new Vector2(560f, 232f), new Color(0.05f, 0.06f, 0.09f, 0.82f));
-            var hpAlertObj = CreateUiPanel(topLeft.transform, "HpAlertOutline", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(8f, 8f), new Color(0.96f, 0.14f, 0.22f, 0f));
+            Color parchmentColor = new Color(0.922f, 0.886f, 0.824f, 1f);
+            Color goldColor = new Color(0.863f, 0.722f, 0.431f, 1f);
+            Color mutedBone = new Color(0.76f, 0.71f, 0.64f, 1f);
+
+            // 1. Top-Left Gothic Vitals Reliquary Panel
+            var topLeft = CreateUiSpriteBox(canvasGo.transform, "TopLeftVitals", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(26f, -22f), new Vector2(580f, 246f), uiKit.Panel, UnityEngine.UI.Image.Type.Sliced, new Color(0.95f, 0.93f, 0.91f, 0.94f));
+            var hpAlertObj = CreateUiPanel(topLeft.transform, "HpAlertOutline", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(10f, 10f), new Color(0.96f, 0.14f, 0.22f, 0f));
             hpAlertObj.transform.SetAsFirstSibling();
             UnityEngine.UI.Image hpAlertImg = hpAlertObj.GetComponent<UnityEngine.UI.Image>();
 
-            TextMeshProUGUI stageSeedTxt = CreateTmpText(topLeft.transform, "StageSeedText", "Act 1/3", 16, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(16f, -30f), new Vector2(-16f, -6f), TextAlignmentOptions.Left, new Color(0.75f, 0.82f, 0.92f, 1f), cjkFont);
-            TextMeshProUGUI formTxt = CreateTmpText(topLeft.transform, "FormBadge", "Mordecai", 24, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(16f, -64f), new Vector2(-16f, -32f), TextAlignmentOptions.Left, new Color(1.0f, 0.78f, 0.42f, 1f), cjkFont);
+            TextMeshProUGUI stageSeedTxt = CreateTmpText(topLeft.transform, "StageSeedText", "第 1/3 幕 · 雨夜外城", 16, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(20f, -34f), new Vector2(-20f, -10f), TextAlignmentOptions.Left, mutedBone, cjkFont);
+            TextMeshProUGUI formTxt = CreateTmpText(topLeft.transform, "FormBadge", "莫德凯 · 持灯压制", 23, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(20f, -68f), new Vector2(-20f, -35f), TextAlignmentOptions.Left, goldColor, cjkFont);
 
-            var hpBg = CreateUiPanel(topLeft.transform, "HpBarBg", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -72f), new Vector2(-32f, 28f), new Color(0.14f, 0.06f, 0.08f, 0.95f));
-            CreateStretchFill(hpBg.transform, "HpFill", new Color(0.84f, 0.24f, 0.26f, 1f), out RectTransform hpFillRect, out UnityEngine.UI.Image hpFillImg);
-            TextMeshProUGUI hpValTxt = CreateTmpText(hpBg.transform, "HpValue", "100 / 100", 17, Vector2.zero, Vector2.one, new Vector2(6f, 0f), new Vector2(-6f, 0f), TextAlignmentOptions.Center, Color.white, cjkFont);
+            // HP Bar with sculpted liquid fill & brass frame
+            var hpBg = CreateUiSpriteBox(topLeft.transform, "HpBarBg", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -76f), new Vector2(-40f, 30f), uiKit.BarFrame, UnityEngine.UI.Image.Type.Sliced, Color.white);
+            var hpFillContainer = CreateUiPanel(hpBg.transform, "HpFillMask", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(-8f, -8f), new Color(0f, 0f, 0f, 0f));
+            CreateStretchSpriteFill(hpFillContainer.transform, "HpFill", uiKit.BarFill, new Color(0.84f, 0.24f, 0.26f, 1f), out RectTransform hpFillRect, out UnityEngine.UI.Image hpFillImg);
+            TextMeshProUGUI hpValTxt = CreateTmpText(hpBg.transform, "HpValue", "100 / 100", 16, Vector2.zero, Vector2.one, new Vector2(8f, 0f), new Vector2(-8f, 0f), TextAlignmentOptions.Center, parchmentColor, cjkFont);
 
-            var debtBg = CreateUiPanel(topLeft.transform, "DebtBarBg", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -108f), new Vector2(-32f, 26f), new Color(0.10f, 0.05f, 0.08f, 0.95f));
-            CreateStretchFill(debtBg.transform, "DebtFill", new Color(0.55f, 0.22f, 0.28f, 1f), out RectTransform debtFillRect, out UnityEngine.UI.Image debtFillImg);
+            // Blood Debt Bar
+            var debtBg = CreateUiSpriteBox(topLeft.transform, "DebtBarBg", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -112f), new Vector2(-40f, 28f), uiKit.BarFrame, UnityEngine.UI.Image.Type.Sliced, Color.white);
+            var debtFillContainer = CreateUiPanel(debtBg.transform, "DebtFillMask", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(-8f, -8f), new Color(0f, 0f, 0f, 0f));
+            CreateStretchSpriteFill(debtFillContainer.transform, "DebtFill", uiKit.BarFill, new Color(0.55f, 0.22f, 0.28f, 1f), out RectTransform debtFillRect, out UnityEngine.UI.Image debtFillImg);
             debtFillRect.anchorMax = new Vector2(0f, 1f);
-            TextMeshProUGUI debtTxt = CreateTmpText(debtBg.transform, "DebtValue", "Debt 0/20", 16, Vector2.zero, Vector2.one, new Vector2(6f, 0f), new Vector2(-6f, 0f), TextAlignmentOptions.Center, Color.white, cjkFont);
+            TextMeshProUGUI debtTxt = CreateTmpText(debtBg.transform, "DebtValue", "血债 0/20 （满八层苏醒）", 15, Vector2.zero, Vector2.one, new Vector2(8f, 0f), new Vector2(-8f, 0f), TextAlignmentOptions.Center, parchmentColor, cjkFont);
 
+            // Silver Bullet Cartridges + Florin Coin Emblem + Gold + Relics
             var bulletPips = new UnityEngine.UI.Image[3];
             for (int i = 0; i < 3; i++)
             {
-                var pip = CreateUiPanel(topLeft.transform, $"BulletPip_{i}", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(18f + i * 34f, 54f), new Vector2(22f, 22f), new Color(0.92f, 0.95f, 1f, 1f));
-                bulletPips[i] = pip.GetComponent<UnityEngine.UI.Image>();
+                var pipGo = CreateUiSpriteBox(topLeft.transform, $"BulletPip_{i}", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(22f + i * 32f, 52f), new Vector2(22f, 30f), uiKit.BulletPip, UnityEngine.UI.Image.Type.Simple, new Color(0.92f, 0.95f, 1.0f, 1f));
+                var pipImg = pipGo.GetComponent<UnityEngine.UI.Image>();
+                pipImg.preserveAspect = true;
+                bulletPips[i] = pipImg;
             }
-            TextMeshProUGUI goldTxt = CreateTmpText(topLeft.transform, "GoldText", "Gold: 0 G", 21, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(140f, 48f), new Vector2(-16f, 80f), TextAlignmentOptions.Right, new Color(1.0f, 0.84f, 0.32f, 1f), cjkFont);
-            TextMeshProUGUI relicsTxt = CreateTmpText(topLeft.transform, "RelicsText", "Relics: None", 15, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(16f, 10f), new Vector2(-16f, 44f), TextAlignmentOptions.Left, new Color(0.92f, 0.72f, 0.76f, 1f), cjkFont);
+
+            var coinGo = CreateUiSpriteBox(topLeft.transform, "CoinEmblem", new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-176f, 55f), new Vector2(24f, 24f), uiKit.CoinEmblem, UnityEngine.UI.Image.Type.Simple, Color.white);
+            coinGo.GetComponent<UnityEngine.UI.Image>().preserveAspect = true;
+            TextMeshProUGUI goldTxt = CreateTmpText(topLeft.transform, "GoldText", "金币：0", 20, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(150f, 50f), new Vector2(-22f, 82f), TextAlignmentOptions.Right, goldColor, cjkFont);
+            TextMeshProUGUI relicsTxt = CreateTmpText(topLeft.transform, "RelicsText", "圣物：未解锁（搜寻秘匣或祭坛）", 15, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(20f, 12f), new Vector2(-20f, 44f), TextAlignmentOptions.Left, new Color(0.88f, 0.72f, 0.72f, 1f), cjkFont);
 
             // Top-Right Language Switch & Right-Edge Altar Direction Pulse Arrow
-            UnityEngine.UI.Button hudLangBtn = CreateUiButton(canvasGo.transform, "BtnHudLangToggle", "中 / EN", 18, new Vector2(0.93f, 0.95f), new Vector2(140f, 44f), new Color(0.14f, 0.16f, 0.22f, 0.88f), cjkFont, out TextMeshProUGUI hudLangLbl);
+            UnityEngine.UI.Button hudLangBtn = CreateGothicButton(canvasGo.transform, "BtnHudLangToggle", "切换英文", 17, new Vector2(0.92f, 0.95f), new Vector2(164f, 46f), uiKit.BtnDark, parchmentColor, cjkFont, out TextMeshProUGUI hudLangLbl);
 
-            var altarPulseObj = CreateUiPanel(canvasGo.transform, "AltarPulsePanel", new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-24f, 0f), new Vector2(280f, 54f), new Color(0.12f, 0.04f, 0.06f, 0.82f));
-            TextMeshProUGUI altarPulseTxt = CreateTmpText(altarPulseObj.transform, "AltarPulseText", "SACRED ALTAR ▶▶", 20, Vector2.zero, Vector2.one, new Vector2(10f, 4f), new Vector2(-10f, -4f), TextAlignmentOptions.Center, new Color(1.0f, 0.30f, 0.38f, 1f), cjkFont);
+            var altarPulseObj = CreateUiSpriteBox(canvasGo.transform, "AltarPulsePanel", new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-24f, 0f), new Vector2(300f, 60f), uiKit.Panel, UnityEngine.UI.Image.Type.Sliced, new Color(0.95f, 0.90f, 0.88f, 0.94f));
+            TextMeshProUGUI altarPulseTxt = CreateTmpText(altarPulseObj.transform, "AltarPulseText", "圣油祭坛 0米 ▶▶", 20, Vector2.zero, Vector2.one, new Vector2(14f, 6f), new Vector2(-14f, -6f), TextAlignmentOptions.Center, new Color(1.0f, 0.34f, 0.40f, 1f), cjkFont);
             altarPulseObj.SetActive(false);
 
-            // 2. Micro-Bark Dual-Color Subtitle Bar (just above prompt banner, strictly non-blocking)
-            var barkPanel = CreateUiPanel(canvasGo.transform, "MicroBarkPanel", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 102f), new Vector2(1180f, 92f), new Color(0.03f, 0.03f, 0.05f, 0.86f));
+            // 2. Micro-Bark Dual-Color Subtitle Bar (strictly non-blocking)
+            var barkPanel = CreateUiSpriteBox(canvasGo.transform, "MicroBarkPanel", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 108f), new Vector2(1200f, 100f), uiKit.Panel, UnityEngine.UI.Image.Type.Sliced, new Color(0.96f, 0.94f, 0.92f, 0.95f));
             var barkGroup = barkPanel.AddComponent<CanvasGroup>();
             barkGroup.blocksRaycasts = false;
             barkGroup.interactable = false;
-            TextMeshProUGUI barkSpeaker = CreateTmpText(barkPanel.transform, "SpeakerTag", "MORDECAI", 18, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(20f, -28f), new Vector2(-20f, -4f), TextAlignmentOptions.Center, new Color(0.902f, 0.925f, 0.961f, 1f), cjkFont);
-            TextMeshProUGUI barkBody = CreateTmpText(barkPanel.transform, "BarkBody", "", 22, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(24f, 6f), new Vector2(-24f, -28f), TextAlignmentOptions.Center, Color.white, cjkFont);
+            TextMeshProUGUI barkSpeaker = CreateTmpText(barkPanel.transform, "SpeakerTag", "莫德凯", 18, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(26f, -32f), new Vector2(-26f, -6f), TextAlignmentOptions.Center, new Color(0.902f, 0.925f, 0.961f, 1f), cjkFont);
+            TextMeshProUGUI barkBody = CreateTmpText(barkPanel.transform, "BarkBody", "", 21, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(28f, 10f), new Vector2(-28f, -32f), TextAlignmentOptions.Center, parchmentColor, cjkFont);
             barkPanel.SetActive(false);
 
             // 3. Bottom Prompt Banner
-            var promptBox = CreateUiPanel(canvasGo.transform, "PromptBanner", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 26f), new Vector2(1160f, 62f), new Color(0.05f, 0.06f, 0.09f, 0.86f));
-            TextMeshProUGUI promptTxt = CreateTmpText(promptBox.transform, "PromptText", "", 21, Vector2.zero, Vector2.one, new Vector2(18f, 4f), new Vector2(-18f, -4f), TextAlignmentOptions.Center, Color.white, cjkFont);
+            var promptBox = CreateUiSpriteBox(canvasGo.transform, "PromptBanner", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 26f), new Vector2(1180f, 68f), uiKit.Panel, UnityEngine.UI.Image.Type.Sliced, new Color(0.96f, 0.94f, 0.92f, 0.95f));
+            TextMeshProUGUI promptTxt = CreateTmpText(promptBox.transform, "PromptText", "", 20, Vector2.zero, Vector2.one, new Vector2(26f, 8f), new Vector2(-26f, -8f), TextAlignmentOptions.Center, parchmentColor, cjkFont);
 
             // 4. Center Victory / Defeat Banner
-            var endPanel = CreateUiPanel(canvasGo.transform, "EndBannerPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900f, 320f), new Color(0.04f, 0.04f, 0.06f, 0.95f));
-            TextMeshProUGUI endTitle = CreateTmpText(endPanel.transform, "EndTitle", "Victory", 44, new Vector2(0f, 0.62f), new Vector2(1f, 0.96f), new Vector2(20f, 0f), new Vector2(-20f, 0f), TextAlignmentOptions.Center, new Color(1.0f, 0.80f, 0.36f, 1f), cjkFont);
-            TextMeshProUGUI endSub = CreateTmpText(endPanel.transform, "EndSub", "Press [R]", 22, new Vector2(0f, 0.34f), new Vector2(1f, 0.60f), new Vector2(20f, 0f), new Vector2(-20f, 0f), TextAlignmentOptions.Center, Color.white, cjkFont);
-            UnityEngine.UI.Button restartBtn = CreateUiButton(endPanel.transform, "BtnEndRestart", "再战一局 [R]", 22, new Vector2(0.30f, 0.16f), new Vector2(260f, 58f), new Color(0.76f, 0.20f, 0.26f, 1f), cjkFont, out TextMeshProUGUI restartLbl);
-            UnityEngine.UI.Button menuBtn = CreateUiButton(endPanel.transform, "BtnEndMenu", "返回主菜单", 22, new Vector2(0.70f, 0.16f), new Vector2(260f, 58f), new Color(0.20f, 0.22f, 0.28f, 1f), cjkFont, out TextMeshProUGUI menuLbl);
+            var endPanel = CreateUiSpriteBox(canvasGo.transform, "EndBannerPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(920f, 350f), uiKit.Panel, UnityEngine.UI.Image.Type.Sliced, Color.white);
+            TextMeshProUGUI endTitle = CreateTmpText(endPanel.transform, "EndTitle", "圣油重燃 · 征途凯旋", 44, new Vector2(0f, 0.66f), new Vector2(1f, 0.94f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.Center, goldColor, cjkFont);
+            CreateUiSpriteBox(endPanel.transform, "EndDivider", new Vector2(0.5f, 0.63f), new Vector2(0.5f, 0.63f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(520f, 16f), uiKit.Divider, UnityEngine.UI.Image.Type.Simple, Color.white);
+            TextMeshProUGUI endSub = CreateTmpText(endPanel.transform, "EndSub", "按【R】再次开启征战", 21, new Vector2(0f, 0.36f), new Vector2(1f, 0.58f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.Center, parchmentColor, cjkFont);
+            UnityEngine.UI.Button restartBtn = CreateGothicButton(endPanel.transform, "BtnEndRestart", "再战一局【R】", 21, new Vector2(0.30f, 0.18f), new Vector2(270f, 60f), uiKit.BtnCrimson, parchmentColor, cjkFont, out TextMeshProUGUI restartLbl);
+            UnityEngine.UI.Button menuBtn = CreateGothicButton(endPanel.transform, "BtnEndMenu", "返回主菜单", 21, new Vector2(0.70f, 0.18f), new Vector2(270f, 60f), uiKit.BtnDark, parchmentColor, cjkFont, out TextMeshProUGUI menuLbl);
             endPanel.SetActive(false);
 
             var hud = GetOrAddComponent<HudPresenter>(canvasGo);
@@ -1221,29 +1474,30 @@ namespace BloodDebt.Editor
                 promptBox, promptTxt, endPanel, endTitle, endSub, stageSeedTxt, relicsTxt, restartBtn, menuBtn,
                 hpAlertImg, altarPulseObj, altarPulseTxt, hudLangBtn, hudLangLbl, restartLbl, menuLbl);
 
-            // 5. Sacred Oil Altar Overlay (with italic lore footnotes)
-            var altarRoot = CreateUiPanel(canvasGo.transform, "AltarOverlayPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1260f, 760f), new Color(0.05f, 0.05f, 0.08f, 0.96f));
-            TextMeshProUGUI altarHeader = CreateTmpText(altarRoot.transform, "AltarHeader", "Sacred Oil Altar", 32, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(24f, -62f), new Vector2(-24f, -14f), TextAlignmentOptions.Center, new Color(1.0f, 0.78f, 0.36f, 1f), cjkFont);
-            TextMeshProUGUI altarVitals = CreateTmpText(altarRoot.transform, "AltarVitals", "Gold: 0 G", 21, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(24f, -102f), new Vector2(-24f, -66f), TextAlignmentOptions.Center, Color.white, cjkFont);
-            TextMeshProUGUI altarQuote = CreateTmpText(altarRoot.transform, "AltarQuote", "", 18, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(40f, -146f), new Vector2(-40f, -104f), TextAlignmentOptions.Center, new Color(0.88f, 0.78f, 0.62f, 0.95f), cjkFont);
+            // 5. Sacred Oil Altar Overlay (Reliquary Draft Cards + Tarnished Brass Gold Forge)
+            var altarRoot = CreateUiSpriteBox(canvasGo.transform, "AltarOverlayPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1290f, 790f), uiKit.Panel, UnityEngine.UI.Image.Type.Sliced, Color.white);
+            TextMeshProUGUI altarHeader = CreateTmpText(altarRoot.transform, "AltarHeader", "「圣油重燃 · 抉择残响」", 32, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(30f, -66f), new Vector2(-30f, -18f), TextAlignmentOptions.Center, goldColor, cjkFont);
+            CreateUiSpriteBox(altarRoot.transform, "AltarDivider", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -74f), new Vector2(640f, 16f), uiKit.Divider, UnityEngine.UI.Image.Type.Simple, Color.white);
+            TextMeshProUGUI altarVitals = CreateTmpText(altarRoot.transform, "AltarVitals", "持有金币：0", 20, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(30f, -114f), new Vector2(-30f, -82f), TextAlignmentOptions.Center, parchmentColor, cjkFont);
+            TextMeshProUGUI altarQuote = CreateTmpText(altarRoot.transform, "AltarQuote", "", 18, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(48f, -158f), new Vector2(-48f, -116f), TextAlignmentOptions.Center, new Color(0.84f, 0.72f, 0.56f, 0.96f), cjkFont);
 
             var draftStep = CreateUiPanel(altarRoot.transform, "DraftStepContainer", new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f));
-            draftStep.GetComponent<RectTransform>().offsetMin = new Vector2(24f, 24f);
-            draftStep.GetComponent<RectTransform>().offsetMax = new Vector2(-24f, -152f);
+            draftStep.GetComponent<RectTransform>().offsetMin = new Vector2(28f, 28f);
+            draftStep.GetComponent<RectTransform>().offsetMax = new Vector2(-28f, -164f);
 
-            UnityEngine.UI.Button dBtn0 = CreateUiButton(draftStep.transform, "DraftCard0", "", 20, new Vector2(0.26f, 0.52f), new Vector2(540f, 470f), new Color(0.14f, 0.12f, 0.18f, 0.96f), cjkFont, out _);
-            TextMeshProUGUI dTitle0 = CreateTmpText(dBtn0.transform, "Title", "Relic 1", 26, new Vector2(0f, 0.76f), new Vector2(1f, 0.96f), new Vector2(20f, 0f), new Vector2(-20f, 0f), TextAlignmentOptions.Center, new Color(1.0f, 0.78f, 0.38f, 1f), cjkFont);
-            TextMeshProUGUI dDesc0 = CreateTmpText(dBtn0.transform, "Desc", "Desc", 20, new Vector2(0f, 0.32f), new Vector2(1f, 0.74f), new Vector2(24f, 0f), new Vector2(-24f, 0f), TextAlignmentOptions.TopLeft, Color.white, cjkFont);
-            TextMeshProUGUI dFoot0 = CreateTmpText(dBtn0.transform, "Footnote", "", 17, new Vector2(0f, 0.05f), new Vector2(1f, 0.30f), new Vector2(24f, 0f), new Vector2(-24f, 0f), TextAlignmentOptions.BottomLeft, new Color(0.82f, 0.68f, 0.64f, 0.95f), cjkFont);
+            UnityEngine.UI.Button dBtn0 = CreateGothicButton(draftStep.transform, "DraftCard0", "", 20, new Vector2(0.26f, 0.52f), new Vector2(548f, 470f), uiKit.Card, parchmentColor, cjkFont, out _);
+            TextMeshProUGUI dTitle0 = CreateTmpText(dBtn0.transform, "Title", "圣物赐福", 25, new Vector2(0f, 0.76f), new Vector2(1f, 0.95f), new Vector2(26f, 0f), new Vector2(-26f, 0f), TextAlignmentOptions.Center, goldColor, cjkFont);
+            TextMeshProUGUI dDesc0 = CreateTmpText(dBtn0.transform, "Desc", "", 20, new Vector2(0f, 0.32f), new Vector2(1f, 0.74f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.TopLeft, parchmentColor, cjkFont);
+            TextMeshProUGUI dFoot0 = CreateTmpText(dBtn0.transform, "Footnote", "", 17, new Vector2(0f, 0.06f), new Vector2(1f, 0.30f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.BottomLeft, new Color(0.82f, 0.64f, 0.58f, 0.95f), cjkFont);
 
-            UnityEngine.UI.Button dBtn1 = CreateUiButton(draftStep.transform, "DraftCard1", "", 20, new Vector2(0.74f, 0.52f), new Vector2(540f, 470f), new Color(0.14f, 0.12f, 0.18f, 0.96f), cjkFont, out _);
-            TextMeshProUGUI dTitle1 = CreateTmpText(dBtn1.transform, "Title", "Relic 2", 26, new Vector2(0f, 0.76f), new Vector2(1f, 0.96f), new Vector2(20f, 0f), new Vector2(-20f, 0f), TextAlignmentOptions.Center, new Color(1.0f, 0.78f, 0.38f, 1f), cjkFont);
-            TextMeshProUGUI dDesc1 = CreateTmpText(dBtn1.transform, "Desc", "Desc", 20, new Vector2(0f, 0.32f), new Vector2(1f, 0.74f), new Vector2(24f, 0f), new Vector2(-24f, 0f), TextAlignmentOptions.TopLeft, Color.white, cjkFont);
-            TextMeshProUGUI dFoot1 = CreateTmpText(dBtn1.transform, "Footnote", "", 17, new Vector2(0f, 0.05f), new Vector2(1f, 0.30f), new Vector2(24f, 0f), new Vector2(-24f, 0f), TextAlignmentOptions.BottomLeft, new Color(0.82f, 0.68f, 0.64f, 0.95f), cjkFont);
+            UnityEngine.UI.Button dBtn1 = CreateGothicButton(draftStep.transform, "DraftCard1", "", 20, new Vector2(0.74f, 0.52f), new Vector2(548f, 470f), uiKit.Card, parchmentColor, cjkFont, out _);
+            TextMeshProUGUI dTitle1 = CreateTmpText(dBtn1.transform, "Title", "圣物赐福", 25, new Vector2(0f, 0.76f), new Vector2(1f, 0.95f), new Vector2(26f, 0f), new Vector2(-26f, 0f), TextAlignmentOptions.Center, goldColor, cjkFont);
+            TextMeshProUGUI dDesc1 = CreateTmpText(dBtn1.transform, "Desc", "", 20, new Vector2(0f, 0.32f), new Vector2(1f, 0.74f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.TopLeft, parchmentColor, cjkFont);
+            TextMeshProUGUI dFoot1 = CreateTmpText(dBtn1.transform, "Footnote", "", 17, new Vector2(0f, 0.06f), new Vector2(1f, 0.30f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.BottomLeft, new Color(0.82f, 0.64f, 0.58f, 0.95f), cjkFont);
 
             var forgeStep = CreateUiPanel(altarRoot.transform, "ForgeStepContainer", new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f));
-            forgeStep.GetComponent<RectTransform>().offsetMin = new Vector2(24f, 24f);
-            forgeStep.GetComponent<RectTransform>().offsetMax = new Vector2(-24f, -152f);
+            forgeStep.GetComponent<RectTransform>().offsetMin = new Vector2(28f, 28f);
+            forgeStep.GetComponent<RectTransform>().offsetMax = new Vector2(-28f, -164f);
 
             var fBtns = new UnityEngine.UI.Button[3];
             var fLabels = new TextMeshProUGUI[3];
@@ -1251,13 +1505,13 @@ namespace BloodDebt.Editor
             for (int i = 0; i < 3; i++)
             {
                 float ay = 0.80f - i * 0.22f;
-                var row = CreateUiPanel(forgeStep.transform, $"ForgeRow_{i}", new Vector2(0.5f, ay), new Vector2(0.5f, ay), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1140f, 108f), new Color(0.12f, 0.12f, 0.17f, 0.94f));
-                fLabels[i] = CreateTmpText(row.transform, "RelicInfo", $"Relic {i}", 20, new Vector2(0f, 0f), new Vector2(0.75f, 1f), new Vector2(18f, 8f), new Vector2(-10f, -8f), TextAlignmentOptions.Left, Color.white, cjkFont);
-                fBtns[i] = CreateUiButton(row.transform, "UpgradeBtn", "Forge", 19, new Vector2(0.875f, 0.5f), new Vector2(240f, 68f), new Color(0.68f, 0.24f, 0.26f, 1f), cjkFont, out fCosts[i]);
+                var row = CreateUiSpriteBox(forgeStep.transform, $"ForgeRow_{i}", new Vector2(0.5f, ay), new Vector2(0.5f, ay), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1150f, 112f), uiKit.Card, UnityEngine.UI.Image.Type.Sliced, Color.white);
+                fLabels[i] = CreateTmpText(row.transform, "RelicInfo", "圣物", 19, new Vector2(0f, 0f), new Vector2(0.73f, 1f), new Vector2(24f, 10f), new Vector2(-12f, -10f), TextAlignmentOptions.Left, parchmentColor, cjkFont);
+                fBtns[i] = CreateGothicButton(row.transform, "UpgradeBtn", "锻造", 18, new Vector2(0.865f, 0.5f), new Vector2(258f, 68f), uiKit.BtnCrimson, parchmentColor, cjkFont, out fCosts[i]);
             }
 
-            UnityEngine.UI.Button healBtn = CreateUiButton(forgeStep.transform, "BtnHealFull", "Heal 100%", 21, new Vector2(0.27f, 0.10f), new Vector2(400f, 68f), new Color(0.22f, 0.46f, 0.34f, 1f), cjkFont, out TextMeshProUGUI healLbl);
-            UnityEngine.UI.Button proceedBtn = CreateUiButton(forgeStep.transform, "BtnProceedNext", "Proceed", 22, new Vector2(0.73f, 0.10f), new Vector2(440f, 68f), new Color(0.82f, 0.56f, 0.18f, 1f), cjkFont, out TextMeshProUGUI proceedLbl);
+            UnityEngine.UI.Button healBtn = CreateGothicButton(forgeStep.transform, "BtnHealFull", "圣油沐血", 20, new Vector2(0.27f, 0.10f), new Vector2(420f, 68f), uiKit.BtnDark, new Color(0.76f, 0.88f, 0.74f, 1f), cjkFont, out TextMeshProUGUI healLbl);
+            UnityEngine.UI.Button proceedBtn = CreateGothicButton(forgeStep.transform, "BtnProceedNext", "踏入雾门", 21, new Vector2(0.73f, 0.10f), new Vector2(450f, 68f), uiKit.BtnCrimson, goldColor, cjkFont, out TextMeshProUGUI proceedLbl);
 
             var altarPresenter = GetOrAddComponent<AltarDraftPresenter>(canvasGo);
             altarPresenter.WireReferences(
@@ -1267,13 +1521,13 @@ namespace BloodDebt.Editor
                 dFoot0, dFoot1, altarQuote);
 
             // 6. 5-Second Non-Blocking Black-Screen Intro Curtain (topmost layer)
-            var introPanel = CreateUiPanel(canvasGo.transform, "IntroCurtainPanel", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.015f, 0.015f, 0.025f, 0.94f));
+            var introPanel = CreateUiPanel(canvasGo.transform, "IntroCurtainPanel", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.012f, 0.010f, 0.016f, 0.95f));
             var introCg = introPanel.AddComponent<CanvasGroup>();
             introCg.blocksRaycasts = false;
             introCg.interactable = false;
             TextMeshProUGUI introL1 = CreateTmpText(introPanel.transform, "IntroLine1", "", 34, new Vector2(0.12f, 0.54f), new Vector2(0.88f, 0.72f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center, new Color(0.902f, 0.925f, 0.961f, 1f), cjkFont);
             TextMeshProUGUI introL2 = CreateTmpText(introPanel.transform, "IntroLine2", "", 30, new Vector2(0.10f, 0.30f), new Vector2(0.90f, 0.52f), Vector2.zero, Vector2.zero, TextAlignmentOptions.Center, new Color(0.898f, 0.141f, 0.231f, 1f), cjkFont);
-            UnityEngine.UI.Button introSkipBtn = CreateUiButton(introPanel.transform, "BtnSkipIntro", "Skip", 19, new Vector2(0.84f, 0.10f), new Vector2(360f, 48f), new Color(0.14f, 0.14f, 0.18f, 0.85f), cjkFont, out TextMeshProUGUI introSkipLbl);
+            UnityEngine.UI.Button introSkipBtn = CreateGothicButton(introPanel.transform, "BtnSkipIntro", "跳过演出", 19, new Vector2(0.84f, 0.10f), new Vector2(360f, 50f), uiKit.BtnDark, mutedBone, cjkFont, out TextMeshProUGUI introSkipLbl);
 
             var introPresenter = GetOrAddComponent<IntroSequencePresenter>(canvasGo);
             introPresenter.WireReferences(introPanel, introCg, introL1, introL2, introSkipLbl, introSkipBtn);
@@ -1306,9 +1560,39 @@ namespace BloodDebt.Editor
             return go;
         }
 
-        private static GameObject CreateStretchFill(
+        private static GameObject CreateUiSpriteBox(
             Transform parent,
             string name,
+            Vector2 anchorMin,
+            Vector2 anchorMax,
+            Vector2 pivot,
+            Vector2 anchoredPos,
+            Vector2 sizeDelta,
+            Sprite sprite,
+            UnityEngine.UI.Image.Type imgType,
+            Color color)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var rt = go.AddComponent<RectTransform>();
+            rt.anchorMin = anchorMin;
+            rt.anchorMax = anchorMax;
+            rt.pivot = pivot;
+            rt.anchoredPosition = anchoredPos;
+            rt.sizeDelta = sizeDelta;
+            var img = go.AddComponent<UnityEngine.UI.Image>();
+            img.sprite = sprite;
+            img.type = imgType;
+            img.pixelsPerUnitMultiplier = 1.0f;
+            img.color = color;
+            img.raycastTarget = false;
+            return go;
+        }
+
+        private static GameObject CreateStretchSpriteFill(
+            Transform parent,
+            string name,
+            Sprite sprite,
             Color color,
             out RectTransform rect,
             out UnityEngine.UI.Image image)
@@ -1321,6 +1605,8 @@ namespace BloodDebt.Editor
             rect.offsetMin = Vector2.zero;
             rect.offsetMax = Vector2.zero;
             image = go.AddComponent<UnityEngine.UI.Image>();
+            image.sprite = sprite;
+            image.type = UnityEngine.UI.Image.Type.Simple;
             image.color = color;
             image.raycastTarget = false;
             return go;
@@ -1358,14 +1644,15 @@ namespace BloodDebt.Editor
             return tmp;
         }
 
-        private static UnityEngine.UI.Button CreateUiButton(
+        private static UnityEngine.UI.Button CreateGothicButton(
             Transform parent,
             string name,
             string label,
             float fontSize,
             Vector2 anchorCenter,
             Vector2 size,
-            Color bgColor,
+            Sprite frameSprite,
+            Color textColor,
             TMP_FontAsset fontAsset,
             out TextMeshProUGUI labelOut)
         {
@@ -1379,23 +1666,38 @@ namespace BloodDebt.Editor
             rt.sizeDelta = size;
 
             var img = go.AddComponent<UnityEngine.UI.Image>();
-            img.color = bgColor;
+            img.sprite = frameSprite;
+            img.type = UnityEngine.UI.Image.Type.Sliced;
+            img.color = Color.white;
             img.raycastTarget = true;
 
             var btn = go.AddComponent<UnityEngine.UI.Button>();
             btn.targetGraphic = img;
+            btn.transition = Selectable.Transition.ColorTint;
+            btn.colors = new ColorBlock
+            {
+                normalColor = Color.white,
+                highlightedColor = new Color(1.18f, 1.08f, 0.96f, 1f),
+                pressedColor = new Color(0.75f, 0.68f, 0.65f, 1f),
+                selectedColor = new Color(1.12f, 1.04f, 0.94f, 1f),
+                disabledColor = new Color(0.45f, 0.42f, 0.42f, 0.65f),
+                colorMultiplier = 1f,
+                fadeDuration = 0.08f
+            };
 
-            labelOut = CreateTmpText(go.transform, "Label", label, fontSize, Vector2.zero, Vector2.one, new Vector2(14f, 6f), new Vector2(-14f, -6f), TextAlignmentOptions.Center, Color.white, fontAsset);
+            labelOut = CreateTmpText(go.transform, "Label", label, fontSize, Vector2.zero, Vector2.one, new Vector2(18f, 8f), new Vector2(-18f, -8f), TextAlignmentOptions.Center, textColor, fontAsset);
             return btn;
         }
 
-        private static TMP_InputField CreateTmpInputField(
+        private static TMP_InputField CreateGothicInputField(
             Transform parent,
             string name,
             string initialValue,
             Vector2 anchorCenter,
             Vector2 size,
+            Sprite frameSprite,
             TMP_FontAsset fontAsset,
+            Color textColor,
             out TextMeshProUGUI placeholderOut)
         {
             var go = new GameObject(name);
@@ -1408,7 +1710,9 @@ namespace BloodDebt.Editor
             rt.sizeDelta = size;
 
             var bg = go.AddComponent<UnityEngine.UI.Image>();
-            bg.color = new Color(0.14f, 0.16f, 0.22f, 1f);
+            bg.sprite = frameSprite;
+            bg.type = UnityEngine.UI.Image.Type.Sliced;
+            bg.color = Color.white;
             bg.raycastTarget = true;
 
             var areaGo = new GameObject("Text Area");
@@ -1416,18 +1720,19 @@ namespace BloodDebt.Editor
             var areaRt = areaGo.AddComponent<RectTransform>();
             areaRt.anchorMin = Vector2.zero;
             areaRt.anchorMax = Vector2.one;
-            areaRt.offsetMin = new Vector2(10f, 4f);
-            areaRt.offsetMax = new Vector2(-10f, -4f);
+            areaRt.offsetMin = new Vector2(14f, 6f);
+            areaRt.offsetMax = new Vector2(-14f, -6f);
             areaGo.AddComponent<RectMask2D>();
 
-            placeholderOut = CreateTmpText(areaGo.transform, "Placeholder", "Seed...", 20, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, TextAlignmentOptions.Center, new Color(0.6f, 0.6f, 0.65f, 0.6f), fontAsset);
-            TextMeshProUGUI textComp = CreateTmpText(areaGo.transform, "Text", initialValue, 22, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, TextAlignmentOptions.Center, Color.white, fontAsset);
+            placeholderOut = CreateTmpText(areaGo.transform, "Placeholder", "输入数字火印…", 19, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, TextAlignmentOptions.Center, new Color(0.66f, 0.60f, 0.54f, 0.65f), fontAsset);
+            TextMeshProUGUI textComp = CreateTmpText(areaGo.transform, "Text", initialValue, 22, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, TextAlignmentOptions.Center, textColor, fontAsset);
 
             var field = go.AddComponent<TMP_InputField>();
             field.textViewport = areaRt;
             field.textComponent = textComp;
             field.placeholder = placeholderOut;
             field.contentType = TMP_InputField.ContentType.IntegerNumber;
+            field.characterValidation = TMP_InputField.CharacterValidation.Integer;
             field.text = initialValue;
             return field;
         }
