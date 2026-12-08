@@ -469,8 +469,7 @@ namespace BloodDebt.Editor
                     {
                         throw new Exception($"Invalid/pink material on {pPath} renderer {rend.name}");
                     }
-                    if (mat.shader.name != "Universal Render Pipeline/2D/Sprite-Lit-Default" &&
-                        mat.shader.name != "Universal Render Pipeline/2D/Sprite-Unlit-Default")
+                    if (mat.shader.name != "Universal Render Pipeline/2D/Sprite-Lit-Default")
                     {
                         throw new Exception($"Unexpected shader on {pPath}/{rend.name}: {mat.shader.name}");
                     }

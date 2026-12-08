@@ -4,9 +4,6 @@
   "references": [
     "BloodDebt.Core",
     "BloodDebt.Level",
-    "BloodDebt.Gameplay",
-    "BloodDebt.Presentation",
-    "BloodDebt.UI",
     "Unity.2D.Sprite.Editor",
     "Unity.2D.Tilemap.Editor",
     "Unity.2D.Tilemap.Extras",
@@ -14,10 +11,7 @@
     "Unity.RenderPipelines.Core.Runtime",
     "Unity.RenderPipelines.Universal.Runtime",
     "Unity.RenderPipelines.Universal.2D.Runtime",
-    "Unity.Cinemachine",
-    "Unity.InputSystem",
-    "Unity.TextMeshPro",
-    "UnityEngine.UI"
+    "Unity.Cinemachine"
   ],
   "includePlatforms": [
     "Editor"

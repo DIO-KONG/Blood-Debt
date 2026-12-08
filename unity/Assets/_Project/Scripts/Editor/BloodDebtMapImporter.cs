@@ -482,11 +482,7 @@ namespace BloodDebt.Editor
                 boxSize: new Vector2(1.0f, 2.0f),
                 boxOffset: new Vector2(0f, 1.0f),
                 isTrigger: false,
-                addWarmLight: false,
-                postBuild: go =>
-                {
-                    if (go.GetComponent<DestructibleDoor>() == null) go.AddComponent<DestructibleDoor>();
-                });
+                addWarmLight: false);
 
             // 2. HunterChest (1x0.75u, Layer Interactable)
             Sprite chestSprite = AssetDatabase.LoadAssetAtPath<Sprite>(TilesetsRoot + "/common/prop_chest_closed.png");
@@ -500,15 +496,7 @@ namespace BloodDebt.Editor
                 boxSize: new Vector2(1.0f, 0.75f),
                 boxOffset: new Vector2(0f, 0.375f),
                 isTrigger: true,
-                addWarmLight: false,
-                postBuild: go =>
-                {
-                    var ch = go.GetComponent<HunterChest>();
-                    if (ch == null) ch = go.AddComponent<HunterChest>();
-                    Sprite opened = AssetDatabase.LoadAssetAtPath<Sprite>(TilesetsRoot + "/common/prop_chest_opened.png");
-                    Sprite smashed = AssetDatabase.LoadAssetAtPath<Sprite>(TilesetsRoot + "/common/prop_chest_smashed.png");
-                    ch.SetSprites(chestSprite, opened, smashed);
-                });
+                addWarmLight: false);
 
             // 3. SacredAltar (3x3u, Layer Interactable + Warm Flame Light2D)
             Sprite altarSprite = AssetDatabase.LoadAssetAtPath<Sprite>(TilesetsRoot + "/common/prop_sacred_altar_idle.png");
@@ -522,13 +510,7 @@ namespace BloodDebt.Editor
                 boxSize: new Vector2(2.6f, 2.5f),
                 boxOffset: new Vector2(0f, 1.25f),
                 isTrigger: true,
-                addWarmLight: true,
-                postBuild: go =>
-                {
-                    var altar = go.GetComponent<SacredAltar>();
-                    if (altar == null) altar = go.AddComponent<SacredAltar>();
-                    altar.SetAltarLight(go.GetComponentInChildren<Light2D>());
-                });
+                addWarmLight: true);
         }
 
         private static GameObject SaveSimpleInteractablePrefab(
@@ -541,8 +523,7 @@ namespace BloodDebt.Editor
             Vector2 boxSize,
             Vector2 boxOffset,
             bool isTrigger,
-            bool addWarmLight,
-            Action<GameObject> postBuild = null)
+            bool addWarmLight)
         {
             var go = new GameObject(goName);
             try
@@ -572,7 +553,6 @@ namespace BloodDebt.Editor
                     light2d.color = new Color(1.0f, 0.706f, 0.329f, 1f);
                 }
 
-                postBuild?.Invoke(go);
                 return PrefabUtility.SaveAsPrefabAsset(go, path);
             }
             finally
