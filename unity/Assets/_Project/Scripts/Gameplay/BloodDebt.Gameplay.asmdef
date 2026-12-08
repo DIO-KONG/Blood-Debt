@@ -3,7 +3,8 @@
   "rootNamespace": "BloodDebt.Gameplay",
   "references": [
     "BloodDebt.Core",
-    "Unity.InputSystem"
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Universal.2D.Runtime"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

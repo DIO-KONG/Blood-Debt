@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8124150602408430280}
   - component: {fileID: 4086635574518050831}
   - component: {fileID: 3970020371684955807}
+  - component: {fileID: 8977199971918689133}
   m_Layer: 15
   m_Name: DestructibleDoor
   m_TagString: Untagged
@@ -139,3 +140,29 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 2}
   m_EdgeRadius: 0
+--- !u!114 &8977199971918689133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7261877835943678604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40e17b183f0014a6586cc9226199ad02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BloodDebt.Level::BloodDebt.Level.DestructibleDoor
+  solidCollider: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  debrisPrefab: {fileID: 8829417220078298176, guid: d7a706e12f02945ff9de934d5b33319d, type: 3}
+  debrisSprites:
+  - {fileID: 389957912, guid: 60ae0f0c970b2400e965375a3c11af2b, type: 3}
+  - {fileID: 1469006348, guid: 60ae0f0c970b2400e965375a3c11af2b, type: 3}
+  - {fileID: -1508164283, guid: 60ae0f0c970b2400e965375a3c11af2b, type: 3}
+  - {fileID: 1098215829, guid: 60ae0f0c970b2400e965375a3c11af2b, type: 3}
+  - {fileID: -83193271, guid: 60ae0f0c970b2400e965375a3c11af2b, type: 3}
+  - {fileID: 1961948891, guid: 60ae0f0c970b2400e965375a3c11af2b, type: 3}
+  - {fileID: -173404879, guid: 60ae0f0c970b2400e965375a3c11af2b, type: 3}
+  - {fileID: 1835912100, guid: 60ae0f0c970b2400e965375a3c11af2b, type: 3}
+  breachDilationDuration: 0.8
+  breachWorldScale: 0.25
