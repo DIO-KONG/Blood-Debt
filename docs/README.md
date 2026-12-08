@@ -13,6 +13,7 @@
 - [`05_Omni12_Production_Queue.md`](art/05_Omni12_Production_Queue.md) —— 按角色与怪物分类的 Omni 1.2 逐条投喂生产清单（56 条顺序编号，含侧身图与 `*_ref.mp4` 链接、已填好全部槽位可直接复制的完整英文提示词，无 FBX 参考子类统一置于各分类末尾）
 - [`06_Sprite_Sheet_Pipeline.md`](art/06_Sprite_Sheet_Pipeline.md) —— Sprite Sheet 自动化后处理工程手册（`.fbx` 轨迹与摄影机反演、`3.125s` 拉伸回调、7 类棘手纯 Ingredients 旁路处理、CIELAB 主色盘与切线法线图集及 Unity 6 一键导入器）
 - [`07_HD_Continuous_Pixel_Rework_Guide.md`](art/07_HD_Continuous_Pixel_Rework_Guide.md) —— 序列帧风格升档返工指南（从 64px 离散像素无缝升档至 128px 高清连续像素的 Unity 世界尺寸不变量、50 份母片帧池/清晰度核算、五大算法调参法则与 `--profile hd_continuous` 一键 SOP）
+- [`08_Roguelike_Map_and_Tilemap_Pipeline.md`](art/08_Roguelike_Map_and_Tilemap_Pipeline.md) —— 肉鸽地图架构与 AIGC + CV 拓扑切砖全流程方案（单向双层 7 区块肉鸽拓扑、双分辨率世界尺寸契约、Dijkstra 砖缝缝合 + 双网格四象限 47-RuleTile 合成法线管线，以及按 P0/P1/P2 分批的 23 张 Google Flow 静态素材需求与即用提示词）
 
 ## 3. 配套本地生产工具（`tools/`）
 - [`../tools/mixamo_to_omni_ref.py`](../tools/mixamo_to_omni_ref.py) —— 基于本机 Blender 5.3 的 Mixamo `.fbx` / `.dae` 批量无头转片脚本（自动转 In-Place、正侧面朝右、16:9 宽边距绿幕、≤3s 适配 Omni 1.2 Motion Transfer）

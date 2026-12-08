@@ -27,9 +27,10 @@ design/raw_assets/
 │   ├── blood_bat/                 # [P1] 血蝠斥候（空怪）
 │   └── blood_priest/              # [P2] 猩红血祭司
 │       └── (各目录下统一包含 refs/、mixamo/[人形]、motions/)
-├── props/                         # 核心交互物（Ch 5.1：宝箱 / 可撞碎木门 / 圣油祭坛）
+├── props/                         # 核心交互物（Ch 5.1 / 08 §5.2：宝箱双态 / 可撞碎木门 / 圣油祭坛）
 ├── vfx/                           # 专有黑底特效（Ch 5.2：.mp4，#000000 纯黑底）
-└── environments/                  # 三大中世纪主题无缝视差背景（Ch 5.3）
+└── environments/                  # 通用结构件与三大中世纪主题地图母板/视差背景（08 §5.2–5.5）
+    ├── common/                    # [P0] 跨关通用单向跳台、吊链与铁地刺三合一结构件
     ├── t01_outer_wall/            # [P0] Theme 01：雨夜外城刑场与城垛
     ├── t02_blood_fortress/        # [P1] Theme 02：血染要塞回廊与钟楼
     └── t03_alchemical_crypt/      # [P2] Theme 03：地下炼金地窖与旧王陵
@@ -82,17 +83,19 @@ design/raw_assets/
 
 *(注：若某杂兵动作走 Ch 4.5 节 1×4 胶片条，命名追加 `_1x4`，如 `blood_thrall_anim_death_1x4.jpg`。)*
 
-### 3.3 交互物、VFX 与三主题场景
+### 3.3 交互物、VFX 与三主题场景（对齐 `04` Ch 5 与 `08` §5）
 - **交互物（`props/`，🔴 P0）**：
-  - `prop_chest_closed.jpg`
-  - `prop_wooden_door_cracked.jpg`
-  - `prop_wooden_door_shatter.mp4`
-  - `prop_sacred_altar_idle.jpg`
+  - `prop_chest_closed.jpg` ✅
+  - `prop_chest_aftermath.jpg` ✅
+  - `prop_wooden_door_cracked.jpg` ✅
+  - `prop_wooden_door_shatter.mp4` *(可选；未提供则走碎木刚体慢放)*
+  - `prop_sacred_altar_idle.jpg` ✅
 - **专有特效（`vfx/`，#000000 纯黑底）**：
   - `vfx_lantern_shatter.mp4`（🔴 P0）
   - `vfx_silver_bullet.mp4`（🟡 P1）
   - `vfx_blood_wave.mp4`（🟡 P1）
-- **视差背景（`environments/`）**：
-  - `t01_outer_wall/env_t01_outer_wall_far.jpg` & `env_t01_outer_wall_mid.jpg`（🔴 P0）
-  - `t02_blood_fortress/env_t02_blood_fortress_far.jpg`（🟡 P1）
-  - `t03_alchemical_crypt/env_t03_alchemical_crypt_far.jpg`（🟢 P2）
+- **通用结构件与三主题地图母板/视差背景（`environments/`）**：
+  - `common/env_common_structural_kit.jpg`（🔴 P0）✅
+  - `t01_outer_wall/env_t01_outer_wall_{far,mid,terrain_fill,terrain_island,bg_wall,props}.jpg`（🔴 P0，6/6 ✅）
+  - `t02_blood_fortress/env_t02_blood_fortress_{far,mid,terrain_fill,terrain_island,bg_wall,props}.jpg`（🟡 P1，6/6 ✅）
+  - `t03_alchemical_crypt/env_t03_alchemical_crypt_{far,mid,terrain_fill,terrain_island,bg_wall,props}.jpg`（🟢 P2，6/6 ✅）
