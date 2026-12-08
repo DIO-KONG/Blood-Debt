@@ -1,13 +1,13 @@
 {
   "entity_id": "blood_bat",
-  "atlas_w": 960,
-  "atlas_h": 384,
-  "cell_w": 160,
-  "cell_h": 128,
-  "ppu": 32,
+  "atlas_w": 4160,
+  "atlas_h": 768,
+  "cell_w": 320,
+  "cell_h": 256,
+  "ppu": 64,
   "pivot_px": [
-    80,
-    64
+    160,
+    128
   ],
   "pivot_norm": [
     0.5,
@@ -18,72 +18,112 @@
       "clip_id": "blood_bat_anim_hover",
       "action": "hover",
       "row_index": 0,
-      "frame_count": 6,
+      "frame_count": 12,
       "is_loop": true,
       "frame_durations_ms": [
-        208.3,
-        182.3,
-        208.3,
-        208.3,
-        182.3,
-        208.3
+        104.2,
+        104.2,
+        104.2,
+        78.1,
+        104.2,
+        104.2,
+        104.2,
+        104.2,
+        78.1,
+        104.2,
+        104.2,
+        104.2
       ],
-      "total_duration_sec": 1.1978,
+      "total_duration_sec": 1.1982,
       "sprites": [
         "blood_bat_anim_hover_00",
         "blood_bat_anim_hover_01",
         "blood_bat_anim_hover_02",
         "blood_bat_anim_hover_03",
         "blood_bat_anim_hover_04",
-        "blood_bat_anim_hover_05"
+        "blood_bat_anim_hover_05",
+        "blood_bat_anim_hover_06",
+        "blood_bat_anim_hover_07",
+        "blood_bat_anim_hover_08",
+        "blood_bat_anim_hover_09",
+        "blood_bat_anim_hover_10",
+        "blood_bat_anim_hover_11"
       ]
     },
     {
       "clip_id": "blood_bat_anim_dive",
       "action": "dive",
       "row_index": 1,
-      "frame_count": 6,
+      "frame_count": 13,
       "is_loop": false,
       "frame_durations_ms": [
-        576.9,
-        256.4,
-        288.5,
-        240.4,
-        288.5,
-        346.2
+        160.3,
+        144.2,
+        176.3,
+        128.2,
+        128.2,
+        144.2,
+        128.2,
+        192.3,
+        64.1,
+        128.2,
+        144.2,
+        112.2,
+        163.4
       ],
-      "total_duration_sec": 1.9969,
+      "total_duration_sec": 1.814,
       "sprites": [
         "blood_bat_anim_dive_00",
         "blood_bat_anim_dive_01",
         "blood_bat_anim_dive_02",
         "blood_bat_anim_dive_03",
         "blood_bat_anim_dive_04",
-        "blood_bat_anim_dive_05"
+        "blood_bat_anim_dive_05",
+        "blood_bat_anim_dive_06",
+        "blood_bat_anim_dive_07",
+        "blood_bat_anim_dive_08",
+        "blood_bat_anim_dive_09",
+        "blood_bat_anim_dive_10",
+        "blood_bat_anim_dive_11",
+        "blood_bat_anim_dive_12"
       ]
     },
     {
       "clip_id": "blood_bat_anim_death",
       "action": "death",
       "row_index": 2,
-      "frame_count": 6,
+      "frame_count": 13,
       "is_loop": false,
       "frame_durations_ms": [
-        530.3,
-        322.0,
-        435.6,
-        625.0,
-        947.0,
-        954.5
+        246.2,
+        227.3,
+        227.3,
+        113.6,
+        284.1,
+        208.3,
+        227.3,
+        265.2,
+        246.2,
+        265.2,
+        303.0,
+        246.2,
+        443.2
       ],
-      "total_duration_sec": 3.8144,
+      "total_duration_sec": 3.3031,
       "sprites": [
         "blood_bat_anim_death_00",
         "blood_bat_anim_death_01",
         "blood_bat_anim_death_02",
         "blood_bat_anim_death_03",
         "blood_bat_anim_death_04",
-        "blood_bat_anim_death_05"
+        "blood_bat_anim_death_05",
+        "blood_bat_anim_death_06",
+        "blood_bat_anim_death_07",
+        "blood_bat_anim_death_08",
+        "blood_bat_anim_death_09",
+        "blood_bat_anim_death_10",
+        "blood_bat_anim_death_11",
+        "blood_bat_anim_death_12"
       ]
     }
   ],
@@ -93,12 +133,12 @@
       "clip_id": "blood_bat_anim_hover",
       "action": "hover",
       "frame_index": 0,
-      "duration_ms": 208.3,
+      "duration_ms": 104.2,
       "rect_unity": [
         0,
-        256,
-        160,
-        128
+        512,
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -110,12 +150,12 @@
       "clip_id": "blood_bat_anim_hover",
       "action": "hover",
       "frame_index": 1,
-      "duration_ms": 182.3,
+      "duration_ms": 104.2,
       "rect_unity": [
-        160,
-        256,
-        160,
-        128
+        320,
+        512,
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -127,12 +167,12 @@
       "clip_id": "blood_bat_anim_hover",
       "action": "hover",
       "frame_index": 2,
-      "duration_ms": 208.3,
+      "duration_ms": 104.2,
       "rect_unity": [
+        640,
+        512,
         320,
-        256,
-        160,
-        128
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -144,12 +184,12 @@
       "clip_id": "blood_bat_anim_hover",
       "action": "hover",
       "frame_index": 3,
-      "duration_ms": 208.3,
+      "duration_ms": 78.1,
       "rect_unity": [
-        480,
-        256,
-        160,
-        128
+        960,
+        512,
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -161,12 +201,12 @@
       "clip_id": "blood_bat_anim_hover",
       "action": "hover",
       "frame_index": 4,
-      "duration_ms": 182.3,
+      "duration_ms": 104.2,
       "rect_unity": [
-        640,
-        256,
-        160,
-        128
+        1280,
+        512,
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -178,12 +218,114 @@
       "clip_id": "blood_bat_anim_hover",
       "action": "hover",
       "frame_index": 5,
-      "duration_ms": 208.3,
+      "duration_ms": 104.2,
       "rect_unity": [
-        800,
-        256,
-        160,
-        128
+        1600,
+        512,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_hover_06",
+      "clip_id": "blood_bat_anim_hover",
+      "action": "hover",
+      "frame_index": 6,
+      "duration_ms": 104.2,
+      "rect_unity": [
+        1920,
+        512,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_hover_07",
+      "clip_id": "blood_bat_anim_hover",
+      "action": "hover",
+      "frame_index": 7,
+      "duration_ms": 104.2,
+      "rect_unity": [
+        2240,
+        512,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_hover_08",
+      "clip_id": "blood_bat_anim_hover",
+      "action": "hover",
+      "frame_index": 8,
+      "duration_ms": 78.1,
+      "rect_unity": [
+        2560,
+        512,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_hover_09",
+      "clip_id": "blood_bat_anim_hover",
+      "action": "hover",
+      "frame_index": 9,
+      "duration_ms": 104.2,
+      "rect_unity": [
+        2880,
+        512,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_hover_10",
+      "clip_id": "blood_bat_anim_hover",
+      "action": "hover",
+      "frame_index": 10,
+      "duration_ms": 104.2,
+      "rect_unity": [
+        3200,
+        512,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_hover_11",
+      "clip_id": "blood_bat_anim_hover",
+      "action": "hover",
+      "frame_index": 11,
+      "duration_ms": 104.2,
+      "rect_unity": [
+        3520,
+        512,
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -195,12 +337,12 @@
       "clip_id": "blood_bat_anim_dive",
       "action": "dive",
       "frame_index": 0,
-      "duration_ms": 576.9,
+      "duration_ms": 160.3,
       "rect_unity": [
         0,
-        128,
-        160,
-        128
+        256,
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -212,12 +354,12 @@
       "clip_id": "blood_bat_anim_dive",
       "action": "dive",
       "frame_index": 1,
-      "duration_ms": 256.4,
+      "duration_ms": 144.2,
       "rect_unity": [
-        160,
-        128,
-        160,
-        128
+        320,
+        256,
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -229,12 +371,12 @@
       "clip_id": "blood_bat_anim_dive",
       "action": "dive",
       "frame_index": 2,
-      "duration_ms": 288.5,
+      "duration_ms": 176.3,
       "rect_unity": [
+        640,
+        256,
         320,
-        128,
-        160,
-        128
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -246,12 +388,12 @@
       "clip_id": "blood_bat_anim_dive",
       "action": "dive",
       "frame_index": 3,
-      "duration_ms": 240.4,
+      "duration_ms": 128.2,
       "rect_unity": [
-        480,
-        128,
-        160,
-        128
+        960,
+        256,
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -263,12 +405,12 @@
       "clip_id": "blood_bat_anim_dive",
       "action": "dive",
       "frame_index": 4,
-      "duration_ms": 288.5,
+      "duration_ms": 128.2,
       "rect_unity": [
-        640,
-        128,
-        160,
-        128
+        1280,
+        256,
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -280,12 +422,131 @@
       "clip_id": "blood_bat_anim_dive",
       "action": "dive",
       "frame_index": 5,
-      "duration_ms": 346.2,
+      "duration_ms": 144.2,
       "rect_unity": [
-        800,
-        128,
-        160,
-        128
+        1600,
+        256,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_dive_06",
+      "clip_id": "blood_bat_anim_dive",
+      "action": "dive",
+      "frame_index": 6,
+      "duration_ms": 128.2,
+      "rect_unity": [
+        1920,
+        256,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_dive_07",
+      "clip_id": "blood_bat_anim_dive",
+      "action": "dive",
+      "frame_index": 7,
+      "duration_ms": 192.3,
+      "rect_unity": [
+        2240,
+        256,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_dive_08",
+      "clip_id": "blood_bat_anim_dive",
+      "action": "dive",
+      "frame_index": 8,
+      "duration_ms": 64.1,
+      "rect_unity": [
+        2560,
+        256,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_dive_09",
+      "clip_id": "blood_bat_anim_dive",
+      "action": "dive",
+      "frame_index": 9,
+      "duration_ms": 128.2,
+      "rect_unity": [
+        2880,
+        256,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_dive_10",
+      "clip_id": "blood_bat_anim_dive",
+      "action": "dive",
+      "frame_index": 10,
+      "duration_ms": 144.2,
+      "rect_unity": [
+        3200,
+        256,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_dive_11",
+      "clip_id": "blood_bat_anim_dive",
+      "action": "dive",
+      "frame_index": 11,
+      "duration_ms": 112.2,
+      "rect_unity": [
+        3520,
+        256,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_dive_12",
+      "clip_id": "blood_bat_anim_dive",
+      "action": "dive",
+      "frame_index": 12,
+      "duration_ms": 163.4,
+      "rect_unity": [
+        3840,
+        256,
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -297,12 +558,12 @@
       "clip_id": "blood_bat_anim_death",
       "action": "death",
       "frame_index": 0,
-      "duration_ms": 530.3,
+      "duration_ms": 246.2,
       "rect_unity": [
         0,
         0,
-        160,
-        128
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -314,12 +575,12 @@
       "clip_id": "blood_bat_anim_death",
       "action": "death",
       "frame_index": 1,
-      "duration_ms": 322.0,
+      "duration_ms": 227.3,
       "rect_unity": [
-        160,
+        320,
         0,
-        160,
-        128
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -331,12 +592,12 @@
       "clip_id": "blood_bat_anim_death",
       "action": "death",
       "frame_index": 2,
-      "duration_ms": 435.6,
+      "duration_ms": 227.3,
       "rect_unity": [
-        320,
+        640,
         0,
-        160,
-        128
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -348,12 +609,12 @@
       "clip_id": "blood_bat_anim_death",
       "action": "death",
       "frame_index": 3,
-      "duration_ms": 625.0,
+      "duration_ms": 113.6,
       "rect_unity": [
-        480,
+        960,
         0,
-        160,
-        128
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -365,12 +626,12 @@
       "clip_id": "blood_bat_anim_death",
       "action": "death",
       "frame_index": 4,
-      "duration_ms": 947.0,
+      "duration_ms": 284.1,
       "rect_unity": [
-        640,
+        1280,
         0,
-        160,
-        128
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,
@@ -382,12 +643,131 @@
       "clip_id": "blood_bat_anim_death",
       "action": "death",
       "frame_index": 5,
-      "duration_ms": 954.5,
+      "duration_ms": 208.3,
       "rect_unity": [
-        800,
+        1600,
         0,
-        160,
-        128
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_death_06",
+      "clip_id": "blood_bat_anim_death",
+      "action": "death",
+      "frame_index": 6,
+      "duration_ms": 227.3,
+      "rect_unity": [
+        1920,
+        0,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_death_07",
+      "clip_id": "blood_bat_anim_death",
+      "action": "death",
+      "frame_index": 7,
+      "duration_ms": 265.2,
+      "rect_unity": [
+        2240,
+        0,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_death_08",
+      "clip_id": "blood_bat_anim_death",
+      "action": "death",
+      "frame_index": 8,
+      "duration_ms": 246.2,
+      "rect_unity": [
+        2560,
+        0,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_death_09",
+      "clip_id": "blood_bat_anim_death",
+      "action": "death",
+      "frame_index": 9,
+      "duration_ms": 265.2,
+      "rect_unity": [
+        2880,
+        0,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_death_10",
+      "clip_id": "blood_bat_anim_death",
+      "action": "death",
+      "frame_index": 10,
+      "duration_ms": 303.0,
+      "rect_unity": [
+        3200,
+        0,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_death_11",
+      "clip_id": "blood_bat_anim_death",
+      "action": "death",
+      "frame_index": 11,
+      "duration_ms": 246.2,
+      "rect_unity": [
+        3520,
+        0,
+        320,
+        256
+      ],
+      "pivot_norm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "blood_bat_anim_death_12",
+      "clip_id": "blood_bat_anim_death",
+      "action": "death",
+      "frame_index": 12,
+      "duration_ms": 443.2,
+      "rect_unity": [
+        3840,
+        0,
+        320,
+        256
       ],
       "pivot_norm": [
         0.5,

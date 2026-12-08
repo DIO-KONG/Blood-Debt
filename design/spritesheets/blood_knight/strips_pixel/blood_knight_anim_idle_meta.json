@@ -2,16 +2,16 @@
   "clip_id": "blood_knight_anim_idle",
   "entity_id": "blood_knight",
   "action": "idle",
-  "frame_count": 5,
-  "cell_w": 224,
-  "cell_h": 168,
-  "hd_cell_w": 672,
-  "hd_cell_h": 504,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 10,
+  "cell_w": 448,
+  "cell_h": 336,
+  "hd_cell_w": 896,
+  "hd_cell_h": 672,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    112,
-    18
+    224,
+    36
   ],
   "pivot_norm": [
     0.5,
@@ -22,17 +22,27 @@
   "stretch_ratio_restored": 1.0,
   "selected_source_frames": [
     2,
+    8,
     15,
+    21,
     28,
+    34,
     40,
-    53
+    47,
+    53,
+    60
   ],
   "frame_durations_ms": [
-    304.7,
-    304.7,
-    281.2,
-    304.7,
-    304.7
+    140.6,
+    164.1,
+    140.6,
+    164.1,
+    140.6,
+    140.6,
+    164.1,
+    140.6,
+    164.1,
+    140.6
   ],
   "total_duration_sec": 1.5
 }

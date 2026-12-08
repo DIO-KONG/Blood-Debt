@@ -1,0 +1,2712 @@
+{
+  "profile": "hd_continuous",
+  "tile_px": 64,
+  "ppu": 64,
+  "ruletile_47_specs": [
+    {
+      "idx": 0,
+      "N": 0,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 0,
+      "specificity": 4,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 0,
+      "grid_col": 0
+    },
+    {
+      "idx": 1,
+      "N": 0,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 1,
+      "NW": null,
+      "cardinal_count": 1,
+      "specificity": 4,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 0,
+      "grid_col": 1
+    },
+    {
+      "idx": 2,
+      "N": 0,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 1,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 1,
+      "specificity": 4,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "DontCare",
+          "This",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 0,
+      "grid_col": 2
+    },
+    {
+      "idx": 3,
+      "N": 0,
+      "NE": null,
+      "E": 1,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 1,
+      "specificity": 4,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 0,
+      "grid_col": 3
+    },
+    {
+      "idx": 4,
+      "N": 1,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 1,
+      "specificity": 4,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "This",
+          "DontCare"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 0,
+      "grid_col": 4
+    },
+    {
+      "idx": 5,
+      "N": 0,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": null,
+      "cardinal_count": 2,
+      "specificity": 5,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "This",
+          "This",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 0,
+      "grid_col": 5
+    },
+    {
+      "idx": 6,
+      "N": 0,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": null,
+      "cardinal_count": 2,
+      "specificity": 5,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "NotThis",
+          "This",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 0,
+      "grid_col": 6
+    },
+    {
+      "idx": 7,
+      "N": 0,
+      "NE": null,
+      "E": 1,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 1,
+      "NW": null,
+      "cardinal_count": 2,
+      "specificity": 4,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 0,
+      "grid_col": 7
+    },
+    {
+      "idx": 8,
+      "N": 0,
+      "NE": null,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 2,
+      "specificity": 5,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 1,
+      "grid_col": 0
+    },
+    {
+      "idx": 9,
+      "N": 0,
+      "NE": null,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 2,
+      "specificity": 5,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 1,
+      "grid_col": 1
+    },
+    {
+      "idx": 10,
+      "N": 1,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 2,
+      "specificity": 5,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 1,
+      "grid_col": 2
+    },
+    {
+      "idx": 11,
+      "N": 1,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 2,
+      "specificity": 5,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 1,
+      "grid_col": 3
+    },
+    {
+      "idx": 12,
+      "N": 1,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 1,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 2,
+      "specificity": 4,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "This",
+          "DontCare"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "DontCare",
+          "This",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 1,
+      "grid_col": 4
+    },
+    {
+      "idx": 13,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 2,
+      "specificity": 5,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "This",
+          "This"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 1,
+      "grid_col": 5
+    },
+    {
+      "idx": 14,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 2,
+      "specificity": 5,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "This",
+          "NotThis"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 1,
+      "grid_col": 6
+    },
+    {
+      "idx": 15,
+      "N": 0,
+      "NE": null,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": null,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "This",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 1,
+      "grid_col": 7
+    },
+    {
+      "idx": 16,
+      "N": 0,
+      "NE": null,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": null,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "This",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 2,
+      "grid_col": 0
+    },
+    {
+      "idx": 17,
+      "N": 0,
+      "NE": null,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": null,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "NotThis",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 2,
+      "grid_col": 1
+    },
+    {
+      "idx": 18,
+      "N": 0,
+      "NE": null,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": null,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "NotThis",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 2,
+      "grid_col": 2
+    },
+    {
+      "idx": 19,
+      "N": 1,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "This",
+          "This",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 2,
+      "grid_col": 3
+    },
+    {
+      "idx": 20,
+      "N": 1,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "NotThis",
+          "This",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 2,
+      "grid_col": 4
+    },
+    {
+      "idx": 21,
+      "N": 1,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "This",
+          "This",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 2,
+      "grid_col": 5
+    },
+    {
+      "idx": 22,
+      "N": 1,
+      "NE": null,
+      "E": 0,
+      "SE": null,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "DontCare"
+        ],
+        [
+          "This",
+          "Self",
+          "NotThis"
+        ],
+        [
+          "NotThis",
+          "This",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 2,
+      "grid_col": 6
+    },
+    {
+      "idx": 23,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "This"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 2,
+      "grid_col": 7
+    },
+    {
+      "idx": 24,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "NotThis"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 3,
+      "grid_col": 0
+    },
+    {
+      "idx": 25,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "This"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 3,
+      "grid_col": 1
+    },
+    {
+      "idx": 26,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": null,
+      "S": 0,
+      "SW": null,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "NotThis"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "NotThis",
+          "DontCare"
+        ]
+      ],
+      "grid_row": 3,
+      "grid_col": 2
+    },
+    {
+      "idx": 27,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "This",
+          "This"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 3,
+      "grid_col": 3
+    },
+    {
+      "idx": 28,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "This",
+          "NotThis"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 3,
+      "grid_col": 4
+    },
+    {
+      "idx": 29,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "This",
+          "This"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 3,
+      "grid_col": 5
+    },
+    {
+      "idx": 30,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": null,
+      "W": 0,
+      "NW": null,
+      "cardinal_count": 3,
+      "specificity": 6,
+      "neighbors_3x3": [
+        [
+          "DontCare",
+          "This",
+          "NotThis"
+        ],
+        [
+          "NotThis",
+          "Self",
+          "This"
+        ],
+        [
+          "DontCare",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 3,
+      "grid_col": 6
+    },
+    {
+      "idx": 31,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "This"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "This",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 3,
+      "grid_col": 7
+    },
+    {
+      "idx": 32,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "NotThis"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "This",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 4,
+      "grid_col": 0
+    },
+    {
+      "idx": 33,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "This"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "This",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 4,
+      "grid_col": 1
+    },
+    {
+      "idx": 34,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "This"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "NotThis",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 4,
+      "grid_col": 2
+    },
+    {
+      "idx": 35,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "This"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "This",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 4,
+      "grid_col": 3
+    },
+    {
+      "idx": 36,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "NotThis"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "This",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 4,
+      "grid_col": 4
+    },
+    {
+      "idx": 37,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "NotThis"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "NotThis",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 4,
+      "grid_col": 5
+    },
+    {
+      "idx": 38,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "NotThis"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "This",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 4,
+      "grid_col": 6
+    },
+    {
+      "idx": 39,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "This"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "NotThis",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 4,
+      "grid_col": 7
+    },
+    {
+      "idx": 40,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "This"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "This",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 5,
+      "grid_col": 0
+    },
+    {
+      "idx": 41,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "This"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "NotThis",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 5,
+      "grid_col": 1
+    },
+    {
+      "idx": 42,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": 1,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "This",
+          "This",
+          "NotThis"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "NotThis",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 5,
+      "grid_col": 2
+    },
+    {
+      "idx": 43,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": 1,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "NotThis"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "This",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 5,
+      "grid_col": 3
+    },
+    {
+      "idx": 44,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": 1,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "NotThis"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "NotThis",
+          "This",
+          "This"
+        ]
+      ],
+      "grid_row": 5,
+      "grid_col": 4
+    },
+    {
+      "idx": 45,
+      "N": 1,
+      "NE": 1,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "This"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "NotThis",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 5,
+      "grid_col": 5
+    },
+    {
+      "idx": 46,
+      "N": 1,
+      "NE": 0,
+      "E": 1,
+      "SE": 0,
+      "S": 1,
+      "SW": 0,
+      "W": 1,
+      "NW": 0,
+      "cardinal_count": 4,
+      "specificity": 8,
+      "neighbors_3x3": [
+        [
+          "NotThis",
+          "This",
+          "NotThis"
+        ],
+        [
+          "This",
+          "Self",
+          "This"
+        ],
+        [
+          "NotThis",
+          "This",
+          "NotThis"
+        ]
+      ],
+      "grid_row": 5,
+      "grid_col": 6
+    }
+  ],
+  "themes": {
+    "t01_outer_wall": {
+      "display_name": "Theme 01 · 雨夜外城刑场与城垛",
+      "qa_title": "Theme 01: Outer Wall (HD PPU=64)",
+      "is_outdoor": true,
+      "ambient_hex": "#141B29",
+      "terrain_ruletile_47": {
+        "path": "t01_outer_wall/terrain_ruletile_47.png",
+        "normal_path": "t01_outer_wall/terrain_ruletile_47_normal.png",
+        "size_px": [
+          512,
+          384
+        ],
+        "grid": [
+          8,
+          6
+        ],
+        "tile_px": 64,
+        "empty_cells": 0,
+        "edge_seam_rmse": 35.95
+      },
+      "terrain_fill_16": {
+        "path": "t01_outer_wall/terrain_fill_16.png",
+        "normal_path": "t01_outer_wall/terrain_fill_16_normal.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "tile_px": 64
+      },
+      "bg_wall_plain_16": {
+        "path": "t01_outer_wall/bg_wall_plain_16.png",
+        "normal_path": "t01_outer_wall/bg_wall_plain_16_normal.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "tile_px": 64,
+        "bg_fg_lum_ratio": 0.428
+      },
+      "bg_wall_panel_2x2": {
+        "path": "t01_outer_wall/bg_wall_panel_2x2.png",
+        "normal_path": "t01_outer_wall/bg_wall_panel_2x2_normal.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "grid": [
+          2,
+          2
+        ],
+        "tile_px": 64
+      },
+      "parallax_far": {
+        "path": "t01_outer_wall/parallax_far.png",
+        "size_px": [
+          1344,
+          576
+        ],
+        "world_size": [
+          21.0,
+          9.0
+        ],
+        "wrap_rmse": 6.72
+      },
+      "parallax_mid": {
+        "path": "t01_outer_wall/parallax_mid.png",
+        "size_px": [
+          1344,
+          576
+        ],
+        "world_size": [
+          21.0,
+          9.0
+        ],
+        "wrap_rmse": 10.74
+      },
+      "props": [
+        {
+          "id": "prop_t01_gallows",
+          "name": "绞刑架",
+          "path": "t01_outer_wall/props/prop_t01_gallows.png",
+          "normal_path": "t01_outer_wall/props/prop_t01_gallows_normal.png",
+          "size_px": [
+            144,
+            224
+          ],
+          "world_size": [
+            2.25,
+            3.5
+          ],
+          "pivot": [
+            0.5,
+            0.0
+          ],
+          "fg_coverage": 0.3097
+        },
+        {
+          "id": "prop_t01_banner",
+          "name": "雨湿残旗",
+          "path": "t01_outer_wall/props/prop_t01_banner.png",
+          "normal_path": "t01_outer_wall/props/prop_t01_banner_normal.png",
+          "size_px": [
+            78,
+            192
+          ],
+          "world_size": [
+            1.219,
+            3.0
+          ],
+          "pivot": [
+            0.5,
+            1.0
+          ],
+          "fg_coverage": 0.4828
+        },
+        {
+          "id": "prop_t01_wall_lantern",
+          "name": "壁挂油灯",
+          "path": "t01_outer_wall/props/prop_t01_wall_lantern.png",
+          "normal_path": "t01_outer_wall/props/prop_t01_wall_lantern_normal.png",
+          "size_px": [
+            60,
+            96
+          ],
+          "world_size": [
+            0.938,
+            1.5
+          ],
+          "pivot": [
+            0.18,
+            0.5
+          ],
+          "fg_coverage": 0.4189
+        },
+        {
+          "id": "prop_t01_barrels_barricade",
+          "name": "黑火药桶拒马",
+          "path": "t01_outer_wall/props/prop_t01_barrels_barricade.png",
+          "normal_path": "t01_outer_wall/props/prop_t01_barrels_barricade_normal.png",
+          "size_px": [
+            174,
+            112
+          ],
+          "world_size": [
+            2.719,
+            1.75
+          ],
+          "pivot": [
+            0.5,
+            0.0
+          ],
+          "fg_coverage": 0.6377
+        }
+      ],
+      "palette_rgb": [
+        [
+          3,
+          8,
+          10
+        ],
+        [
+          30,
+          38,
+          41
+        ],
+        [
+          34,
+          42,
+          45
+        ],
+        [
+          33,
+          49,
+          32
+        ],
+        [
+          34,
+          49,
+          33
+        ],
+        [
+          37,
+          49,
+          51
+        ],
+        [
+          43,
+          53,
+          57
+        ],
+        [
+          43,
+          61,
+          42
+        ],
+        [
+          46,
+          57,
+          66
+        ],
+        [
+          48,
+          60,
+          67
+        ],
+        [
+          50,
+          62,
+          64
+        ],
+        [
+          54,
+          74,
+          49
+        ],
+        [
+          55,
+          69,
+          74
+        ],
+        [
+          56,
+          77,
+          50
+        ],
+        [
+          60,
+          75,
+          79
+        ],
+        [
+          58,
+          76,
+          88
+        ],
+        [
+          62,
+          82,
+          92
+        ],
+        [
+          68,
+          86,
+          92
+        ],
+        [
+          73,
+          90,
+          97
+        ],
+        [
+          76,
+          94,
+          76
+        ],
+        [
+          77,
+          94,
+          101
+        ],
+        [
+          78,
+          96,
+          103
+        ],
+        [
+          83,
+          99,
+          102
+        ],
+        [
+          87,
+          103,
+          106
+        ],
+        [
+          87,
+          106,
+          111
+        ],
+        [
+          92,
+          110,
+          113
+        ],
+        [
+          95,
+          113,
+          116
+        ],
+        [
+          97,
+          115,
+          118
+        ],
+        [
+          100,
+          119,
+          122
+        ],
+        [
+          101,
+          121,
+          126
+        ],
+        [
+          106,
+          125,
+          128
+        ],
+        [
+          109,
+          129,
+          134
+        ],
+        [
+          116,
+          136,
+          141
+        ],
+        [
+          123,
+          143,
+          148
+        ],
+        [
+          134,
+          156,
+          159
+        ],
+        [
+          149,
+          176,
+          182
+        ]
+      ]
+    },
+    "t02_blood_fortress": {
+      "display_name": "Theme 02 · 血染要塞回廊与钟楼",
+      "qa_title": "Theme 02: Blood Fortress (HD PPU=64)",
+      "is_outdoor": false,
+      "ambient_hex": "#211316",
+      "terrain_ruletile_47": {
+        "path": "t02_blood_fortress/terrain_ruletile_47.png",
+        "normal_path": "t02_blood_fortress/terrain_ruletile_47_normal.png",
+        "size_px": [
+          512,
+          384
+        ],
+        "grid": [
+          8,
+          6
+        ],
+        "tile_px": 64,
+        "empty_cells": 0,
+        "edge_seam_rmse": 27.67
+      },
+      "terrain_fill_16": {
+        "path": "t02_blood_fortress/terrain_fill_16.png",
+        "normal_path": "t02_blood_fortress/terrain_fill_16_normal.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "tile_px": 64
+      },
+      "bg_wall_plain_16": {
+        "path": "t02_blood_fortress/bg_wall_plain_16.png",
+        "normal_path": "t02_blood_fortress/bg_wall_plain_16_normal.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "tile_px": 64,
+        "bg_fg_lum_ratio": 0.407
+      },
+      "bg_wall_panel_2x2": {
+        "path": "t02_blood_fortress/bg_wall_panel_2x2.png",
+        "normal_path": "t02_blood_fortress/bg_wall_panel_2x2_normal.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "grid": [
+          2,
+          2
+        ],
+        "tile_px": 64
+      },
+      "parallax_far": {
+        "path": "t02_blood_fortress/parallax_far.png",
+        "size_px": [
+          1344,
+          576
+        ],
+        "world_size": [
+          21.0,
+          9.0
+        ],
+        "wrap_rmse": 7.65
+      },
+      "parallax_mid": {
+        "path": "t02_blood_fortress/parallax_mid.png",
+        "size_px": [
+          1344,
+          576
+        ],
+        "world_size": [
+          21.0,
+          9.0
+        ],
+        "wrap_rmse": 6.67
+      },
+      "props": [
+        {
+          "id": "prop_t02_brazier",
+          "name": "余烬铁火盆",
+          "path": "t02_blood_fortress/props/prop_t02_brazier.png",
+          "normal_path": "t02_blood_fortress/props/prop_t02_brazier_normal.png",
+          "size_px": [
+            104,
+            112
+          ],
+          "world_size": [
+            1.625,
+            1.75
+          ],
+          "pivot": [
+            0.5,
+            0.0
+          ],
+          "fg_coverage": 0.6274
+        },
+        {
+          "id": "prop_t02_tapestry",
+          "name": "双徽残破挂毯",
+          "path": "t02_blood_fortress/props/prop_t02_tapestry.png",
+          "normal_path": "t02_blood_fortress/props/prop_t02_tapestry_normal.png",
+          "size_px": [
+            142,
+            192
+          ],
+          "world_size": [
+            2.219,
+            3.0
+          ],
+          "pivot": [
+            0.5,
+            1.0
+          ],
+          "fg_coverage": 0.5972
+        },
+        {
+          "id": "prop_t02_clockwork_gears",
+          "name": "壁嵌钟楼齿轮",
+          "path": "t02_blood_fortress/props/prop_t02_clockwork_gears.png",
+          "normal_path": "t02_blood_fortress/props/prop_t02_clockwork_gears_normal.png",
+          "size_px": [
+            106,
+            160
+          ],
+          "world_size": [
+            1.656,
+            2.5
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "fg_coverage": 0.9302
+        },
+        {
+          "id": "prop_t02_weapon_rack",
+          "name": "长戟铁盾架",
+          "path": "t02_blood_fortress/props/prop_t02_weapon_rack.png",
+          "normal_path": "t02_blood_fortress/props/prop_t02_weapon_rack_normal.png",
+          "size_px": [
+            94,
+            144
+          ],
+          "world_size": [
+            1.469,
+            2.25
+          ],
+          "pivot": [
+            0.5,
+            0.0
+          ],
+          "fg_coverage": 0.5363
+        }
+      ],
+      "palette_rgb": [
+        [
+          6,
+          10,
+          8
+        ],
+        [
+          35,
+          34,
+          31
+        ],
+        [
+          41,
+          39,
+          35
+        ],
+        [
+          55,
+          37,
+          38
+        ],
+        [
+          46,
+          42,
+          38
+        ],
+        [
+          48,
+          46,
+          41
+        ],
+        [
+          52,
+          48,
+          44
+        ],
+        [
+          66,
+          42,
+          43
+        ],
+        [
+          56,
+          49,
+          43
+        ],
+        [
+          55,
+          51,
+          47
+        ],
+        [
+          55,
+          52,
+          48
+        ],
+        [
+          56,
+          54,
+          50
+        ],
+        [
+          61,
+          56,
+          49
+        ],
+        [
+          73,
+          50,
+          49
+        ],
+        [
+          77,
+          51,
+          51
+        ],
+        [
+          64,
+          60,
+          54
+        ],
+        [
+          70,
+          62,
+          54
+        ],
+        [
+          69,
+          64,
+          57
+        ],
+        [
+          74,
+          68,
+          58
+        ],
+        [
+          77,
+          69,
+          59
+        ],
+        [
+          78,
+          69,
+          58
+        ],
+        [
+          77,
+          70,
+          60
+        ],
+        [
+          74,
+          71,
+          63
+        ],
+        [
+          79,
+          70,
+          59
+        ],
+        [
+          81,
+          71,
+          60
+        ],
+        [
+          80,
+          76,
+          67
+        ],
+        [
+          85,
+          81,
+          72
+        ],
+        [
+          89,
+          82,
+          73
+        ],
+        [
+          89,
+          85,
+          75
+        ],
+        [
+          93,
+          86,
+          75
+        ],
+        [
+          92,
+          87,
+          76
+        ],
+        [
+          96,
+          91,
+          80
+        ],
+        [
+          102,
+          96,
+          83
+        ],
+        [
+          108,
+          102,
+          90
+        ],
+        [
+          110,
+          104,
+          92
+        ],
+        [
+          124,
+          117,
+          102
+        ]
+      ]
+    },
+    "t03_alchemical_crypt": {
+      "display_name": "Theme 03 · 地下炼金地窖与旧王陵",
+      "qa_title": "Theme 03: Alchemical Crypt (HD PPU=64)",
+      "is_outdoor": false,
+      "ambient_hex": "#101E1B",
+      "terrain_ruletile_47": {
+        "path": "t03_alchemical_crypt/terrain_ruletile_47.png",
+        "normal_path": "t03_alchemical_crypt/terrain_ruletile_47_normal.png",
+        "size_px": [
+          512,
+          384
+        ],
+        "grid": [
+          8,
+          6
+        ],
+        "tile_px": 64,
+        "empty_cells": 0,
+        "edge_seam_rmse": 34.04
+      },
+      "terrain_fill_16": {
+        "path": "t03_alchemical_crypt/terrain_fill_16.png",
+        "normal_path": "t03_alchemical_crypt/terrain_fill_16_normal.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "tile_px": 64
+      },
+      "bg_wall_plain_16": {
+        "path": "t03_alchemical_crypt/bg_wall_plain_16.png",
+        "normal_path": "t03_alchemical_crypt/bg_wall_plain_16_normal.png",
+        "size_px": [
+          256,
+          256
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "tile_px": 64,
+        "bg_fg_lum_ratio": 0.367
+      },
+      "bg_wall_panel_2x2": {
+        "path": "t03_alchemical_crypt/bg_wall_panel_2x2.png",
+        "normal_path": "t03_alchemical_crypt/bg_wall_panel_2x2_normal.png",
+        "size_px": [
+          128,
+          128
+        ],
+        "grid": [
+          2,
+          2
+        ],
+        "tile_px": 64
+      },
+      "parallax_far": {
+        "path": "t03_alchemical_crypt/parallax_far.png",
+        "size_px": [
+          1344,
+          576
+        ],
+        "world_size": [
+          21.0,
+          9.0
+        ],
+        "wrap_rmse": 6.29
+      },
+      "parallax_mid": {
+        "path": "t03_alchemical_crypt/parallax_mid.png",
+        "size_px": [
+          1344,
+          576
+        ],
+        "world_size": [
+          21.0,
+          9.0
+        ],
+        "wrap_rmse": 10.04
+      },
+      "props": [
+        {
+          "id": "prop_t03_sarcophagus",
+          "name": "银钉铁链石棺",
+          "path": "t03_alchemical_crypt/props/prop_t03_sarcophagus.png",
+          "normal_path": "t03_alchemical_crypt/props/prop_t03_sarcophagus_normal.png",
+          "size_px": [
+            120,
+            192
+          ],
+          "world_size": [
+            1.875,
+            3.0
+          ],
+          "pivot": [
+            0.5,
+            0.0
+          ],
+          "fg_coverage": 0.6444
+        },
+        {
+          "id": "prop_t03_alchemy_stand",
+          "name": "铜制蒸馏架",
+          "path": "t03_alchemical_crypt/props/prop_t03_alchemy_stand.png",
+          "normal_path": "t03_alchemical_crypt/props/prop_t03_alchemy_stand_normal.png",
+          "size_px": [
+            116,
+            160
+          ],
+          "world_size": [
+            1.812,
+            2.5
+          ],
+          "pivot": [
+            0.5,
+            0.0
+          ],
+          "fg_coverage": 0.4737
+        },
+        {
+          "id": "prop_t03_hanging_cage",
+          "name": "悬空锈铁囚笼",
+          "path": "t03_alchemical_crypt/props/prop_t03_hanging_cage.png",
+          "normal_path": "t03_alchemical_crypt/props/prop_t03_hanging_cage_normal.png",
+          "size_px": [
+            72,
+            192
+          ],
+          "world_size": [
+            1.125,
+            3.0
+          ],
+          "pivot": [
+            0.5,
+            1.0
+          ],
+          "fg_coverage": 0.4801
+        },
+        {
+          "id": "prop_t03_phosphor_lantern",
+          "name": "幽绿磷火壁灯",
+          "path": "t03_alchemical_crypt/props/prop_t03_phosphor_lantern.png",
+          "normal_path": "t03_alchemical_crypt/props/prop_t03_phosphor_lantern_normal.png",
+          "size_px": [
+            56,
+            112
+          ],
+          "world_size": [
+            0.875,
+            1.75
+          ],
+          "pivot": [
+            0.15,
+            0.5
+          ],
+          "fg_coverage": 0.6108
+        }
+      ],
+      "palette_rgb": [
+        [
+          3,
+          10,
+          8
+        ],
+        [
+          30,
+          38,
+          34
+        ],
+        [
+          35,
+          41,
+          40
+        ],
+        [
+          35,
+          46,
+          40
+        ],
+        [
+          38,
+          46,
+          44
+        ],
+        [
+          43,
+          50,
+          50
+        ],
+        [
+          43,
+          52,
+          47
+        ],
+        [
+          45,
+          52,
+          52
+        ],
+        [
+          48,
+          56,
+          54
+        ],
+        [
+          47,
+          59,
+          53
+        ],
+        [
+          52,
+          62,
+          58
+        ],
+        [
+          49,
+          65,
+          55
+        ],
+        [
+          55,
+          65,
+          61
+        ],
+        [
+          55,
+          69,
+          62
+        ],
+        [
+          59,
+          69,
+          65
+        ],
+        [
+          61,
+          73,
+          67
+        ],
+        [
+          66,
+          77,
+          69
+        ],
+        [
+          67,
+          80,
+          72
+        ],
+        [
+          77,
+          82,
+          62
+        ],
+        [
+          72,
+          83,
+          75
+        ],
+        [
+          69,
+          88,
+          77
+        ],
+        [
+          73,
+          86,
+          78
+        ],
+        [
+          77,
+          91,
+          81
+        ],
+        [
+          67,
+          100,
+          85
+        ],
+        [
+          79,
+          95,
+          86
+        ],
+        [
+          80,
+          100,
+          88
+        ],
+        [
+          82,
+          99,
+          88
+        ],
+        [
+          85,
+          102,
+          91
+        ],
+        [
+          69,
+          112,
+          97
+        ],
+        [
+          87,
+          107,
+          95
+        ],
+        [
+          87,
+          107,
+          96
+        ],
+        [
+          91,
+          111,
+          100
+        ],
+        [
+          75,
+          123,
+          104
+        ],
+        [
+          93,
+          117,
+          103
+        ],
+        [
+          95,
+          117,
+          103
+        ],
+        [
+          102,
+          123,
+          107
+        ]
+      ]
+    }
+  },
+  "common": {
+    "prop_chest_closed": {
+      "path": "common/prop_chest_closed.png",
+      "normal_path": "common/prop_chest_closed_normal.png",
+      "size_px": [
+        64,
+        48
+      ],
+      "world_size": [
+        1.0,
+        0.75
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    "prop_chest_opened": {
+      "path": "common/prop_chest_opened.png",
+      "normal_path": "common/prop_chest_opened_normal.png",
+      "size_px": [
+        64,
+        64
+      ],
+      "world_size": [
+        1.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    "prop_chest_smashed": {
+      "path": "common/prop_chest_smashed.png",
+      "normal_path": "common/prop_chest_smashed_normal.png",
+      "size_px": [
+        64,
+        48
+      ],
+      "world_size": [
+        1.0,
+        0.75
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    "prop_wooden_door_cracked": {
+      "path": "common/prop_wooden_door_cracked.png",
+      "normal_path": "common/prop_wooden_door_cracked_normal.png",
+      "size_px": [
+        64,
+        128
+      ],
+      "world_size": [
+        1.0,
+        2.0
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    "prop_wooden_door_debris": {
+      "path": "common/prop_wooden_door_debris.png",
+      "normal_path": "common/prop_wooden_door_debris_normal.png",
+      "size_px": [
+        128,
+        64
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "cell_px": [
+        32,
+        32
+      ],
+      "shard_count": 8
+    },
+    "prop_sacred_altar_idle": {
+      "path": "common/prop_sacred_altar_idle.png",
+      "normal_path": "common/prop_sacred_altar_idle_normal.png",
+      "size_px": [
+        192,
+        192
+      ],
+      "world_size": [
+        3.0,
+        3.0
+      ],
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    "oneway_platform_sheet": {
+      "path": "common/oneway_platform_sheet.png",
+      "normal_path": "common/oneway_platform_sheet_normal.png",
+      "size_px": [
+        320,
+        64
+      ],
+      "grid": [
+        5,
+        1
+      ],
+      "tile_px": 64
+    },
+    "chain_vertical_sheet": {
+      "path": "common/chain_vertical_sheet.png",
+      "normal_path": "common/chain_vertical_sheet_normal.png",
+      "size_px": [
+        192,
+        64
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "tile_px": 64
+    },
+    "floor_spikes_sheet": {
+      "path": "common/floor_spikes_sheet.png",
+      "normal_path": "common/floor_spikes_sheet_normal.png",
+      "size_px": [
+        192,
+        64
+      ],
+      "grid": [
+        3,
+        1
+      ],
+      "tile_px": 64
+    },
+    "bg_fake_ao_sheet": {
+      "path": "common/bg_fake_ao_sheet.png",
+      "size_px": [
+        256,
+        192
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "tile_px": 64,
+      "tiles": [
+        "ao_wall_N",
+        "ao_wall_E",
+        "ao_wall_S",
+        "ao_wall_W",
+        "ao_inner_NE",
+        "ao_inner_SE",
+        "ao_inner_SW",
+        "ao_inner_NW",
+        "ao_outer_NE",
+        "ao_outer_SE",
+        "ao_outer_SW",
+        "ao_outer_NW"
+      ]
+    }
+  }
+}

@@ -2,16 +2,16 @@
   "clip_id": "silver_sentinel_anim_death",
   "entity_id": "silver_sentinel",
   "action": "death",
-  "frame_count": 6,
-  "cell_w": 144,
-  "cell_h": 104,
-  "hd_cell_w": 432,
-  "hd_cell_h": 312,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 13,
+  "cell_w": 288,
+  "cell_h": 208,
+  "hd_cell_w": 576,
+  "hd_cell_h": 416,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    72,
-    14
+    144,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,19 +22,33 @@
   "stretch_ratio_restored": 1.2816,
   "selected_source_frames": [
     1,
-    13,
-    30,
-    45,
-    53,
+    6,
+    11,
+    17,
+    24,
+    29,
+    35,
+    41,
+    46,
+    51,
+    54,
+    59,
     66
   ],
   "frame_durations_ms": [
-    390.0,
-    552.5,
-    487.5,
-    260.0,
-    422.5,
-    760.5
+    162.5,
+    162.5,
+    195.0,
+    227.5,
+    162.5,
+    195.0,
+    195.0,
+    162.5,
+    162.5,
+    97.5,
+    162.5,
+    227.5,
+    292.5
   ],
-  "total_duration_sec": 2.873
+  "total_duration_sec": 2.405
 }

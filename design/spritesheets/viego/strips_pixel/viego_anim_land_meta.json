@@ -2,16 +2,16 @@
   "clip_id": "viego_anim_land",
   "entity_id": "viego",
   "action": "land",
-  "frame_count": 4,
-  "cell_w": 176,
-  "cell_h": 128,
-  "hd_cell_w": 528,
-  "hd_cell_h": 384,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 9,
+  "cell_w": 352,
+  "cell_h": 256,
+  "hd_cell_w": 704,
+  "hd_cell_h": 512,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    88,
-    14
+    176,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,15 +22,25 @@
   "stretch_ratio_restored": 2.93,
   "selected_source_frames": [
     15,
+    20,
     23,
-    37,
+    30,
+    36,
+    43,
+    49,
+    56,
     63
   ],
   "frame_durations_ms": [
-    113.8,
-    199.2,
-    369.9,
-    239.0
+    71.1,
+    45.0,
+    99.6,
+    85.4,
+    99.6,
+    85.4,
+    99.6,
+    99.6,
+    111.0
   ],
-  "total_duration_sec": 0.9219
+  "total_duration_sec": 0.7963
 }

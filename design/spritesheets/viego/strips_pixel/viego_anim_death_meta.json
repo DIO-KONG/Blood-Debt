@@ -2,16 +2,16 @@
   "clip_id": "viego_anim_death",
   "entity_id": "viego",
   "action": "death",
-  "frame_count": 6,
-  "cell_w": 176,
-  "cell_h": 128,
-  "hd_cell_w": 528,
-  "hd_cell_h": 384,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 13,
+  "cell_w": 352,
+  "cell_h": 256,
+  "hd_cell_w": 704,
+  "hd_cell_h": 512,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    88,
-    14
+    176,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,19 +22,33 @@
   "stretch_ratio_restored": 1.2816,
   "selected_source_frames": [
     0,
-    14,
-    33,
-    49,
-    58,
+    6,
+    12,
+    18,
+    25,
+    31,
+    37,
+    43,
+    50,
+    55,
+    62,
+    65,
     72
   ],
   "frame_durations_ms": [
-    455.0,
-    617.5,
-    520.0,
-    292.5,
-    455.0,
-    819.0
+    195.0,
+    195.0,
+    195.0,
+    227.5,
+    195.0,
+    195.0,
+    195.0,
+    227.5,
+    162.5,
+    227.5,
+    97.5,
+    227.5,
+    351.0
   ],
-  "total_duration_sec": 3.159
+  "total_duration_sec": 2.691
 }

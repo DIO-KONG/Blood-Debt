@@ -1,13 +1,13 @@
 {
   "entity_id": "inquisitor",
-  "atlas_w": 864,
-  "atlas_h": 520,
-  "cell_w": 144,
-  "cell_h": 104,
-  "ppu": 32,
+  "atlas_w": 3744,
+  "atlas_h": 1040,
+  "cell_w": 288,
+  "cell_h": 208,
+  "ppu": 64,
   "pivot_px": [
-    72,
-    14
+    144,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -18,14 +18,19 @@
       "clip_id": "inquisitor_anim_idle",
       "action": "idle",
       "row_index": 0,
-      "frame_count": 5,
+      "frame_count": 10,
       "is_loop": true,
       "frame_durations_ms": [
-        305.6,
-        305.6,
-        277.8,
-        305.6,
-        305.6
+        138.9,
+        166.7,
+        138.9,
+        166.7,
+        138.9,
+        138.9,
+        166.7,
+        138.9,
+        166.7,
+        138.9
       ],
       "total_duration_sec": 1.5002,
       "sprites": [
@@ -33,97 +38,150 @@
         "inquisitor_anim_idle_01",
         "inquisitor_anim_idle_02",
         "inquisitor_anim_idle_03",
-        "inquisitor_anim_idle_04"
+        "inquisitor_anim_idle_04",
+        "inquisitor_anim_idle_05",
+        "inquisitor_anim_idle_06",
+        "inquisitor_anim_idle_07",
+        "inquisitor_anim_idle_08",
+        "inquisitor_anim_idle_09"
       ]
     },
     {
       "clip_id": "inquisitor_anim_walk",
       "action": "walk",
       "row_index": 1,
-      "frame_count": 6,
+      "frame_count": 12,
       "is_loop": true,
       "frame_durations_ms": [
-        205.3,
-        239.5,
-        205.3,
-        205.3,
-        239.5,
-        205.3
+        102.6,
+        102.6,
+        102.6,
+        136.8,
+        102.6,
+        102.6,
+        102.6,
+        102.6,
+        136.8,
+        102.6,
+        102.6,
+        102.6
       ],
-      "total_duration_sec": 1.3002,
+      "total_duration_sec": 1.2996,
       "sprites": [
         "inquisitor_anim_walk_00",
         "inquisitor_anim_walk_01",
         "inquisitor_anim_walk_02",
         "inquisitor_anim_walk_03",
         "inquisitor_anim_walk_04",
-        "inquisitor_anim_walk_05"
+        "inquisitor_anim_walk_05",
+        "inquisitor_anim_walk_06",
+        "inquisitor_anim_walk_07",
+        "inquisitor_anim_walk_08",
+        "inquisitor_anim_walk_09",
+        "inquisitor_anim_walk_10",
+        "inquisitor_anim_walk_11"
       ]
     },
     {
       "clip_id": "inquisitor_anim_shoot",
       "action": "shoot",
       "row_index": 2,
-      "frame_count": 5,
+      "frame_count": 11,
       "is_loop": false,
       "frame_durations_ms": [
-        470.6,
-        192.5,
-        278.1,
-        513.4,
-        449.2
+        171.1,
+        171.1,
+        128.3,
+        107.0,
+        128.3,
+        128.3,
+        149.7,
+        149.7,
+        149.7,
+        171.1,
+        179.6
       ],
-      "total_duration_sec": 1.9038,
+      "total_duration_sec": 1.6339,
       "sprites": [
         "inquisitor_anim_shoot_00",
         "inquisitor_anim_shoot_01",
         "inquisitor_anim_shoot_02",
         "inquisitor_anim_shoot_03",
-        "inquisitor_anim_shoot_04"
+        "inquisitor_anim_shoot_04",
+        "inquisitor_anim_shoot_05",
+        "inquisitor_anim_shoot_06",
+        "inquisitor_anim_shoot_07",
+        "inquisitor_anim_shoot_08",
+        "inquisitor_anim_shoot_09",
+        "inquisitor_anim_shoot_10"
       ]
     },
     {
       "clip_id": "inquisitor_anim_hit",
       "action": "hit",
       "row_index": 3,
-      "frame_count": 4,
+      "frame_count": 9,
       "is_loop": false,
       "frame_durations_ms": [
-        360.0,
-        253.3,
-        373.3,
-        432.0
+        146.7,
+        120.0,
+        120.0,
+        93.3,
+        120.0,
+        160.0,
+        80.0,
+        146.7,
+        144.0
       ],
-      "total_duration_sec": 1.4186,
+      "total_duration_sec": 1.1307,
       "sprites": [
         "inquisitor_anim_hit_00",
         "inquisitor_anim_hit_01",
         "inquisitor_anim_hit_02",
-        "inquisitor_anim_hit_03"
+        "inquisitor_anim_hit_03",
+        "inquisitor_anim_hit_04",
+        "inquisitor_anim_hit_05",
+        "inquisitor_anim_hit_06",
+        "inquisitor_anim_hit_07",
+        "inquisitor_anim_hit_08"
       ]
     },
     {
       "clip_id": "inquisitor_anim_death",
       "action": "death",
       "row_index": 4,
-      "frame_count": 6,
+      "frame_count": 13,
       "is_loop": false,
       "frame_durations_ms": [
-        314.7,
-        371.9,
+        143.0,
+        114.4,
+        143.0,
         171.6,
-        257.5,
-        514.9,
-        566.5
+        114.4,
+        114.4,
+        85.8,
+        143.0,
+        143.0,
+        143.0,
+        143.0,
+        171.6,
+        257.4
       ],
-      "total_duration_sec": 2.1971,
+      "total_duration_sec": 1.8876,
       "sprites": [
         "inquisitor_anim_death_00",
         "inquisitor_anim_death_01",
         "inquisitor_anim_death_02",
         "inquisitor_anim_death_03",
         "inquisitor_anim_death_04",
-        "inquisitor_anim_death_05"
+        "inquisitor_anim_death_05",
+        "inquisitor_anim_death_06",
+        "inquisitor_anim_death_07",
+        "inquisitor_anim_death_08",
+        "inquisitor_anim_death_09",
+        "inquisitor_anim_death_10",
+        "inquisitor_anim_death_11",
+        "inquisitor_anim_death_12"
       ]
     }
   ],
@@ -133,12 +191,12 @@
       "clip_id": "inquisitor_anim_idle",
       "action": "idle",
       "frame_index": 0,
-      "duration_ms": 305.6,
+      "duration_ms": 138.9,
       "rect_unity": [
         0,
-        416,
-        144,
-        104
+        832,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -150,12 +208,12 @@
       "clip_id": "inquisitor_anim_idle",
       "action": "idle",
       "frame_index": 1,
-      "duration_ms": 305.6,
+      "duration_ms": 166.7,
       "rect_unity": [
-        144,
-        416,
-        144,
-        104
+        288,
+        832,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -167,12 +225,12 @@
       "clip_id": "inquisitor_anim_idle",
       "action": "idle",
       "frame_index": 2,
-      "duration_ms": 277.8,
+      "duration_ms": 138.9,
       "rect_unity": [
+        576,
+        832,
         288,
-        416,
-        144,
-        104
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -184,12 +242,12 @@
       "clip_id": "inquisitor_anim_idle",
       "action": "idle",
       "frame_index": 3,
-      "duration_ms": 305.6,
+      "duration_ms": 166.7,
       "rect_unity": [
-        432,
-        416,
-        144,
-        104
+        864,
+        832,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -201,12 +259,97 @@
       "clip_id": "inquisitor_anim_idle",
       "action": "idle",
       "frame_index": 4,
-      "duration_ms": 305.6,
+      "duration_ms": 138.9,
       "rect_unity": [
-        576,
-        416,
-        144,
-        104
+        1152,
+        832,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_idle_05",
+      "clip_id": "inquisitor_anim_idle",
+      "action": "idle",
+      "frame_index": 5,
+      "duration_ms": 138.9,
+      "rect_unity": [
+        1440,
+        832,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_idle_06",
+      "clip_id": "inquisitor_anim_idle",
+      "action": "idle",
+      "frame_index": 6,
+      "duration_ms": 166.7,
+      "rect_unity": [
+        1728,
+        832,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_idle_07",
+      "clip_id": "inquisitor_anim_idle",
+      "action": "idle",
+      "frame_index": 7,
+      "duration_ms": 138.9,
+      "rect_unity": [
+        2016,
+        832,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_idle_08",
+      "clip_id": "inquisitor_anim_idle",
+      "action": "idle",
+      "frame_index": 8,
+      "duration_ms": 166.7,
+      "rect_unity": [
+        2304,
+        832,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_idle_09",
+      "clip_id": "inquisitor_anim_idle",
+      "action": "idle",
+      "frame_index": 9,
+      "duration_ms": 138.9,
+      "rect_unity": [
+        2592,
+        832,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -218,12 +361,12 @@
       "clip_id": "inquisitor_anim_walk",
       "action": "walk",
       "frame_index": 0,
-      "duration_ms": 205.3,
+      "duration_ms": 102.6,
       "rect_unity": [
         0,
-        312,
-        144,
-        104
+        624,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -235,12 +378,12 @@
       "clip_id": "inquisitor_anim_walk",
       "action": "walk",
       "frame_index": 1,
-      "duration_ms": 239.5,
+      "duration_ms": 102.6,
       "rect_unity": [
-        144,
-        312,
-        144,
-        104
+        288,
+        624,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -252,12 +395,12 @@
       "clip_id": "inquisitor_anim_walk",
       "action": "walk",
       "frame_index": 2,
-      "duration_ms": 205.3,
+      "duration_ms": 102.6,
       "rect_unity": [
+        576,
+        624,
         288,
-        312,
-        144,
-        104
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -269,12 +412,12 @@
       "clip_id": "inquisitor_anim_walk",
       "action": "walk",
       "frame_index": 3,
-      "duration_ms": 205.3,
+      "duration_ms": 136.8,
       "rect_unity": [
-        432,
-        312,
-        144,
-        104
+        864,
+        624,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -286,12 +429,12 @@
       "clip_id": "inquisitor_anim_walk",
       "action": "walk",
       "frame_index": 4,
-      "duration_ms": 239.5,
+      "duration_ms": 102.6,
       "rect_unity": [
-        576,
-        312,
-        144,
-        104
+        1152,
+        624,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -303,12 +446,114 @@
       "clip_id": "inquisitor_anim_walk",
       "action": "walk",
       "frame_index": 5,
-      "duration_ms": 205.3,
+      "duration_ms": 102.6,
       "rect_unity": [
-        720,
-        312,
-        144,
-        104
+        1440,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_walk_06",
+      "clip_id": "inquisitor_anim_walk",
+      "action": "walk",
+      "frame_index": 6,
+      "duration_ms": 102.6,
+      "rect_unity": [
+        1728,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_walk_07",
+      "clip_id": "inquisitor_anim_walk",
+      "action": "walk",
+      "frame_index": 7,
+      "duration_ms": 102.6,
+      "rect_unity": [
+        2016,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_walk_08",
+      "clip_id": "inquisitor_anim_walk",
+      "action": "walk",
+      "frame_index": 8,
+      "duration_ms": 136.8,
+      "rect_unity": [
+        2304,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_walk_09",
+      "clip_id": "inquisitor_anim_walk",
+      "action": "walk",
+      "frame_index": 9,
+      "duration_ms": 102.6,
+      "rect_unity": [
+        2592,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_walk_10",
+      "clip_id": "inquisitor_anim_walk",
+      "action": "walk",
+      "frame_index": 10,
+      "duration_ms": 102.6,
+      "rect_unity": [
+        2880,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_walk_11",
+      "clip_id": "inquisitor_anim_walk",
+      "action": "walk",
+      "frame_index": 11,
+      "duration_ms": 102.6,
+      "rect_unity": [
+        3168,
+        624,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -320,12 +565,12 @@
       "clip_id": "inquisitor_anim_shoot",
       "action": "shoot",
       "frame_index": 0,
-      "duration_ms": 470.6,
+      "duration_ms": 171.1,
       "rect_unity": [
         0,
-        208,
-        144,
-        104
+        416,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -337,12 +582,12 @@
       "clip_id": "inquisitor_anim_shoot",
       "action": "shoot",
       "frame_index": 1,
-      "duration_ms": 192.5,
+      "duration_ms": 171.1,
       "rect_unity": [
-        144,
-        208,
-        144,
-        104
+        288,
+        416,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -354,12 +599,12 @@
       "clip_id": "inquisitor_anim_shoot",
       "action": "shoot",
       "frame_index": 2,
-      "duration_ms": 278.1,
+      "duration_ms": 128.3,
       "rect_unity": [
+        576,
+        416,
         288,
-        208,
-        144,
-        104
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -371,12 +616,12 @@
       "clip_id": "inquisitor_anim_shoot",
       "action": "shoot",
       "frame_index": 3,
-      "duration_ms": 513.4,
+      "duration_ms": 107.0,
       "rect_unity": [
-        432,
-        208,
-        144,
-        104
+        864,
+        416,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -388,12 +633,114 @@
       "clip_id": "inquisitor_anim_shoot",
       "action": "shoot",
       "frame_index": 4,
-      "duration_ms": 449.2,
+      "duration_ms": 128.3,
       "rect_unity": [
-        576,
-        208,
-        144,
-        104
+        1152,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_shoot_05",
+      "clip_id": "inquisitor_anim_shoot",
+      "action": "shoot",
+      "frame_index": 5,
+      "duration_ms": 128.3,
+      "rect_unity": [
+        1440,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_shoot_06",
+      "clip_id": "inquisitor_anim_shoot",
+      "action": "shoot",
+      "frame_index": 6,
+      "duration_ms": 149.7,
+      "rect_unity": [
+        1728,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_shoot_07",
+      "clip_id": "inquisitor_anim_shoot",
+      "action": "shoot",
+      "frame_index": 7,
+      "duration_ms": 149.7,
+      "rect_unity": [
+        2016,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_shoot_08",
+      "clip_id": "inquisitor_anim_shoot",
+      "action": "shoot",
+      "frame_index": 8,
+      "duration_ms": 149.7,
+      "rect_unity": [
+        2304,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_shoot_09",
+      "clip_id": "inquisitor_anim_shoot",
+      "action": "shoot",
+      "frame_index": 9,
+      "duration_ms": 171.1,
+      "rect_unity": [
+        2592,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_shoot_10",
+      "clip_id": "inquisitor_anim_shoot",
+      "action": "shoot",
+      "frame_index": 10,
+      "duration_ms": 179.6,
+      "rect_unity": [
+        2880,
+        416,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -405,12 +752,12 @@
       "clip_id": "inquisitor_anim_hit",
       "action": "hit",
       "frame_index": 0,
-      "duration_ms": 360.0,
+      "duration_ms": 146.7,
       "rect_unity": [
         0,
-        104,
-        144,
-        104
+        208,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -422,12 +769,12 @@
       "clip_id": "inquisitor_anim_hit",
       "action": "hit",
       "frame_index": 1,
-      "duration_ms": 253.3,
+      "duration_ms": 120.0,
       "rect_unity": [
-        144,
-        104,
-        144,
-        104
+        288,
+        208,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -439,12 +786,12 @@
       "clip_id": "inquisitor_anim_hit",
       "action": "hit",
       "frame_index": 2,
-      "duration_ms": 373.3,
+      "duration_ms": 120.0,
       "rect_unity": [
+        576,
+        208,
         288,
-        104,
-        144,
-        104
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -456,12 +803,97 @@
       "clip_id": "inquisitor_anim_hit",
       "action": "hit",
       "frame_index": 3,
-      "duration_ms": 432.0,
+      "duration_ms": 93.3,
       "rect_unity": [
-        432,
-        104,
-        144,
-        104
+        864,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_hit_04",
+      "clip_id": "inquisitor_anim_hit",
+      "action": "hit",
+      "frame_index": 4,
+      "duration_ms": 120.0,
+      "rect_unity": [
+        1152,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_hit_05",
+      "clip_id": "inquisitor_anim_hit",
+      "action": "hit",
+      "frame_index": 5,
+      "duration_ms": 160.0,
+      "rect_unity": [
+        1440,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_hit_06",
+      "clip_id": "inquisitor_anim_hit",
+      "action": "hit",
+      "frame_index": 6,
+      "duration_ms": 80.0,
+      "rect_unity": [
+        1728,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_hit_07",
+      "clip_id": "inquisitor_anim_hit",
+      "action": "hit",
+      "frame_index": 7,
+      "duration_ms": 146.7,
+      "rect_unity": [
+        2016,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_hit_08",
+      "clip_id": "inquisitor_anim_hit",
+      "action": "hit",
+      "frame_index": 8,
+      "duration_ms": 144.0,
+      "rect_unity": [
+        2304,
+        208,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -473,12 +905,12 @@
       "clip_id": "inquisitor_anim_death",
       "action": "death",
       "frame_index": 0,
-      "duration_ms": 314.7,
+      "duration_ms": 143.0,
       "rect_unity": [
         0,
         0,
-        144,
-        104
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -490,12 +922,12 @@
       "clip_id": "inquisitor_anim_death",
       "action": "death",
       "frame_index": 1,
-      "duration_ms": 371.9,
+      "duration_ms": 114.4,
       "rect_unity": [
-        144,
+        288,
         0,
-        144,
-        104
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -507,12 +939,12 @@
       "clip_id": "inquisitor_anim_death",
       "action": "death",
       "frame_index": 2,
-      "duration_ms": 171.6,
+      "duration_ms": 143.0,
       "rect_unity": [
-        288,
+        576,
         0,
-        144,
-        104
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -524,12 +956,12 @@
       "clip_id": "inquisitor_anim_death",
       "action": "death",
       "frame_index": 3,
-      "duration_ms": 257.5,
+      "duration_ms": 171.6,
       "rect_unity": [
-        432,
+        864,
         0,
-        144,
-        104
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -541,12 +973,12 @@
       "clip_id": "inquisitor_anim_death",
       "action": "death",
       "frame_index": 4,
-      "duration_ms": 514.9,
+      "duration_ms": 114.4,
       "rect_unity": [
-        576,
+        1152,
         0,
-        144,
-        104
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,
@@ -558,12 +990,131 @@
       "clip_id": "inquisitor_anim_death",
       "action": "death",
       "frame_index": 5,
-      "duration_ms": 566.5,
+      "duration_ms": 114.4,
       "rect_unity": [
-        720,
+        1440,
         0,
-        144,
-        104
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_death_06",
+      "clip_id": "inquisitor_anim_death",
+      "action": "death",
+      "frame_index": 6,
+      "duration_ms": 85.8,
+      "rect_unity": [
+        1728,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_death_07",
+      "clip_id": "inquisitor_anim_death",
+      "action": "death",
+      "frame_index": 7,
+      "duration_ms": 143.0,
+      "rect_unity": [
+        2016,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_death_08",
+      "clip_id": "inquisitor_anim_death",
+      "action": "death",
+      "frame_index": 8,
+      "duration_ms": 143.0,
+      "rect_unity": [
+        2304,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_death_09",
+      "clip_id": "inquisitor_anim_death",
+      "action": "death",
+      "frame_index": 9,
+      "duration_ms": 143.0,
+      "rect_unity": [
+        2592,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_death_10",
+      "clip_id": "inquisitor_anim_death",
+      "action": "death",
+      "frame_index": 10,
+      "duration_ms": 143.0,
+      "rect_unity": [
+        2880,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_death_11",
+      "clip_id": "inquisitor_anim_death",
+      "action": "death",
+      "frame_index": 11,
+      "duration_ms": 171.6,
+      "rect_unity": [
+        3168,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "inquisitor_anim_death_12",
+      "clip_id": "inquisitor_anim_death",
+      "action": "death",
+      "frame_index": 12,
+      "duration_ms": 257.4,
+      "rect_unity": [
+        3456,
+        0,
+        288,
+        208
       ],
       "pivot_norm": [
         0.5,

@@ -2,16 +2,16 @@
   "clip_id": "blood_thrall_anim_run",
   "entity_id": "blood_thrall",
   "action": "run",
-  "frame_count": 6,
-  "cell_w": 128,
-  "cell_h": 96,
-  "hd_cell_w": 384,
-  "hd_cell_h": 288,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 12,
+  "cell_w": 256,
+  "cell_h": 192,
+  "hd_cell_w": 512,
+  "hd_cell_h": 384,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    64,
-    14
+    128,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,19 +22,31 @@
   "stretch_ratio_restored": 0.977,
   "selected_source_frames": [
     6,
+    8,
     9,
+    11,
     12,
+    14,
     16,
+    17,
     19,
-    22
+    20,
+    22,
+    23
   ],
   "frame_durations_ms": [
-    126.3,
-    126.3,
-    168.4,
-    126.3,
-    126.3,
-    126.3
+    84.2,
+    50.0,
+    84.2,
+    50.0,
+    84.2,
+    84.2,
+    50.0,
+    84.2,
+    50.0,
+    84.2,
+    50.0,
+    84.2
   ],
-  "total_duration_sec": 0.7999
+  "total_duration_sec": 0.8394
 }

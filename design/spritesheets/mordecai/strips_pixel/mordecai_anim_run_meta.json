@@ -2,16 +2,16 @@
   "clip_id": "mordecai_anim_run",
   "entity_id": "mordecai",
   "action": "run",
-  "frame_count": 6,
-  "cell_w": 144,
-  "cell_h": 104,
-  "hd_cell_w": 432,
-  "hd_cell_h": 312,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 12,
+  "cell_w": 288,
+  "cell_h": 208,
+  "hd_cell_w": 576,
+  "hd_cell_h": 416,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    72,
-    14
+    144,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,19 +22,31 @@
   "stretch_ratio_restored": 1.0,
   "selected_source_frames": [
     14,
+    16,
     19,
+    21,
     23,
+    26,
     28,
+    30,
     33,
-    37
+    35,
+    37,
+    40
   ],
   "frame_durations_ms": [
-    208.3,
-    166.7,
-    208.3,
-    208.3,
-    166.7,
-    208.3
+    83.3,
+    125.0,
+    83.3,
+    83.3,
+    125.0,
+    83.3,
+    83.3,
+    125.0,
+    83.3,
+    83.3,
+    125.0,
+    83.3
   ],
-  "total_duration_sec": 1.1666
+  "total_duration_sec": 1.1664
 }

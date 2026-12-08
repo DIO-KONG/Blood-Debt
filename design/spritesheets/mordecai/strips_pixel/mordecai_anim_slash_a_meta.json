@@ -2,16 +2,16 @@
   "clip_id": "mordecai_anim_slash_a",
   "entity_id": "mordecai",
   "action": "slash_a",
-  "frame_count": 6,
-  "cell_w": 144,
-  "cell_h": 104,
-  "hd_cell_w": 432,
-  "hd_cell_h": 312,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 13,
+  "cell_w": 288,
+  "cell_h": 208,
+  "hd_cell_w": 576,
+  "hd_cell_h": 416,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    72,
-    14
+    144,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,19 +22,33 @@
   "stretch_ratio_restored": 2.083,
   "selected_source_frames": [
     0,
+    7,
+    14,
     21,
-    34,
-    44,
-    60,
+    27,
+    33,
+    38,
+    43,
+    49,
+    56,
+    62,
+    69,
     75
   ],
   "frame_durations_ms": [
-    420.0,
-    260.0,
-    200.0,
-    320.0,
-    300.0,
-    360.0
+    140.0,
+    140.0,
+    140.0,
+    120.0,
+    120.0,
+    100.0,
+    100.0,
+    120.0,
+    140.0,
+    120.0,
+    140.0,
+    120.0,
+    144.0
   ],
-  "total_duration_sec": 1.86
+  "total_duration_sec": 1.644
 }

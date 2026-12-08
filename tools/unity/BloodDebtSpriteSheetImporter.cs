@@ -108,6 +108,7 @@ namespace BloodDebt.Editor
                     normImp.mipmapEnabled = false;
                     normImp.textureCompression = TextureImporterCompression.Uncompressed;
                     normImp.npotScale = TextureImporterNPOTScale.None;
+                    normImp.maxTextureSize = 8192;
                     normImp.SaveAndReimport();
                     normalTex = AssetDatabase.LoadAssetAtPath<Texture2D>(assetNormal);
                 }
@@ -129,6 +130,7 @@ namespace BloodDebt.Editor
             imp.textureCompression = TextureImporterCompression.Uncompressed;
             imp.npotScale = TextureImporterNPOTScale.None;
             imp.alphaIsTransparency = true;
+            imp.maxTextureSize = 8192;
 
             if (normalTex != null)
             {

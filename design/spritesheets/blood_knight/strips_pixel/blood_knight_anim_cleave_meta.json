@@ -2,16 +2,16 @@
   "clip_id": "blood_knight_anim_cleave",
   "entity_id": "blood_knight",
   "action": "cleave",
-  "frame_count": 6,
-  "cell_w": 224,
-  "cell_h": 168,
-  "hd_cell_w": 672,
-  "hd_cell_h": 504,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 13,
+  "cell_w": 448,
+  "cell_h": 336,
+  "hd_cell_w": 896,
+  "hd_cell_h": 672,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    112,
-    18
+    224,
+    36
   ],
   "pivot_norm": [
     0.5,
@@ -22,19 +22,33 @@
   "stretch_ratio_restored": 3.125,
   "selected_source_frames": [
     3,
-    28,
-    40,
-    52,
-    66,
+    10,
+    17,
+    24,
+    30,
+    36,
+    41,
+    47,
+    53,
+    60,
+    65,
+    74,
     75
   ],
   "frame_durations_ms": [
-    333.3,
-    160.0,
-    160.0,
-    186.7,
+    93.3,
+    93.3,
+    93.3,
+    80.0,
+    80.0,
+    66.7,
+    80.0,
+    80.0,
+    93.3,
+    66.7,
     120.0,
-    192.0
+    45.0,
+    96.0
   ],
-  "total_duration_sec": 1.152
+  "total_duration_sec": 1.0876
 }

@@ -2,16 +2,16 @@
   "clip_id": "viego_anim_jump",
   "entity_id": "viego",
   "action": "jump",
-  "frame_count": 4,
-  "cell_w": 176,
-  "cell_h": 128,
-  "hd_cell_w": 528,
-  "hd_cell_h": 384,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 9,
+  "cell_w": 352,
+  "cell_h": 256,
+  "hd_cell_w": 704,
+  "hd_cell_h": 512,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    88,
-    14
+    176,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,15 +22,25 @@
   "stretch_ratio_restored": 4.6875,
   "selected_source_frames": [
     0,
-    22,
-    48,
+    12,
+    17,
+    27,
+    37,
+    46,
+    55,
+    65,
     75
   ],
   "frame_durations_ms": [
-    195.6,
-    231.1,
-    240.0,
-    277.3
+    106.7,
+    45.0,
+    88.9,
+    88.9,
+    80.0,
+    80.0,
+    88.9,
+    88.9,
+    106.7
   ],
-  "total_duration_sec": 0.944
+  "total_duration_sec": 0.774
 }

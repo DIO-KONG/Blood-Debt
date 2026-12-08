@@ -2,16 +2,16 @@
   "clip_id": "viego_anim_run",
   "entity_id": "viego",
   "action": "run",
-  "frame_count": 6,
-  "cell_w": 176,
-  "cell_h": 128,
-  "hd_cell_w": 528,
-  "hd_cell_h": 384,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 12,
+  "cell_w": 352,
+  "cell_h": 256,
+  "hd_cell_w": 704,
+  "hd_cell_h": 512,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    88,
-    14
+    176,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,19 +22,31 @@
   "stretch_ratio_restored": 0.977,
   "selected_source_frames": [
     48,
+    49,
     50,
+    51,
     52,
+    53,
     54,
+    55,
     56,
-    58
+    57,
+    58,
+    59
   ],
   "frame_durations_ms": [
-    88.8,
-    88.8,
-    88.8,
-    88.8,
-    88.8,
-    88.8
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0,
+    50.0
   ],
-  "total_duration_sec": 0.5328
+  "total_duration_sec": 0.6
 }

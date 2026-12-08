@@ -2,16 +2,16 @@
   "clip_id": "blood_priest_anim_idle",
   "entity_id": "blood_priest",
   "action": "idle",
-  "frame_count": 5,
-  "cell_w": 160,
-  "cell_h": 128,
-  "hd_cell_w": 480,
-  "hd_cell_h": 384,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 10,
+  "cell_w": 320,
+  "cell_h": 256,
+  "hd_cell_w": 640,
+  "hd_cell_h": 512,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    80,
-    14
+    160,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,17 +22,27 @@
   "stretch_ratio_restored": 1.5,
   "selected_source_frames": [
     108,
+    115,
     122,
+    129,
     136,
+    143,
     150,
-    164
+    157,
+    164,
+    171
   ],
   "frame_durations_ms": [
-    300.0,
-    300.0,
-    300.0,
-    300.0,
-    300.0
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0
   ],
   "total_duration_sec": 1.5
 }

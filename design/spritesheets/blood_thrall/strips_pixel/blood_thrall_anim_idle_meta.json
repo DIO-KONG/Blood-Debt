@@ -2,16 +2,16 @@
   "clip_id": "blood_thrall_anim_idle",
   "entity_id": "blood_thrall",
   "action": "idle",
-  "frame_count": 5,
-  "cell_w": 128,
-  "cell_h": 96,
-  "hd_cell_w": 384,
-  "hd_cell_h": 288,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 10,
+  "cell_w": 256,
+  "cell_h": 192,
+  "hd_cell_w": 512,
+  "hd_cell_h": 384,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    64,
-    14
+    128,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,17 +22,27 @@
   "stretch_ratio_restored": 1.0,
   "selected_source_frames": [
     18,
+    23,
     28,
+    33,
     38,
+    43,
     48,
-    58
+    53,
+    58,
+    63
   ],
   "frame_durations_ms": [
-    300.0,
-    300.0,
-    300.0,
-    300.0,
-    300.0
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0,
+    150.0
   ],
   "total_duration_sec": 1.5
 }

@@ -2,16 +2,16 @@
   "clip_id": "blood_knight_anim_death",
   "entity_id": "blood_knight",
   "action": "death",
-  "frame_count": 6,
-  "cell_w": 224,
-  "cell_h": 168,
-  "hd_cell_w": 672,
-  "hd_cell_h": 504,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 13,
+  "cell_w": 448,
+  "cell_h": 336,
+  "hd_cell_w": 896,
+  "hd_cell_h": 672,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    112,
-    18
+    224,
+    36
   ],
   "pivot_norm": [
     0.5,
@@ -22,19 +22,33 @@
   "stretch_ratio_restored": 1.2816,
   "selected_source_frames": [
     0,
+    6,
+    12,
     19,
-    35,
-    45,
-    54,
+    26,
+    32,
+    37,
+    42,
+    47,
+    53,
+    58,
+    64,
     71
   ],
   "frame_durations_ms": [
-    617.5,
-    520.0,
-    325.0,
-    292.5,
-    552.5,
-    936.0
+    195.0,
+    195.0,
+    227.5,
+    227.5,
+    195.0,
+    162.5,
+    162.5,
+    162.5,
+    195.0,
+    162.5,
+    195.0,
+    227.5,
+    351.0
   ],
-  "total_duration_sec": 3.2435
+  "total_duration_sec": 2.6585
 }

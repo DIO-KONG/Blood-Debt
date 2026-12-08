@@ -2,16 +2,16 @@
   "clip_id": "mordecai_anim_death",
   "entity_id": "mordecai",
   "action": "death",
-  "frame_count": 6,
-  "cell_w": 144,
-  "cell_h": 104,
-  "hd_cell_w": 432,
-  "hd_cell_h": 312,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 13,
+  "cell_w": 288,
+  "cell_h": 208,
+  "hd_cell_w": 576,
+  "hd_cell_h": 416,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    72,
-    14
+    144,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,19 +22,33 @@
   "stretch_ratio_restored": 1.7052,
   "selected_source_frames": [
     0,
-    11,
-    29,
-    41,
-    51,
+    5,
+    10,
+    16,
+    22,
+    28,
+    34,
+    39,
+    44,
+    49,
+    55,
+    59,
     65
   ],
   "frame_durations_ms": [
-    268.9,
-    440.1,
-    293.4,
-    244.5,
-    342.3,
-    528.1
+    122.2,
+    122.2,
+    146.7,
+    146.7,
+    146.7,
+    146.7,
+    122.2,
+    122.2,
+    122.2,
+    146.7,
+    97.8,
+    146.7,
+    242.0
   ],
-  "total_duration_sec": 2.1173
+  "total_duration_sec": 1.831
 }

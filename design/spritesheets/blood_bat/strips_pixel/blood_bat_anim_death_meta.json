@@ -2,16 +2,16 @@
   "clip_id": "blood_bat_anim_death",
   "entity_id": "blood_bat",
   "action": "death",
-  "frame_count": 6,
-  "cell_w": 160,
-  "cell_h": 128,
-  "hd_cell_w": 480,
-  "hd_cell_h": 384,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 13,
+  "cell_w": 320,
+  "cell_h": 256,
+  "hd_cell_w": 640,
+  "hd_cell_h": 512,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    80,
-    64
+    160,
+    128
   ],
   "pivot_norm": [
     0.5,
@@ -22,19 +22,33 @@
   "stretch_ratio_restored": 2.2,
   "selected_source_frames": [
     2,
-    30,
-    47,
-    70,
-    103,
+    15,
+    27,
+    39,
+    45,
+    60,
+    71,
+    83,
+    97,
+    110,
+    124,
+    140,
     153
   ],
   "frame_durations_ms": [
-    530.3,
-    322.0,
-    435.6,
-    625.0,
-    947.0,
-    954.5
+    246.2,
+    227.3,
+    227.3,
+    113.6,
+    284.1,
+    208.3,
+    227.3,
+    265.2,
+    246.2,
+    265.2,
+    303.0,
+    246.2,
+    443.2
   ],
-  "total_duration_sec": 3.8144
+  "total_duration_sec": 3.3031
 }

@@ -2,16 +2,16 @@
   "clip_id": "mordecai_anim_fall_idle",
   "entity_id": "mordecai",
   "action": "fall_idle",
-  "frame_count": 4,
-  "cell_w": 144,
-  "cell_h": 104,
-  "hd_cell_w": 432,
-  "hd_cell_h": 312,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 8,
+  "cell_w": 288,
+  "cell_h": 208,
+  "hd_cell_w": 576,
+  "hd_cell_h": 416,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    72,
-    14
+    144,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,15 +22,23 @@
   "stretch_ratio_restored": 1.116,
   "selected_source_frames": [
     46,
+    48,
     51,
+    53,
     56,
-    60
+    58,
+    60,
+    63
   ],
   "frame_durations_ms": [
-    184.2,
-    184.2,
-    147.4,
-    184.2
+    73.7,
+    110.5,
+    73.7,
+    110.5,
+    73.7,
+    73.7,
+    110.5,
+    73.7
   ],
   "total_duration_sec": 0.7
 }

@@ -2,16 +2,16 @@
   "clip_id": "viego_anim_dash",
   "entity_id": "viego",
   "action": "dash",
-  "frame_count": 4,
-  "cell_w": 176,
-  "cell_h": 128,
-  "hd_cell_w": 528,
-  "hd_cell_h": 384,
-  "ppu_pixel": 32,
-  "ppu_hd": 96,
+  "frame_count": 8,
+  "cell_w": 352,
+  "cell_h": 256,
+  "hd_cell_w": 704,
+  "hd_cell_h": 512,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
   "pivot_px": [
-    88,
-    14
+    176,
+    28
   ],
   "pivot_norm": [
     0.5,
@@ -22,15 +22,23 @@
   "stretch_ratio_restored": 2.0,
   "selected_source_frames": [
     0,
+    9,
     18,
+    27,
     36,
-    53
+    44,
+    53,
+    62
   ],
   "frame_durations_ms": [
-    375.0,
-    375.0,
-    354.2,
-    375.0
+    187.5,
+    187.5,
+    187.5,
+    187.5,
+    166.7,
+    187.5,
+    187.5,
+    187.5
   ],
   "total_duration_sec": 1.4792
 }
