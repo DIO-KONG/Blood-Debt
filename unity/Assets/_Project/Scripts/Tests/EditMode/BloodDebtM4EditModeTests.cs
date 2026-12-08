@@ -1,0 +1,141 @@
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using BloodDebt.Core;
+using BloodDebt.Editor;
+using BloodDebt.Gameplay.Animation;
+using BloodDebt.Presentation;
+using NUnit.Framework;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+namespace BloodDebt.Tests.EditMode
+{
+    public class BloodDebtM4EditModeTests
+    {
+        [Test]
+        public void LocalizationTableAndStaticCjkFont_Cover100PercentKeysLockedNamesAndZeroMissingGlyphs()
+        {
+            LocalizationTableSO table = AssetDatabase.LoadAssetAtPath<LocalizationTableSO>(BloodDebtM4Setup.LocalizationTableAssetPath);
+            Assert.IsNotNull(table, "LocalizationTable.asset missing");
+            Assert.IsTrue(table.ValidateCompleteness(out string err), err);
+
+            // Verify all GDD Vol.1 §7 required keys exist
+            string[] requiredKeys =
+            {
+                "INTRO_01", "INTRO_02",
+                "STAGE_T01_ENTER", "STAGE_T02_ENTER", "STAGE_T03_ENTER",
+                "BARK_DEBT_READY_01", "BARK_DEBT_READY_02",
+                "BARK_WEAK_FORM_01", "BARK_WEAK_FORM_02",
+                "BARK_SHATTER_HIGH_M", "BARK_SHATTER_HIGH_V",
+                "BARK_CHEST_SMASH_01", "BARK_CHEST_SMASH_02",
+                "BARK_DOOR_SLOWMO", "BARK_LAST_STAND", "BARK_ALTAR_RECLAIM",
+                "ALTAR_NOTE_01", "ALTAR_NOTE_02", "ALTAR_NOTE_03",
+                "UI_PROMPT_SHATTER_HINT", "UI_ALTAR_TITLE"
+            };
+            foreach (string k in requiredKeys)
+            {
+                Assert.IsTrue(table.TryGetEntry(k, out _), $"Missing GDD Vol.1 §7 key: {k}");
+            }
+
+            // Verify locked narrative names in ZH and EN
+            string combinedZh = string.Empty;
+            string combinedEn = string.Empty;
+            foreach (var e in table.entries)
+            {
+                combinedZh += e.zh;
+                combinedEn += e.en;
+            }
+            Assert.IsTrue(combinedZh.Contains("伊苏尔德·冯·卡斯坦因"), "Locked ZH Queen name missing");
+            Assert.IsTrue(combinedZh.Contains("瓦莱里乌斯·博尔吉亚"), "Locked ZH Archbishop name missing");
+            Assert.IsTrue(combinedZh.Contains("康拉德·冯·德拉肯"), "Locked ZH Rebel Lord name missing");
+            Assert.IsTrue(combinedEn.Contains("Isolde von Carstein"), "Locked EN Queen name missing");
+            Assert.IsTrue(combinedEn.Contains("Valerius Borgia"), "Locked EN Archbishop name missing");
+            Assert.IsTrue(combinedEn.Contains("Konrad von Draken"), "Locked EN Rebel Lord name missing");
+
+            // Verify Static CJK SDF font asset & saved sub-assets
+            TMP_FontAsset font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(BloodDebtM4Setup.CjkFontAssetPath);
+            Assert.IsNotNull(font, "BloodDebt_CJK_SDF.asset missing");
+            Assert.AreEqual(AtlasPopulationMode.Static, font.atlasPopulationMode);
+            Assert.AreEqual(1.0f, font.faceInfo.scale, 0.001f);
+
+            UnityEngine.Object[] subs = AssetDatabase.LoadAllAssetsAtPath(BloodDebtM4Setup.CjkFontAssetPath);
+            bool hasMat = false;
+            bool hasTex = false;
+            foreach (var obj in subs)
+            {
+                if (obj is Material) hasMat = true;
+                if (obj is Texture2D) hasTex = true;
+            }
+            Assert.IsTrue(hasMat, "Saved CJK TMP_FontAsset missing serialized Material sub-asset");
+            Assert.IsTrue(hasTex, "Saved CJK TMP_FontAsset missing serialized Texture2D atlas sub-asset");
+
+            // Verify 100% character coverage (zero Tofu boxes) across all ZH & EN entries
+            var missing = new HashSet<char>();
+            foreach (var entry in table.entries)
+            {
+                string zhClean = Regex.Replace(entry.zh, "<[^>]+>", string.Empty);
+                string enClean = Regex.Replace(entry.en, "<[^>]+>", string.Empty);
+                foreach (char ch in zhClean + enClean)
+                {
+                    if (!char.IsControl(ch) && !font.HasCharacter(ch))
+                    {
+                        missing.Add(ch);
+                    }
+                }
+            }
+            Assert.AreEqual(0, missing.Count, $"Missing glyphs in BloodDebt_CJK_SDF: {string.Join(",", missing)}");
+        }
+
+        [Test]
+        public void ProceduralVfxShadersAudioAndVolumeProfile_AreValidWithZeroUnsupportedShaders()
+        {
+            string[] vfxFiles =
+            {
+                "vfx_muzzle_flash.png", "vfx_gunsmoke_puff.png", "vfx_sword_slash.png",
+                "vfx_blood_claw.png", "vfx_shatter_ring.png", "vfx_piercing_beam.png",
+                "vfx_bloodwave_crescent.png", "vfx_hit_spark.png", "vfx_blood_decals.png",
+                "vfx_contact_shadow.png", "vfx_weather_particles.png"
+            };
+            foreach (string file in vfxFiles)
+            {
+                string path = $"Assets/_Project/Art/VFX/{file}";
+                TextureImporter imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                Assert.IsNotNull(imp, $"Missing VFX asset {path}");
+                Assert.AreEqual(64f, imp.spritePixelsPerUnit, 0.01f, $"{file} PPU must be 64");
+                Assert.AreEqual(FilterMode.Point, imp.filterMode, $"{file} must use Point filtering");
+            }
+
+            Material actorMat = AssetDatabase.LoadAssetAtPath<Material>(BloodDebtProjectSetup.ActorLitMatPath);
+            Material weatherMat = AssetDatabase.LoadAssetAtPath<Material>(BloodDebtProjectSetup.WeatherParticleMatPath);
+            Assert.IsNotNull(actorMat);
+            Assert.IsNotNull(weatherMat);
+            Assert.IsTrue(actorMat.shader.isSupported, "BloodDebt/2D/Sprite-Lit-Actor shader unsupported");
+            Assert.IsTrue(weatherMat.shader.isSupported, "BloodDebt/2D/Particle-Unlit shader unsupported");
+
+            GameObject playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Player/PlayerRoot.prefab");
+            Assert.IsNotNull(playerPrefab?.GetComponent<ActorContactShadow>(), "PlayerRoot must have ActorContactShadow");
+
+            AudioBankSO bank = AssetDatabase.LoadAssetAtPath<AudioBankSO>(BloodDebtM4Setup.AudioBankAssetPath);
+            Assert.IsNotNull(bank, "AudioBank.asset missing");
+            Assert.IsNotNull(bank.bgmHunterAmbience);
+            Assert.IsNotNull(bank.bgmViegoFrenzy);
+            Assert.IsNotNull(bank.sfxFlintlockBlast);
+            Assert.IsNotNull(bank.sfxLanternShatter);
+            Assert.IsNotNull(bank.sfxDoorBreachSlowmo);
+            Assert.IsNotNull(bank.sfxAltarRekindle);
+            Assert.IsNotNull(bank.sfxThunderDistant);
+            Assert.IsNotNull(bank.sfxHeartbeatLowHp);
+
+            VolumeProfile profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(BloodDebtProjectSetup.DefaultVolumeProfilePath);
+            Assert.IsNotNull(profile);
+            Assert.IsTrue(profile.TryGet<Tonemapping>(out _));
+            Assert.IsTrue(profile.TryGet<Bloom>(out _));
+            Assert.IsTrue(profile.TryGet<Vignette>(out _));
+            Assert.IsTrue(profile.TryGet<ColorAdjustments>(out _));
+            Assert.IsTrue(profile.TryGet<ChromaticAberration>(out _));
+        }
+    }
+}

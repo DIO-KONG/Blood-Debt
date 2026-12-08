@@ -1,0 +1,137 @@
+{
+  "ppu": 64,
+  "assets": [
+    {
+      "file": "vfx_muzzle_flash.png",
+      "cols": 6,
+      "rows": 1,
+      "cell_w": 96,
+      "cell_h": 64,
+      "pivot": [
+        0.15,
+        0.5
+      ],
+      "prefix": "vfx_muzzle_flash"
+    },
+    {
+      "file": "vfx_gunsmoke_puff.png",
+      "cols": 6,
+      "rows": 1,
+      "cell_w": 96,
+      "cell_h": 64,
+      "pivot": [
+        0.2,
+        0.5
+      ],
+      "prefix": "vfx_gunsmoke_puff"
+    },
+    {
+      "file": "vfx_sword_slash.png",
+      "cols": 5,
+      "rows": 1,
+      "cell_w": 128,
+      "cell_h": 96,
+      "pivot": [
+        0.35,
+        0.5
+      ],
+      "prefix": "vfx_sword_slash"
+    },
+    {
+      "file": "vfx_blood_claw.png",
+      "cols": 5,
+      "rows": 1,
+      "cell_w": 160,
+      "cell_h": 112,
+      "pivot": [
+        0.35,
+        0.5
+      ],
+      "prefix": "vfx_blood_claw"
+    },
+    {
+      "file": "vfx_shatter_ring.png",
+      "cols": 7,
+      "rows": 1,
+      "cell_w": 192,
+      "cell_h": 128,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prefix": "vfx_shatter_ring"
+    },
+    {
+      "file": "vfx_piercing_beam.png",
+      "cols": 4,
+      "rows": 1,
+      "cell_w": 128,
+      "cell_h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prefix": "vfx_piercing_beam"
+    },
+    {
+      "file": "vfx_bloodwave_crescent.png",
+      "cols": 4,
+      "rows": 1,
+      "cell_w": 64,
+      "cell_h": 96,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prefix": "vfx_bloodwave_crescent"
+    },
+    {
+      "file": "vfx_hit_spark.png",
+      "cols": 4,
+      "rows": 1,
+      "cell_w": 64,
+      "cell_h": 64,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prefix": "vfx_hit_spark"
+    },
+    {
+      "file": "vfx_blood_decals.png",
+      "cols": 8,
+      "rows": 1,
+      "cell_w": 48,
+      "cell_h": 24,
+      "pivot": [
+        0.5,
+        0.2
+      ],
+      "prefix": "vfx_blood_decals"
+    },
+    {
+      "file": "vfx_contact_shadow.png",
+      "cols": 1,
+      "rows": 1,
+      "cell_w": 48,
+      "cell_h": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prefix": "vfx_contact_shadow"
+    },
+    {
+      "file": "vfx_weather_particles.png",
+      "cols": 3,
+      "rows": 1,
+      "cell_w": 16,
+      "cell_h": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prefix": "vfx_weather_particles"
+    }
+  ]
+}

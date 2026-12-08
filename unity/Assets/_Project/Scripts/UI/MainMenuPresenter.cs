@@ -7,7 +7,7 @@ namespace BloodDebt.UI
 {
     /// <summary>
     /// Title Menu presenter: selects Full Three-Theme Run vs Single-Stage Showcase Mode,
-    /// deterministic RNG Seed, and launches Gameplay_Run.
+    /// deterministic RNG Seed, live ZH/EN language toggle, and launches Gameplay_Run.
     /// </summary>
     public class MainMenuPresenter : MonoBehaviour
     {
@@ -20,6 +20,19 @@ namespace BloodDebt.UI
         [SerializeField] private UnityEngine.UI.Button startGameButton;
         [SerializeField] private UnityEngine.UI.Button quitButton;
         [SerializeField] private TextMeshProUGUI modeSummaryText;
+
+        [Header("Bilingual M4 Labels")]
+        [SerializeField] private TextMeshProUGUI titleText;
+        [SerializeField] private TextMeshProUGUI fullRunLabel;
+        [SerializeField] private TextMeshProUGUI showcaseLabel;
+        [SerializeField] private TextMeshProUGUI[] showcaseThemeLabels;
+        [SerializeField] private TextMeshProUGUI seedLabelText;
+        [SerializeField] private TextMeshProUGUI seedPlaceholderText;
+        [SerializeField] private TextMeshProUGUI randomSeedLabel;
+        [SerializeField] private TextMeshProUGUI startButtonLabel;
+        [SerializeField] private TextMeshProUGUI quitButtonLabel;
+        [SerializeField] private UnityEngine.UI.Button languageToggleButton;
+        [SerializeField] private TextMeshProUGUI languageToggleLabel;
 
         private TMP_FontAsset _clonedFont;
         private TMP_FontAsset _cjkFallback;
@@ -39,6 +52,17 @@ namespace BloodDebt.UI
             SetSeed(RunLaunchConfig.IsConfigured ? RunLaunchConfig.Seed : RunLaunchConfig.DefaultSeed);
         }
 
+        private void OnEnable()
+        {
+            LocalizationService.OnLanguageChanged += HandleLanguageChanged;
+            RefreshVisuals();
+        }
+
+        private void OnDisable()
+        {
+            LocalizationService.OnLanguageChanged -= HandleLanguageChanged;
+        }
+
         private void OnDestroy()
         {
             CjkTmpFontInstaller.Cleanup(ref _clonedFont, ref _cjkFallback);
@@ -53,7 +77,18 @@ namespace BloodDebt.UI
             UnityEngine.UI.Button randSeedBtn,
             UnityEngine.UI.Button startBtn,
             UnityEngine.UI.Button quitBtn,
-            TextMeshProUGUI summaryTxt)
+            TextMeshProUGUI summaryTxt,
+            TextMeshProUGUI titleTxt = null,
+            TextMeshProUGUI fullLbl = null,
+            TextMeshProUGUI showcaseLbl = null,
+            TextMeshProUGUI[] themeLbls = null,
+            TextMeshProUGUI seedLbl = null,
+            TextMeshProUGUI seedPlaceholder = null,
+            TextMeshProUGUI randLbl = null,
+            TextMeshProUGUI startLbl = null,
+            TextMeshProUGUI quitLbl = null,
+            UnityEngine.UI.Button langBtn = null,
+            TextMeshProUGUI langLbl = null)
         {
             fullRunModeButton = fullBtn;
             showcaseModeButton = showcaseBtn;
@@ -64,6 +99,19 @@ namespace BloodDebt.UI
             startGameButton = startBtn;
             quitButton = quitBtn;
             modeSummaryText = summaryTxt;
+
+            titleText = titleTxt;
+            fullRunLabel = fullLbl;
+            showcaseLabel = showcaseLbl;
+            showcaseThemeLabels = themeLbls;
+            seedLabelText = seedLbl;
+            seedPlaceholderText = seedPlaceholder;
+            randomSeedLabel = randLbl;
+            startButtonLabel = startLbl;
+            quitButtonLabel = quitLbl;
+            languageToggleButton = langBtn;
+            languageToggleLabel = langLbl;
+
             BindListeners();
             RefreshVisuals();
         }
@@ -73,12 +121,12 @@ namespace BloodDebt.UI
             if (fullRunModeButton != null)
             {
                 fullRunModeButton.onClick.RemoveAllListeners();
-                fullRunModeButton.onClick.AddListener(() => SetMode(RunGameMode.FullThreeThemeRun));
+                fullRunModeButton.onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); SetMode(RunGameMode.FullThreeThemeRun); });
             }
             if (showcaseModeButton != null)
             {
                 showcaseModeButton.onClick.RemoveAllListeners();
-                showcaseModeButton.onClick.AddListener(() => SetMode(RunGameMode.SingleStageShowcase));
+                showcaseModeButton.onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); SetMode(RunGameMode.SingleStageShowcase); });
             }
             if (showcaseThemeButtons != null)
             {
@@ -87,13 +135,13 @@ namespace BloodDebt.UI
                     if (showcaseThemeButtons[i] == null) continue;
                     ThemeId theme = (ThemeId)i;
                     showcaseThemeButtons[i].onClick.RemoveAllListeners();
-                    showcaseThemeButtons[i].onClick.AddListener(() => SetShowcaseTheme(theme));
+                    showcaseThemeButtons[i].onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); SetShowcaseTheme(theme); });
                 }
             }
             if (randomSeedButton != null)
             {
                 randomSeedButton.onClick.RemoveAllListeners();
-                randomSeedButton.onClick.AddListener(RollRandomSeed);
+                randomSeedButton.onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); RollRandomSeed(); });
             }
             if (startGameButton != null)
             {
@@ -105,6 +153,20 @@ namespace BloodDebt.UI
                 quitButton.onClick.RemoveAllListeners();
                 quitButton.onClick.AddListener(Application.Quit);
             }
+            if (languageToggleButton != null)
+            {
+                languageToggleButton.onClick.RemoveAllListeners();
+                languageToggleButton.onClick.AddListener(() =>
+                {
+                    GameEventBus.RaiseUiClickTriggered();
+                    LocalizationService.ToggleLanguage();
+                });
+            }
+        }
+
+        private void HandleLanguageChanged(GameLanguage _)
+        {
+            RefreshVisuals();
         }
 
         public void SetMode(RunGameMode mode)
@@ -171,18 +233,40 @@ namespace BloodDebt.UI
                 }
             }
 
+            if (titleText != null) titleText.text = LocalizationService.Get("MENU_TITLE");
+            if (fullRunLabel != null) fullRunLabel.text = LocalizationService.Get("MENU_MODE_FULL");
+            if (showcaseLabel != null) showcaseLabel.text = LocalizationService.Get("MENU_MODE_SHOWCASE");
+            if (seedLabelText != null) seedLabelText.text = LocalizationService.Get("MENU_SEED_LABEL");
+            if (seedPlaceholderText != null) seedPlaceholderText.text = LocalizationService.Get("MENU_SEED_PLACEHOLDER");
+            if (randomSeedLabel != null) randomSeedLabel.text = LocalizationService.Get("MENU_RANDOM_SEED");
+            if (startButtonLabel != null) startButtonLabel.text = LocalizationService.Get("MENU_START_GAME");
+            if (quitButtonLabel != null) quitButtonLabel.text = LocalizationService.Get("MENU_QUIT_GAME");
+            if (languageToggleLabel != null) languageToggleLabel.text = LocalizationService.Get("MENU_LANG_BTN");
+
+            if (showcaseThemeLabels != null)
+            {
+                if (showcaseThemeLabels.Length > 0 && showcaseThemeLabels[0] != null)
+                    showcaseThemeLabels[0].text = LocalizationService.Get("MENU_THEME_01");
+                if (showcaseThemeLabels.Length > 1 && showcaseThemeLabels[1] != null)
+                    showcaseThemeLabels[1].text = LocalizationService.Get("MENU_THEME_02");
+                if (showcaseThemeLabels.Length > 2 && showcaseThemeLabels[2] != null)
+                    showcaseThemeLabels[2].text = LocalizationService.Get("MENU_THEME_03");
+            }
+
             if (modeSummaryText != null)
             {
                 if (SelectedMode == RunGameMode.FullThreeThemeRun)
                 {
-                    modeSummaryText.text = $"模式：完整三主题征途（外城 → 血要塞 → 炼金地窖） | 种子: {CurrentSeed}";
+                    modeSummaryText.text = LocalizationService.Format("MENU_SUMMARY_FULL", CurrentSeed);
                 }
                 else
                 {
                     string act = SelectedShowcaseTheme == ThemeId.T01_OuterWall
-                        ? "Theme 01 · 雨夜外城"
-                        : (SelectedShowcaseTheme == ThemeId.T02_BloodFortress ? "Theme 02 · 血染要塞" : "Theme 03 · 炼金地窖");
-                    modeSummaryText.text = $"模式：单关速通演示（{act}） | 种子: {CurrentSeed}";
+                        ? LocalizationService.Get("MENU_THEME_01")
+                        : (SelectedShowcaseTheme == ThemeId.T02_BloodFortress
+                            ? LocalizationService.Get("MENU_THEME_02")
+                            : LocalizationService.Get("MENU_THEME_03"));
+                    modeSummaryText.text = LocalizationService.Format("MENU_SUMMARY_SHOWCASE", act, CurrentSeed);
                 }
             }
         }

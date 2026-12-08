@@ -13,6 +13,8 @@ namespace BloodDebt.Gameplay.Player
     [RequireComponent(typeof(SpriteRenderer))]
     public class BloodwaveProjectile : MonoBehaviour
     {
+        [SerializeField] private Sprite[] animationFrames;
+
         private readonly Collider2D[] _hitBuffer = new Collider2D[12];
         private readonly Collider2D[] _wallBuffer = new Collider2D[4];
         private readonly HashSet<EntityId> _hitTargets = new HashSet<EntityId>(12);
@@ -20,6 +22,7 @@ namespace BloodDebt.Gameplay.Player
         private ContactFilter2D _enemyFilter;
         private ContactFilter2D _solidFilter;
         private SpriteRenderer _sr;
+        private float _animElapsedSec;
 
         private int _dirX = 1;
         private int _relicLevel = 1;
@@ -45,6 +48,11 @@ namespace BloodDebt.Gameplay.Player
 
             _solidFilter = new ContactFilter2D { useTriggers = false, useLayerMask = true };
             _solidFilter.SetLayerMask(1 << BloodDebtConstants.LayerTerrainSolid);
+        }
+
+        public void SetAnimationFrames(Sprite[] frames)
+        {
+            animationFrames = frames;
         }
 
         public void Launch(
@@ -77,17 +85,48 @@ namespace BloodDebt.Gameplay.Player
             _trailZonePrefab = trailZonePrefab;
             _traveledDist = 0f;
             _trailStepAccum = 0f;
+            _animElapsedSec = 0f;
 
+            bool hasFrames = animationFrames != null && animationFrames.Length > 0;
             float waveHeight = relicLevel >= 2 ? 2.45f : 2.0f;
             _waveBoxSize = new Vector2(0.95f, waveHeight);
 
             transform.position = new Vector3(origin.x, origin.y, 0f);
-            transform.localScale = new Vector3(_dirX * (relicLevel >= 2 ? 1.1f : 0.85f), waveHeight, 1f);
+            if (hasFrames)
+            {
+                float spriteScale = relicLevel >= 2 ? 1.40f : 1.12f;
+                transform.localScale = new Vector3(_dirX * spriteScale, spriteScale, 1f);
+                if (_sr != null && animationFrames[0] != null)
+                {
+                    _sr.sprite = animationFrames[0];
+                }
+            }
+            else
+            {
+                transform.localScale = new Vector3(_dirX * (relicLevel >= 2 ? 1.1f : 0.85f), waveHeight, 1f);
+            }
+
             if (_sr != null)
             {
-                _sr.color = relicLevel >= 3
-                    ? new Color(1.0f, 0.22f, 0.28f, 0.95f)
-                    : new Color(0.92f, 0.14f, 0.24f, 0.90f);
+                _sr.color = hasFrames
+                    ? Color.white
+                    : (relicLevel >= 3
+                        ? new Color(1.0f, 0.22f, 0.28f, 0.95f)
+                        : new Color(0.92f, 0.14f, 0.24f, 0.90f));
+            }
+        }
+
+        private void Update()
+        {
+            if (_sr == null || animationFrames == null || animationFrames.Length == 0)
+            {
+                return;
+            }
+            _animElapsedSec += Time.deltaTime;
+            int idx = Mathf.FloorToInt(_animElapsedSec * 24f) % animationFrames.Length;
+            if (animationFrames[idx] != null && _sr.sprite != animationFrames[idx])
+            {
+                _sr.sprite = animationFrames[idx];
             }
         }
 

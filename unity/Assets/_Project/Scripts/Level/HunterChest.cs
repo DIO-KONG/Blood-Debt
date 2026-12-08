@@ -72,8 +72,8 @@ namespace BloodDebt.Level
         {
             if (State != HunterChestState.Closed) return string.Empty;
             return form == PlayerForm.Mordecai
-                ? "[E] 开启猎人宝箱 (金币 / +25%生命 / 补满银弹)"
-                : "狂暴态无法精细开箱：碰触将直接撞毁！";
+                ? LocalizationService.Get("PROMPT_CHEST_OPEN")
+                : LocalizationService.Get("PROMPT_CHEST_SMASH_WARN");
         }
 
         public void Interact(IPlayerInteractionContext player)
@@ -97,13 +97,14 @@ namespace BloodDebt.Level
             int gold = isGreedTier ? (50 + rng.Next(0, 21)) : (30 + rng.Next(0, 21));
 
             player.GrantChestRewards(gold, 0.25f, true);
+            GameEventBus.RaiseChestOpened(isGreedTier);
             if (isGreedTier)
             {
                 player.GrantGreedChestRelicOrGold(seed ^ 0x5A17, 40);
             }
             else
             {
-                GameEventBus.RaisePromptChanged($"开启宝箱：+{gold} 金币 · +25% 生命 · 银弹补满", 2.4f);
+                GameEventBus.RaisePromptChanged(LocalizationService.Format("PROMPT_CHEST_OPENED", gold), 2.4f);
             }
         }
 
@@ -121,6 +122,7 @@ namespace BloodDebt.Level
                 _sr.sprite = smashedSprite;
             }
 
+            GameEventBus.RaiseChestSmashed();
             CombatFeedbackBus.RaiseCombatHit(new HitContext
             {
                 Point = (Vector2)transform.position + new Vector2(0f, 0.35f),
@@ -132,7 +134,7 @@ namespace BloodDebt.Level
                 HitstopSec = 0.02f,
                 ImpulseForce = 0.30f
             });
-            GameEventBus.RaisePromptChanged("狂暴佛耶戈撞毁了未开启的猎人宝箱！（颗粒无收）", 2.4f);
+            GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_CHEST_SMASHED"), 2.4f);
             return true;
         }
 

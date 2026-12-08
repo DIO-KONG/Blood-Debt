@@ -45,6 +45,11 @@ namespace BloodDebt.Gameplay.Enemies
         private Color _baseTint = Color.white;
         private Color _flashTint = Color.white;
         private float _appliedScale = 1f;
+        private MaterialPropertyBlock _mpb;
+
+        private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
+        private static readonly int FlashColorId = Shader.PropertyToID("_FlashColor");
+        private static readonly int BloodScentTargetId = Shader.PropertyToID("_BloodScentTarget");
 
         public bool IsAlive { get; protected set; } = true;
         public float Hp => CurrentHp;
@@ -117,6 +122,7 @@ namespace BloodDebt.Gameplay.Enemies
                 Capsule.size = config.colliderSize;
                 Capsule.offset = config.colliderOffset;
             }
+            ApplyShaderBlock(flashAmount: 0f, _flashTint, bloodScentTarget: 1f);
         }
 
         public void ApplyBloodPriestBuff(float shieldFraction, float speedMult, float durationSec)
@@ -167,7 +173,11 @@ namespace BloodDebt.Gameplay.Enemies
             if (HitFlashTimerSec > 0f)
             {
                 HitFlashTimerSec = Mathf.Max(0f, HitFlashTimerSec - Time.deltaTime);
-                Sr.color = HitFlashTimerSec > 0f ? _flashTint : _baseTint;
+                if (Sr != null) Sr.color = HitFlashTimerSec > 0f ? _flashTint : _baseTint;
+                if (HitFlashTimerSec <= 0f)
+                {
+                    ApplyShaderBlock(flashAmount: 0f, _flashTint, bloodScentTarget: IsAlive ? 1f : 0f);
+                }
             }
             else if (IsAlive && Sr != null)
             {
@@ -280,7 +290,20 @@ namespace BloodDebt.Gameplay.Enemies
         {
             _flashTint = color;
             HitFlashTimerSec = durationSec;
-            Sr.color = color;
+            if (Sr != null) Sr.color = color;
+            Color hdrFlash = new Color(color.r * 1.25f, color.g * 1.25f, color.b * 1.25f, 1f);
+            ApplyShaderBlock(flashAmount: 1f, hdrFlash, bloodScentTarget: IsAlive ? 1f : 0f);
+        }
+
+        private void ApplyShaderBlock(float flashAmount, Color flashColor, float bloodScentTarget)
+        {
+            if (Sr == null) return;
+            if (_mpb == null) _mpb = new MaterialPropertyBlock();
+            Sr.GetPropertyBlock(_mpb);
+            _mpb.SetFloat(FlashAmountId, flashAmount);
+            _mpb.SetColor(FlashColorId, flashColor);
+            _mpb.SetFloat(BloodScentTargetId, bloodScentTarget);
+            Sr.SetPropertyBlock(_mpb);
         }
 
         public virtual DamageReport ReceiveDamage(in DamageRequest request)
@@ -350,6 +373,7 @@ namespace BloodDebt.Gameplay.Enemies
             Capsule.enabled = false;
             Rb.linearVelocity = Vector2.zero;
             DeathCleanupTimerSec = 0.65f;
+            ApplyShaderBlock(flashAmount: 0f, _flashTint, bloodScentTarget: 0f);
             if (AnimDriver.HasAction("death"))
             {
                 AnimDriver.PlayOneShot("death", 0.60f, forceRestart: true);

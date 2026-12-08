@@ -34,6 +34,11 @@ namespace BloodDebt.Gameplay.Player
         private PlayerRelicInventory _relics;
         private SpriteRenderer _mordecaiSr;
         private SpriteRenderer _viegoSr;
+        private MaterialPropertyBlock _playerMpb;
+        private float _playerFlashTimerSec;
+
+        private static readonly int PlayerFlashAmountId = Shader.PropertyToID("_FlashAmount");
+        private static readonly int PlayerFlashColorId = Shader.PropertyToID("_FlashColor");
 
         private ContactFilter2D _interactFilter;
         private readonly Collider2D[] _interactHits = new Collider2D[8];
@@ -183,7 +188,7 @@ namespace BloodDebt.Gameplay.Player
             CurrentRunPhase = RunPhase.Victory;
             _motor.ClearHorizontalOverride();
             GameEventBus.RaiseRunPhaseChanged(RunPhase.Victory);
-            GameEventBus.RaisePromptChanged("圣油重燃 · 终结血债征途！按 [R] 开启新一轮征战", 8.0f);
+            GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_VICTORY"), 8.0f);
         }
 
         public bool TrySpendGold(int amount)
@@ -204,6 +209,15 @@ namespace BloodDebt.Gameplay.Player
         private void Update()
         {
             _combat.TickVisualFlashes(Time.deltaTime);
+
+            if (_playerFlashTimerSec > 0f)
+            {
+                _playerFlashTimerSec = Mathf.Max(0f, _playerFlashTimerSec - Time.deltaTime);
+                if (_playerFlashTimerSec <= 0f)
+                {
+                    SetPlayerFlash(0f, Color.white);
+                }
+            }
 
             // Subtle lantern breathing flicker for Mordecai
             if (CurrentForm == PlayerForm.Mordecai && lanternLight != null && CurrentRunPhase == RunPhase.Playing)
@@ -275,7 +289,7 @@ namespace BloodDebt.Gameplay.Player
                 {
                     CurrentRunPhase = RunPhase.Defeat;
                     GameEventBus.RaiseRunPhaseChanged(RunPhase.Defeat);
-                    GameEventBus.RaisePromptChanged("鲜血流尽或陨落 — 按 [R] 重新开始本局", 6.0f);
+                    GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_DEFEAT"), 6.0f);
                 }
                 return;
             }
@@ -527,7 +541,7 @@ namespace BloodDebt.Gameplay.Player
                     return;
                 }
 
-                GameEventBus.RaisePromptChanged("银弹耗尽！用短剑 [LMB/J] 击杀敌人可回复 +1 银弹", 1.8f);
+                GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_NO_AMMO"), 1.8f);
             }
 
             // 5. Primary Attack: Sword 2-hit / Blood Claw 3-hit
@@ -675,7 +689,7 @@ namespace BloodDebt.Gameplay.Player
                 }
 
                 if (gold > 0) AddGold(gold);
-                if (refundedBullet) GameEventBus.RaisePromptChanged("短剑处决：+1 银弹已回填", 1.5f);
+                if (refundedBullet) GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_BULLET_REFUND"), 1.5f);
             }
 
             if (_stateElapsedSec >= cancelAfter)
@@ -865,10 +879,10 @@ namespace BloodDebt.Gameplay.Player
 
             GameEventBus.RaisePromptChanged(
                 isForcedLastStand
-                    ? "【濒死强制接管】提灯碎裂！+5 血债 · 血量锁底 20%！"
+                    ? LocalizationService.Get("PROMPT_LAST_STAND")
                     : (_debt.IsAwakened
-                        ? $"提灯碎裂！{ _debt.CurrentStacks } 层血债苏醒 — 全速破门撕碎防线！"
-                        : $"【过早变身警告】当前仅 { _debt.CurrentStacks } 层血债 (<8)，伤害打折且极难续航！"),
+                        ? LocalizationService.Format("PROMPT_SHATTER_AWAKENED", _debt.CurrentStacks)
+                        : LocalizationService.Format("PROMPT_SHATTER_WEAK", _debt.CurrentStacks)),
                 3.0f);
         }
 
@@ -988,6 +1002,8 @@ namespace BloodDebt.Gameplay.Player
             float kbDir = Mathf.Abs(request.HitDirection.x) > 0.01f ? Mathf.Sign(request.HitDirection.x) : -_motor.FacingDirection;
             _motor.SetHorizontalOverride(kbDir * Mathf.Max(2.5f, request.KnockbackSpeed));
             EnterOneShotState(PlayerActionState.Hit, "hit", hitstun);
+            _playerFlashTimerSec = 0.07f;
+            SetPlayerFlash(1f, new Color(1.35f, 0.35f, 0.35f, 1f));
 
             CombatFeedbackBus.RaiseCombatHit(new HitContext
             {
@@ -1031,13 +1047,13 @@ namespace BloodDebt.Gameplay.Player
             if (_relics != null && !_relics.AllOwned && rng.NextDouble() < 0.80 && _relics.TryUnlockRandomUnowned(rng, out RelicId unlocked))
             {
                 RelicConfigSO rCfg = _relics.GetConfig(unlocked);
-                string rName = rCfg != null ? rCfg.displayNameZh : unlocked.ToString();
-                GameEventBus.RaisePromptChanged($"【贪婪宝库】开启高危宝箱：解锁 Lv.1 圣物 [{rName}] · 银弹补满！", 3.2f);
+                string rName = rCfg != null ? rCfg.GetDisplayName(LocalizationService.CurrentLanguage) : unlocked.ToString();
+                GameEventBus.RaisePromptChanged(LocalizationService.Format("PROMPT_GREED_RELIC", rName), 3.2f);
                 return;
             }
 
             AddGold(fallbackBonusGold);
-            GameEventBus.RaisePromptChanged($"【贪婪宝库】额外收获 +{fallbackBonusGold} 金币（用于圣坛锻造）！", 2.8f);
+            GameEventBus.RaisePromptChanged(LocalizationService.Format("PROMPT_GREED_GOLD", fallbackBonusGold), 2.8f);
         }
 
         public void ReportRelicHitOrKill(in DamageReport report, float killGraceOverrideSec, bool addBloodDebtStacks)
@@ -1092,7 +1108,18 @@ namespace BloodDebt.Gameplay.Player
             GameEventBus.RaiseShieldChanged(0f, MaxHp);
             GameEventBus.RaiseAltarReached(completedTheme);
             GameEventBus.RaiseRunPhaseChanged(RunPhase.AltarSanctuary);
-            GameEventBus.RaisePromptChanged("圣油重燃！请在祭坛完成【圣火抉择与金币锻造】", 4.0f);
+            GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_ALTAR_REKINDLE"), 4.0f);
+        }
+
+        private void SetPlayerFlash(float flashAmount, Color flashColor)
+        {
+            if (_playerMpb == null) _playerMpb = new MaterialPropertyBlock();
+            SpriteRenderer activeSr = CurrentForm == PlayerForm.Viego ? _viegoSr : _mordecaiSr;
+            if (activeSr == null) return;
+            activeSr.GetPropertyBlock(_playerMpb);
+            _playerMpb.SetFloat(PlayerFlashAmountId, flashAmount);
+            _playerMpb.SetColor(PlayerFlashColorId, flashColor);
+            activeSr.SetPropertyBlock(_playerMpb);
         }
 
         public void GrantGoldForTest(int delta) => AddGold(delta);

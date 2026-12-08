@@ -19,7 +19,10 @@ namespace BloodDebt.Level
 
         private BoxCollider2D _boxCollider;
         private SpriteRenderer _spriteRenderer;
+        private MaterialPropertyBlock _mpb;
         private float _lastPromptTime = -10f;
+
+        private static readonly int BloodScentTargetId = Shader.PropertyToID("_BloodScentTarget");
 
         public bool IsShattered { get; private set; }
 
@@ -28,6 +31,7 @@ namespace BloodDebt.Level
             _boxCollider = GetComponent<BoxCollider2D>();
             _spriteRenderer = GetComponent<SpriteRenderer>();
             gameObject.layer = BloodDebtConstants.LayerDestructibleDoor;
+            SetBloodScentTarget(1f);
         }
 
         public void ConfigureAssets(Sprite intact, Sprite[] debris, DoorDebrisShard shardPrefab)
@@ -49,6 +53,17 @@ namespace BloodDebt.Level
             {
                 _spriteRenderer.sprite = intactSprite;
             }
+            SetBloodScentTarget(1f);
+        }
+
+        private void SetBloodScentTarget(float val)
+        {
+            if (_spriteRenderer == null) _spriteRenderer = GetComponent<SpriteRenderer>();
+            if (_spriteRenderer == null) return;
+            if (_mpb == null) _mpb = new MaterialPropertyBlock();
+            _spriteRenderer.GetPropertyBlock(_mpb);
+            _mpb.SetFloat(BloodScentTargetId, val);
+            _spriteRenderer.SetPropertyBlock(_mpb);
         }
 
         public void Shatter(float hitDirectionX, PoolManager pool = null)
@@ -65,6 +80,7 @@ namespace BloodDebt.Level
             // Disable collider BEFORE physics response or immediately on cast so dash velocity stays 1.0x.
             _boxCollider.enabled = false;
             _spriteRenderer.enabled = false;
+            SetBloodScentTarget(0f);
 
             float dirX = hitDirectionX >= 0f ? 1f : -1f;
             if (pool == null)
@@ -82,7 +98,7 @@ namespace BloodDebt.Level
                 DilationScale = dilationScale,
                 DilationDurationSec = dilationDurationSec
             });
-            GameEventBus.RaisePromptChanged("血影破门！局部时间缓流激活 (0.25x)", 1.8f);
+            GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_DOOR_BREACHED"), 1.8f);
         }
 
         private void SpawnEightDebrisShards(float dirX, PoolManager pool)
@@ -131,7 +147,7 @@ namespace BloodDebt.Level
                 if (Time.unscaledTime - _lastPromptTime > 1.5f)
                 {
                     _lastPromptTime = Time.unscaledTime;
-                    GameEventBus.RaisePromptChanged("裂纹重木门阻挡去路：按 [F] 摔碎提灯并用 [Shift/L] 血影冲刺撞碎！", 2.8f);
+                    GameEventBus.RaisePromptChanged(LocalizationService.Get("UI_PROMPT_SHATTER_HINT"), 2.8f);
                 }
             }
         }

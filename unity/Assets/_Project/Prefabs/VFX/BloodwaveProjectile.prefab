@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 8
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8487861953118734778, guid: 218000dc9520b42da9f2c5d6f78b6c7e, type: 3}
+  m_Sprite: {fileID: -505436692, guid: 6d35aef863e72450ea81621069d92b20, type: 3}
   m_Color: {r: 0.95, g: 0.16, b: 0.28, a: 0.9}
   m_FlipX: 0
   m_FlipY: 0
@@ -105,3 +105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33dad0ecf1a9a4f1388ac56d7b0678c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BloodDebt.Gameplay::BloodDebt.Gameplay.Player.BloodwaveProjectile
+  animationFrames:
+  - {fileID: -505436692, guid: 6d35aef863e72450ea81621069d92b20, type: 3}
+  - {fileID: 1521356965, guid: 6d35aef863e72450ea81621069d92b20, type: 3}
+  - {fileID: -983520567, guid: 6d35aef863e72450ea81621069d92b20, type: 3}
+  - {fileID: 1316863796, guid: 6d35aef863e72450ea81621069d92b20, type: 3}

@@ -19,6 +19,10 @@ namespace BloodDebt.Core
         public static event Action<UnityEngine.Color, float, UnityEngine.Color, float, UnityEngine.Color, PlayerForm> OnThemeLightingChanged;
         public static event Action<string, float> OnPromptChanged;
         public static event Action<ThemeId> OnAltarReached;
+        public static event Action<bool> OnChestOpened;
+        public static event Action OnChestSmashed;
+        public static event Action<int> OnIntroCueTriggered;
+        public static event Action OnUiClickTriggered;
         public static event Action<RunPhase> OnRunPhaseChanged;
 
         public static void RaiseFormChanged(PlayerForm form)
@@ -63,6 +67,18 @@ namespace BloodDebt.Core
         public static void RaiseAltarReached(ThemeId completedTheme)
             => OnAltarReached?.Invoke(completedTheme);
 
+        public static void RaiseChestOpened(bool isGreed)
+            => OnChestOpened?.Invoke(isGreed);
+
+        public static void RaiseChestSmashed()
+            => OnChestSmashed?.Invoke();
+
+        public static void RaiseIntroCueTriggered(int cueIndex)
+            => OnIntroCueTriggered?.Invoke(cueIndex);
+
+        public static void RaiseUiClickTriggered()
+            => OnUiClickTriggered?.Invoke();
+
         public static void RaiseRunPhaseChanged(RunPhase phase)
             => OnRunPhaseChanged?.Invoke(phase);
 
@@ -80,6 +96,10 @@ namespace BloodDebt.Core
             OnThemeLightingChanged = null;
             OnPromptChanged = null;
             OnAltarReached = null;
+            OnChestOpened = null;
+            OnChestSmashed = null;
+            OnIntroCueTriggered = null;
+            OnUiClickTriggered = null;
             OnRunPhaseChanged = null;
         }
     }

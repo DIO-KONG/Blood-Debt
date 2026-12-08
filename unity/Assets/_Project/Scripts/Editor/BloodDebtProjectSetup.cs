@@ -22,6 +22,8 @@ namespace BloodDebt.Editor
 
         public const string SpriteLitMatPath = ShadersFolder + "/Mat_BloodDebt_SpriteLit.mat";
         public const string SpriteUnlitMatPath = ShadersFolder + "/Mat_BloodDebt_SpriteUnlit.mat";
+        public const string ActorLitMatPath = ShadersFolder + "/Mat_BloodDebt_ActorLit.mat";
+        public const string WeatherParticleMatPath = ShadersFolder + "/Mat_BloodDebt_WeatherParticle.mat";
         public const string DefaultVolumeProfilePath = ConfigsFolder + "/DefaultVolumeProfile.asset";
         public const string GameplayScenePath = ScenesFolder + "/Gameplay_Run.unity";
 
@@ -286,6 +288,24 @@ namespace BloodDebt.Editor
             vignette.smoothness.value = 0.35f;
             EnsureSubAsset(vignette, profile);
 
+            if (!profile.TryGet<ColorAdjustments>(out var colorAdj))
+            {
+                colorAdj = profile.Add<ColorAdjustments>(true);
+            }
+            colorAdj.contrast.overrideState = true;
+            colorAdj.contrast.value = 6f;
+            colorAdj.saturation.overrideState = true;
+            colorAdj.saturation.value = -6f;
+            EnsureSubAsset(colorAdj, profile);
+
+            if (!profile.TryGet<ChromaticAberration>(out var chromatic))
+            {
+                chromatic = profile.Add<ChromaticAberration>(true);
+            }
+            chromatic.intensity.overrideState = true;
+            chromatic.intensity.value = 0f;
+            EnsureSubAsset(chromatic, profile);
+
             EditorUtility.SetDirty(profile);
             return profile;
         }
@@ -465,12 +485,14 @@ namespace BloodDebt.Editor
                 foreach (var rend in pRoot.GetComponentsInChildren<Renderer>(true))
                 {
                     Material mat = rend.sharedMaterial;
-                    if (mat == null || mat.shader == null || mat.shader.name == "Hidden/InternalErrorShader")
+                    if (mat == null || mat.shader == null || !mat.shader.isSupported || mat.shader.name == "Hidden/InternalErrorShader")
                     {
-                        throw new Exception($"Invalid/pink material on {pPath} renderer {rend.name}");
+                        throw new Exception($"Invalid/pink/unsupported material on {pPath} renderer {rend.name}");
                     }
                     if (mat.shader.name != "Universal Render Pipeline/2D/Sprite-Lit-Default" &&
-                        mat.shader.name != "Universal Render Pipeline/2D/Sprite-Unlit-Default")
+                        mat.shader.name != "Universal Render Pipeline/2D/Sprite-Unlit-Default" &&
+                        mat.shader.name != "BloodDebt/2D/Sprite-Lit-Actor" &&
+                        mat.shader.name != "BloodDebt/2D/Particle-Unlit")
                     {
                         throw new Exception($"Unexpected shader on {pPath}/{rend.name}: {mat.shader.name}");
                     }

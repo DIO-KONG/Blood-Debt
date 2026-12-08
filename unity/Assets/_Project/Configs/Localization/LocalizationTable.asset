@@ -1,0 +1,439 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b0cb0b5af6e04d08b6440831065f322, type: 3}
+  m_Name: LocalizationTable
+  m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.LocalizationTableSO
+  entries:
+  - key: INTRO_01
+    speaker: 1
+    zh: "\u300C\u6240\u6709\u4EBA\uFF0C\u90FD\u5F97\u6B7B\u3002\u300D"
+    en: '"Every last one of them dies tonight."'
+  - key: INTRO_02
+    speaker: 2
+    zh: "\u300C\u591A\u7F8E\u5999\u7684\u6068\u610F\u2026\u2026\u5E26\u6211\u8D70\u8FDB\u90A3\u5EA7\u56DE\u5ECA\u5427\uFF0C\u730E\u4EBA\uFF0C\u6211\u7684\u738B\u540E<b>\u4F0A\u82CF\u5C14\u5FB7</b>\u8FD8\u7B49\u5728\u8840\u6CCA\u91CC\u3002\u300D"
+    en: '"What exquisite hatred... Carry me into those halls, hunter. My queen, <b>Isolde</b>, still waits in the blood."'
+  - key: STAGE_T01_ENTER
+    speaker: 1
+    zh: "\u300C\u94C1\u95F8\u5F53\u5E74\u843D\u5728\u8FD9\u91CC\u3002\u4ECA\u665A\uFF0C\u6211\u6765\u8BA8\u8D26\u3002\u300D"
+    en: '"The iron gate dropped right here. Tonight, I collect."'
+  - key: STAGE_T02_ENTER
+    speaker: 2
+    zh: "\u300C\u771F\u6000\u5FF5\u8FD9\u5EA7\u56DE\u5ECA\u7684\u77F3\u5473\u2026\u2026\u53EF\u90A3\u7FA4\u53DB\u5F92\uFF0C\u7ADF\u628A\u6211\u7684\u738B\u5EA7\u64E6\u5F97\u8FD9\u4E48\u810F\u3002\u300D"
+    en: '"How I missed the stone of these cloisters... yet those traitors have sullied my throne."'
+  - key: STAGE_T03_ENTER
+    speaker: 1
+    zh: "\u300C\u4F60\u88AB\u9489\u6B7B\u7684\u5730\u65B9\u5C31\u5728\u4E0B\u9762\u3002\u522B\u6025\uFF0C\u4ED6\u4EEC\u4E00\u4E2A\u90FD\u9003\u4E0D\u6389\u3002\u300D"
+    en: "\"The vault where they nailed you down lies below. Patience\u2014none of them leave alive.\""
+  - key: BARK_DEBT_READY_01
+    speaker: 2
+    zh: "\u300C\u54E6\u2026\u2026\u591A\u6D53\u7A20\u3001\u591A\u6EDA\u70EB\u7684\u8840\u6C14\u3002\u6211\u7684\u6307\u5C16\u5DF2\u7ECF\u5728\u53D1\u6296\u4E86\u3002\u300D"
+    en: '"Oh... how thick and warm the slaughter smells. My fingers are trembling."'
+  - key: BARK_DEBT_READY_02
+    speaker: 2
+    zh: "\u300C\u6454\u788E\u90A3\u76CF\u788D\u773C\u7684\u7834\u706F\u5427\uFF0C\u83AB\u5FB7\u51EF\u2014\u2014\u6211\u5FEB\u542C\u89C1<b>\u4F0A\u82CF\u5C14\u5FB7</b>\u7684\u58F0\u97F3\u4E86\u3002\u300D"
+    en: "\"Shatter that wretched lantern, Mordecai\u2014I can almost hear <b>Isolde</b> calling.\""
+  - key: BARK_WEAK_FORM_01
+    speaker: 2
+    zh: "\u300C\u5E72\u762A\u5F97\u50CF\u6559\u4F1A\u5730\u7A96\u91CC\u7684\u9648\u5E74\u6B7B\u6C34\u2026\u2026\u4F60\u5C31\u62FF\u8FD9\u70B9\u6B8B\u6E23\u6253\u53D1\u5361\u65AF\u5766\u56E0\uFF1F\u300D"
+    en: '"Dry as stagnant cellar water... You dare feed scraps like this to a von Carstein?"'
+  - key: BARK_WEAK_FORM_02
+    speaker: 2
+    zh: "\u300C\u8FDE\u6DA6\u6E7F\u5589\u5499\u90FD\u4E0D\u591F\uFF0C\u771F\u662F\u5BD2\u9178\u7684\u6B3E\u5F85\u554A\uFF0C\u51E1\u4EBA\u3002\u300D"
+    en: '"Not even enough to wet my throat. A pathetic offering, mortal."'
+  - key: BARK_SHATTER_HIGH_M
+    speaker: 1
+    zh: "\u300C\u51FA\u6765\u3002\u628A\u4ED6\u4EEC\u6495\u788E\u3002\u300D"
+    en: '"Come out. Tear them apart."'
+  - key: BARK_SHATTER_HIGH_V
+    speaker: 2
+    zh: "\u300C\u5475\uFF0C\u8FD9\u624D\u50CF\u8BDD\u2026\u2026\u628A\u8FD9\u5177\u76AE\u56CA\u501F\u6211\u8DF3\u5B8C\u8FD9\u652F\u821E\u5427\uFF01\u300D"
+    en: '"Ha, now you speak sense... Lend me this flesh to finish the dance!"'
+  - key: BARK_CHEST_SMASH_01
+    speaker: 2
+    zh: "\u300C\u51E1\u4EBA\u603B\u7231\u62B1\u7740\u8FD9\u4E9B\u53D1\u9709\u7684\u94C1\u7247\u5F53\u5B9D\u8D1D\u3002\u300D"
+    en: '"Mortals and their moldering iron trinkets. Worthless."'
+  - key: BARK_CHEST_SMASH_02
+    speaker: 2
+    zh: "\u300C\u6EDA\u5F00\u2014\u2014\u51E1\u662F\u6321\u8DEF\u7684\uFF0C\u5168\u90FD\u8BE5\u788E\u6210\u6728\u6E23\uFF01\u300D"
+    en: "\"Out of my way\u2014all obstacles crumble to splinters!\""
+  - key: BARK_DOOR_SLOWMO
+    speaker: 2
+    zh: "\u300C\u591A\u60A6\u8033\u7684\u6728\u88C2\u58F0\u2026\u2026\u8FDE\u65F6\u95F4\u90FD\u5728\u4E3A\u51AF\xB7\u5361\u65AF\u5766\u56E0\u9A7B\u8DB3\u3002\u300D"
+    en: '"What a sweet crack of timber... Even time bows before a von Carstein."'
+  - key: BARK_LAST_STAND
+    speaker: 2
+    zh: "\u300C\u4F60\u5C31\u6253\u7B97\u8FD9\u4E48\u7A9D\u56CA\u5730\u70C2\u5728\u6CE5\u5730\u91CC\uFF1F\u7ED9\u6211\u8D77\u6765\u6740\u5149\u4ED6\u4EEC\uFF01\u300D"
+    en: '"Dying like a dog in the mud? Get up and slaughter them all!"'
+  - key: BARK_ALTAR_RECLAIM
+    speaker: 1
+    zh: "\u300C\u5230\u6B64\u4E3A\u6B62\uFF0C\u9000\u56DE\u6697\u5904\u53BB\u3002\u300D"
+    en: '"Enough. Back into the dark."'
+  - key: ALTAR_NOTE_01
+    speaker: 1
+    zh: "\u201C\u94C1\u95F8\u843D\u4E0B\u90A3\u591C\uFF0C\u74E6\u83B1\u91CC\u4E4C\u65AF\xB7\u535A\u5C14\u5409\u4E9A\u9501\u6B7B\u57CE\u95E8\uFF0C\u95E8\u5916\u7684\u54ED\u558A\u6BD4\u66B4\u96E8\u8FD8\u54CD\u3002\u201D"
+    en: '"The night Valerius Borgia locked the portcullis, the screams outside drowned out the storm."'
+  - key: ALTAR_NOTE_02
+    speaker: 2
+    zh: "\u201C\u6211\u5FEB\u5FD8\u4E86\u5979\u7684\u7709\u773C\uFF0C\u5374\u6C38\u8FDC\u8BB0\u5F97\u4F0A\u82CF\u5C14\u5FB7\xB7\u51AF\xB7\u5361\u65AF\u5766\u56E0\u6D41\u5E72\u8840\u65F6\u7684\u6E29\u5EA6\u3002\u201D"
+    en: '"Her face fades from memory, yet I still feel Isolde von Carstein''s cooling blood."'
+  - key: ALTAR_NOTE_03
+    speaker: 3
+    zh: "\u201C\u5EB7\u62C9\u5FB7\xB7\u51AF\xB7\u5FB7\u62C9\u80AF\u4E0E\u535A\u5C14\u5409\u4E9A\u7528\u80CC\u53DB\u6362\u6765\u738B\u5EA7\u2014\u2014\u6211\u4EEC\u5929\u751F\u5C31\u662F\u8BA8\u503A\u7684\u75AF\u5B50\u3002\u201D"
+    en: "\"Konrad von Draken and Borgia bought a throne with betrayal\u2014we are cut from the same madness.\""
+  - key: RELIC_LORE_OVERLOAD
+    speaker: 2
+    zh: "<i>\u201C\u5F53\u5723\u94F6\u706B\u706F\u70B8\u788E\uFF0C\u74E6\u83B1\u91CC\u4E4C\u65AF\xB7\u535A\u5C14\u5409\u4E9A\u7684\u865A\u4F2A\u7977\u6587\u4E5F\u4E00\u5E76\u70E7\u6210\u7070\u70EC\u3002\u201D</i>"
+    en: <i>"When the sacred lantern shatters, Valerius Borgia's hollow prayers turn to ash."</i>
+  - key: RELIC_LORE_SILVER
+    speaker: 1
+    zh: "<i>\u201C\u6BCF\u9897\u7A7F\u7532\u94F6\u5F39\u90FD\u523B\u7740\u5EB7\u62C9\u5FB7\xB7\u51AF\xB7\u5FB7\u62C9\u80AF\u7684\u53DB\u540D\u2014\u2014\u7EDD\u4E0D\u504F\u9776\u3002\u201D</i>"
+    en: "<i>\"Every silver slug bears Konrad von Draken's traitor name\u2014none miss their mark.\"</i>"
+  - key: RELIC_LORE_BLOODWAVE
+    speaker: 2
+    zh: "<i>\u201C\u6CB8\u817E\u8840\u6F6E\u91CC\uFF0C\u4F0A\u82CF\u5C14\u5FB7\xB7\u51AF\xB7\u5361\u65AF\u5766\u56E0\u7684\u624B\u4ECD\u671D\u6211\u4F38\u51FA\u3002\u201D</i>"
+    en: <i>"Within the boiling crimson tide, Isolde von Carstein still reaches for my hand."</i>
+  - key: UI_PROMPT_SHATTER_HINT
+    speaker: 0
+    zh: "\u300C\u5723\u6CB9\u63D0\u706F\u675F\u7F1A\u672A\u89E3\u2014\u2014\u6309 [F] \u6454\u788E\u63D0\u706F\u5E76 [Shift/L] \u51B2\u523A\u7834\u95E8\u300D"
+    en: "\"Lantern seal intact \u2014 Press [F] to shatter lantern & [Shift/L] to breach\""
+  - key: UI_ALTAR_TITLE
+    speaker: 0
+    zh: "\u300C\u5723\u6CB9\u91CD\u71C3 \xB7 \u6289\u62E9\u6B8B\u54CD\u300D"
+    en: "\"Sacred Oil Relit \xB7 Choose Your Echo\""
+  - key: UI_ALTAR_FORGE_TITLE
+    speaker: 0
+    zh: "\u300C\u5723\u6CB9\u796D\u575B \xB7 \u91D1\u5E01\u953B\u9020\u5F3A\u5316\u300D"
+    en: "\"Sacred Oil Altar \xB7 Gold Relic Forge\""
+  - key: UI_INTRO_SKIP
+    speaker: 0
+    zh: "\u4EFB\u610F\u64CD\u4F5C\u6216\u70B9\u51FB [\u8DF3\u8FC7\u6F14\u51FA]"
+    en: 'Move / Attack or Click [Skip]'
+  - key: SPEAKER_MORDECAI
+    speaker: 1
+    zh: "\u83AB\u5FB7\u51EF"
+    en: MORDECAI
+  - key: SPEAKER_VIEGO
+    speaker: 2
+    zh: "\u4F5B\u8036\u6208"
+    en: VIEGO
+  - key: SPEAKER_MIRROR
+    speaker: 3
+    zh: "\u53CC\u9B42\u5171\u9E23"
+    en: DUAL ECHO
+  - key: MENU_TITLE
+    speaker: 0
+    zh: "\u8840  \u503A    BLOOD DEBT"
+    en: BLOOD DEBT
+  - key: MENU_MODE_FULL
+    speaker: 0
+    zh: "\u5B8C\u6574\u4E09\u4E3B\u9898\u8089\u9E3D\u5F81\u9014 (T01 \u2192 T02 \u2192 T03)"
+    en: "Full Three-Theme Run (T01 \u2192 T02 \u2192 T03)"
+  - key: MENU_MODE_SHOWCASE
+    speaker: 0
+    zh: "\u5355\u5173\u901F\u901A\u6F14\u793A\u6A21\u5F0F (Showcase)"
+    en: Single-Stage Showcase Mode
+  - key: MENU_THEME_01
+    speaker: 0
+    zh: "Theme 01 \xB7 \u96E8\u591C\u5916\u57CE"
+    en: "Act I \xB7 Outer Wall"
+  - key: MENU_THEME_02
+    speaker: 0
+    zh: "Theme 02 \xB7 \u8840\u67D3\u8981\u585E"
+    en: "Act II \xB7 Blood Fortress"
+  - key: MENU_THEME_03
+    speaker: 0
+    zh: "Theme 03 \xB7 \u70BC\u91D1\u5730\u7A96"
+    en: "Act III \xB7 Alchemical Crypt"
+  - key: MENU_SEED_LABEL
+    speaker: 0
+    zh: "\u968F\u673A\u79CD\u5B50 (Seed):"
+    en: 'Run Seed:'
+  - key: MENU_SEED_PLACEHOLDER
+    speaker: 0
+    zh: "\u8F93\u5165\u6570\u5B57\u79CD\u5B50..."
+    en: Enter Seed...
+  - key: MENU_RANDOM_SEED
+    speaker: 0
+    zh: "\u968F\u673A"
+    en: Roll
+  - key: MENU_START_GAME
+    speaker: 0
+    zh: "\u8E0F\u5165\u8840\u591C \xB7 \u5F00\u59CB\u6E38\u620F"
+    en: Enter the Blood Night
+  - key: MENU_QUIT_GAME
+    speaker: 0
+    zh: "\u9000\u51FA\u6E38\u620F"
+    en: Quit
+  - key: MENU_LANG_BTN
+    speaker: 0
+    zh: "\u8BED\u8A00: \u4E2D\u6587 (\u5207\u81F3 EN)"
+    en: 'Language: English (Switch ZH)'
+  - key: MENU_SUMMARY_FULL
+    speaker: 0
+    zh: "\u6A21\u5F0F\uFF1A\u5B8C\u6574\u4E09\u4E3B\u9898\u5F81\u9014\uFF08\u5916\u57CE \u2192 \u8981\u585E \u2192 \u5730\u7A96\uFF09 | \u79CD\u5B50: {0}"
+    en: "Mode: Full 3-Theme Run (Ramparts \u2192 Cloister \u2192 Crypt) | Seed: {0}"
+  - key: MENU_SUMMARY_SHOWCASE
+    speaker: 0
+    zh: "\u6A21\u5F0F\uFF1A\u5355\u5173\u6F14\u793A\uFF08{0}\uFF09 | \u79CD\u5B50: {1}"
+    en: 'Mode: Single-Stage Showcase ({0}) | Seed: {1}'
+  - key: HUD_LANG_BTN
+    speaker: 0
+    zh: "\u4E2D / EN"
+    en: "EN / \u4E2D"
+  - key: HUD_ACT_01
+    speaker: 0
+    zh: "\u96E8\u591C\u5916\u57CE"
+    en: Outer Wall
+  - key: HUD_ACT_02
+    speaker: 0
+    zh: "\u8840\u67D3\u8981\u585E"
+    en: Blood Fortress
+  - key: HUD_ACT_03
+    speaker: 0
+    zh: "\u70BC\u91D1\u5730\u7A96"
+    en: Alchemical Crypt
+  - key: HUD_STAGE_SEED_FMT
+    speaker: 0
+    zh: "\u7B2C {0}/{1} \u5E55 \xB7 {2} | Seed: {3}"
+    en: "Act {0}/{1} \xB7 {2} | Seed: {3}"
+  - key: HUD_FORM_MORDECAI
+    speaker: 0
+    zh: "\u83AB\u5FB7\u51EF \xB7 \u6301\u706F\u538B\u5236"
+    en: "MORDECAI \xB7 Lantern Seal"
+  - key: HUD_FORM_VIEGO_AWAKENED
+    speaker: 0
+    zh: "\u4F5B\u8036\u6208 \xB7 \u72C2\u66B4\u82CF\u9192 ({0}\u5C42)"
+    en: "VIEGO \xB7 Awakened ({0})"
+  - key: HUD_FORM_VIEGO_WEAK
+    speaker: 0
+    zh: "\u4F5B\u8036\u6208 \xB7 \u6B8B\u9B42\u7FB8\u5F31 ({0}\u5C42)"
+    en: "VIEGO \xB7 Weakened ({0})"
+  - key: HUD_SHIELD_SUFFIX
+    speaker: 0
+    zh: " (+\u62A4\u76FE{0})"
+    en: ' (+{0} Shield)'
+  - key: HUD_HP_FROZEN
+    speaker: 0
+    zh: " [\u6B62\u8840\u9501]"
+    en: ' [Stanched]'
+  - key: HUD_HP_BLEED
+    speaker: 0
+    zh: " [\u5931\u8840\u4E2D]"
+    en: ' [Bleeding]'
+  - key: HUD_DEBT_AWAKENED
+    speaker: 0
+    zh: "\u3010\u5DF2\u82CF\u9192\xB7\u53EF\u7834\u76FE\u3011"
+    en: "[AWAKENED \xB7 Pierce]"
+  - key: HUD_DEBT_LOCKED
+    speaker: 0
+    zh: "(\u9700>=8\u5C42)"
+    en: (Need >=8)
+  - key: HUD_DEBT_FMT
+    speaker: 0
+    zh: "\u8840\u503A {0}/{1} {2}"
+    en: Blood Debt {0}/{1} {2}
+  - key: HUD_GOLD_FMT
+    speaker: 0
+    zh: "\u91D1\u5E01: {0} G"
+    en: 'Gold: {0} G'
+  - key: HUD_RELICS_NONE
+    speaker: 0
+    zh: "\u5723\u7269: \u65E0"
+    en: 'Relics: None'
+  - key: HUD_RELICS_EMPTY
+    speaker: 0
+    zh: "\u5723\u7269: \u672A\u89E3\u9501\uFF08\u63A2\u7D22\u5B9D\u7BB1\u6216\u796D\u575B\uFF09"
+    en: 'Relics: None (Seek Chests or Altar)'
+  - key: HUD_RELICS_PREFIX
+    speaker: 0
+    zh: "\u5723\u7269: "
+    en: 'Relics: '
+  - key: HUD_ALTAR_PULSE
+    speaker: 0
+    zh: "\u5723\u6CB9\u796D\u575B {0}m {1}"
+    en: SACRED ALTAR {0}m {1}
+  - key: HUD_VICTORY_TITLE
+    speaker: 0
+    zh: "\u5723\u6CB9\u91CD\u71C3 \xB7 \u5F81\u9014\u80DC\u5229"
+    en: "Sacred Oil Relit \xB7 Victory"
+  - key: HUD_DEFEAT_TITLE
+    speaker: 0
+    zh: "\u8840\u7AED\u800C\u4EA1 \xB7 \u91CD\u9677\u957F\u591C"
+    en: "Bled Dry \xB7 Consumed by Night"
+  - key: HUD_VICTORY_SUB
+    speaker: 0
+    zh: "\u79CD\u5B50 {0} \u901A\u5173\u6210\u529F\uFF01\u6309 [R] \u518D\u6218\u6216\u70B9\u51FB\u4E0B\u65B9\u6309\u94AE"
+    en: Seed {0} Cleared! Press [R] or choose below
+  - key: HUD_DEFEAT_SUB
+    speaker: 0
+    zh: "\u79CD\u5B50 {0} \u5F81\u9014\u4E2D\u65AD \u2014 \u6309 [R] \u7ACB\u5373\u91CD\u7F6E"
+    en: "Seed {0} Fallen \u2014 Press [R] to Retry"
+  - key: HUD_BTN_RESTART
+    speaker: 0
+    zh: "\u518D\u6218\u4E00\u5C40 [R]"
+    en: 'Play Again [R]'
+  - key: HUD_BTN_MENU
+    speaker: 0
+    zh: "\u8FD4\u56DE\u4E3B\u83DC\u5355"
+    en: Main Menu
+  - key: ALTAR_VITALS_FMT
+    speaker: 0
+    zh: "\u5F53\u524D\u91D1\u5E01: {0} G   |   \u5F53\u524D\u751F\u547D: {1} / {2}"
+    en: 'Gold: {0} G   |   HP: {1} / {2}'
+  - key: ALTAR_TIER_LOCKED
+    speaker: 0
+    zh: "\u672A\u89E3\u9501"
+    en: Locked
+  - key: ALTAR_TIER_MAX
+    speaker: 0
+    zh: "Lv.3 [\u6EE1\u7EA7]"
+    en: 'Lv.3 [MAX]'
+  - key: ALTAR_COST_UNOWNED
+    speaker: 0
+    zh: "\u672A\u62E5\u6709"
+    en: Unowned
+  - key: ALTAR_COST_MAXED
+    speaker: 0
+    zh: "\u5DF2\u6EE1\u7EA7"
+    en: Maxed
+  - key: ALTAR_COST_FORGE
+    speaker: 0
+    zh: "\u953B\u9020 ({0} G)"
+    en: Forge ({0} G)
+  - key: ALTAR_HEAL_FULL
+    speaker: 0
+    zh: "\u751F\u547D\u5DF2\u6EE1 (100%)"
+    en: HP Full (100%)
+  - key: ALTAR_HEAL_BUY
+    speaker: 0
+    zh: "\u5723\u6CB9\u6108\u5408\u81F3 100% ({0} G)"
+    en: Restore 100% HP ({0} G)
+  - key: ALTAR_PROCEED_NEXT
+    speaker: 0
+    zh: "\u8E0F\u5165\u96FE\u95E8 \xB7 \u8FDB\u5165\u7B2C {0} \u5E55"
+    en: "Enter Mist Gate \xB7 Act {0}"
+  - key: ALTAR_PROCEED_FINAL
+    speaker: 0
+    zh: "\u5B8C\u6210\u6700\u7EC8\u51C0\u5316 \xB7 \u8FDB\u5165\u51EF\u65CB\u7ED3\u7B97"
+    en: "Complete Final Purge \xB7 Victory"
+  - key: ALTAR_DRAFT_UNLOCK_FMT
+    speaker: 0
+    zh: "{0} [Lv.1 \u89E3\u9501]"
+    en: '{0} [Unlock Lv.1]'
+  - key: ALTAR_DRAFT_FREE_UP_FMT
+    speaker: 0
+    zh: "{0} [\u514D\u8D39\u5347\u81F3 Lv.{1}]"
+    en: '{0} [Free -> Lv.{1}]'
+  - key: ALTAR_DRAFT_GOLD_TITLE
+    speaker: 0
+    zh: "\u5723\u6CB9\u8D4F\u91D1 [+60 \u91D1\u5E01]"
+    en: 'Sacred Bounty [+60 Gold]'
+  - key: ALTAR_DRAFT_GOLD_DESC
+    speaker: 0
+    zh: "\u7ACB\u5373\u83B7\u5F97 60 \u91D1\u5E01\uFF0C\u53EF\u5728\u4E0B\u4E00\u6B65\u5723\u706B\u953B\u9020\u4E2D\u5F3A\u5316\u4E3B\u529B\u5723\u7269\u3002"
+    en: Gain 60 Gold immediately to forge your equipped Relics.
+  - key: MODE_FULL_SHORT
+    speaker: 0
+    zh: "\u5B8C\u6574\u4E09\u5E55\u8089\u9E3D"
+    en: Full 3-Act Run
+  - key: MODE_SHOWCASE_SHORT
+    speaker: 0
+    zh: "\u5355\u5173\u901F\u901A\u6F14\u793A"
+    en: Showcase
+  - key: ACT_01_NAME
+    speaker: 0
+    zh: "\u7B2C\u4E00\u5E55 \xB7 \u96E8\u591C\u5916\u57CE"
+    en: "Act I \xB7 Outer Wall"
+  - key: PROMPT_STAGE_ENTER
+    speaker: 0
+    zh: "\u8E0F\u5165\u96FE\u95E8 \xB7 \u8FDB\u5165 {0}\uFF08{1}/{2}\uFF09"
+    en: "Crossed Mist Gate \xB7 {0} ({1}/{2})"
+  - key: PROMPT_VICTORY
+    speaker: 0
+    zh: "\u5723\u6CB9\u91CD\u71C3 \xB7 \u7EC8\u7ED3\u8840\u503A\u5F81\u9014\uFF01\u6309 [R] \u5F00\u542F\u65B0\u4E00\u8F6E\u5F81\u6218"
+    en: "Sacred Oil Relit \xB7 Blood Debt Settled! Press [R] to Restart"
+  - key: PROMPT_DEFEAT
+    speaker: 0
+    zh: "\u9C9C\u8840\u6D41\u5C3D\u6216\u9668\u843D \u2014 \u6309 [R] \u91CD\u65B0\u5F00\u59CB\u672C\u5C40"
+    en: "Exsanguinated \u2014 Press [R] to Retry"
+  - key: PROMPT_NO_AMMO
+    speaker: 0
+    zh: "\u94F6\u5F39\u8017\u5C3D\uFF01\u7528\u77ED\u5251 [LMB/J] \u51FB\u6740\u654C\u4EBA\u53EF\u56DE\u590D +1 \u94F6\u5F39"
+    en: Out of Silver Bullets! Sword [LMB/J] kills refund +1
+  - key: PROMPT_BULLET_REFUND
+    speaker: 0
+    zh: "\u77ED\u5251\u5904\u51B3\uFF1A+1 \u94F6\u5F39\u5DF2\u56DE\u586B"
+    en: 'Sword Execution: +1 Silver Bullet'
+  - key: PROMPT_PIERCE_REFUND
+    speaker: 0
+    zh: "\u8D2F\u901A\u94F6\u5F39\u8FDE\u7A7F {0} \u654C\uFF1A+1 \u94F6\u5F39\u7ACB\u5373\u8FD4\u8FD8\uFF01"
+    en: 'Piercing Silver x{0}: +1 Bullet Refunded!'
+  - key: PROMPT_LAST_STAND
+    speaker: 0
+    zh: "\u3010\u6FD2\u6B7B\u5F3A\u5236\u63A5\u7BA1\u3011\u63D0\u706F\u788E\u88C2\uFF01+5 \u8840\u503A \xB7 \u8840\u91CF\u9501\u5E95 20%\uFF01"
+    en: "[LAST STAND] Lantern Shattered! +5 Blood Debt \xB7 20% HP Floor"
+  - key: PROMPT_SHATTER_AWAKENED
+    speaker: 0
+    zh: "\u63D0\u706F\u788E\u88C2\uFF01{0} \u5C42\u8840\u503A\u82CF\u9192 \u2014 \u5168\u901F\u7834\u95E8\u6495\u788E\u9632\u7EBF\uFF01"
+    en: "Lantern Shattered! {0} Blood Debt Awakened \u2014 Tear Through!"
+  - key: PROMPT_SHATTER_WEAK
+    speaker: 0
+    zh: "\u3010\u8FC7\u65E9\u53D8\u8EAB\u8B66\u544A\u3011\u5F53\u524D\u4EC5 {0} \u5C42\u8840\u503A (<8)\uFF0C\u4F24\u5BB3\u6253\u6298\u4E14\u6781\u96BE\u7EED\u822A\uFF01"
+    en: "[WARNING] Only {0} Blood Debt (<8) \u2014 Weakened & Rapid Bleed!"
+  - key: PROMPT_GREED_RELIC
+    speaker: 0
+    zh: "\u3010\u8D2A\u5A6A\u5B9D\u5E93\u3011\u5F00\u542F\u9AD8\u5371\u5B9D\u7BB1\uFF1A\u89E3\u9501 Lv.1 \u5723\u7269 [{0}] \xB7 \u94F6\u5F39\u8865\u6EE1\uFF01"
+    en: "[GREED VAULT] Unlocked Lv.1 [{0}] \xB7 Ammo Refilled!"
+  - key: PROMPT_GREED_GOLD
+    speaker: 0
+    zh: "\u3010\u8D2A\u5A6A\u5B9D\u5E93\u3011\u989D\u5916\u6536\u83B7 +{0} \u91D1\u5E01\uFF08\u7528\u4E8E\u5723\u575B\u953B\u9020\uFF09\uFF01"
+    en: '[GREED VAULT] Bonus +{0} Gold for Altar Forge!'
+  - key: PROMPT_ALTAR_REKINDLE
+    speaker: 0
+    zh: "\u5723\u6CB9\u91CD\u71C3\uFF01\u8BF7\u5728\u796D\u575B\u5B8C\u6210\u3010\u5723\u706B\u6289\u62E9\u4E0E\u91D1\u5E01\u953B\u9020\u3011"
+    en: Sacred Oil Relit! Complete Echo Draft & Gold Forge
+  - key: PROMPT_DOOR_BREACHED
+    speaker: 0
+    zh: "\u8840\u5F71\u7834\u95E8\uFF01\u5C40\u90E8\u65F6\u95F4\u7F13\u6D41\u6FC0\u6D3B (0.25x)"
+    en: Blood-Dash Breach! Local Time Dilation (0.25x)
+  - key: PROMPT_CHEST_OPEN
+    speaker: 0
+    zh: "[E] \u5F00\u542F\u730E\u4EBA\u5B9D\u7BB1 (\u91D1\u5E01 / +25%\u751F\u547D / \u8865\u6EE1\u94F6\u5F39)"
+    en: '[E] Open Hunter Chest (Gold / +25% HP / Refill Ammo)'
+  - key: PROMPT_CHEST_SMASH_WARN
+    speaker: 0
+    zh: "\u72C2\u66B4\u6001\u65E0\u6CD5\u7CBE\u7EC6\u5F00\u7BB1\uFF1A\u78B0\u89E6\u5C06\u76F4\u63A5\u649E\u6BC1\uFF01"
+    en: Frenzy form smashes chests on contact!
+  - key: PROMPT_CHEST_OPENED
+    speaker: 0
+    zh: "\u5F00\u542F\u5B9D\u7BB1\uFF1A+{0} \u91D1\u5E01 \xB7 +25% \u751F\u547D \xB7 \u94F6\u5F39\u8865\u6EE1"
+    en: "Chest Opened: +{0} Gold \xB7 +25% HP \xB7 Ammo Full"
+  - key: PROMPT_CHEST_SMASHED
+    speaker: 0
+    zh: "\u72C2\u66B4\u4F5B\u8036\u6208\u649E\u6BC1\u4E86\u672A\u5F00\u542F\u7684\u730E\u4EBA\u5B9D\u7BB1\uFF01\uFF08\u9897\u7C92\u65E0\u6536\uFF09"
+    en: Frenzied Viego smashed the chest to splinters! (0 Loot)
+  - key: PROMPT_ALTAR_VIEGO
+    speaker: 0
+    zh: "\u6251\u5165\u5723\u6CB9\u796D\u575B\u91CD\u71C3\u63D0\u706F\uFF01"
+    en: Touch Sacred Altar to Relight Lantern!
+  - key: PROMPT_ALTAR_MORDECAI
+    speaker: 0
+    zh: "[E] \u91CD\u71C3\u5723\u6CB9\u796D\u575B\uFF08\u5F00\u542F\u5723\u706B\u6289\u62E9\u4E0E\u91D1\u5E01\u953B\u9020\uFF09"
+    en: '[E] Relight Sacred Altar (Draft & Gold Forge)'
+  - key: PROMPT_GOLD_NEEDED_UPGRADE
+    speaker: 0
+    zh: "\u91D1\u5E01\u4E0D\u8DB3\uFF1A\u5347\u7EA7\u9700\u8981 {0} G\uFF08\u5F53\u524D {1} G\uFF09"
+    en: 'Need {0} G to upgrade (Current: {1} G)'
+  - key: PROMPT_GOLD_NEEDED_HEAL
+    speaker: 0
+    zh: "\u91D1\u5E01\u4E0D\u8DB3\uFF1A\u5B8C\u5168\u6062\u590D\u9700\u8981 {0} G"
+    en: Need {0} G for full restore

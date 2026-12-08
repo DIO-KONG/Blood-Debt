@@ -29,6 +29,22 @@ namespace BloodDebt.UI
                 return;
             }
 
+            TMP_Text[] texts = root.GetComponentsInChildren<TMP_Text>(true);
+            bool allSupportCjk = texts.Length > 0;
+            for (int i = 0; i < texts.Length; i++)
+            {
+                TMP_FontAsset f = texts[i].font;
+                if (f == null || !f.HasCharacter('血') || !f.HasCharacter('伊'))
+                {
+                    allSupportCjk = false;
+                    break;
+                }
+            }
+            if (allSupportCjk)
+            {
+                return;
+            }
+
             Font osFont = Font.CreateDynamicFontFromOSFont(OsFontCandidates, 32);
             if (osFont == null)
             {
@@ -41,7 +57,6 @@ namespace BloodDebt.UI
                 return;
             }
 
-            TMP_Text[] texts = root.GetComponentsInChildren<TMP_Text>(true);
             TMP_FontAsset baseFont = texts.Length > 0 && texts[0].font != null ? texts[0].font : TMP_Settings.defaultFontAsset;
             if (baseFont == null)
             {

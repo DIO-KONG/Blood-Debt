@@ -40,6 +40,11 @@ namespace BloodDebt.Core
         [TextArea] public string descLv2Zh;
         [TextArea] public string descLv3Zh;
 
+        [TextArea] public string descLv1En;
+        [TextArea] public string descLv2En;
+        [TextArea] public string descLv3En;
+        public string loreFootnoteKey;
+
         public RelicLevelParams lv1;
         public RelicLevelParams lv2;
         public RelicLevelParams lv3;
@@ -64,6 +69,28 @@ namespace BloodDebt.Core
             if (level >= 3) return descLv3Zh;
             if (level == 2) return descLv2Zh;
             return descLv1Zh;
+        }
+
+        public string GetDisplayName(GameLanguage lang)
+        {
+            if (lang == GameLanguage.En && !string.IsNullOrEmpty(displayNameEn))
+            {
+                return displayNameEn;
+            }
+            return string.IsNullOrEmpty(displayNameZh) ? relicId.ToString() : displayNameZh;
+        }
+
+        public string GetLevelDesc(int level, GameLanguage lang)
+        {
+            if (lang == GameLanguage.En)
+            {
+                string en = level >= 3 ? descLv3En : (level == 2 ? descLv2En : descLv1En);
+                if (!string.IsNullOrEmpty(en))
+                {
+                    return en;
+                }
+            }
+            return GetLevelDescZh(level);
         }
     }
 }

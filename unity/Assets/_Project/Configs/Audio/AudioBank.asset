@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 164c6ff10a4b345a9941143afae128bb, type: 3}
+  m_Name: AudioBank
+  m_EditorClassIdentifier: BloodDebt.Presentation::BloodDebt.Presentation.AudioBankSO
+  optionalMixer: {fileID: 0}
+  bgmHunterAmbience: {fileID: 8300000, guid: 384141a3e6db8494294a63cb29e9c2fb, type: 3}
+  bgmViegoFrenzy: {fileID: 8300000, guid: 10d967c3081cf4bae8aa5fcf7451eac9, type: 3}
+  sfxFlintlockCock: {fileID: 8300000, guid: 6e2d16b7385d240bc93ed4f9f1e22955, type: 3}
+  sfxFlintlockBlast: {fileID: 8300000, guid: 4be2e616d1f8c405888df94d31c2fde1, type: 3}
+  sfxPiercingSilver: {fileID: 8300000, guid: c05f1a18a7009475a91c749a098f1a6c, type: 3}
+  sfxSwordSlash: {fileID: 8300000, guid: a2b2ace0cdf034bd7a50338b2b950c0e, type: 3}
+  sfxShieldClang: {fileID: 8300000, guid: ba27ae832a9574b75bc38d37820a1d15, type: 3}
+  sfxBloodClaw: {fileID: 8300000, guid: 78d1d1d21600e4e6c8ba8157f29d6726, type: 3}
+  sfxBloodwaveCast: {fileID: 8300000, guid: aa2723b8e9e984875a932695fad457fb, type: 3}
+  sfxLanternShatter: {fileID: 8300000, guid: f8ea7c696966b44558784b7e21240bf9, type: 3}
+  sfxHitFlesh: {fileID: 8300000, guid: 85a9db423316446c7a5f4060643655fd, type: 3}
+  sfxKillBurst: {fileID: 8300000, guid: 682a7dc2cc9764f04a5e7a1ff36135cb, type: 3}
+  sfxDoorBreachSlowmo: {fileID: 8300000, guid: 9137ee2ad5b0c4acbb01cf76b15eb4f1, type: 3}
+  sfxChestOpen: {fileID: 8300000, guid: 1fe28f33386dd49d1b015b454deca5c0, type: 3}
+  sfxChestSmash: {fileID: 8300000, guid: 73bc53263ddd54e0e8a250331e59bfd2, type: 3}
+  sfxAltarRekindle: {fileID: 8300000, guid: 55db80d6052b343c5a278001c4880c5d, type: 3}
+  sfxThunderDistant: {fileID: 8300000, guid: 55869f2e9c8fd407aa1ebeb5a1653473, type: 3}
+  sfxHeartbeatLowHp: {fileID: 8300000, guid: a9eec6fc6e9aa4ed693faa2b00b2452c, type: 3}
+  sfxUiClick: {fileID: 8300000, guid: b82fe7aa26ee040bcb478c7cd9ab1c5e, type: 3}

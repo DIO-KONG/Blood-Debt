@@ -25,6 +25,8 @@ namespace BloodDebt.Presentation
         private Color _viegoAmbientCol = new Color(0.76f, 0.42f, 0.50f, 1f);
         private float _viegoAmbientInt = 0.35f;
 
+        private MapLightingDirector _lightingDirector;
+
         private void Awake()
         {
             if (impulseSource == null) impulseSource = FindAnyObjectByType<CinemachineImpulseSource>();
@@ -37,7 +39,8 @@ namespace BloodDebt.Presentation
             {
                 postProcessVolume = FindAnyObjectByType<Volume>();
             }
-            if (postProcessVolume != null && Application.isPlaying)
+            _lightingDirector = FindAnyObjectByType<MapLightingDirector>();
+            if (_lightingDirector == null && postProcessVolume != null && Application.isPlaying)
             {
                 postProcessVolume.profile.TryGet(out _runtimeVignette);
             }
@@ -133,6 +136,15 @@ namespace BloodDebt.Presentation
 
         private void Update()
         {
+            if (_lightingDirector == null)
+            {
+                _lightingDirector = FindAnyObjectByType<MapLightingDirector>();
+            }
+            if (_lightingDirector != null)
+            {
+                return;
+            }
+
             if (_breachPulseTimerSec > 0f)
             {
                 _breachPulseTimerSec = Mathf.Max(0f, _breachPulseTimerSec - Time.deltaTime);

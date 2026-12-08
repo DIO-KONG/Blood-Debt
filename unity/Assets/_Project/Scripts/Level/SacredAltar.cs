@@ -53,8 +53,8 @@ namespace BloodDebt.Level
         {
             if (IsActivated) return string.Empty;
             return form == PlayerForm.Viego
-                ? "扑入圣油祭坛重燃提灯！"
-                : "[E] 重燃圣油祭坛（开启圣火抉择与金币锻造）";
+                ? LocalizationService.Get("PROMPT_ALTAR_VIEGO")
+                : LocalizationService.Get("PROMPT_ALTAR_MORDECAI");
         }
 
         public void Interact(IPlayerInteractionContext player)

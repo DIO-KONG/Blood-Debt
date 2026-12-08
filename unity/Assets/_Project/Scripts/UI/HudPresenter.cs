@@ -1,5 +1,6 @@
 using BloodDebt.Core;
 using BloodDebt.Gameplay.Player;
+using BloodDebt.Level;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,13 +8,15 @@ using UnityEngine.SceneManagement;
 namespace BloodDebt.UI
 {
     /// <summary>
-    /// Screen-Space Overlay HUD presenter rendering player vitals, blood shield, Blood Debt bar,
-    /// 3 Silver Bullets, Gold, owned Relics, Stage/Seed indicator, prompts, and Victory/Defeat banner.
+    /// Screen-Space Overlay HUD presenter rendering player vitals, low-HP crimson alert frame,
+    /// blood shield, boiling Blood Debt bar, 3 Silver Bullets, Gold, owned Relics, Stage/Seed indicator,
+    /// right-edge Sacred Altar direction pulse arrow, live ZH/EN language switch, and Victory/Defeat banner.
     /// </summary>
     public class HudPresenter : MonoBehaviour
     {
         [SerializeField] private RectTransform hpFillRect;
         [SerializeField] private UnityEngine.UI.Image hpFillImage;
+        [SerializeField] private UnityEngine.UI.Image hpAlertOutlineImage;
         [SerializeField] private TextMeshProUGUI hpValueText;
         [SerializeField] private TextMeshProUGUI formBadgeText;
         [SerializeField] private RectTransform debtFillRect;
@@ -25,26 +28,41 @@ namespace BloodDebt.UI
         [SerializeField] private TextMeshProUGUI relicsText;
         [SerializeField] private GameObject promptContainer;
         [SerializeField] private TextMeshProUGUI promptText;
+        [SerializeField] private GameObject altarPulsePanel;
+        [SerializeField] private TextMeshProUGUI altarPulseText;
         [SerializeField] private GameObject endBannerPanel;
         [SerializeField] private TextMeshProUGUI endBannerTitleText;
         [SerializeField] private TextMeshProUGUI endBannerSubText;
         [SerializeField] private UnityEngine.UI.Button endRestartButton;
+        [SerializeField] private TextMeshProUGUI endRestartLabel;
         [SerializeField] private UnityEngine.UI.Button endMainMenuButton;
+        [SerializeField] private TextMeshProUGUI endMainMenuLabel;
+        [SerializeField] private UnityEngine.UI.Button languageToggleButton;
+        [SerializeField] private TextMeshProUGUI languageToggleLabel;
 
         private float _targetHpFrac = 1f;
         private float _displayHpFrac = 1f;
         private float _promptTimerSec;
         private int _currentStacks;
+        private int _maxStacks = 20;
+        private bool _isAwakened;
         private float _currentHp = 100f;
         private float _maxHp = 100f;
         private float _currentShieldHp;
         private bool _drainFrozen;
+        private int _goldAmount;
+        private ThemeId _currentThemeId = ThemeId.T01_OuterWall;
+        private int _currentStageIndex;
+        private int _totalStages = 3;
+        private int _currentSeed = RunLaunchConfig.DefaultSeed;
         private PlayerForm _currentForm = PlayerForm.Mordecai;
+        private RunPhase _currentRunPhase = RunPhase.Playing;
 
         private TMP_FontAsset _runtimeClonedFont;
         private TMP_FontAsset _runtimeCjkFallback;
         private DualFormHFSM _player;
         private RunSessionController _session;
+        private SacredAltar _activeAltar;
 
         private static readonly Color MordecaiHpColor = new Color(0.84f, 0.24f, 0.26f, 1f);
         private static readonly Color ViegoHpColor = new Color(0.96f, 0.14f, 0.24f, 1f);
@@ -57,7 +75,7 @@ namespace BloodDebt.UI
         private void Awake()
         {
             CjkTmpFontInstaller.Install(this, out _runtimeClonedFont, out _runtimeCjkFallback);
-            BindEndBannerButtons();
+            BindButtons();
         }
 
         private void OnEnable()
@@ -72,6 +90,7 @@ namespace BloodDebt.UI
             GameEventBus.OnThemeStageStarted += HandleThemeStageStarted;
             GameEventBus.OnPromptChanged += HandlePromptChanged;
             GameEventBus.OnRunPhaseChanged += HandleRunPhaseChanged;
+            LocalizationService.OnLanguageChanged += HandleLanguageChanged;
         }
 
         private void OnDisable()
@@ -86,6 +105,7 @@ namespace BloodDebt.UI
             GameEventBus.OnThemeStageStarted -= HandleThemeStageStarted;
             GameEventBus.OnPromptChanged -= HandlePromptChanged;
             GameEventBus.OnRunPhaseChanged -= HandleRunPhaseChanged;
+            LocalizationService.OnLanguageChanged -= HandleLanguageChanged;
         }
 
         private void OnDestroy()
@@ -111,10 +131,18 @@ namespace BloodDebt.UI
             TextMeshProUGUI stageSeedTxt = null,
             TextMeshProUGUI relicsTxt = null,
             UnityEngine.UI.Button restartBtn = null,
-            UnityEngine.UI.Button menuBtn = null)
+            UnityEngine.UI.Button menuBtn = null,
+            UnityEngine.UI.Image hpAlertImg = null,
+            GameObject altarPulseObj = null,
+            TextMeshProUGUI altarPulseTxt = null,
+            UnityEngine.UI.Button langBtn = null,
+            TextMeshProUGUI langLbl = null,
+            TextMeshProUGUI restartLbl = null,
+            TextMeshProUGUI menuLbl = null)
         {
             hpFillRect = hpFillR;
             hpFillImage = hpFillImg;
+            hpAlertOutlineImage = hpAlertImg;
             hpValueText = hpValTxt;
             formBadgeText = formTxt;
             debtFillRect = debtFillR;
@@ -126,21 +154,30 @@ namespace BloodDebt.UI
             relicsText = relicsTxt;
             promptContainer = promptBox;
             promptText = promptTxt;
+            altarPulsePanel = altarPulseObj;
+            altarPulseText = altarPulseTxt;
             endBannerPanel = endPanel;
             endBannerTitleText = endTitle;
             endBannerSubText = endSub;
             endRestartButton = restartBtn;
             endMainMenuButton = menuBtn;
-            BindEndBannerButtons();
+            endRestartLabel = restartLbl;
+            endMainMenuLabel = menuLbl;
+            languageToggleButton = langBtn;
+            languageToggleLabel = langLbl;
+
+            BindButtons();
+            RefreshAllLocalizedLabels();
         }
 
-        private void BindEndBannerButtons()
+        private void BindButtons()
         {
             if (endRestartButton != null)
             {
                 endRestartButton.onClick.RemoveAllListeners();
                 endRestartButton.onClick.AddListener(() =>
                 {
+                    GameEventBus.RaiseUiClickTriggered();
                     if (_session == null) _session = Object.FindAnyObjectByType<RunSessionController>();
                     if (_session != null) _session.StartOrRestartRun();
                 });
@@ -148,7 +185,48 @@ namespace BloodDebt.UI
             if (endMainMenuButton != null)
             {
                 endMainMenuButton.onClick.RemoveAllListeners();
-                endMainMenuButton.onClick.AddListener(() => SceneManager.LoadScene("MainMenu"));
+                endMainMenuButton.onClick.AddListener(() =>
+                {
+                    GameEventBus.RaiseUiClickTriggered();
+                    SceneManager.LoadScene("MainMenu");
+                });
+            }
+            if (languageToggleButton != null)
+            {
+                languageToggleButton.onClick.RemoveAllListeners();
+                languageToggleButton.onClick.AddListener(() =>
+                {
+                    GameEventBus.RaiseUiClickTriggered();
+                    LocalizationService.ToggleLanguage();
+                });
+            }
+        }
+
+        private void HandleLanguageChanged(GameLanguage _)
+        {
+            RefreshAllLocalizedLabels();
+        }
+
+        private void RefreshAllLocalizedLabels()
+        {
+            RefreshFormBadge();
+            RefreshHealthText();
+            RefreshDebtText();
+            RefreshGoldText();
+            RefreshStageSeedText();
+            HandleRelicsChanged();
+            RefreshEndBannerText();
+            if (languageToggleLabel != null)
+            {
+                languageToggleLabel.text = LocalizationService.Get("HUD_LANG_BTN");
+            }
+            if (endRestartLabel != null)
+            {
+                endRestartLabel.text = LocalizationService.Get("HUD_BTN_RESTART");
+            }
+            if (endMainMenuLabel != null)
+            {
+                endMainMenuLabel.text = LocalizationService.Get("HUD_BTN_MENU");
             }
         }
 
@@ -178,9 +256,11 @@ namespace BloodDebt.UI
         {
             if (hpValueText != null)
             {
-                string shieldSuffix = _currentShieldHp > 0.5f ? $" (+护盾{Mathf.CeilToInt(_currentShieldHp)})" : string.Empty;
+                string shieldSuffix = _currentShieldHp > 0.5f
+                    ? LocalizationService.Format("HUD_SHIELD_SUFFIX", Mathf.CeilToInt(_currentShieldHp))
+                    : string.Empty;
                 string suffix = _currentForm == PlayerForm.Viego
-                    ? (_drainFrozen ? " [止血锁]" : " [失血中]")
+                    ? (_drainFrozen ? LocalizationService.Get("HUD_HP_FROZEN") : LocalizationService.Get("HUD_HP_BLEED"))
                     : string.Empty;
                 hpValueText.text = $"{Mathf.CeilToInt(_currentHp)} / {Mathf.RoundToInt(_maxHp)}{shieldSuffix}{suffix}";
             }
@@ -195,21 +275,27 @@ namespace BloodDebt.UI
         private void HandleBloodDebtChanged(int stacks, int maxStacks, bool isAwakened)
         {
             _currentStacks = stacks;
+            _maxStacks = Mathf.Max(1, maxStacks);
+            _isAwakened = isAwakened;
             RefreshFormBadge();
+            RefreshDebtText();
+        }
 
+        private void RefreshDebtText()
+        {
             if (debtFillRect != null)
             {
-                float frac = maxStacks > 0 ? Mathf.Clamp01((float)stacks / maxStacks) : 0f;
+                float frac = _maxStacks > 0 ? Mathf.Clamp01((float)_currentStacks / _maxStacks) : 0f;
                 debtFillRect.anchorMax = new Vector2(frac, 1f);
             }
             if (debtFillImage != null)
             {
-                debtFillImage.color = isAwakened ? AwakenedDebtColor : UnawakenedDebtColor;
+                debtFillImage.color = _isAwakened ? AwakenedDebtColor : UnawakenedDebtColor;
             }
             if (debtText != null)
             {
-                string tag = isAwakened ? "【已苏醒·可破盾】" : "(需>=8层)";
-                debtText.text = $"血债 {stacks}/{maxStacks} {tag}";
+                string tag = _isAwakened ? LocalizationService.Get("HUD_DEBT_AWAKENED") : LocalizationService.Get("HUD_DEBT_LOCKED");
+                debtText.text = LocalizationService.Format("HUD_DEBT_FMT", _currentStacks, _maxStacks, tag);
             }
         }
 
@@ -227,19 +313,36 @@ namespace BloodDebt.UI
 
         private void HandleGoldChanged(int totalGold, int delta)
         {
+            _goldAmount = totalGold;
+            RefreshGoldText();
+        }
+
+        private void RefreshGoldText()
+        {
             if (goldText != null)
             {
-                goldText.text = $"金币: {totalGold} G";
+                goldText.text = LocalizationService.Format("HUD_GOLD_FMT", _goldAmount);
             }
         }
 
         private void HandleThemeStageStarted(ThemeId themeId, int stageIndex, int totalStages, int seed)
         {
+            _currentThemeId = themeId;
+            _currentStageIndex = stageIndex;
+            _totalStages = totalStages;
+            _currentSeed = seed;
+            _activeAltar = Object.FindAnyObjectByType<SacredAltar>();
+            RefreshStageSeedText();
+        }
+
+        private void RefreshStageSeedText()
+        {
             if (stageSeedText == null) return;
-            string actName = themeId == ThemeId.T01_OuterWall
-                ? "雨夜外城"
-                : (themeId == ThemeId.T02_BloodFortress ? "血染要塞" : "炼金地窖");
-            stageSeedText.text = $"第 {stageIndex + 1}/{totalStages} 幕 · {actName} | Seed: {seed}";
+            string actKey = _currentThemeId == ThemeId.T01_OuterWall
+                ? "HUD_ACT_01"
+                : (_currentThemeId == ThemeId.T02_BloodFortress ? "HUD_ACT_02" : "HUD_ACT_03");
+            string actName = LocalizationService.Get(actKey);
+            stageSeedText.text = LocalizationService.Format("HUD_STAGE_SEED_FMT", _currentStageIndex + 1, _totalStages, actName, _currentSeed);
         }
 
         private void HandleRelicsChanged()
@@ -248,7 +351,7 @@ namespace BloodDebt.UI
             if (_player == null) _player = Object.FindAnyObjectByType<DualFormHFSM>();
             if (_player == null || _player.RelicInventory == null)
             {
-                relicsText.text = "圣物: 无";
+                relicsText.text = LocalizationService.Get("HUD_RELICS_NONE");
                 return;
             }
 
@@ -258,15 +361,30 @@ namespace BloodDebt.UI
             int lv2 = inv.GetLevel(RelicId.BoilingBloodwave);
             if (lv0 + lv1 + lv2 == 0)
             {
-                relicsText.text = "圣物: 尚未解锁（探索高台或祭坛获取）";
+                relicsText.text = LocalizationService.Get("HUD_RELICS_EMPTY");
                 return;
             }
 
-            string txt = "圣物: ";
+            GameLanguage lang = LocalizationService.CurrentLanguage;
+            string txt = LocalizationService.Get("HUD_RELICS_PREFIX");
             bool first = true;
-            if (lv0 > 0) { txt += $"过载爆裂 Lv.{lv0}"; first = false; }
-            if (lv1 > 0) { txt += (first ? "" : " · ") + $"贯通银弹 Lv.{lv1}"; first = false; }
-            if (lv2 > 0) { txt += (first ? "" : " · ") + $"沸血波纹 Lv.{lv2}"; }
+            if (lv0 > 0)
+            {
+                RelicConfigSO c = inv.GetConfig(RelicId.OverloadShatter);
+                txt += $"{(c != null ? c.GetDisplayName(lang) : "Overload")} Lv.{lv0}";
+                first = false;
+            }
+            if (lv1 > 0)
+            {
+                RelicConfigSO c = inv.GetConfig(RelicId.PiercingSilver);
+                txt += (first ? "" : " · ") + $"{(c != null ? c.GetDisplayName(lang) : "Piercing")} Lv.{lv1}";
+                first = false;
+            }
+            if (lv2 > 0)
+            {
+                RelicConfigSO c = inv.GetConfig(RelicId.BoilingBloodwave);
+                txt += (first ? "" : " · ") + $"{(c != null ? c.GetDisplayName(lang) : "Bloodwave")} Lv.{lv2}";
+            }
             relicsText.text = txt;
         }
 
@@ -285,6 +403,7 @@ namespace BloodDebt.UI
 
         private void HandleRunPhaseChanged(RunPhase phase)
         {
+            _currentRunPhase = phase;
             if (endBannerPanel == null) return;
             if (phase == RunPhase.Playing || phase == RunPhase.AltarSanctuary)
             {
@@ -293,10 +412,19 @@ namespace BloodDebt.UI
             }
 
             endBannerPanel.SetActive(true);
+            RefreshEndBannerText();
+        }
+
+        private void RefreshEndBannerText()
+        {
+            if (_currentRunPhase != RunPhase.Victory && _currentRunPhase != RunPhase.Defeat) return;
+
             if (endBannerTitleText != null)
             {
-                endBannerTitleText.text = phase == RunPhase.Victory ? "圣油重燃 · 征途胜利" : "血竭而亡 · 重陷长夜";
-                endBannerTitleText.color = phase == RunPhase.Victory
+                endBannerTitleText.text = _currentRunPhase == RunPhase.Victory
+                    ? LocalizationService.Get("HUD_VICTORY_TITLE")
+                    : LocalizationService.Get("HUD_DEFEAT_TITLE");
+                endBannerTitleText.color = _currentRunPhase == RunPhase.Victory
                     ? new Color(1.0f, 0.80f, 0.36f, 1f)
                     : new Color(0.92f, 0.18f, 0.24f, 1f);
             }
@@ -304,9 +432,9 @@ namespace BloodDebt.UI
             {
                 if (_session == null) _session = Object.FindAnyObjectByType<RunSessionController>();
                 int seed = _session != null ? _session.CurrentRunSeed : RunLaunchConfig.DefaultSeed;
-                endBannerSubText.text = phase == RunPhase.Victory
-                    ? $"种子 {seed} 通关成功！按 [R] 重新开始或点击下方按钮"
-                    : $"种子 {seed} 征途中断 — 按 [R] 立即重置";
+                endBannerSubText.text = _currentRunPhase == RunPhase.Victory
+                    ? LocalizationService.Format("HUD_VICTORY_SUB", seed)
+                    : LocalizationService.Format("HUD_DEFEAT_SUB", seed);
             }
         }
 
@@ -315,17 +443,17 @@ namespace BloodDebt.UI
             if (formBadgeText == null) return;
             if (_currentForm == PlayerForm.Mordecai)
             {
-                formBadgeText.text = "莫德凯 · 持灯压制";
+                formBadgeText.text = LocalizationService.Get("HUD_FORM_MORDECAI");
                 formBadgeText.color = new Color(1.0f, 0.78f, 0.42f, 1f);
             }
             else if (_currentStacks >= 8)
             {
-                formBadgeText.text = $"佛耶戈 · 狂暴苏醒 ({_currentStacks}层)";
+                formBadgeText.text = LocalizationService.Format("HUD_FORM_VIEGO_AWAKENED", _currentStacks);
                 formBadgeText.color = new Color(1.0f, 0.25f, 0.35f, 1f);
             }
             else
             {
-                formBadgeText.text = $"佛耶戈 · 残魂羸弱 ({_currentStacks}层)";
+                formBadgeText.text = LocalizationService.Format("HUD_FORM_VIEGO_WEAK", _currentStacks);
                 formBadgeText.color = new Color(0.82f, 0.48f, 0.56f, 1f);
             }
         }
@@ -338,6 +466,29 @@ namespace BloodDebt.UI
                 hpFillRect.anchorMax = new Vector2(_displayHpFrac, 1f);
             }
 
+            if (hpAlertOutlineImage != null)
+            {
+                bool showAlert = _currentRunPhase == RunPhase.Playing && (_targetHpFrac < 0.35f || (_currentForm == PlayerForm.Viego && !_drainFrozen));
+                if (showAlert)
+                {
+                    float speed = _targetHpFrac < 0.35f ? 9.0f : 4.2f;
+                    float alpha = 0.25f + 0.45f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * speed));
+                    hpAlertOutlineImage.color = new Color(0.96f, 0.14f, 0.22f, alpha);
+                }
+                else
+                {
+                    hpAlertOutlineImage.color = new Color(0.96f, 0.14f, 0.22f, 0f);
+                }
+            }
+
+            if (debtFillImage != null && _isAwakened)
+            {
+                float pulse = 0.85f + 0.15f * Mathf.Sin(Time.unscaledTime * 7.5f);
+                debtFillImage.color = new Color(AwakenedDebtColor.r * pulse, AwakenedDebtColor.g, AwakenedDebtColor.b * pulse, 1f);
+            }
+
+            UpdateAltarPulseIndicator();
+
             if (_promptTimerSec > 0f)
             {
                 _promptTimerSec -= Time.unscaledDeltaTime;
@@ -345,6 +496,40 @@ namespace BloodDebt.UI
                 {
                     promptContainer.SetActive(false);
                 }
+            }
+        }
+
+        private void UpdateAltarPulseIndicator()
+        {
+            if (altarPulsePanel == null) return;
+            if (_currentRunPhase != RunPhase.Playing)
+            {
+                altarPulsePanel.SetActive(false);
+                return;
+            }
+
+            if (_player == null) _player = Object.FindAnyObjectByType<DualFormHFSM>();
+            if (_activeAltar == null) _activeAltar = Object.FindAnyObjectByType<SacredAltar>();
+
+            if (_player == null || _activeAltar == null || _activeAltar.IsActivated)
+            {
+                altarPulsePanel.SetActive(false);
+                return;
+            }
+
+            float dx = _activeAltar.transform.position.x - _player.transform.position.x;
+            float dist = Mathf.Abs(dx);
+            bool show = _currentForm == PlayerForm.Viego || dist <= 38f;
+            altarPulsePanel.SetActive(show);
+            if (show && altarPulseText != null)
+            {
+                int meters = Mathf.Max(1, Mathf.RoundToInt(dist));
+                string arrow = dx >= 0f ? "▶▶" : "◀◀";
+                altarPulseText.text = LocalizationService.Format("HUD_ALTAR_PULSE", meters, arrow);
+                float pulse = 0.72f + 0.28f * Mathf.Sin(Time.unscaledTime * 5.2f);
+                altarPulseText.color = _currentForm == PlayerForm.Viego
+                    ? new Color(1.0f, 0.28f * pulse, 0.36f * pulse, 1f)
+                    : new Color(1.0f, 0.78f, 0.36f, pulse);
             }
         }
     }

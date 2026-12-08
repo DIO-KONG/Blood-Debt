@@ -106,8 +106,12 @@ namespace BloodDebt.Gameplay.Player
                 TotalStages,
                 CurrentRunSeed);
 
-            string modeLabel = ActiveMode == RunGameMode.FullThreeThemeRun ? "完整三幕肉鸽" : "单关速通演示";
-            string themeName = firstTheme != null ? firstTheme.displayNameZh : "第一幕 · 雨夜外城";
+            string modeLabel = ActiveMode == RunGameMode.FullThreeThemeRun
+                ? LocalizationService.Get("MODE_FULL_SHORT")
+                : LocalizationService.Get("MODE_SHOWCASE_SHORT");
+            string themeName = firstTheme != null
+                ? (LocalizationService.CurrentLanguage == GameLanguage.En ? firstTheme.displayNameEn : firstTheme.displayNameZh)
+                : LocalizationService.Get("ACT_01_NAME");
             GameEventBus.RaisePromptChanged($"{modeLabel} · {themeName} (Seed {CurrentRunSeed})", 4.0f);
         }
 
@@ -140,8 +144,10 @@ namespace BloodDebt.Gameplay.Player
                     TotalStages,
                     CurrentRunSeed);
 
-                string themeName = nextTheme != null ? nextTheme.displayNameZh : nextTheme.themeId.ToString();
-                GameEventBus.RaisePromptChanged($"踏入雾门 · 进入 {themeName}（{CurrentStageIndex + 1}/{TotalStages}）", 4.0f);
+                string themeName = nextTheme != null
+                    ? (LocalizationService.CurrentLanguage == GameLanguage.En ? nextTheme.displayNameEn : nextTheme.displayNameZh)
+                    : string.Empty;
+                GameEventBus.RaisePromptChanged(LocalizationService.Format("PROMPT_STAGE_ENTER", themeName, CurrentStageIndex + 1, TotalStages), 4.0f);
                 return true;
             }
 

@@ -402,7 +402,7 @@ namespace BloodDebt.Gameplay.Player
                 if (enemiesHitCount >= threshold)
                 {
                     RefundBullets(1);
-                    GameEventBus.RaisePromptChanged($"贯通银弹连穿 {enemiesHitCount} 敌：+1 银弹立即返还！", 1.8f);
+                    GameEventBus.RaisePromptChanged(LocalizationService.Format("PROMPT_PIERCE_REFUND", enemiesHitCount), 1.8f);
                 }
             }
 

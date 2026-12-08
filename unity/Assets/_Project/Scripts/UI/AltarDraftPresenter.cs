@@ -20,8 +20,9 @@ namespace BloodDebt.UI
     }
 
     /// <summary>
-    /// Sacred Oil Altar overlay implementing Step 1 (2-choose-1 free Lv.1 relic unlock)
-    /// and Step 2 (multi-upgrade Gold Forge: 60G -> Lv.2, 110G -> Lv.3, 40G -> 100% HP).
+    /// Sacred Oil Altar overlay implementing Step 1 (2-choose-1 free Lv.1 relic unlock with lore footnotes)
+    /// and Step 2 (multi-upgrade Gold Forge: 60G -> Lv.2, 110G -> Lv.3, 40G -> 100% HP),
+    /// with full live bilingual ZH/EN localization.
     /// </summary>
     public class AltarDraftPresenter : MonoBehaviour
     {
@@ -31,6 +32,7 @@ namespace BloodDebt.UI
         [SerializeField] private GameObject altarRootPanel;
         [SerializeField] private TextMeshProUGUI headerText;
         [SerializeField] private TextMeshProUGUI summaryVitalsText;
+        [SerializeField] private TextMeshProUGUI altarQuoteText;
         [SerializeField] private GameObject draftStepContainer;
         [SerializeField] private GameObject forgeStepContainer;
 
@@ -38,9 +40,11 @@ namespace BloodDebt.UI
         [SerializeField] private UnityEngine.UI.Button draftButton0;
         [SerializeField] private TextMeshProUGUI draftTitle0;
         [SerializeField] private TextMeshProUGUI draftDesc0;
+        [SerializeField] private TextMeshProUGUI draftFootnote0;
         [SerializeField] private UnityEngine.UI.Button draftButton1;
         [SerializeField] private TextMeshProUGUI draftTitle1;
         [SerializeField] private TextMeshProUGUI draftDesc1;
+        [SerializeField] private TextMeshProUGUI draftFootnote1;
 
         [Header("Step 2: Gold Forge")]
         [SerializeField] private UnityEngine.UI.Button[] forgeRelicButtons;
@@ -85,6 +89,7 @@ namespace BloodDebt.UI
             GameEventBus.OnGoldChanged += HandleGoldChanged;
             GameEventBus.OnHealthChanged += HandleHealthChanged;
             GameEventBus.OnRelicsChanged += HandleRelicsChanged;
+            LocalizationService.OnLanguageChanged += HandleLanguageChanged;
         }
 
         private void OnDisable()
@@ -94,6 +99,7 @@ namespace BloodDebt.UI
             GameEventBus.OnGoldChanged -= HandleGoldChanged;
             GameEventBus.OnHealthChanged -= HandleHealthChanged;
             GameEventBus.OnRelicsChanged -= HandleRelicsChanged;
+            LocalizationService.OnLanguageChanged -= HandleLanguageChanged;
         }
 
         public void WireReferences(
@@ -114,19 +120,25 @@ namespace BloodDebt.UI
             UnityEngine.UI.Button healBtn,
             TextMeshProUGUI healLbl,
             UnityEngine.UI.Button nextBtn,
-            TextMeshProUGUI nextLbl)
+            TextMeshProUGUI nextLbl,
+            TextMeshProUGUI dFoot0 = null,
+            TextMeshProUGUI dFoot1 = null,
+            TextMeshProUGUI quoteTxt = null)
         {
             altarRootPanel = rootPanel;
             headerText = headerTxt;
             summaryVitalsText = vitalsTxt;
+            altarQuoteText = quoteTxt;
             draftStepContainer = draftContainer;
             forgeStepContainer = forgeContainer;
             draftButton0 = dBtn0;
             draftTitle0 = dTitle0;
             draftDesc0 = dDesc0;
+            draftFootnote0 = dFoot0;
             draftButton1 = dBtn1;
             draftTitle1 = dTitle1;
             draftDesc1 = dDesc1;
+            draftFootnote1 = dFoot1;
             forgeRelicButtons = fBtns;
             forgeRelicLabels = fLabels;
             forgeRelicCostTexts = fCosts;
@@ -143,12 +155,12 @@ namespace BloodDebt.UI
             if (draftButton0 != null)
             {
                 draftButton0.onClick.RemoveAllListeners();
-                draftButton0.onClick.AddListener(() => SelectDraftOption(0));
+                draftButton0.onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); SelectDraftOption(0); });
             }
             if (draftButton1 != null)
             {
                 draftButton1.onClick.RemoveAllListeners();
-                draftButton1.onClick.AddListener(() => SelectDraftOption(1));
+                draftButton1.onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); SelectDraftOption(1); });
             }
             if (forgeRelicButtons != null)
             {
@@ -157,18 +169,18 @@ namespace BloodDebt.UI
                     if (forgeRelicButtons[i] == null) continue;
                     RelicId capturedId = (RelicId)i;
                     forgeRelicButtons[i].onClick.RemoveAllListeners();
-                    forgeRelicButtons[i].onClick.AddListener(() => TryForgeUpgradeRelic(capturedId));
+                    forgeRelicButtons[i].onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); TryForgeUpgradeRelic(capturedId); });
                 }
             }
             if (healFullButton != null)
             {
                 healFullButton.onClick.RemoveAllListeners();
-                healFullButton.onClick.AddListener(() => TryPurchaseFullHeal());
+                healFullButton.onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); TryPurchaseFullHeal(); });
             }
             if (proceedButton != null)
             {
                 proceedButton.onClick.RemoveAllListeners();
-                proceedButton.onClick.AddListener(CompleteAltarAndProceed);
+                proceedButton.onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); CompleteAltarAndProceed(); });
             }
         }
 
@@ -208,6 +220,11 @@ namespace BloodDebt.UI
             if (CurrentStep != AltarFlowStep.Hidden) RefreshUI();
         }
 
+        private void HandleLanguageChanged(GameLanguage _)
+        {
+            if (CurrentStep != AltarFlowStep.Hidden) RefreshUI();
+        }
+
         private void OpenDraftStep()
         {
             CurrentStep = AltarFlowStep.DraftUnlock;
@@ -241,7 +258,6 @@ namespace BloodDebt.UI
             }
             else
             {
-                // All 3 relics owned: Option 0 grants +60G, Option 1 grants free +1 level upgrade (or +80G if all maxed)
                 _optionKinds[0] = AltarDraftOptionKind.BonusGold;
                 _optionRelics[0] = RelicId.OverloadShatter;
                 bool canUpgradeFree = _player != null && _player.RelicInventory != null && !_player.RelicInventory.AllMaxed;
@@ -322,7 +338,7 @@ namespace BloodDebt.UI
             int cost = _player.RelicInventory.GetUpgradeCost(relicId);
             if (!_player.TrySpendGold(cost))
             {
-                GameEventBus.RaisePromptChanged($"金币不足：升级需要 {cost} G（当前 {_player.Gold} G）", 1.8f);
+                GameEventBus.RaisePromptChanged(LocalizationService.Format("PROMPT_GOLD_NEEDED_UPGRADE", cost, _player.Gold), 1.8f);
                 return false;
             }
 
@@ -346,7 +362,7 @@ namespace BloodDebt.UI
 
             if (!_player.TrySpendGold(FullHealGoldCost))
             {
-                GameEventBus.RaisePromptChanged($"金币不足：完全恢复需要 {FullHealGoldCost} G", 1.8f);
+                GameEventBus.RaisePromptChanged(LocalizationService.Format("PROMPT_GOLD_NEEDED_HEAL", FullHealGoldCost), 1.8f);
                 return false;
             }
 
@@ -382,13 +398,22 @@ namespace BloodDebt.UI
         private void RefreshUI()
         {
             ResolveRuntimeRefs();
+            GameLanguage lang = LocalizationService.CurrentLanguage;
             int gold = _player != null ? _player.Gold : 0;
             float hp = _player != null ? _player.CurrentHp : 100f;
             float maxHp = _player != null ? _player.MaxHp : 100f;
 
             if (summaryVitalsText != null)
             {
-                summaryVitalsText.text = $"当前金币: {gold} G   |   当前生命: {Mathf.CeilToInt(hp)} / {Mathf.RoundToInt(maxHp)}";
+                summaryVitalsText.text = LocalizationService.Format("ALTAR_VITALS_FMT", gold, Mathf.CeilToInt(hp), Mathf.RoundToInt(maxHp));
+            }
+
+            if (altarQuoteText != null)
+            {
+                string quoteKey = _completedTheme == ThemeId.T01_OuterWall
+                    ? "ALTAR_NOTE_01"
+                    : (_completedTheme == ThemeId.T02_BloodFortress ? "ALTAR_NOTE_02" : "ALTAR_NOTE_03");
+                altarQuoteText.text = LocalizationService.Get(quoteKey);
             }
 
             bool isDraft = CurrentStep == AltarFlowStep.DraftUnlock;
@@ -398,14 +423,14 @@ namespace BloodDebt.UI
             if (headerText != null)
             {
                 headerText.text = isDraft
-                    ? "圣油祭坛 · 【圣火抉择：2 选 1 免费解锁圣物】"
-                    : "圣油祭坛 · 【圣火锻造：消耗金币强化圣物】";
+                    ? LocalizationService.Get("UI_ALTAR_TITLE")
+                    : LocalizationService.Get("UI_ALTAR_FORGE_TITLE");
             }
 
             if (isDraft)
             {
-                RenderDraftOption(0, draftTitle0, draftDesc0);
-                RenderDraftOption(1, draftTitle1, draftDesc1);
+                RenderDraftOption(0, draftTitle0, draftDesc0, draftFootnote0, lang);
+                RenderDraftOption(1, draftTitle1, draftDesc1, draftFootnote1, lang);
                 return;
             }
 
@@ -416,19 +441,23 @@ namespace BloodDebt.UI
                 {
                     RelicId id = (RelicId)i;
                     RelicConfigSO cfg = inv != null ? inv.GetConfig(id) : null;
-                    string rName = cfg != null ? cfg.displayNameZh : id.ToString();
+                    string rName = cfg != null ? cfg.GetDisplayName(lang) : id.ToString();
                     int lv = inv != null ? inv.GetLevel(id) : 0;
                     int cost = inv != null ? inv.GetUpgradeCost(id) : 0;
 
                     if (forgeRelicLabels[i] != null)
                     {
-                        string tierTxt = lv == 0 ? "未解锁" : (lv >= 3 ? "Lv.3 [终极满级]" : $"Lv.{lv} -> Lv.{lv + 1}");
-                        string nextDesc = cfg != null ? cfg.GetLevelDescZh(Mathf.Min(3, Mathf.Max(1, lv + 1))) : string.Empty;
-                        forgeRelicLabels[i].text = $"{rName} ({tierTxt})\n<size=15>{nextDesc}</size>";
+                        string tierTxt = lv == 0
+                            ? LocalizationService.Get("ALTAR_TIER_LOCKED")
+                            : (lv >= 3 ? LocalizationService.Get("ALTAR_TIER_MAX") : $"Lv.{lv} -> Lv.{lv + 1}");
+                        string nextDesc = cfg != null ? cfg.GetLevelDesc(Mathf.Min(3, Mathf.Max(1, lv + 1)), lang) : string.Empty;
+                        forgeRelicLabels[i].text = $"{rName} ({tierTxt})\n<size=14>{nextDesc}</size>";
                     }
                     if (forgeRelicCostTexts != null && i < forgeRelicCostTexts.Length && forgeRelicCostTexts[i] != null)
                     {
-                        forgeRelicCostTexts[i].text = lv == 0 ? "未拥有" : (lv >= 3 ? "已满级" : $"锻造 ({cost} G)");
+                        forgeRelicCostTexts[i].text = lv == 0
+                            ? LocalizationService.Get("ALTAR_COST_UNOWNED")
+                            : (lv >= 3 ? LocalizationService.Get("ALTAR_COST_MAXED") : LocalizationService.Format("ALTAR_COST_FORGE", cost));
                     }
                     if (forgeRelicButtons != null && i < forgeRelicButtons.Length && forgeRelicButtons[i] != null)
                     {
@@ -439,7 +468,9 @@ namespace BloodDebt.UI
 
             if (healFullLabel != null)
             {
-                healFullLabel.text = hp >= maxHp - 0.1f ? "生命已满 (100%)" : $"圣油愈合至 100% ({FullHealGoldCost} G)";
+                healFullLabel.text = hp >= maxHp - 0.1f
+                    ? LocalizationService.Get("ALTAR_HEAL_FULL")
+                    : LocalizationService.Format("ALTAR_HEAL_BUY", FullHealGoldCost);
             }
             if (healFullButton != null)
             {
@@ -451,12 +482,12 @@ namespace BloodDebt.UI
                                     _session.ActiveMode == RunGameMode.FullThreeThemeRun &&
                                     _session.CurrentStageIndex + 1 < _session.TotalStages;
                 proceedLabel.text = hasNextStage
-                    ? $"踏入雾门 · 进入第 {_session.CurrentStageIndex + 2} 幕"
-                    : "完成最终净化 · 进入凯旋结算";
+                    ? LocalizationService.Format("ALTAR_PROCEED_NEXT", _session.CurrentStageIndex + 2)
+                    : LocalizationService.Get("ALTAR_PROCEED_FINAL");
             }
         }
 
-        private void RenderDraftOption(int idx, TextMeshProUGUI titleTxt, TextMeshProUGUI descTxt)
+        private void RenderDraftOption(int idx, TextMeshProUGUI titleTxt, TextMeshProUGUI descTxt, TextMeshProUGUI footnoteTxt, GameLanguage lang)
         {
             PlayerRelicInventory inv = _player != null ? _player.RelicInventory : null;
             AltarDraftOptionKind kind = _optionKinds[idx];
@@ -465,21 +496,36 @@ namespace BloodDebt.UI
 
             if (kind == AltarDraftOptionKind.UnlockRelic)
             {
-                string rName = cfg != null ? cfg.displayNameZh : id.ToString();
-                if (titleTxt != null) titleTxt.text = $"{rName} [Lv.1 解锁]";
-                if (descTxt != null) descTxt.text = cfg != null ? cfg.descLv1Zh : string.Empty;
+                string rName = cfg != null ? cfg.GetDisplayName(lang) : id.ToString();
+                if (titleTxt != null) titleTxt.text = LocalizationService.Format("ALTAR_DRAFT_UNLOCK_FMT", rName);
+                if (descTxt != null) descTxt.text = cfg != null ? cfg.GetLevelDesc(1, lang) : string.Empty;
+                if (footnoteTxt != null)
+                {
+                    string loreKey = cfg != null && !string.IsNullOrEmpty(cfg.loreFootnoteKey)
+                        ? cfg.loreFootnoteKey
+                        : "ALTAR_NOTE_03";
+                    footnoteTxt.text = LocalizationService.Get(loreKey);
+                }
             }
             else if (kind == AltarDraftOptionKind.FreeUpgradeLowest)
             {
                 int lv = inv != null ? inv.GetLevel(id) : 1;
-                string rName = cfg != null ? cfg.displayNameZh : id.ToString();
-                if (titleTxt != null) titleTxt.text = $"{rName} [免费升至 Lv.{lv + 1}]";
-                if (descTxt != null) descTxt.text = cfg != null ? cfg.GetLevelDescZh(lv + 1) : string.Empty;
+                string rName = cfg != null ? cfg.GetDisplayName(lang) : id.ToString();
+                if (titleTxt != null) titleTxt.text = LocalizationService.Format("ALTAR_DRAFT_FREE_UP_FMT", rName, lv + 1);
+                if (descTxt != null) descTxt.text = cfg != null ? cfg.GetLevelDesc(lv + 1, lang) : string.Empty;
+                if (footnoteTxt != null)
+                {
+                    string loreKey = cfg != null && !string.IsNullOrEmpty(cfg.loreFootnoteKey)
+                        ? cfg.loreFootnoteKey
+                        : "ALTAR_NOTE_02";
+                    footnoteTxt.text = LocalizationService.Get(loreKey);
+                }
             }
             else
             {
-                if (titleTxt != null) titleTxt.text = "圣油赏金 [+60 金币]";
-                if (descTxt != null) descTxt.text = "立即获得 60 金币，可在下一步圣火锻造面板中强化主力圣物！";
+                if (titleTxt != null) titleTxt.text = LocalizationService.Get("ALTAR_DRAFT_GOLD_TITLE");
+                if (descTxt != null) descTxt.text = LocalizationService.Get("ALTAR_DRAFT_GOLD_DESC");
+                if (footnoteTxt != null) footnoteTxt.text = LocalizationService.Get("ALTAR_NOTE_01");
             }
         }
     }
