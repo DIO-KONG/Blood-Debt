@@ -1,0 +1,40 @@
+{
+  "clip_id": "mordecai_anim_roll",
+  "entity_id": "mordecai",
+  "action": "roll",
+  "frame_count": 6,
+  "cell_w": 144,
+  "cell_h": 104,
+  "hd_cell_w": 432,
+  "hd_cell_h": 312,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    72,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.134615
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/characters/mordecai/motions/mordecai_anim_roll.mp4",
+  "stretch_ratio_restored": 2.112,
+  "selected_source_frames": [
+    0,
+    16,
+    25,
+    36,
+    49,
+    73
+  ],
+  "frame_durations_ms": [
+    315.6,
+    177.5,
+    217.0,
+    256.4,
+    473.4,
+    307.7
+  ],
+  "total_duration_sec": 1.7476
+}

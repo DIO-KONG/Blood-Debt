@@ -1,0 +1,38 @@
+{
+  "clip_id": "viego_anim_roar",
+  "entity_id": "viego",
+  "action": "roar",
+  "frame_count": 5,
+  "cell_w": 176,
+  "cell_h": 128,
+  "hd_cell_w": 528,
+  "hd_cell_h": 384,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    88,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.109375
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/characters/viego/motions/viego_anim_roar.mp4",
+  "stretch_ratio_restored": 1.9854,
+  "selected_source_frames": [
+    0,
+    27,
+    39,
+    58,
+    75
+  ],
+  "frame_durations_ms": [
+    566.6,
+    251.8,
+    398.7,
+    356.7,
+    453.2
+  ],
+  "total_duration_sec": 2.027
+}

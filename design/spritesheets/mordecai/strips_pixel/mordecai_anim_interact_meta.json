@@ -1,0 +1,38 @@
+{
+  "clip_id": "mordecai_anim_interact",
+  "entity_id": "mordecai",
+  "action": "interact",
+  "frame_count": 5,
+  "cell_w": 144,
+  "cell_h": 104,
+  "hd_cell_w": 432,
+  "hd_cell_h": 312,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    72,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.134615
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/characters/mordecai/motions/mordecai_anim_interact.mp4",
+  "stretch_ratio_restored": 1.875,
+  "selected_source_frames": [
+    3,
+    19,
+    35,
+    54,
+    75
+  ],
+  "frame_durations_ms": [
+    355.6,
+    355.6,
+    422.2,
+    466.7,
+    466.7
+  ],
+  "total_duration_sec": 2.0668
+}

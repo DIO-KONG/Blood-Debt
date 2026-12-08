@@ -1,0 +1,40 @@
+{
+  "clip_id": "blood_bat_anim_dive",
+  "entity_id": "blood_bat",
+  "action": "dive",
+  "frame_count": 6,
+  "cell_w": 160,
+  "cell_h": 128,
+  "hd_cell_w": 480,
+  "hd_cell_h": 384,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    80,
+    64
+  ],
+  "pivot_norm": [
+    0.5,
+    0.5
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/enemies/blood_bat/motions/blood_bat_anim_dive.mp4",
+  "stretch_ratio_restored": 2.6,
+  "selected_source_frames": [
+    16,
+    52,
+    68,
+    86,
+    101,
+    119
+  ],
+  "frame_durations_ms": [
+    576.9,
+    256.4,
+    288.5,
+    240.4,
+    288.5,
+    346.2
+  ],
+  "total_duration_sec": 1.9969
+}

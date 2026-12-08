@@ -1,0 +1,40 @@
+{
+  "clip_id": "viego_anim_claw_2",
+  "entity_id": "viego",
+  "action": "claw_2",
+  "frame_count": 6,
+  "cell_w": 176,
+  "cell_h": 128,
+  "hd_cell_w": 528,
+  "hd_cell_h": 384,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    88,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.109375
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/characters/viego/motions/viego_anim_claw_2.mp4",
+  "stretch_ratio_restored": 2.4822,
+  "selected_source_frames": [
+    0,
+    19,
+    30,
+    39,
+    53,
+    75
+  ],
+  "frame_durations_ms": [
+    319.1,
+    184.7,
+    151.1,
+    235.1,
+    369.4,
+    282.1
+  ],
+  "total_duration_sec": 1.5415
+}

@@ -1,0 +1,1777 @@
+{
+  "entity_id": "mordecai",
+  "atlas_w": 1440,
+  "atlas_h": 1560,
+  "cell_w": 144,
+  "cell_h": 104,
+  "ppu": 32,
+  "pivot_px": [
+    72,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.134615
+  ],
+  "animations": [
+    {
+      "clip_id": "mordecai_anim_idle",
+      "action": "idle",
+      "row_index": 0,
+      "frame_count": 5,
+      "is_loop": true,
+      "frame_durations_ms": [
+        294.6,
+        294.6,
+        321.4,
+        294.6,
+        294.6
+      ],
+      "total_duration_sec": 1.4998,
+      "sprites": [
+        "mordecai_anim_idle_00",
+        "mordecai_anim_idle_01",
+        "mordecai_anim_idle_02",
+        "mordecai_anim_idle_03",
+        "mordecai_anim_idle_04"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_run",
+      "action": "run",
+      "row_index": 1,
+      "frame_count": 6,
+      "is_loop": true,
+      "frame_durations_ms": [
+        208.3,
+        166.7,
+        208.3,
+        208.3,
+        166.7,
+        208.3
+      ],
+      "total_duration_sec": 1.1666,
+      "sprites": [
+        "mordecai_anim_run_00",
+        "mordecai_anim_run_01",
+        "mordecai_anim_run_02",
+        "mordecai_anim_run_03",
+        "mordecai_anim_run_04",
+        "mordecai_anim_run_05"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_slash_a",
+      "action": "slash_a",
+      "row_index": 2,
+      "frame_count": 6,
+      "is_loop": false,
+      "frame_durations_ms": [
+        420.0,
+        260.0,
+        200.0,
+        320.0,
+        300.0,
+        360.0
+      ],
+      "total_duration_sec": 1.86,
+      "sprites": [
+        "mordecai_anim_slash_a_00",
+        "mordecai_anim_slash_a_01",
+        "mordecai_anim_slash_a_02",
+        "mordecai_anim_slash_a_03",
+        "mordecai_anim_slash_a_04",
+        "mordecai_anim_slash_a_05"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_slash_b",
+      "action": "slash_b",
+      "row_index": 3,
+      "frame_count": 6,
+      "is_loop": false,
+      "frame_durations_ms": [
+        422.3,
+        333.4,
+        266.7,
+        222.3,
+        377.9,
+        400.1
+      ],
+      "total_duration_sec": 2.0227,
+      "sprites": [
+        "mordecai_anim_slash_b_00",
+        "mordecai_anim_slash_b_01",
+        "mordecai_anim_slash_b_02",
+        "mordecai_anim_slash_b_03",
+        "mordecai_anim_slash_b_04",
+        "mordecai_anim_slash_b_05"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_shoot",
+      "action": "shoot",
+      "row_index": 4,
+      "frame_count": 5,
+      "is_loop": false,
+      "frame_durations_ms": [
+        381.9,
+        260.4,
+        295.1,
+        225.7,
+        333.3
+      ],
+      "total_duration_sec": 1.4964,
+      "sprites": [
+        "mordecai_anim_shoot_00",
+        "mordecai_anim_shoot_01",
+        "mordecai_anim_shoot_02",
+        "mordecai_anim_shoot_03",
+        "mordecai_anim_shoot_04"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_roll",
+      "action": "roll",
+      "row_index": 5,
+      "frame_count": 6,
+      "is_loop": false,
+      "frame_durations_ms": [
+        315.6,
+        177.5,
+        217.0,
+        256.4,
+        473.4,
+        307.7
+      ],
+      "total_duration_sec": 1.7476,
+      "sprites": [
+        "mordecai_anim_roll_00",
+        "mordecai_anim_roll_01",
+        "mordecai_anim_roll_02",
+        "mordecai_anim_roll_03",
+        "mordecai_anim_roll_04",
+        "mordecai_anim_roll_05"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_fall_to_roll",
+      "action": "fall_to_roll",
+      "row_index": 6,
+      "frame_count": 6,
+      "is_loop": false,
+      "frame_durations_ms": [
+        528.0,
+        264.0,
+        216.0,
+        240.0,
+        384.0,
+        316.8
+      ],
+      "total_duration_sec": 1.9488,
+      "sprites": [
+        "mordecai_anim_fall_to_roll_00",
+        "mordecai_anim_fall_to_roll_01",
+        "mordecai_anim_fall_to_roll_02",
+        "mordecai_anim_fall_to_roll_03",
+        "mordecai_anim_fall_to_roll_04",
+        "mordecai_anim_fall_to_roll_05"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_jump",
+      "action": "jump",
+      "row_index": 7,
+      "frame_count": 4,
+      "is_loop": false,
+      "frame_durations_ms": [
+        240.0,
+        213.3,
+        213.3,
+        256.0
+      ],
+      "total_duration_sec": 0.9226,
+      "sprites": [
+        "mordecai_anim_jump_00",
+        "mordecai_anim_jump_01",
+        "mordecai_anim_jump_02",
+        "mordecai_anim_jump_03"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_fall_idle",
+      "action": "fall_idle",
+      "row_index": 8,
+      "frame_count": 4,
+      "is_loop": true,
+      "frame_durations_ms": [
+        184.2,
+        184.2,
+        147.4,
+        184.2
+      ],
+      "total_duration_sec": 0.7,
+      "sprites": [
+        "mordecai_anim_fall_idle_00",
+        "mordecai_anim_fall_idle_01",
+        "mordecai_anim_fall_idle_02",
+        "mordecai_anim_fall_idle_03"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_land",
+      "action": "land",
+      "row_index": 9,
+      "frame_count": 4,
+      "is_loop": false,
+      "frame_durations_ms": [
+        128.0,
+        184.9,
+        398.3,
+        221.9
+      ],
+      "total_duration_sec": 0.9331,
+      "sprites": [
+        "mordecai_anim_land_00",
+        "mordecai_anim_land_01",
+        "mordecai_anim_land_02",
+        "mordecai_anim_land_03"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_hit",
+      "action": "hit",
+      "row_index": 10,
+      "frame_count": 4,
+      "is_loop": false,
+      "frame_durations_ms": [
+        306.7,
+        213.3,
+        466.7,
+        368.0
+      ],
+      "total_duration_sec": 1.3547,
+      "sprites": [
+        "mordecai_anim_hit_00",
+        "mordecai_anim_hit_01",
+        "mordecai_anim_hit_02",
+        "mordecai_anim_hit_03"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_death",
+      "action": "death",
+      "row_index": 11,
+      "frame_count": 6,
+      "is_loop": false,
+      "frame_durations_ms": [
+        268.9,
+        440.1,
+        293.4,
+        244.5,
+        342.3,
+        528.1
+      ],
+      "total_duration_sec": 2.1173,
+      "sprites": [
+        "mordecai_anim_death_00",
+        "mordecai_anim_death_01",
+        "mordecai_anim_death_02",
+        "mordecai_anim_death_03",
+        "mordecai_anim_death_04",
+        "mordecai_anim_death_05"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_interact",
+      "action": "interact",
+      "row_index": 12,
+      "frame_count": 5,
+      "is_loop": false,
+      "frame_durations_ms": [
+        355.6,
+        355.6,
+        422.2,
+        466.7,
+        466.7
+      ],
+      "total_duration_sec": 2.0668,
+      "sprites": [
+        "mordecai_anim_interact_00",
+        "mordecai_anim_interact_01",
+        "mordecai_anim_interact_02",
+        "mordecai_anim_interact_03",
+        "mordecai_anim_interact_04"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_reload",
+      "action": "reload",
+      "row_index": 13,
+      "frame_count": 6,
+      "is_loop": false,
+      "frame_durations_ms": [
+        393.5,
+        370.4,
+        277.8,
+        254.6,
+        324.1,
+        388.9
+      ],
+      "total_duration_sec": 2.0093,
+      "sprites": [
+        "mordecai_anim_reload_00",
+        "mordecai_anim_reload_01",
+        "mordecai_anim_reload_02",
+        "mordecai_anim_reload_03",
+        "mordecai_anim_reload_04",
+        "mordecai_anim_reload_05"
+      ]
+    },
+    {
+      "clip_id": "mordecai_anim_transform",
+      "action": "transform",
+      "row_index": 14,
+      "frame_count": 10,
+      "is_loop": false,
+      "frame_durations_ms": [
+        370.4,
+        185.2,
+        208.3,
+        138.9,
+        115.7,
+        92.6,
+        138.9,
+        162.0,
+        185.2,
+        291.6
+      ],
+      "total_duration_sec": 1.8888,
+      "sprites": [
+        "mordecai_anim_transform_00",
+        "mordecai_anim_transform_01",
+        "mordecai_anim_transform_02",
+        "mordecai_anim_transform_03",
+        "mordecai_anim_transform_04",
+        "mordecai_anim_transform_05",
+        "mordecai_anim_transform_06",
+        "mordecai_anim_transform_07",
+        "mordecai_anim_transform_08",
+        "mordecai_anim_transform_09"
+      ]
+    }
+  ],
+  "rects": [
+    {
+      "name": "mordecai_anim_idle_00",
+      "clip_id": "mordecai_anim_idle",
+      "action": "idle",
+      "frame_index": 0,
+      "duration_ms": 294.6,
+      "rect_unity": [
+        0,
+        1456,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_idle_01",
+      "clip_id": "mordecai_anim_idle",
+      "action": "idle",
+      "frame_index": 1,
+      "duration_ms": 294.6,
+      "rect_unity": [
+        144,
+        1456,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_idle_02",
+      "clip_id": "mordecai_anim_idle",
+      "action": "idle",
+      "frame_index": 2,
+      "duration_ms": 321.4,
+      "rect_unity": [
+        288,
+        1456,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_idle_03",
+      "clip_id": "mordecai_anim_idle",
+      "action": "idle",
+      "frame_index": 3,
+      "duration_ms": 294.6,
+      "rect_unity": [
+        432,
+        1456,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_idle_04",
+      "clip_id": "mordecai_anim_idle",
+      "action": "idle",
+      "frame_index": 4,
+      "duration_ms": 294.6,
+      "rect_unity": [
+        576,
+        1456,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_run_00",
+      "clip_id": "mordecai_anim_run",
+      "action": "run",
+      "frame_index": 0,
+      "duration_ms": 208.3,
+      "rect_unity": [
+        0,
+        1352,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_run_01",
+      "clip_id": "mordecai_anim_run",
+      "action": "run",
+      "frame_index": 1,
+      "duration_ms": 166.7,
+      "rect_unity": [
+        144,
+        1352,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_run_02",
+      "clip_id": "mordecai_anim_run",
+      "action": "run",
+      "frame_index": 2,
+      "duration_ms": 208.3,
+      "rect_unity": [
+        288,
+        1352,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_run_03",
+      "clip_id": "mordecai_anim_run",
+      "action": "run",
+      "frame_index": 3,
+      "duration_ms": 208.3,
+      "rect_unity": [
+        432,
+        1352,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_run_04",
+      "clip_id": "mordecai_anim_run",
+      "action": "run",
+      "frame_index": 4,
+      "duration_ms": 166.7,
+      "rect_unity": [
+        576,
+        1352,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_run_05",
+      "clip_id": "mordecai_anim_run",
+      "action": "run",
+      "frame_index": 5,
+      "duration_ms": 208.3,
+      "rect_unity": [
+        720,
+        1352,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_a_00",
+      "clip_id": "mordecai_anim_slash_a",
+      "action": "slash_a",
+      "frame_index": 0,
+      "duration_ms": 420.0,
+      "rect_unity": [
+        0,
+        1248,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_a_01",
+      "clip_id": "mordecai_anim_slash_a",
+      "action": "slash_a",
+      "frame_index": 1,
+      "duration_ms": 260.0,
+      "rect_unity": [
+        144,
+        1248,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_a_02",
+      "clip_id": "mordecai_anim_slash_a",
+      "action": "slash_a",
+      "frame_index": 2,
+      "duration_ms": 200.0,
+      "rect_unity": [
+        288,
+        1248,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_a_03",
+      "clip_id": "mordecai_anim_slash_a",
+      "action": "slash_a",
+      "frame_index": 3,
+      "duration_ms": 320.0,
+      "rect_unity": [
+        432,
+        1248,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_a_04",
+      "clip_id": "mordecai_anim_slash_a",
+      "action": "slash_a",
+      "frame_index": 4,
+      "duration_ms": 300.0,
+      "rect_unity": [
+        576,
+        1248,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_a_05",
+      "clip_id": "mordecai_anim_slash_a",
+      "action": "slash_a",
+      "frame_index": 5,
+      "duration_ms": 360.0,
+      "rect_unity": [
+        720,
+        1248,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_b_00",
+      "clip_id": "mordecai_anim_slash_b",
+      "action": "slash_b",
+      "frame_index": 0,
+      "duration_ms": 422.3,
+      "rect_unity": [
+        0,
+        1144,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_b_01",
+      "clip_id": "mordecai_anim_slash_b",
+      "action": "slash_b",
+      "frame_index": 1,
+      "duration_ms": 333.4,
+      "rect_unity": [
+        144,
+        1144,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_b_02",
+      "clip_id": "mordecai_anim_slash_b",
+      "action": "slash_b",
+      "frame_index": 2,
+      "duration_ms": 266.7,
+      "rect_unity": [
+        288,
+        1144,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_b_03",
+      "clip_id": "mordecai_anim_slash_b",
+      "action": "slash_b",
+      "frame_index": 3,
+      "duration_ms": 222.3,
+      "rect_unity": [
+        432,
+        1144,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_b_04",
+      "clip_id": "mordecai_anim_slash_b",
+      "action": "slash_b",
+      "frame_index": 4,
+      "duration_ms": 377.9,
+      "rect_unity": [
+        576,
+        1144,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_slash_b_05",
+      "clip_id": "mordecai_anim_slash_b",
+      "action": "slash_b",
+      "frame_index": 5,
+      "duration_ms": 400.1,
+      "rect_unity": [
+        720,
+        1144,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_shoot_00",
+      "clip_id": "mordecai_anim_shoot",
+      "action": "shoot",
+      "frame_index": 0,
+      "duration_ms": 381.9,
+      "rect_unity": [
+        0,
+        1040,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_shoot_01",
+      "clip_id": "mordecai_anim_shoot",
+      "action": "shoot",
+      "frame_index": 1,
+      "duration_ms": 260.4,
+      "rect_unity": [
+        144,
+        1040,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_shoot_02",
+      "clip_id": "mordecai_anim_shoot",
+      "action": "shoot",
+      "frame_index": 2,
+      "duration_ms": 295.1,
+      "rect_unity": [
+        288,
+        1040,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_shoot_03",
+      "clip_id": "mordecai_anim_shoot",
+      "action": "shoot",
+      "frame_index": 3,
+      "duration_ms": 225.7,
+      "rect_unity": [
+        432,
+        1040,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_shoot_04",
+      "clip_id": "mordecai_anim_shoot",
+      "action": "shoot",
+      "frame_index": 4,
+      "duration_ms": 333.3,
+      "rect_unity": [
+        576,
+        1040,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_roll_00",
+      "clip_id": "mordecai_anim_roll",
+      "action": "roll",
+      "frame_index": 0,
+      "duration_ms": 315.6,
+      "rect_unity": [
+        0,
+        936,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_roll_01",
+      "clip_id": "mordecai_anim_roll",
+      "action": "roll",
+      "frame_index": 1,
+      "duration_ms": 177.5,
+      "rect_unity": [
+        144,
+        936,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_roll_02",
+      "clip_id": "mordecai_anim_roll",
+      "action": "roll",
+      "frame_index": 2,
+      "duration_ms": 217.0,
+      "rect_unity": [
+        288,
+        936,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_roll_03",
+      "clip_id": "mordecai_anim_roll",
+      "action": "roll",
+      "frame_index": 3,
+      "duration_ms": 256.4,
+      "rect_unity": [
+        432,
+        936,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_roll_04",
+      "clip_id": "mordecai_anim_roll",
+      "action": "roll",
+      "frame_index": 4,
+      "duration_ms": 473.4,
+      "rect_unity": [
+        576,
+        936,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_roll_05",
+      "clip_id": "mordecai_anim_roll",
+      "action": "roll",
+      "frame_index": 5,
+      "duration_ms": 307.7,
+      "rect_unity": [
+        720,
+        936,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_fall_to_roll_00",
+      "clip_id": "mordecai_anim_fall_to_roll",
+      "action": "fall_to_roll",
+      "frame_index": 0,
+      "duration_ms": 528.0,
+      "rect_unity": [
+        0,
+        832,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_fall_to_roll_01",
+      "clip_id": "mordecai_anim_fall_to_roll",
+      "action": "fall_to_roll",
+      "frame_index": 1,
+      "duration_ms": 264.0,
+      "rect_unity": [
+        144,
+        832,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_fall_to_roll_02",
+      "clip_id": "mordecai_anim_fall_to_roll",
+      "action": "fall_to_roll",
+      "frame_index": 2,
+      "duration_ms": 216.0,
+      "rect_unity": [
+        288,
+        832,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_fall_to_roll_03",
+      "clip_id": "mordecai_anim_fall_to_roll",
+      "action": "fall_to_roll",
+      "frame_index": 3,
+      "duration_ms": 240.0,
+      "rect_unity": [
+        432,
+        832,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_fall_to_roll_04",
+      "clip_id": "mordecai_anim_fall_to_roll",
+      "action": "fall_to_roll",
+      "frame_index": 4,
+      "duration_ms": 384.0,
+      "rect_unity": [
+        576,
+        832,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_fall_to_roll_05",
+      "clip_id": "mordecai_anim_fall_to_roll",
+      "action": "fall_to_roll",
+      "frame_index": 5,
+      "duration_ms": 316.8,
+      "rect_unity": [
+        720,
+        832,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_jump_00",
+      "clip_id": "mordecai_anim_jump",
+      "action": "jump",
+      "frame_index": 0,
+      "duration_ms": 240.0,
+      "rect_unity": [
+        0,
+        728,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_jump_01",
+      "clip_id": "mordecai_anim_jump",
+      "action": "jump",
+      "frame_index": 1,
+      "duration_ms": 213.3,
+      "rect_unity": [
+        144,
+        728,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_jump_02",
+      "clip_id": "mordecai_anim_jump",
+      "action": "jump",
+      "frame_index": 2,
+      "duration_ms": 213.3,
+      "rect_unity": [
+        288,
+        728,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_jump_03",
+      "clip_id": "mordecai_anim_jump",
+      "action": "jump",
+      "frame_index": 3,
+      "duration_ms": 256.0,
+      "rect_unity": [
+        432,
+        728,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_fall_idle_00",
+      "clip_id": "mordecai_anim_fall_idle",
+      "action": "fall_idle",
+      "frame_index": 0,
+      "duration_ms": 184.2,
+      "rect_unity": [
+        0,
+        624,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_fall_idle_01",
+      "clip_id": "mordecai_anim_fall_idle",
+      "action": "fall_idle",
+      "frame_index": 1,
+      "duration_ms": 184.2,
+      "rect_unity": [
+        144,
+        624,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_fall_idle_02",
+      "clip_id": "mordecai_anim_fall_idle",
+      "action": "fall_idle",
+      "frame_index": 2,
+      "duration_ms": 147.4,
+      "rect_unity": [
+        288,
+        624,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_fall_idle_03",
+      "clip_id": "mordecai_anim_fall_idle",
+      "action": "fall_idle",
+      "frame_index": 3,
+      "duration_ms": 184.2,
+      "rect_unity": [
+        432,
+        624,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_land_00",
+      "clip_id": "mordecai_anim_land",
+      "action": "land",
+      "frame_index": 0,
+      "duration_ms": 128.0,
+      "rect_unity": [
+        0,
+        520,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_land_01",
+      "clip_id": "mordecai_anim_land",
+      "action": "land",
+      "frame_index": 1,
+      "duration_ms": 184.9,
+      "rect_unity": [
+        144,
+        520,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_land_02",
+      "clip_id": "mordecai_anim_land",
+      "action": "land",
+      "frame_index": 2,
+      "duration_ms": 398.3,
+      "rect_unity": [
+        288,
+        520,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_land_03",
+      "clip_id": "mordecai_anim_land",
+      "action": "land",
+      "frame_index": 3,
+      "duration_ms": 221.9,
+      "rect_unity": [
+        432,
+        520,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_hit_00",
+      "clip_id": "mordecai_anim_hit",
+      "action": "hit",
+      "frame_index": 0,
+      "duration_ms": 306.7,
+      "rect_unity": [
+        0,
+        416,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_hit_01",
+      "clip_id": "mordecai_anim_hit",
+      "action": "hit",
+      "frame_index": 1,
+      "duration_ms": 213.3,
+      "rect_unity": [
+        144,
+        416,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_hit_02",
+      "clip_id": "mordecai_anim_hit",
+      "action": "hit",
+      "frame_index": 2,
+      "duration_ms": 466.7,
+      "rect_unity": [
+        288,
+        416,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_hit_03",
+      "clip_id": "mordecai_anim_hit",
+      "action": "hit",
+      "frame_index": 3,
+      "duration_ms": 368.0,
+      "rect_unity": [
+        432,
+        416,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_death_00",
+      "clip_id": "mordecai_anim_death",
+      "action": "death",
+      "frame_index": 0,
+      "duration_ms": 268.9,
+      "rect_unity": [
+        0,
+        312,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_death_01",
+      "clip_id": "mordecai_anim_death",
+      "action": "death",
+      "frame_index": 1,
+      "duration_ms": 440.1,
+      "rect_unity": [
+        144,
+        312,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_death_02",
+      "clip_id": "mordecai_anim_death",
+      "action": "death",
+      "frame_index": 2,
+      "duration_ms": 293.4,
+      "rect_unity": [
+        288,
+        312,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_death_03",
+      "clip_id": "mordecai_anim_death",
+      "action": "death",
+      "frame_index": 3,
+      "duration_ms": 244.5,
+      "rect_unity": [
+        432,
+        312,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_death_04",
+      "clip_id": "mordecai_anim_death",
+      "action": "death",
+      "frame_index": 4,
+      "duration_ms": 342.3,
+      "rect_unity": [
+        576,
+        312,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_death_05",
+      "clip_id": "mordecai_anim_death",
+      "action": "death",
+      "frame_index": 5,
+      "duration_ms": 528.1,
+      "rect_unity": [
+        720,
+        312,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_interact_00",
+      "clip_id": "mordecai_anim_interact",
+      "action": "interact",
+      "frame_index": 0,
+      "duration_ms": 355.6,
+      "rect_unity": [
+        0,
+        208,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_interact_01",
+      "clip_id": "mordecai_anim_interact",
+      "action": "interact",
+      "frame_index": 1,
+      "duration_ms": 355.6,
+      "rect_unity": [
+        144,
+        208,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_interact_02",
+      "clip_id": "mordecai_anim_interact",
+      "action": "interact",
+      "frame_index": 2,
+      "duration_ms": 422.2,
+      "rect_unity": [
+        288,
+        208,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_interact_03",
+      "clip_id": "mordecai_anim_interact",
+      "action": "interact",
+      "frame_index": 3,
+      "duration_ms": 466.7,
+      "rect_unity": [
+        432,
+        208,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_interact_04",
+      "clip_id": "mordecai_anim_interact",
+      "action": "interact",
+      "frame_index": 4,
+      "duration_ms": 466.7,
+      "rect_unity": [
+        576,
+        208,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_reload_00",
+      "clip_id": "mordecai_anim_reload",
+      "action": "reload",
+      "frame_index": 0,
+      "duration_ms": 393.5,
+      "rect_unity": [
+        0,
+        104,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_reload_01",
+      "clip_id": "mordecai_anim_reload",
+      "action": "reload",
+      "frame_index": 1,
+      "duration_ms": 370.4,
+      "rect_unity": [
+        144,
+        104,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_reload_02",
+      "clip_id": "mordecai_anim_reload",
+      "action": "reload",
+      "frame_index": 2,
+      "duration_ms": 277.8,
+      "rect_unity": [
+        288,
+        104,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_reload_03",
+      "clip_id": "mordecai_anim_reload",
+      "action": "reload",
+      "frame_index": 3,
+      "duration_ms": 254.6,
+      "rect_unity": [
+        432,
+        104,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_reload_04",
+      "clip_id": "mordecai_anim_reload",
+      "action": "reload",
+      "frame_index": 4,
+      "duration_ms": 324.1,
+      "rect_unity": [
+        576,
+        104,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_reload_05",
+      "clip_id": "mordecai_anim_reload",
+      "action": "reload",
+      "frame_index": 5,
+      "duration_ms": 388.9,
+      "rect_unity": [
+        720,
+        104,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_transform_00",
+      "clip_id": "mordecai_anim_transform",
+      "action": "transform",
+      "frame_index": 0,
+      "duration_ms": 370.4,
+      "rect_unity": [
+        0,
+        0,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_transform_01",
+      "clip_id": "mordecai_anim_transform",
+      "action": "transform",
+      "frame_index": 1,
+      "duration_ms": 185.2,
+      "rect_unity": [
+        144,
+        0,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_transform_02",
+      "clip_id": "mordecai_anim_transform",
+      "action": "transform",
+      "frame_index": 2,
+      "duration_ms": 208.3,
+      "rect_unity": [
+        288,
+        0,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_transform_03",
+      "clip_id": "mordecai_anim_transform",
+      "action": "transform",
+      "frame_index": 3,
+      "duration_ms": 138.9,
+      "rect_unity": [
+        432,
+        0,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_transform_04",
+      "clip_id": "mordecai_anim_transform",
+      "action": "transform",
+      "frame_index": 4,
+      "duration_ms": 115.7,
+      "rect_unity": [
+        576,
+        0,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_transform_05",
+      "clip_id": "mordecai_anim_transform",
+      "action": "transform",
+      "frame_index": 5,
+      "duration_ms": 92.6,
+      "rect_unity": [
+        720,
+        0,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_transform_06",
+      "clip_id": "mordecai_anim_transform",
+      "action": "transform",
+      "frame_index": 6,
+      "duration_ms": 138.9,
+      "rect_unity": [
+        864,
+        0,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_transform_07",
+      "clip_id": "mordecai_anim_transform",
+      "action": "transform",
+      "frame_index": 7,
+      "duration_ms": 162.0,
+      "rect_unity": [
+        1008,
+        0,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_transform_08",
+      "clip_id": "mordecai_anim_transform",
+      "action": "transform",
+      "frame_index": 8,
+      "duration_ms": 185.2,
+      "rect_unity": [
+        1152,
+        0,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "mordecai_anim_transform_09",
+      "clip_id": "mordecai_anim_transform",
+      "action": "transform",
+      "frame_index": 9,
+      "duration_ms": 291.6,
+      "rect_unity": [
+        1296,
+        0,
+        144,
+        104
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    }
+  ]
+}

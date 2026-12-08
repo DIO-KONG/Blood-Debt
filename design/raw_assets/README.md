@@ -61,24 +61,24 @@ design/raw_assets/
 | :--- | :--- | :--- | :---: | :---: |
 | 莫德凯 | 三视图 | `mordecai/refs/mordecai_ref_turnaround.jpg` | P0 | ✅ |
 | 莫德凯 | 绿幕正侧面基图 | `mordecai/refs/mordecai_ref_side_profile.jpg` | P0 | ✅ |
-| 莫德凯 | 极值锚点（开火后坐 / 砸灯变身） | `mordecai/anchors/mordecai_anchor_shoot_recoil.jpg`<br>`mordecai/anchors/mordecai_anchor_lantern_slam.jpg` | P0 / P1 | ⬜ |
+| 莫德凯 | 极值锚点（开火后坐 `2:3` / 砸灯变身 `16:9`） | `mordecai/anchors/mordecai_anchor_shoot_recoil.jpg` ✅<br>`mordecai/anchors/mordecai_anchor_lantern_slam.jpg` ✅ | P0 / P1 | ✅ |
 | 莫德凯 | Mixamo 模板（`.fbx`） | `mordecai/mixamo/mordecai_mixamo_{slash_a,slash_b,shoot,roll,fall_to_roll,jump,fall_idle,land,hit,death,interact}.fbx`（共 11 份） | P0–P1 | ✅ |
-| 莫德凯 | 动作母片（`.mp4`） | `mordecai/motions/mordecai_anim_idle.mp4` ✅<br>`mordecai/motions/mordecai_anim_run.mp4` ✅<br>待产 P0：`slash_a`, `slash_b`, `shoot`, `roll`, `jump`, `hit`, `death`<br>待产 P1：`transform`, `interact` ｜ P2：`reload`, `stop` | P0–P2 | 进行中 |
+| 莫德凯 | 动作母片（`.mp4`） | 已完成（15 份 ✅）：`idle`, `run`, `slash_a`, `slash_b`, `shoot`, `roll`, `fall_to_roll`, `jump`, `fall_idle`, `land`, `hit`, `death`, `interact`, `transform`, `reload` | P0–P2 | 15/15 ✅ |
 | 佛耶戈 | 三视图 | `viego/refs/viego_ref_turnaround.jpg` | P0 | ✅ |
 | 佛耶戈 | 绿幕正侧面基图 | `viego/refs/viego_ref_side_profile.jpg` | P0 | ✅ |
-| 佛耶戈 | 极值锚点（血影冲刺 / 45°疾跑备选） | `viego/anchors/viego_anchor_blood_dash.jpg`<br>`viego/anchors/viego_anchor_sprint_peak.jpg` | P0 / 备选 | ⬜ |
+| 佛耶戈 | 极值锚点（血影冲刺 `16:9` / 45°疾跑备选） | `viego/anchors/viego_anchor_blood_dash.jpg` ✅<br>`viego/anchors/viego_anchor_sprint_peak.jpg` *(备选暂跳过)* | P0 / 备选 | ✅（核心就绪） |
 | 佛耶戈 | Mixamo 模板（`.fbx`） | `viego/mixamo/viego_mixamo_{run,claw_1,claw_2,claw_combo,claw_pounce,death,roar}.fbx`（共 7 份；跳跃/滞空共用 `mordecai/mixamo/{jump,fall_idle,land}.fbx`） | P0–P1 | ✅（待补破门） |
-| 佛耶戈 | 动作母片（`.mp4`） | `viego/motions/viego_anim_idle.mp4` ✅<br>待产 P0：`run`, `claw_1`, `claw_2`, `claw_3`, `dash`, `door_bash`, `jump`, `hit`<br>待产 P1：`death`, `roar` ｜ P2：`slam` | P0–P2 | 进行中 |
+| 佛耶戈 | 动作母片（`.mp4`） | 已完成（12 份 ✅）：`idle`, `run`, `claw_1`, `claw_2`, `claw_3`, `jump`, `fall_idle`, `land`, `hit`, `death`, `roar`, `dash`<br>⏭️ 不做：`claw_combo` / `slam`（过复杂）、`door_bash`（游戏内顿挫替代） | P0–P2 | 12/12 ✅ |
 
 ### 3.2 六类敌人（`enemies/`）
 | 敌人 | 实体 ID | 优先级 | 基准图（`refs/`） | Mixamo 模板（`mixamo/`） | 规划动作母片（`motions/<id>_anim_<action>.mp4`） |
 | :--- | :--- | :---: | :--- | :--- | :--- |
-| 血奴杂兵 / 狂热教徒 | `blood_thrall` | 🔴 P0 | `blood_thrall_ref_side_profile.jpg` ✅ | `blood_thrall_mixamo_{run,attack,death}.fbx` ✅ | `run`, `attack`, `hit`, `death` |
-| 教廷火铳手 | `inquisitor` | 🔴 P0 | `inquisitor_ref_side_profile.jpg` ✅ | `inquisitor_mixamo_{walk,shoot,death}.fbx` ✅ | `walk`, `shoot`, `hit`, `death` |
-| 圣银重盾卫兵 | `silver_sentinel` | 🔴 P0 | `silver_sentinel_ref_side_profile.jpg` ✅ | `silver_sentinel_mixamo_{walk,attack,death}.fbx` ✅ | `walk`, `attack`, `hit`, `death` |
-| 重甲血骑（精英） | `blood_knight` | 🟡 P1 | `blood_knight_ref_side_profile.jpg` ✅ | ✅ 共用 `silver_sentinel/mixamo/{walk,attack,death}.fbx` | `walk`, `cleave`, `hit`, `death` |
-| 血蝠斥候（空怪） | `blood_bat` | 🟡 P1 | `blood_bat_ref_side_profile.jpg` ✅ | — *(非人形)* | `hover`, `dive`, `hit`, `death` |
-| 猩红血祭司 | `blood_priest` | 🟢 P2 | `blood_priest_ref_side_profile.jpg` ✅ | ⬜ 待补充 | `idle`, `cast`, `hit`, `death` |
+| 血奴杂兵 / 狂热教徒 | `blood_thrall` | 🔴 P0 | `blood_thrall_ref_side_profile.jpg` ✅ | `blood_thrall_mixamo_{run,attack,death}.fbx` ✅ | 已完成（5/5 ✅）：`idle`, `run`, `attack`, `hit`, `death` |
+| 教廷火铳手 | `inquisitor` | 🔴 P0 | `inquisitor_ref_side_profile.jpg` ✅ | `inquisitor_mixamo_{walk,shoot,death}.fbx` ✅ | 已完成（5/5 ✅）：`idle`, `walk`, `shoot`, `hit`, `death` |
+| 圣银重盾卫兵 | `silver_sentinel` | 🔴 P0 | `silver_sentinel_ref_side_profile.jpg` ✅ | `silver_sentinel_mixamo_{walk,attack,death}.fbx` ✅ | 已完成（4 份 ✅）：`idle`, `walk`, `attack`, `death` ｜ ⏭️ 不做：`hit`（游戏内顿挫替代） |
+| 重甲血骑（精英） | `blood_knight` | 🟡 P1 | `blood_knight_ref_side_profile.jpg` ✅ | ✅ 共用 `silver_sentinel/mixamo/{walk,attack,death}.fbx` | 已完成（4 份 ✅）：`idle`, `walk`, `cleave`, `death` ｜ ⬜ 缺：`hit`（待确认） |
+| 血蝠斥候（空怪） | `blood_bat` | 🟡 P1 | `blood_bat_ref_side_profile.jpg` ✅ | — *(非人形)* | 已完成（3/3 ✅）：`hover`, `dive`, `death` |
+| 猩红血祭司 | `blood_priest` | 🟢 P2 | `blood_priest_ref_side_profile.jpg` ✅ | ⬜ 待补充 | 已完成（2 份 ✅）：`idle`, `cast` ｜ ⏭️ 不做：`hit` / `death`（简化为受击特效消失退场） |
 
 *(注：若某杂兵动作走 Ch 4.5 节 1×4 胶片条，命名追加 `_1x4`，如 `blood_thrall_anim_death_1x4.jpg`。)*
 

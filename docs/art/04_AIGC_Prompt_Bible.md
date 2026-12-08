@@ -5,9 +5,12 @@
 > **当前已合格原始素材（`design/raw_assets/`，命名规范见 [`design/raw_assets/README.md`](../../design/raw_assets/README.md)）**：
 > - ✅ 莫德凯三视图与绿幕侧身基图：`characters/mordecai/refs/mordecai_ref_turnaround.jpg` / `mordecai_ref_side_profile.jpg`
 > - ✅ 佛耶戈三视图与绿幕侧身基图：`characters/viego/refs/viego_ref_turnaround.jpg` / `viego_ref_side_profile.jpg`
-> - ✅ 6 类敌人绿幕侧身基图：`enemies/<entity_id>/refs/<entity_id>_ref_side_profile.jpg`（`blood_thrall` / `inquisitor` / `silver_sentinel` / `blood_knight` / `blood_bat` / `blood_priest` 均已就位）
-> - ✅ 莫德凯持灯待机 / 奔跑：`characters/mordecai/motions/mordecai_anim_idle.mp4`、`mordecai_anim_run.mp4`
-> - ✅ 佛耶戈狂暴待机：`characters/viego/motions/viego_anim_idle.mp4`
+> - ✅ 6 类敌人绿幕侧身基图：`enemies/<entity_id>/refs/<entity_id>_ref_side_profile.jpg`（`blood_thrall` / `inquisitor` / `silver_sentinel` / `blood_knight` / `blood_bat` / `blood_priest` 全部已就位）
+> - ✅ 3 张核心极值锚点图（第 2 章全部补齐）：[`viego_anchor_blood_dash.jpg`](../../design/raw_assets/characters/viego/anchors/viego_anchor_blood_dash.jpg)（`16:9`）、[`mordecai_anchor_shoot_recoil.jpg`](../../design/raw_assets/characters/mordecai/anchors/mordecai_anchor_shoot_recoil.jpg)（`2:3`）、[`mordecai_anchor_lantern_slam.jpg`](../../design/raw_assets/characters/mordecai/anchors/mordecai_anchor_lantern_slam.jpg)（`16:9`）
+> - ✅ 27 份 Mixamo 动作迁移参考视频（`*_ref.mp4`）：已全部由 [`tools/mixamo_to_omni_ref.py`](../../tools/mixamo_to_omni_ref.py) 从 `.fbx` 3D 骨骼等比平滑拉伸至 **`3.125s`（75 帧 @ 24fps，无停顿尾帧防 Omni 自由发挥）**，精确比率表见 [`mixamo_stretch_ratios.json`](../../design/raw_assets/mixamo_stretch_ratios.json)
+> - ⭐ **一致性实测结论**：双主角投喂 Omni 1.2 时，**首选全三视图（`mordecai_ref_turnaround.jpg` / `viego_ref_turnaround.jpg`）作为身份参考**（转身/挥砍/翻滚时正背面细节一致性显著高于单侧面图，Prompt 中已加单角色防分屏约束）
+> - ✅ 已有 Omni 1.2 成品动作母片：`mordecai_anim_idle.mp4`、`mordecai_anim_run.mp4`、`viego_anim_idle.mp4`
+> - 📋 **开箱即用投喂清单（含已填好提示词与文件链接）**：[`05_Omni12_Production_Queue.md`](05_Omni12_Production_Queue.md)
 
 ---
 
@@ -61,66 +64,66 @@ Based strictly on the attached character turnaround sheet of the pale white-hair
 
 ---
 
-### 1.2 怪物基准侧身图（Nano Banana 2.1 · `1:1` 宽边距 · 按 P0 / P1 / P2 排序）
+### 1.2 怪物基准侧身图（Nano Banana 2.1 · `1:1` 宽边距 · ✅ 6 类均已定稿）
 
-#### 【🔴 P0】1. 血奴杂兵 / 狂热教徒（低矮佝偻剪影 · 移动血包）
+#### 【🔴 P0】1. 血奴杂兵 / 狂热教徒（✅ 已有 [`blood_thrall_ref_side_profile.jpg`](../../design/raw_assets/enemies/blood_thrall/refs/blood_thrall_ref_side_profile.jpg)）
 ```text
 Matching the exact dark European medieval comic-book 2D game art style, crisp dark ink outlines, and flat muted cel-shaded colors of the attached reference sheet. Square 1:1 composition with generous empty green margin. Single full-body enemy in strict 2D side-view profile facing right, hunched aggressive creeping stance. Low-statured frenzied blood-thrall cultist wrapped in filthy tattered dark brown rags and rusted light iron shackles, pale gaunt limbs, small dim glowing red eyes, gripping a jagged rusted cleaver. Distinct hunched compact silhouette, flat diffuse neutral lighting, no floor shadow, no black ground line. Isolated on a completely flat solid chromakey green background (#00FF00), zero gradients, centered.
 ```
 
-#### 【🔴 P0】2. 教廷火铳手 / 高台弩手（瘦高水平长枪剪影 · 远程压制）
+#### 【🔴 P0】2. 教廷火铳手 / 高台弩手（✅ 已有 [`inquisitor_ref_side_profile.jpg`](../../design/raw_assets/enemies/inquisitor/refs/inquisitor_ref_side_profile.jpg)）
 ```text
 Matching the exact dark European medieval comic-book 2D game art style, crisp dark ink outlines, and flat muted cel-shaded colors of the attached reference sheet. Square 1:1 composition with generous empty green margin. Single full-body enemy in strict 2D side-view profile facing right, braced firing stance. Tall lean corrupt church inquisitor marksman wearing a dented dark iron kettle helmet, weathered charcoal hooded cloak with tarnished silver trim, leather bandolier, aiming a long heavy medieval matchlock arquebus horizontally straight ahead. Sharp horizontal weapon silhouette, flat diffuse neutral lighting, no floor shadow, no black ground line. Isolated on a completely flat solid chromakey green background (#00FF00), zero gradients, centered.
 ```
 
-#### 【🔴 P0】3. 圣银重盾卫兵（宽厚方形亮银盾剪影 · 双形态机制怪）
+#### 【🔴 P0】3. 圣银重盾卫兵（✅ 已有 [`silver_sentinel_ref_side_profile.jpg`](../../design/raw_assets/enemies/silver_sentinel/refs/silver_sentinel_ref_side_profile.jpg)）
 ```text
 Matching the exact dark European medieval comic-book 2D game art style, crisp dark ink outlines, and flat muted cel-shaded colors of the attached reference sheet. Square 1:1 composition with generous empty green margin. Single full-body enemy in strict 2D side-view profile facing right, immovable defensive guard stance. Broad-shouldered corrupt church heavy sentinel in dull gunmetal medieval plate armor and dark faded tabard, holding a massive full-body rectangular polished silver tower shield directly in front of him, short iron flanged mace held ready behind the shield. Unmistakable bulky boxy silhouette, flat diffuse neutral lighting, no floor shadow, no black ground line. Isolated on a completely flat solid chromakey green background (#00FF00), zero gradients, centered.
 ```
 
-#### 【🟡 P1】4. 重甲血骑（守关精英 · 1.6 倍庞大巨剑剪影）
+#### 【🟡 P1】4. 重甲血骑（✅ 已有 [`blood_knight_ref_side_profile.jpg`](../../design/raw_assets/enemies/blood_knight/refs/blood_knight_ref_side_profile.jpg)）
 ```text
 Matching the exact dark European medieval comic-book 2D game art style, crisp dark ink outlines, and flat muted cel-shaded colors of the attached reference sheet. Wide 16:9 or 1:1 composition with generous empty green margin. Single full-body elite boss enemy in strict 2D side-view profile facing right, towering intimidating battle stance. Massive broad-shouldered vampire executioner knight wearing blackened jagged late-medieval full plate armor, tattered blood-red cape, horned iron great helm with glowing crimson eye slits, resting a huge chipped two-handed greatsword over his shoulder. Towering heavy silhouette, flat diffuse neutral lighting, no floor shadow, no black ground line. Isolated on a completely flat solid chromakey green background (#00FF00), zero gradients, centered.
 ```
 
-#### 【🟡 P1】5. 血蝠斥候 / 飞扑血魔（空中倒三角展翼剪影）
+#### 【🟡 P1】5. 血蝠斥候 / 飞扑血魔（✅ 已有 [`blood_bat_ref_side_profile.jpg`](../../design/raw_assets/enemies/blood_bat/refs/blood_bat_ref_side_profile.jpg)）
 ```text
 Matching the exact dark European medieval comic-book 2D game art style, crisp dark ink outlines, and flat muted cel-shaded colors of the attached reference sheet. Wide 16:9 or 1:1 composition with generous empty green margin. Single full-body airborne enemy in strict 2D side-view profile facing right, hovering mid-air ready to dive. Sinister feral giant vampire blood-bat scout with leathery tattered obsidian wings spread wide in a sharp triangular silhouette, pale bony hunched torso, elongated dark crimson claws, small glowing red eyes. Distinct winged aerial silhouette, flat diffuse neutral lighting, no floor shadow, no black ground line. Isolated on a completely flat solid chromakey green background (#00FF00), zero gradients, centered.
 ```
 
-#### 【🟢 P2】6. 猩红血祭司（高挑红袍发光法环剪影 · 后排增幅）
+#### 【🟢 P2】6. 猩红血祭司（✅ 已有 [`blood_priest_ref_side_profile.jpg`](../../design/raw_assets/enemies/blood_priest/refs/blood_priest_ref_side_profile.jpg)）
 ```text
 Matching the exact dark European medieval comic-book 2D game art style, crisp dark ink outlines, and flat muted cel-shaded colors of the attached reference sheet. Square 1:1 composition with generous empty green margin. Single full-body enemy in strict 2D side-view profile facing right, upright ritual casting stance. Tall slender vampire blood-priest wearing heavy tattered dark-crimson ceremonial robes, a cold wrought-iron Venetian-medieval face mask, holding a tall crooked black-iron staff topped with a small glowing crimson blood sigil halo. Tall narrow silhouette with bright red focal point at top, flat diffuse neutral lighting, no floor shadow, no black ground line. Isolated on a completely flat solid chromakey green background (#00FF00), zero gradients, centered.
 ```
 
 ---
 
-## 第 2 章：按需极值 / 起始锚点帧（Nano Banana 2.1 · `16:9` 宽边距）
+## 第 2 章：按需极值 / 起始锚点帧（Nano Banana 2.1 · ✅ 3 张核心锚点均已就绪）
 
-> **极简原则**：只为以下 **4 个 Mixamo 不便直接覆盖的特殊姿态/转折点** 产单张 `16:9` 锚点图，其余动作全部跳过本章，直接走第 3 章 Mixamo + Omni 1.2 迁移！
+> **当前进度**：2.1、2.2、2.3 三张核心锚点图均已产出并归档（其中 2.2 开火后坐为 `2:3`，2.1 与 2.3 为标准 `16:9`）；2.4 疾跑锚点因 `viego_mixamo_run_ref.mp4` 已就绪可暂跳过。可直接前往 [`05_Omni12_Production_Queue.md`](05_Omni12_Production_Queue.md) 投喂 Omni 1.2！
 
-### 2.1 【🔴 P0】佛耶戈 · 血影冲刺定格姿态（直接可作冲刺帧 + 可选微动源图）
+### 2.1 【🔴 P0】佛耶戈 · 血影冲刺定格姿态（✅ 已有 `16:9` · [`viego_anchor_blood_dash.jpg`](../../design/raw_assets/characters/viego/anchors/viego_anchor_blood_dash.jpg)）
 - **参考图**：`characters/viego/refs/viego_ref_side_profile.jpg`
-- **输出命名**：`characters/viego/anchors/viego_anchor_blood_dash.jpg`
+- **成品归档**：[`characters/viego/anchors/viego_anchor_blood_dash.jpg`](../../design/raw_assets/characters/viego/anchors/viego_anchor_blood_dash.jpg)（`16:9`）
 ```text
 Based strictly on the attached pale white-haired fallen vampire king reference. Wide 16:9 shot with generous empty chromakey green (#00FF00) margin on all sides. Single full-body 2D side-view airborne high-speed dash pose facing right. Body stretched almost horizontally forward like a razor-sharp crimson lance suspended mid-air, lead blood-clawed arm thrust straight ahead piercing forward, trailing arm and legs streamlined tightly behind, wild long white hair, tattered blood-stained ivory coat, and broken silver wrist chains streaming completely straight back horizontally. Exact same crisp dark ink outlines and flat muted cel-shaded colors, flat diffuse neutral lighting, no floor shadow, no black ground line, completely uniform solid chromakey green background (#00FF00), centered.
 ```
 
-### 2.2 【🔴 P0】莫德凯 · 持灯单手开火后坐极值图（辅助火铳动作不丢提灯）
+### 2.2 【🔴 P0】莫德凯 · 持灯单手开火后坐极值图（✅ 已有 `2:3` · [`mordecai_anchor_shoot_recoil.jpg`](../../design/raw_assets/characters/mordecai/anchors/mordecai_anchor_shoot_recoil.jpg)）
 - **参考图**：`characters/mordecai/refs/mordecai_ref_side_profile.jpg`
-- **输出命名**：`characters/mordecai/anchors/mordecai_anchor_shoot_recoil.jpg`
+- **成品归档**：[`characters/mordecai/anchors/mordecai_anchor_shoot_recoil.jpg`](../../design/raw_assets/characters/mordecai/anchors/mordecai_anchor_shoot_recoil.jpg)（实际出图比例为 `2:3`，作为 Ingredient 投喂 Omni 1.2 `16:9` 不受影响）
 ```text
 Based strictly on the attached weathered witch hunter reference. Wide 16:9 shot with generous empty chromakey green (#00FF00) margin, character centered at about 60% frame height. Strict 2D side-view profile facing right, captured at the explosive firing recoil peak of his flintlock pistol. Right arm extended horizontally straight forward firing the long-barrel flintlock pistol with the barrel kicked sharply upward by heavy recoil, torso snapped slightly back bracing against the kick, left hand pulling his heavy iron oil lantern back for counterweight, dark brown leather greatcoat flaring backward sharply. No muzzle smoke or fire VFX so the weapon silhouette stays clean. Exact same crisp dark ink outlines and flat cel-shaded colors, flat diffuse neutral lighting, no floor shadow, no black ground line, completely uniform solid chromakey green background (#00FF00).
 ```
 
-### 2.3 【🟡 P1】莫德凯 · 怒砸提灯爆裂核心转折帧（驱动 5s 变身演出中段）
+### 2.3 【🟡 P1】莫德凯 · 怒砸提灯爆裂核心转折帧（✅ 已有 `16:9` · [`mordecai_anchor_lantern_slam.jpg`](../../design/raw_assets/characters/mordecai/anchors/mordecai_anchor_lantern_slam.jpg)）
 - **参考图**：`characters/mordecai/refs/mordecai_ref_side_profile.jpg`
-- **输出命名**：`characters/mordecai/anchors/mordecai_anchor_lantern_slam.jpg`
+- **成品归档**：[`characters/mordecai/anchors/mordecai_anchor_lantern_slam.jpg`](../../design/raw_assets/characters/mordecai/anchors/mordecai_anchor_lantern_slam.jpg)（`16:9`）
 ```text
 Based strictly on the attached weathered witch hunter reference. Wide 16:9 shot with generous empty chromakey green (#00FF00) margin, character centered at about 60% frame height. Strict 2D side-view profile facing right, captured at the violent climax of slamming his heavy iron oil lantern downward onto the ground. Character hunched aggressively forward on one bent knee, arm driven sharply downward smashing the iron lantern into shattering glass fragments and a compact fierce burst of warm amber flame turning crimson at the edges, his weathered dark brown greatcoat blowing violently upward and back from the shockwave. Exact same crisp dark ink outlines and flat cel-shaded colors, flat diffuse neutral lighting, no floor shadow, no black ground line, completely uniform solid chromakey green background (#00FF00).
 ```
 
-### 2.4 【备选】佛耶戈 · 45° 腾空疾跑锚点图（仅当你不想用 Mixamo 疾跑视频时才需要）
+### 2.4 【备选 · ⬜ 暂跳过】佛耶戈 · 45° 腾空疾跑锚点图（因已有 `viego_mixamo_run_ref.mp4` 可跳过）
 - **参考图**：`characters/viego/refs/viego_ref_side_profile.jpg`
 - **输出命名**：`characters/viego/anchors/viego_anchor_sprint_peak.jpg`
 ```text
@@ -129,58 +132,59 @@ Based strictly on the attached pale white-haired fallen vampire king reference. 
 
 ---
 
-## 第 3 章：全角色动作扩展分级表 & Mixamo 检索关键字总表
+## 第 3 章：全角色动作扩展分级表 & Mixamo 参考视频总表（✅ 27 份均等比拉伸至 `3.125s`）
 
-> **使用方法**：按 `🔴 P0 → 🟡 P1 → 🟢 P2` 顺序在 Mixamo 搜索栏输入下方英文关键字，选节奏最干脆的一条用 `Y Bot / X Bot` 下载 `.fbx`，按表格最后一列参数运行 `tools/mixamo_to_omni_ref.py` 转出 `3s` 侧身绿幕 `.mp4`，再进入第 4 章套用统一提示词送进 Omni 1.2！
+> **当前进度**：27 份 `.fbx` 均已等比平滑拉伸至 **`3.125s`（75 帧 @ 24fps，全程无静帧停顿）**，完整机器可读比率表存放在 [`design/raw_assets/mixamo_stretch_ratios.json`](../../design/raw_assets/mixamo_stretch_ratios.json)（`stretch_ratio = 3.125 / 原时长`，即后期抽帧或 Unity 还原 1:1 原速的倍速系数）。  
+> **直接开工**：已切换为全三视图参考、标明每条拉伸比率并填好完整提示词的执行清单见 **[`05_Omni12_Production_Queue.md`](05_Omni12_Production_Queue.md)**！
 
 ### 3.1 莫德凯（持灯猎人）动作矩阵
-> **已下载 Mixamo FBX 模板目录**：[`design/raw_assets/characters/mordecai/mixamo/`](../../design/raw_assets/characters/mordecai/mixamo/)
+> **目录**：[`design/raw_assets/characters/mordecai/mixamo/`](../../design/raw_assets/characters/mordecai/mixamo/)（11 份 `*_ref.mp4` 均已等比拉伸至 `3.125s` ✅）
 
-| 优先级 | 动作名称 | 状态 / 方式 | 本地 FBX 模板引用 | Mixamo 精确检索关键字（建议优先级从左到右） | `mixamo_to_omni_ref.py` 推荐参数 |
-| :---: | :--- | :--- | :--- | :--- | :--- |
-| 🔴 **P0** | 持灯待机呼吸 | ✅ 已有成品母片 | — | *(纯 Ingredients 已完成：`mordecai_anim_idle.mp4`)* | — |
-| 🔴 **P0** | 持灯战术奔跑 | ✅ 已有成品母片 | — | *(纯 Ingredients 已完成：`mordecai_anim_run.mp4`)* | — |
-| 🔴 **P0** | **短剑斩击 A（斜下劈）** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_slash_a.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_slash_a.fbx) | `Sword And Shield Slash`, `Standing Melee Attack Downward`, `Outward Slash` | `--inplace full --speed 1.2` |
-| 🔴 **P0** | **短剑斩击 B（反手上撩）** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_slash_b.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_slash_b.fbx) | `Standing Melee Attack Horizontal`, `Sword And Shield Attack`, `Inward Slash` | `--inplace full --speed 1.2` |
-| 🔴 **P0** | **燧发火铳瞄准开火** | ✅ FBX 就绪 / 锚点 2.2 | [`mordecai_mixamo_shoot.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_shoot.fbx) | `Shooting`, `Gunplay`, `Pistol Idle` + `Shooting Pistol` | `--inplace detrend` |
-| 🔴 **P0** | **战术前滚翻（Roll）** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_roll.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_roll.fbx)<br>[`mordecai_mixamo_fall_to_roll.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_fall_to_roll.fbx) | `Stand To Roll`, `Sprinting Forward Roll`, `Dive Roll`, `Falling To Roll` | `--inplace full --speed 1.15` |
-| 🔴 **P0** | **起跳 / 滞空 / 下落落地** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_jump.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_jump.fbx)<br>[`mordecai_mixamo_fall_idle.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_fall_idle.fbx)<br>[`mordecai_mixamo_land.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_land.fbx) | `Jump`, `Running Jump`, `Falling Idle`, `Falling To Landing` | `--inplace full` |
-| 🔴 **P0** | **人物受击硬直（Hit React）** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_hit.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit.fbx) | `Hit Reaction`, `Standing React Large From Front`, `Stomach Hit` | `--inplace detrend` |
-| 🔴 **P0** | **死亡倒地（Death）** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_death.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_death.fbx) | `Standing Death Backward 01`, `Dying Backwards`, `Falling Back Death` | `--inplace detrend` |
-| 🟡 **P1** | **主动摔碎提灯变身** | 锚点 2.3 + Omni 5s | — | *(走第 4.4 节专属 5s Multi-Ingredient 提示词；若想动作更猛可辅以 `Standing Melee Attack Downward`)* | — |
-| 🟡 **P1** | **开宝箱 / 点燃祭坛交互** | ✅ FBX 就绪（待转片） | [`mordecai_mixamo_interact.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_interact.fbx) | `Picking Up`, `Taking Item`, `Kneeling Inspecting` | `--inplace full` |
-| 🟢 **P2** | 火铳换弹（Reload） | Mixamo 迁移 | — | `Reloading`, `Pistol Reload` | `--inplace full` |
-| 🟢 **P2** | 急停刹车 / 受击大击飞 | Mixamo 迁移 | — | `Run To Stop`, `Knocked Back` | `--inplace detrend` |
+| 优先级 | 动作名称 | 状态 / 方式 | 已转好的 Omni 参考视频（均 `3.125s / 75f`） | 原时长 → 拉伸比率 | 根位移 / 备注 |
+| :---: | :--- | :--- | :--- | :---: | :--- |
+| 🔴 **P0** | 持灯待机呼吸 | ✅ 成品母片已完成 | [`mordecai_anim_idle.mp4`](../../design/raw_assets/characters/mordecai/motions/mordecai_anim_idle.mp4) | — | 纯 Ingredients 已完成 |
+| 🔴 **P0** | 持灯战术奔跑 | ✅ 成品母片已完成 | [`mordecai_anim_run.mp4`](../../design/raw_assets/characters/mordecai/motions/mordecai_anim_run.mp4) | — | 纯 Ingredients 已完成 |
+| 🔴 **P0** | **短剑斩击 A（斜下劈）** | ✅ 参考视频就绪 | [`mordecai_mixamo_slash_a_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_slash_a_ref.mp4) | `1.500s → ×2.083` | `full` 原地 |
+| 🔴 **P0** | **短剑斩击 B（反手上撩）** | ✅ 参考视频就绪 | [`mordecai_mixamo_slash_b_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_slash_b_ref.mp4) | `1.667s → ×1.875` | `full` 原地 |
+| 🔴 **P0** | **燧发火铳瞄准开火** | ✅ 参考视频就绪 / 锚点 2.2 | [`mordecai_mixamo_shoot_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_shoot_ref.mp4) | `2.533s → ×1.234` | `detrend` |
+| 🔴 **P0** | **战术前滚翻（Roll）** | ✅ 参考视频就绪 | [`mordecai_mixamo_roll_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_roll_ref.mp4)<br>[`mordecai_mixamo_fall_to_roll_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_fall_to_roll_ref.mp4) | `2.367s → ×1.320`<br>`1.800s → ×1.736` | `full` 去位移原地 |
+| 🔴 **P0** | **起跳 / 滞空 / 下落落地** | ✅ 参考视频就绪 | [`mordecai_mixamo_jump_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_jump_ref.mp4)<br>[`mordecai_mixamo_fall_idle_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_fall_idle_ref.mp4)<br>[`mordecai_mixamo_land_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_land_ref.mp4) | `1.000s → ×3.125`<br>`0.700s×4 → ×1.116`<br>`1.067s → ×2.930` | `full`（滞空 4 周期无缝） |
+| 🔴 **P0** | **人物受击硬直（Hit React）** | ✅ 参考视频就绪 | [`mordecai_mixamo_hit_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit_ref.mp4) | `1.000s → ×3.125` | `none`（自然退步零滑步） |
+| 🔴 **P0** | **死亡倒地（Death）** | ✅ 参考视频就绪 | [`mordecai_mixamo_death_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_death_ref.mp4) | `2.567s → ×1.218` | `none` + `yaw=180°` 朝右 |
+| 🟡 **P1** | **主动摔碎提灯变身** | ✅ 锚点 2.3 就绪（Omni 5s） | 锚点：[`mordecai_anchor_lantern_slam.jpg`](../../design/raw_assets/characters/mordecai/anchors/mordecai_anchor_lantern_slam.jpg) (`16:9`) | — | 走 05 清单第 12 条 5s |
+| 🟡 **P1** | **开宝箱 / 点燃祭坛交互** | ✅ 参考视频就绪 | [`mordecai_mixamo_interact_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_interact_ref.mp4) | `5.000s(15..165f) → ×0.625` | `full`（已裁末尾空站） |
+| 🟢 **P2** | 火铳换弹（Reload） | ⬜ 无 FBX（纯 Ingredients） | — | — | 见 05 清单第 14 条 |
+| 🟢 **P2** | 急停刹车 / 受击大击飞 | ⬜ 无 FBX（可选） | — | — | Mixamo: `Run To Stop` / `Knocked Back` |
 
 ### 3.2 佛耶戈（狂暴疯王）动作矩阵
-> **已下载 Mixamo FBX 模板目录**：[`design/raw_assets/characters/viego/mixamo/`](../../design/raw_assets/characters/viego/mixamo/)（攻击系已按实测手感从偏笨重的 `Mutant` 改用敏捷型 `Standing Melee` 系列；跳跃/滞空直接共用莫德凯 FBX 模板）
+> **目录**：[`design/raw_assets/characters/viego/mixamo/`](../../design/raw_assets/characters/viego/mixamo/)（7 份专属 `*_ref.mp4` 均已等比拉伸至 `3.125s` ✅；跳跃/滞空/受击共用莫德凯 `*_ref.mp4`）
 
-| 优先级 | 动作名称 | 状态 / 方式 | 本地 FBX 模板引用 | Mixamo 精确检索关键字（建议优先级从左到右） | `mixamo_to_omni_ref.py` 推荐参数 |
-| :---: | :--- | :--- | :--- | :--- | :--- |
-| 🔴 **P0** | 狂暴待机呼吸 | ✅ 已有成品母片 | — | *(纯 Ingredients 已完成：`viego_anim_idle.mp4`)* | — |
-| 🔴 **P0** | **45° 前倾极速疾跑** | ✅ FBX 就绪（待转片） | [`viego_mixamo_run.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_run.fbx) | `Fast Run`, `Ninja Sprint`, `Sprint` | `--inplace full --loop-to 2.8 --speed 1.25` |
-| 🔴 **P0** | **血爪连招 1（右爪横撕）** | ✅ FBX 就绪（待转片） | [`viego_mixamo_claw_1.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_1.fbx) | `Standing Melee Attack Horizontal`, `Outward Slash` | `--inplace full --speed 1.25` |
-| 🔴 **P0** | **血爪连招 2（斜劈 / 组合撕裂）** | ✅ FBX 就绪（待转片） | [`viego_mixamo_claw_2.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_2.fbx)<br>[`viego_mixamo_claw_combo.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_combo.fbx) | `Standing Melee Attack Downward`, `Standing Melee Combo Attack Ver. 2`, `Inward Slash` | `--inplace full --speed 1.25` |
-| 🔴 **P0** | **血爪连招 3（疾跑跃扑撕裂）** | ✅ FBX 就绪（待转片） | [`viego_mixamo_claw_pounce.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_pounce.fbx) | `Standing Melee Run Jump Attack`, `Standing Melee Attack 360 High` | `--inplace full --speed 1.15` |
-| 🔴 **P0** | **血影冲刺（Blood Dash）** | 锚点 2.1（静态/微动） | — | *(单张定格 + 残影最帅；如需参考视频可搜 `Flying` / `Superman`)* | — |
-| 🔴 **P0** | **撞击木门 / 破门冲撞（Door Bash）** | ⬜ 待定（未搜到理想冲撞模板） | *(可先测试 [`viego_mixamo_claw_pounce.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_pounce.fbx) 或走 16:9 锚点图)* | `Tackling`, `Body Block`, `Flying Kick`, `Standing Melee Attack Kick Ver. 2` | `--inplace detrend --speed 1.15` |
-| 🔴 **P0** | **二段跳 / 滞空下落** | ✅ 共用莫德凯 FBX | [`mordecai_mixamo_jump.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_jump.fbx)<br>[`mordecai_mixamo_fall_idle.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_fall_idle.fbx)<br>[`mordecai_mixamo_land.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_land.fbx) | *(与莫德凯共用跳跃、滞空与落地模板)* | `--inplace full` |
-| 🔴 **P0** | **受击硬直（Hit React）** | Mixamo 迁移（可共用莫德凯） | *(备选共用 [`mordecai_mixamo_hit.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit.fbx))* | `Hit Reaction`, `Reaction`, `Head Hit` | `--inplace detrend --speed 1.2` |
-| 🟡 **P1** | **失血死亡 / 跪倒化雾** | ✅ FBX 就绪（待转片） | [`viego_mixamo_death.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_death.fbx) | `Sword And Shield Death`, `Falling Forward Death`, `Kneeling Down` | `--inplace detrend` |
-| 🟡 **P1** | **狂暴咆哮（Roar / 苏醒演出）** | ✅ FBX 就绪（待转片） | [`viego_mixamo_roar.fbx`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_roar.fbx) | `Standing Taunt Battlecry`, `Taunt`, `Zombie Scream` | `--inplace full` |
-| 🟢 **P2** | 落地重砸 / 处决撕裂 | Mixamo 迁移 | — | `Hard Landing`, `Superhero Landing`, `Zombie Biting` | `--inplace full` |
+| 优先级 | 动作名称 | 状态 / 方式 | 已转好的 Omni 参考视频（均 `3.125s / 75f`） | 原时长 → 拉伸比率 | 根位移 / 备注 |
+| :---: | :--- | :--- | :--- | :---: | :--- |
+| 🔴 **P0** | 狂暴待机呼吸 | ✅ 成品母片已完成 | [`viego_anim_idle.mp4`](../../design/raw_assets/characters/viego/motions/viego_anim_idle.mp4) | — | 纯 Ingredients 已完成 |
+| 🔴 **P0** | **45° 前倾极速疾跑** | ✅ 参考视频就绪 | [`viego_mixamo_run_ref.mp4`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_run_ref.mp4) | `0.533s×6 → ×0.977` | `full` 原地（6 周期无缝） |
+| 🔴 **P0** | **血爪连招 1（右爪横撕）** | ✅ 参考视频就绪 | [`viego_mixamo_claw_1_ref.mp4`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_1_ref.mp4) | `2.400s → ×1.302` | `full` 原地 |
+| 🔴 **P0** | **血爪连招 2（斜劈 / 组合撕裂）** | ✅ 参考视频就绪 | [`viego_mixamo_claw_2_ref.mp4`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_2_ref.mp4)<br>[`viego_mixamo_claw_combo_ref.mp4`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_combo_ref.mp4) | `2.267s → ×1.379`<br>`4.200s → ×0.744` | `full` 原地 |
+| 🔴 **P0** | **血爪连招 3（疾跑跃扑撕裂）** | ✅ 参考视频就绪 | [`viego_mixamo_claw_pounce_ref.mp4`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_pounce_ref.mp4) | `3.667s → ×0.852` | `full` 去位移原地 |
+| 🔴 **P0** | **血影冲刺（Blood Dash）** | ✅ 锚点 2.1 就绪（`16:9`） | 锚点：[`viego_anchor_blood_dash.jpg`](../../design/raw_assets/characters/viego/anchors/viego_anchor_blood_dash.jpg) (`16:9`) | — | 静态定格可用；微动见 05 第 27 条 |
+| 🔴 **P0** | **撞击木门 / 破门冲撞（Door Bash）** | ✅ 借用跃扑 / 或无 FBX 版 | 先测 [`viego_mixamo_claw_pounce_ref.mp4`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_claw_pounce_ref.mp4) | `3.667s → ×0.852` | 见 05 清单第 20 / 28 条 |
+| 🔴 **P0** | **二段跳 / 滞空下落** | ✅ 共用莫德凯参考视频 | [`mordecai_mixamo_jump_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_jump_ref.mp4)<br>[`mordecai_mixamo_fall_idle_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_fall_idle_ref.mp4)<br>[`mordecai_mixamo_land_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_land_ref.mp4) | `×3.125`<br>`×1.116 (4周期)`<br>`×2.930` | 共用莫德凯模板 |
+| 🔴 **P0** | **受击硬直（Hit React）** | ✅ 共用莫德凯参考视频 | [`mordecai_mixamo_hit_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit_ref.mp4) | `1.000s → ×3.125` | 共用莫德凯模板 |
+| 🟡 **P1** | **失血死亡 / 跪倒化雾** | ✅ 参考视频就绪 | [`viego_mixamo_death_ref.mp4`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_death_ref.mp4) | `3.900s → ×0.801` | `none` 自然倒地 |
+| 🟡 **P1** | **狂暴咆哮（Roar / 苏醒演出）** | ✅ 参考视频就绪 | [`viego_mixamo_roar_ref.mp4`](../../design/raw_assets/characters/viego/mixamo/viego_mixamo_roar_ref.mp4) | `2.833s → ×1.103` | `full` 原地 |
+| 🟢 **P2** | 落地重砸 / 处决撕裂 | ⬜ 无 FBX（可选） | — | — | 见 05 清单第 29 条 |
 
 ### 3.3 双势力敌人动作矩阵（按 P0 / P1 / P2 渐进产片）
-> **P0 核心敌人 FBX 模板目录**：`design/raw_assets/enemies/{blood_thrall,inquisitor,silver_sentinel}/mixamo/`（3 类 P0 敌人跑/走、攻、死模板已就位；受击硬直可按需共用 [`mordecai_mixamo_hit.fbx`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit.fbx) 或补抓 `Hit Reaction`）
+> **P0 核心敌人参考视频目录**：`design/raw_assets/enemies/{blood_thrall,inquisitor,silver_sentinel}/mixamo/`（9 份均已等比拉伸至 `3.125s` ✅；受击硬直统一共用 [`mordecai_mixamo_hit_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit_ref.mp4)）
 
-| 优先级 | 敌人 | 必做动作组 | 本地 FBX 模板引用 | Mixamo 精确检索关键字 | `mixamo_to_omni_ref.py` 推荐参数 |
-| :---: | :--- | :--- | :--- | :--- | :--- |
-| 🔴 **P0** | **1. 血奴杂兵** | 佝偻跑 / 砍刀劈砍 / 受击死亡 | 跑：[`blood_thrall_mixamo_run.fbx`](../../design/raw_assets/enemies/blood_thrall/mixamo/blood_thrall_mixamo_run.fbx)<br>攻：[`blood_thrall_mixamo_attack.fbx`](../../design/raw_assets/enemies/blood_thrall/mixamo/blood_thrall_mixamo_attack.fbx)<br>死：[`blood_thrall_mixamo_death.fbx`](../../design/raw_assets/enemies/blood_thrall/mixamo/blood_thrall_mixamo_death.fbx) | 跑：`Zombie Run` 或 `Zombie Running`<br>攻：`Zombie Attack` 或 `Standing Melee Attack Downward`<br>受击死亡：`Zombie Reaction Hit` / `Zombie Death` | 跑：`--inplace full --loop-to 2.8`<br>攻：`--inplace full`<br>死：`--inplace detrend` |
-| 🔴 **P0** | **2. 教廷火铳手** | 持枪推进 / 瞄准开火 / 受击死亡 | 走：[`inquisitor_mixamo_walk.fbx`](../../design/raw_assets/enemies/inquisitor/mixamo/inquisitor_mixamo_walk.fbx)<br>攻：[`inquisitor_mixamo_shoot.fbx`](../../design/raw_assets/enemies/inquisitor/mixamo/inquisitor_mixamo_shoot.fbx)<br>死：[`inquisitor_mixamo_death.fbx`](../../design/raw_assets/enemies/inquisitor/mixamo/inquisitor_mixamo_death.fbx) | 走：`Rifle Walk` / `Walk With Rifle`<br>攻：`Gunplay` / `Firing Rifle` / `Rifle Shoot`<br>受击死亡：`Hit Reaction` / `Death From The Front` | 走：`--inplace full --loop-to 2.8`<br>攻/死：`--inplace detrend` |
-| 🔴 **P0** | **3. 圣银重盾卫兵** | 举盾推进 / 盾击重砸 / 破盾受击死亡 | 走：[`silver_sentinel_mixamo_walk.fbx`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_walk.fbx)<br>攻：[`silver_sentinel_mixamo_attack.fbx`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_attack.fbx)<br>死：[`silver_sentinel_mixamo_death.fbx`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_death.fbx) | 走：`Sword And Shield Walk` / `Standing Block Idle`<br>攻：`Sword And Shield Attack` / `Shield Bash` / `Sword And Shield Slash`<br>死：`Sword And Shield Death` | 走：`--inplace full --loop-to 2.8`<br>攻/死：`--inplace detrend` |
-| 🟡 **P1** | **4. 重甲血骑（精英）** | 威压慢步 / 巨剑蓄力重劈 / 跪地死亡 | ✅ 共用圣银重盾卫兵 FBX：<br>走：[`silver_sentinel_mixamo_walk.fbx`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_walk.fbx)<br>攻：[`silver_sentinel_mixamo_attack.fbx`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_attack.fbx)<br>死：[`silver_sentinel_mixamo_death.fbx`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_death.fbx) | *(与圣银重盾卫兵共用一套模板；如需差异化动作可补 `Great Sword` 系列)* | 走：`--inplace full --loop-to 2.8`<br>攻：`--inplace full`<br>死：`--inplace detrend` |
-| 🟡 **P1** | **5. 血蝠斥候（空怪）** | 悬停扇翼 / 俯冲扑咬 / 坠落 | — | *(非人形，不走 Mixamo：悬停用第 4.2 节纯 Ingredients；俯冲用 16:9 侧身图直接提示 Omni 1.2)* | — |
-| 🟢 **P2** | **6. 猩红血祭司** | 仪式待机 / 举杖施法 / 受击死亡 | ⬜ 待下载（[`enemies/blood_priest/mixamo/`](../../design/raw_assets/enemies/blood_priest/mixamo/)） | 待机：纯 Ingredients<br>施法：`Standing 2H Magic Area Attack 01` 或 `Magic Spell Casting`<br>死：`Standing Death Forward 01` | 施法：`--inplace full`<br>死：`--inplace detrend` |
+| 优先级 | 敌人 | 状态 | 已转好的 Omni 参考视频（均 `3.125s / 75f`） | 原时长 → 拉伸比率 | 根位移 / 备注 |
+| :---: | :--- | :--- | :--- | :---: | :--- |
+| 🔴 **P0** | **1. 血奴杂兵** | ✅ 参考视频就绪 | 跑：[`blood_thrall_mixamo_run_ref.mp4`](../../design/raw_assets/enemies/blood_thrall/mixamo/blood_thrall_mixamo_run_ref.mp4)<br>攻：[`blood_thrall_mixamo_attack_ref.mp4`](../../design/raw_assets/enemies/blood_thrall/mixamo/blood_thrall_mixamo_attack_ref.mp4)<br>受击：共用 [`mordecai_mixamo_hit_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit_ref.mp4)<br>死：[`blood_thrall_mixamo_death_ref.mp4`](../../design/raw_assets/enemies/blood_thrall/mixamo/blood_thrall_mixamo_death_ref.mp4) | 跑：`0.800s×4 → ×0.977`<br>攻：`2.633s → ×1.187`<br>受击：`1.000s → ×3.125`<br>死：`2.967s → ×1.053` | 跑：`full` (4周期)<br>攻：`full`<br>受击/死：`none` |
+| 🔴 **P0** | **2. 教廷火铳手** | ✅ 参考视频就绪 | 走：[`inquisitor_mixamo_walk_ref.mp4`](../../design/raw_assets/enemies/inquisitor/mixamo/inquisitor_mixamo_walk_ref.mp4)<br>攻：[`inquisitor_mixamo_shoot_ref.mp4`](../../design/raw_assets/enemies/inquisitor/mixamo/inquisitor_mixamo_shoot_ref.mp4)<br>受击：共用 [`mordecai_mixamo_hit_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit_ref.mp4)<br>死：[`inquisitor_mixamo_death_ref.mp4`](../../design/raw_assets/enemies/inquisitor/mixamo/inquisitor_mixamo_death_ref.mp4) | 走：`1.300s×2 → ×1.202`<br>攻：`2.567s → ×1.218`<br>受击：`1.000s → ×3.125`<br>死：`3.433s → ×0.910` | 走：`full` (2周期)<br>攻/受击/死：`none` |
+| 🔴 **P0** | **3. 圣银重盾卫兵** | ✅ 参考视频就绪 | 走：[`silver_sentinel_mixamo_walk_ref.mp4`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_walk_ref.mp4)<br>攻：[`silver_sentinel_mixamo_attack_ref.mp4`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_attack_ref.mp4)<br>受击：共用 [`mordecai_mixamo_hit_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit_ref.mp4)<br>死：[`silver_sentinel_mixamo_death_ref.mp4`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_death_ref.mp4) | 走：`1.100s×3 → ×0.947`<br>攻：`1.000s → ×3.125`<br>受击：`1.000s → ×3.125`<br>死：`3.900s → ×0.801` | 走：`full` (3周期)<br>攻：`full`<br>受击/死：`none` |
+| 🟡 **P1** | **4. 重甲血骑（精英）** | ✅ 共用重盾卫兵参考视频 | 走：[`silver_sentinel_mixamo_walk_ref.mp4`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_walk_ref.mp4)<br>攻：[`silver_sentinel_mixamo_attack_ref.mp4`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_attack_ref.mp4)<br>受击：共用 [`mordecai_mixamo_hit_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit_ref.mp4)<br>死：[`silver_sentinel_mixamo_death_ref.mp4`](../../design/raw_assets/enemies/silver_sentinel/mixamo/silver_sentinel_mixamo_death_ref.mp4) | 同重盾卫兵（`×0.947` / `×3.125` / `×3.125` / `×0.801`） | 共用重盾卫兵模板 |
+| 🟡 **P1** | **5. 血蝠斥候（空怪）** | ⬜ 无 FBX（纯 Ingredients） | — | — | 见 05 清单第 50–52 条 |
+| 🟢 **P2** | **6. 猩红血祭司** | ⬜ 无专属 FBX（受击共用） | 受击：共用 [`mordecai_mixamo_hit_ref.mp4`](../../design/raw_assets/characters/mordecai/mixamo/mordecai_mixamo_hit_ref.mp4)<br>待机/施法/死：纯 Ingredients | 受击：`1.000s → ×3.125` | 见 05 清单第 53–56 条 |
 
 ---
 

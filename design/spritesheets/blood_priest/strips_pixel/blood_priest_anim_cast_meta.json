@@ -1,0 +1,48 @@
+{
+  "clip_id": "blood_priest_anim_cast",
+  "entity_id": "blood_priest",
+  "action": "cast",
+  "frame_count": 10,
+  "cell_w": 160,
+  "cell_h": 128,
+  "hd_cell_w": 480,
+  "hd_cell_h": 384,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    80,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.109375
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/enemies/blood_priest/motions/blood_priest_anim_cast.mp4",
+  "stretch_ratio_restored": 2.2,
+  "selected_source_frames": [
+    18,
+    49,
+    63,
+    73,
+    84,
+    96,
+    111,
+    127,
+    141,
+    162
+  ],
+  "frame_durations_ms": [
+    587.1,
+    265.2,
+    189.4,
+    208.3,
+    227.3,
+    284.1,
+    303.0,
+    265.2,
+    397.7,
+    318.2
+  ],
+  "total_duration_sec": 3.0455
+}

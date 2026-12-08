@@ -1,0 +1,40 @@
+{
+  "clip_id": "blood_knight_anim_walk",
+  "entity_id": "blood_knight",
+  "action": "walk",
+  "frame_count": 6,
+  "cell_w": 224,
+  "cell_h": 168,
+  "hd_cell_w": 672,
+  "hd_cell_h": 504,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    112,
+    18
+  ],
+  "pivot_norm": [
+    0.5,
+    0.107143
+  ],
+  "is_loop": true,
+  "source_video": "design/raw_assets/enemies/blood_knight/motions/blood_knight_anim_walk.mp4",
+  "stretch_ratio_restored": 0.947,
+  "selected_source_frames": [
+    17,
+    21,
+    25,
+    30,
+    34,
+    38
+  ],
+  "frame_durations_ms": [
+    176.0,
+    176.0,
+    220.0,
+    176.0,
+    176.0,
+    176.0
+  ],
+  "total_duration_sec": 1.1
+}

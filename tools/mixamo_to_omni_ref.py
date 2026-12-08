@@ -59,8 +59,30 @@ def parse_args(argv):
     )
     parser.add_argument(
         "inputs",
-        nargs="+",
-        help="Input .fbx/.dae file(s) or directory containing them.",
+        nargs="*",
+        help="Input .fbx/.dae file(s) or directory containing them (omit if using --manifest).",
+    )
+    parser.add_argument(
+        "--manifest",
+        default=None,
+        help="JSON manifest file listing per-clip conversion jobs (runs all inside one Blender session).",
+    )
+    parser.add_argument(
+        "--suffix",
+        default="_ref",
+        help="Filename suffix before .mp4 (default: '_ref' -> <stem>_ref.mp4).",
+    )
+    parser.add_argument(
+        "--start-frame",
+        type=int,
+        default=None,
+        help="Optional source start frame override (trim lead-in).",
+    )
+    parser.add_argument(
+        "--end-frame",
+        type=int,
+        default=None,
+        help="Optional source end frame override (trim tail idle).",
     )
     parser.add_argument(
         "-o",
@@ -98,28 +120,30 @@ def parse_args(argv):
         help="Output video height in pixels (default: 720 for 16:9 720p).",
     )
     parser.add_argument(
-        "--max-seconds",
+        "--stretch-to",
         type=float,
-        default=3.0,
-        help="Max video duration in seconds (default: 3.0 for Omni 1.2 reference video cap). Longer clips are smoothly speed-fitted.",
+        default=3.125,
+        help=(
+            "Target exact duration in seconds via smooth 3D F-curve proportional time-stretch "
+            "(default: 3.125s = 75 frames @ 24fps). Eliminates freeze-frame tails so Omni 1.2 never hallucinates."
+        ),
     )
     parser.add_argument(
-        "--loop-to",
-        type=float,
-        default=0.0,
-        help="If > 0, repeat short cyclic clips (e.g. fast run) to fill up to this duration in seconds (capped by --max-seconds).",
+        "--cycles",
+        type=int,
+        default=0,
+        help="For cyclic loops (run/walk/fall), repeat exact N cycles before proportionally fitting to --stretch-to (0 = single pass).",
     )
     parser.add_argument(
-        "--speed",
-        type=float,
-        default=1.0,
-        help="Manual playback speed multiplier (e.g. 1.3 for 30%% faster sprint; default: 1.0).",
+        "--report-json",
+        default=None,
+        help="Optional output JSON path recording exact orig_seconds, target_seconds, cycles, and stretch_ratio for every clip.",
     )
     parser.add_argument(
         "--yaw",
         type=float,
-        default=None,
-        help="Manual Z-axis rotation override in degrees (default: auto-detect facing right).",
+        default=0.0,
+        help="Z-axis rotation in degrees (default: 0.0, exact Mixamo -Y -> facing RIGHT).",
     )
     parser.add_argument(
         "--fill-ratio",
@@ -558,41 +582,33 @@ def blender_main():
         scene.render.ffmpeg.audio_codec = "NONE"
         scene.render.filepath = out_mp4
 
-    def apply_timing_and_loop(f_start, f_end, fps, speed, max_seconds, loop_to):
+    def apply_proportional_stretch(f_start, f_end, fps, stretch_to, cycles):
         """
-        Resample / speed-fit / optionally loop animation onto clean integer frames
-        starting at frame 1, guaranteed <= max_seconds.
+        Proportionally time-stretch exact `repeats` full cycles of [f_start..f_end] smoothly
+        across `target_frames = round(stretch_to * fps)` frames (1..target_frames).
+        Zero freeze-frame tail, buttery-smooth 3D F-curve interpolation.
+        Returns (target_frames, repeats, orig_seconds, stretch_ratio).
         """
         scene = bpy.context.scene
         src_frames = max(1, f_end - f_start)
         src_fps = scene.render.fps if scene.render.fps > 0 else 30.0
-        raw_duration = (src_frames / float(src_fps)) / max(0.1, speed)
+        single_cycle_sec = src_frames / float(src_fps)
 
-        # Decide effective speed so clip never exceeds max_seconds
-        eff_speed = speed
-        if raw_duration > max_seconds:
-            eff_speed = (src_frames / float(src_fps)) / max_seconds
-            print(
-                f"  [Timing] Clip duration {raw_duration:.2f}s > {max_seconds:.2f}s -> "
-                f"auto speed-fit x{eff_speed:.2f}"
-            )
+        repeats = max(1, int(cycles)) if cycles and cycles > 0 else 1
+        orig_total_sec = single_cycle_sec * repeats
 
-        out_cycle_frames = max(2, int(round((src_frames / float(src_fps)) * fps / eff_speed)))
-        max_frames = max(2, int(round(max_seconds * fps)))
-        out_cycle_frames = min(out_cycle_frames, max_frames)
+        target_frames = max(2, int(round(stretch_to * fps)))
+        target_sec = target_frames / float(fps)
 
-        # Determine how many loop repeats to bake if --loop-to is requested
-        repeats = 1
-        if loop_to > 0.0:
-            target_frames = min(max_frames, int(round(loop_to * fps)))
-            if out_cycle_frames < target_frames:
-                repeats = max(1, target_frames // out_cycle_frames)
+        # stretch_ratio = target_sec / orig_total_sec
+        #   > 1.0 means slowed down (e.g. 2.50x slower -> speed up by 2.50x in post/Unity to restore 1:1)
+        #   < 1.0 means sped up (e.g. 0.80x -> play at 0.80x to restore 1:1)
+        stretch_ratio = target_sec / orig_total_sec
 
-        total_out_frames = min(max_frames, out_cycle_frames * repeats)
-        strip_scale = out_cycle_frames / float(src_frames)
+        # Map `src_frames * repeats` source frames cleanly across `target_frames - 1` frame intervals
+        # so frame 1 = f_start and frame target_frames = f_end of the final repeat!
+        strip_scale = (target_frames - 1) / float(src_frames * repeats)
 
-        # Push all animated objects' actions into NLA strips starting cleanly at frame 1
-        # with exact speed scaling & optional seamless looping.
         for obj in scene.objects:
             if obj.animation_data and obj.animation_data.action:
                 act = obj.animation_data.action
@@ -606,18 +622,32 @@ def blender_main():
                 strip.repeat = repeats
                 strip.scale = strip_scale
                 strip.frame_start = 1
+                strip.extrapolation = "HOLD_FORWARD"
                 obj.animation_data.action = None
 
         scene.render.frame_map_old = 100
         scene.render.frame_map_new = 100
         scene.frame_start = 1
-        scene.frame_end = total_out_frames
-        return total_out_frames, repeats
+        scene.frame_end = target_frames
+        return target_frames, repeats, orig_total_sec, stretch_ratio
 
-    def process_single_file(filepath: str, out_dir: str):
+    def process_single_file(filepath: str, out_dir: str, overrides=None):
+        ov = overrides or {}
+        inplace = ov.get("inplace", args.inplace)
+        fps = ov.get("fps", args.fps)
+        width = ov.get("width", args.width)
+        height = ov.get("height", args.height)
+        stretch_to = ov.get("stretch_to", args.stretch_to)
+        cycles = ov.get("cycles", args.cycles)
+        yaw_deg = ov.get("yaw", args.yaw)
+        fill_ratio = ov.get("fill_ratio", args.fill_ratio)
+        bg = ov.get("bg", args.bg)
+        suffix = ov.get("suffix", args.suffix)
+        start_override = ov.get("start_frame", args.start_frame)
+        end_override = ov.get("end_frame", args.end_frame)
+
         base = os.path.splitext(os.path.basename(filepath))[0]
-        suffix = f"_{args.inplace}" if args.inplace != "full" else ""
-        out_mp4 = os.path.join(out_dir, f"{base}_side_ref{suffix}.mp4")
+        out_mp4 = os.path.join(out_dir, f"{base}{suffix}.mp4")
 
         print(f"\n=== Converting: {os.path.basename(filepath)} ===")
         reset_scene()
@@ -626,6 +656,13 @@ def blender_main():
         armature = find_armature()
         hips_bone = find_hips_bone(armature)
         f_start, f_end = get_action_frame_range(armature)
+        if start_override is not None:
+            f_start = max(f_start, int(start_override))
+        if end_override is not None:
+            f_end = min(f_end, int(end_override))
+        if f_end <= f_start:
+            f_end = f_start + 1
+
         print(
             f"  [Import] Armature={armature.name if armature else 'None'}, "
             f"Hips={hips_bone.name if hips_bone else 'None'}, "
@@ -634,15 +671,14 @@ def blender_main():
 
         root = create_root_empty()
 
-        # Rotate strictly to face RIGHT (-Y in world space)
-        yaw_deg = args.yaw if args.yaw is not None else detect_facing_yaw_deg(armature, f_start)
+        # Rotate strictly to face RIGHT (-Y in world space; Mixamo native is 0.0 deg)
         root.rotation_euler.z = math.radians(yaw_deg)
         bpy.context.view_layer.update()
         print(f"  [Facing] Applied Z yaw = {yaw_deg:.1f} deg (character faces right)")
 
         # Stabilize root motion (In-Place / Detrend / None)
-        stabilize_root(root, armature, hips_bone, f_start, f_end, args.inplace)
-        print(f"  [Root]   Mode = '{args.inplace}'")
+        stabilize_root(root, armature, hips_bone, f_start, f_end, inplace)
+        print(f"  [Root]   Mode = '{inplace}'")
 
         # Compute full-clip animated bounds for zero-clipping orthographic framing
         min_y, max_y, min_z, max_z = compute_animated_bounds(f_start, f_end)
@@ -651,21 +687,34 @@ def blender_main():
         )
 
         style_meshes_for_motion_transfer()
-        setup_lighting_and_world(args.bg)
-        setup_side_camera(min_y, max_y, min_z, max_z, args.width, args.height, args.fill_ratio)
+        setup_lighting_and_world(bg)
+        setup_side_camera(min_y, max_y, min_z, max_z, width, height, fill_ratio)
 
-        total_frames, repeats = apply_timing_and_loop(
-            f_start, f_end, args.fps, args.speed, args.max_seconds, args.loop_to
+        total_frames, repeats, orig_total_sec, stretch_ratio = apply_proportional_stretch(
+            f_start, f_end, fps, stretch_to, cycles
         )
-        configure_render_settings(out_mp4, args.width, args.height, args.fps)
+        configure_render_settings(out_mp4, width, height, fps)
 
+        target_sec = total_frames / float(fps)
         print(
-            f"  [Render] {args.width}x{args.height} @ {args.fps}fps, "
-            f"{total_frames} frames ({total_frames / float(args.fps):.2f}s, repeats={repeats}) -> {out_mp4}"
+            f"  [Render] {width}x{height} @ {fps}fps, {total_frames} frames ({target_sec:.3f}s), "
+            f"cycles={repeats}, orig={orig_total_sec:.3f}s, stretch_ratio={stretch_ratio:.3f}x -> {out_mp4}"
         )
         bpy.ops.render.render(animation=True)
         print(f"  [DONE]   Saved: {out_mp4}")
-        return out_mp4
+        return {
+            "file": os.path.basename(out_mp4),
+            "path": out_mp4,
+            "source_fbx": os.path.basename(filepath),
+            "source_frames": f"{f_start}..{f_end}",
+            "cycles": repeats,
+            "orig_single_sec": round(orig_total_sec / repeats, 3),
+            "orig_total_sec": round(orig_total_sec, 3),
+            "target_sec": round(target_sec, 3),
+            "target_frames": total_frames,
+            "stretch_ratio": round(stretch_ratio, 3),
+            "restore_speed": round(stretch_ratio, 3),
+        }
 
     def run_smoke_test():
         """Internal self-test: creates a tiny animated moving mannequin and renders a 0.5s MP4."""
@@ -697,6 +746,23 @@ def blender_main():
         run_smoke_test()
         return
 
+    if args.manifest:
+        import json
+
+        with open(args.manifest, "r", encoding="utf-8") as mf:
+            jobs = json.load(mf)
+        results = []
+        for job in jobs:
+            fp = os.path.abspath(job["input"])
+            out_dir = os.path.abspath(job.get("output_dir") or os.path.dirname(fp))
+            os.makedirs(out_dir, exist_ok=True)
+            results.append(process_single_file(fp, out_dir, overrides=job))
+        if args.report_json:
+            with open(args.report_json, "w", encoding="utf-8") as rf:
+                json.dump(results, rf, indent=2, ensure_ascii=False)
+            print(f"\n[REPORT] Saved stretch ratios to: {args.report_json}")
+        return
+
     files = collect_input_files(args.inputs)
     if not files:
         print("[ERROR] No .fbx or .dae files found in inputs.", file=sys.stderr)
@@ -710,8 +776,15 @@ def blender_main():
         out_dir = os.path.dirname(files[0])
     os.makedirs(out_dir, exist_ok=True)
 
+    results = []
     for fp in files:
-        process_single_file(fp, out_dir)
+        results.append(process_single_file(fp, out_dir))
+    if args.report_json:
+        import json
+
+        with open(args.report_json, "w", encoding="utf-8") as rf:
+            json.dump(results, rf, indent=2, ensure_ascii=False)
+        print(f"\n[REPORT] Saved stretch ratios to: {args.report_json}")
 
 
 if __name__ == "__main__":

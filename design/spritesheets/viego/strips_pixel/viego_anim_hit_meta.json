@@ -1,0 +1,36 @@
+{
+  "clip_id": "viego_anim_hit",
+  "entity_id": "viego",
+  "action": "hit",
+  "frame_count": 4,
+  "cell_w": 176,
+  "cell_h": 128,
+  "hd_cell_w": 528,
+  "hd_cell_h": 384,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    88,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.109375
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/characters/viego/motions/viego_anim_hit.mp4",
+  "stretch_ratio_restored": 3.125,
+  "selected_source_frames": [
+    0,
+    26,
+    46,
+    75
+  ],
+  "frame_durations_ms": [
+    346.7,
+    266.7,
+    386.7,
+    416.0
+  ],
+  "total_duration_sec": 1.4161
+}

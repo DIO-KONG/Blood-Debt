@@ -1,0 +1,48 @@
+{
+  "clip_id": "mordecai_anim_transform",
+  "entity_id": "mordecai",
+  "action": "transform",
+  "frame_count": 10,
+  "cell_w": 144,
+  "cell_h": 104,
+  "hd_cell_w": 432,
+  "hd_cell_h": 312,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    72,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.134615
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/characters/mordecai/motions/mordecai_anim_transform.mp4",
+  "stretch_ratio_restored": 1.8,
+  "selected_source_frames": [
+    2,
+    18,
+    26,
+    35,
+    41,
+    46,
+    50,
+    56,
+    63,
+    71
+  ],
+  "frame_durations_ms": [
+    370.4,
+    185.2,
+    208.3,
+    138.9,
+    115.7,
+    92.6,
+    138.9,
+    162.0,
+    185.2,
+    291.6
+  ],
+  "total_duration_sec": 1.8888
+}

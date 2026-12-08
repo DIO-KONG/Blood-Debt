@@ -1,0 +1,40 @@
+{
+  "clip_id": "blood_knight_anim_cleave",
+  "entity_id": "blood_knight",
+  "action": "cleave",
+  "frame_count": 6,
+  "cell_w": 224,
+  "cell_h": 168,
+  "hd_cell_w": 672,
+  "hd_cell_h": 504,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    112,
+    18
+  ],
+  "pivot_norm": [
+    0.5,
+    0.107143
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/enemies/blood_knight/motions/blood_knight_anim_cleave.mp4",
+  "stretch_ratio_restored": 3.125,
+  "selected_source_frames": [
+    3,
+    28,
+    40,
+    52,
+    66,
+    75
+  ],
+  "frame_durations_ms": [
+    333.3,
+    160.0,
+    160.0,
+    186.7,
+    120.0,
+    192.0
+  ],
+  "total_duration_sec": 1.152
+}

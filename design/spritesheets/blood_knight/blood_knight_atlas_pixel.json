@@ -1,0 +1,505 @@
+{
+  "entity_id": "blood_knight",
+  "atlas_w": 1344,
+  "atlas_h": 672,
+  "cell_w": 224,
+  "cell_h": 168,
+  "ppu": 32,
+  "pivot_px": [
+    112,
+    18
+  ],
+  "pivot_norm": [
+    0.5,
+    0.107143
+  ],
+  "animations": [
+    {
+      "clip_id": "blood_knight_anim_idle",
+      "action": "idle",
+      "row_index": 0,
+      "frame_count": 5,
+      "is_loop": true,
+      "frame_durations_ms": [
+        304.7,
+        304.7,
+        281.2,
+        304.7,
+        304.7
+      ],
+      "total_duration_sec": 1.5,
+      "sprites": [
+        "blood_knight_anim_idle_00",
+        "blood_knight_anim_idle_01",
+        "blood_knight_anim_idle_02",
+        "blood_knight_anim_idle_03",
+        "blood_knight_anim_idle_04"
+      ]
+    },
+    {
+      "clip_id": "blood_knight_anim_walk",
+      "action": "walk",
+      "row_index": 1,
+      "frame_count": 6,
+      "is_loop": true,
+      "frame_durations_ms": [
+        176.0,
+        176.0,
+        220.0,
+        176.0,
+        176.0,
+        176.0
+      ],
+      "total_duration_sec": 1.1,
+      "sprites": [
+        "blood_knight_anim_walk_00",
+        "blood_knight_anim_walk_01",
+        "blood_knight_anim_walk_02",
+        "blood_knight_anim_walk_03",
+        "blood_knight_anim_walk_04",
+        "blood_knight_anim_walk_05"
+      ]
+    },
+    {
+      "clip_id": "blood_knight_anim_cleave",
+      "action": "cleave",
+      "row_index": 2,
+      "frame_count": 6,
+      "is_loop": false,
+      "frame_durations_ms": [
+        333.3,
+        160.0,
+        160.0,
+        186.7,
+        120.0,
+        192.0
+      ],
+      "total_duration_sec": 1.152,
+      "sprites": [
+        "blood_knight_anim_cleave_00",
+        "blood_knight_anim_cleave_01",
+        "blood_knight_anim_cleave_02",
+        "blood_knight_anim_cleave_03",
+        "blood_knight_anim_cleave_04",
+        "blood_knight_anim_cleave_05"
+      ]
+    },
+    {
+      "clip_id": "blood_knight_anim_death",
+      "action": "death",
+      "row_index": 3,
+      "frame_count": 6,
+      "is_loop": false,
+      "frame_durations_ms": [
+        617.5,
+        520.0,
+        325.0,
+        292.5,
+        552.5,
+        936.0
+      ],
+      "total_duration_sec": 3.2435,
+      "sprites": [
+        "blood_knight_anim_death_00",
+        "blood_knight_anim_death_01",
+        "blood_knight_anim_death_02",
+        "blood_knight_anim_death_03",
+        "blood_knight_anim_death_04",
+        "blood_knight_anim_death_05"
+      ]
+    }
+  ],
+  "rects": [
+    {
+      "name": "blood_knight_anim_idle_00",
+      "clip_id": "blood_knight_anim_idle",
+      "action": "idle",
+      "frame_index": 0,
+      "duration_ms": 304.7,
+      "rect_unity": [
+        0,
+        504,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_idle_01",
+      "clip_id": "blood_knight_anim_idle",
+      "action": "idle",
+      "frame_index": 1,
+      "duration_ms": 304.7,
+      "rect_unity": [
+        224,
+        504,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_idle_02",
+      "clip_id": "blood_knight_anim_idle",
+      "action": "idle",
+      "frame_index": 2,
+      "duration_ms": 281.2,
+      "rect_unity": [
+        448,
+        504,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_idle_03",
+      "clip_id": "blood_knight_anim_idle",
+      "action": "idle",
+      "frame_index": 3,
+      "duration_ms": 304.7,
+      "rect_unity": [
+        672,
+        504,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_idle_04",
+      "clip_id": "blood_knight_anim_idle",
+      "action": "idle",
+      "frame_index": 4,
+      "duration_ms": 304.7,
+      "rect_unity": [
+        896,
+        504,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_walk_00",
+      "clip_id": "blood_knight_anim_walk",
+      "action": "walk",
+      "frame_index": 0,
+      "duration_ms": 176.0,
+      "rect_unity": [
+        0,
+        336,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_walk_01",
+      "clip_id": "blood_knight_anim_walk",
+      "action": "walk",
+      "frame_index": 1,
+      "duration_ms": 176.0,
+      "rect_unity": [
+        224,
+        336,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_walk_02",
+      "clip_id": "blood_knight_anim_walk",
+      "action": "walk",
+      "frame_index": 2,
+      "duration_ms": 220.0,
+      "rect_unity": [
+        448,
+        336,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_walk_03",
+      "clip_id": "blood_knight_anim_walk",
+      "action": "walk",
+      "frame_index": 3,
+      "duration_ms": 176.0,
+      "rect_unity": [
+        672,
+        336,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_walk_04",
+      "clip_id": "blood_knight_anim_walk",
+      "action": "walk",
+      "frame_index": 4,
+      "duration_ms": 176.0,
+      "rect_unity": [
+        896,
+        336,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_walk_05",
+      "clip_id": "blood_knight_anim_walk",
+      "action": "walk",
+      "frame_index": 5,
+      "duration_ms": 176.0,
+      "rect_unity": [
+        1120,
+        336,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_cleave_00",
+      "clip_id": "blood_knight_anim_cleave",
+      "action": "cleave",
+      "frame_index": 0,
+      "duration_ms": 333.3,
+      "rect_unity": [
+        0,
+        168,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_cleave_01",
+      "clip_id": "blood_knight_anim_cleave",
+      "action": "cleave",
+      "frame_index": 1,
+      "duration_ms": 160.0,
+      "rect_unity": [
+        224,
+        168,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_cleave_02",
+      "clip_id": "blood_knight_anim_cleave",
+      "action": "cleave",
+      "frame_index": 2,
+      "duration_ms": 160.0,
+      "rect_unity": [
+        448,
+        168,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_cleave_03",
+      "clip_id": "blood_knight_anim_cleave",
+      "action": "cleave",
+      "frame_index": 3,
+      "duration_ms": 186.7,
+      "rect_unity": [
+        672,
+        168,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_cleave_04",
+      "clip_id": "blood_knight_anim_cleave",
+      "action": "cleave",
+      "frame_index": 4,
+      "duration_ms": 120.0,
+      "rect_unity": [
+        896,
+        168,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_cleave_05",
+      "clip_id": "blood_knight_anim_cleave",
+      "action": "cleave",
+      "frame_index": 5,
+      "duration_ms": 192.0,
+      "rect_unity": [
+        1120,
+        168,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_death_00",
+      "clip_id": "blood_knight_anim_death",
+      "action": "death",
+      "frame_index": 0,
+      "duration_ms": 617.5,
+      "rect_unity": [
+        0,
+        0,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_death_01",
+      "clip_id": "blood_knight_anim_death",
+      "action": "death",
+      "frame_index": 1,
+      "duration_ms": 520.0,
+      "rect_unity": [
+        224,
+        0,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_death_02",
+      "clip_id": "blood_knight_anim_death",
+      "action": "death",
+      "frame_index": 2,
+      "duration_ms": 325.0,
+      "rect_unity": [
+        448,
+        0,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_death_03",
+      "clip_id": "blood_knight_anim_death",
+      "action": "death",
+      "frame_index": 3,
+      "duration_ms": 292.5,
+      "rect_unity": [
+        672,
+        0,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_death_04",
+      "clip_id": "blood_knight_anim_death",
+      "action": "death",
+      "frame_index": 4,
+      "duration_ms": 552.5,
+      "rect_unity": [
+        896,
+        0,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    },
+    {
+      "name": "blood_knight_anim_death_05",
+      "clip_id": "blood_knight_anim_death",
+      "action": "death",
+      "frame_index": 5,
+      "duration_ms": 936.0,
+      "rect_unity": [
+        1120,
+        0,
+        224,
+        168
+      ],
+      "pivot_norm": [
+        0.5,
+        0.107143
+      ]
+    }
+  ]
+}

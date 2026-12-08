@@ -1,0 +1,40 @@
+{
+  "clip_id": "inquisitor_anim_death",
+  "entity_id": "inquisitor",
+  "action": "death",
+  "frame_count": 6,
+  "cell_w": 144,
+  "cell_h": 104,
+  "hd_cell_w": 432,
+  "hd_cell_h": 312,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    72,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.134615
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/enemies/inquisitor/motions/inquisitor_anim_death.mp4",
+  "stretch_ratio_restored": 1.456,
+  "selected_source_frames": [
+    0,
+    11,
+    24,
+    30,
+    39,
+    57
+  ],
+  "frame_durations_ms": [
+    314.7,
+    371.9,
+    171.6,
+    257.5,
+    514.9,
+    566.5
+  ],
+  "total_duration_sec": 2.1971
+}

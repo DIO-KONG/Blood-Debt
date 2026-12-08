@@ -1,0 +1,38 @@
+{
+  "clip_id": "silver_sentinel_anim_idle",
+  "entity_id": "silver_sentinel",
+  "action": "idle",
+  "frame_count": 5,
+  "cell_w": 144,
+  "cell_h": 104,
+  "hd_cell_w": 432,
+  "hd_cell_h": 312,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    72,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.134615
+  ],
+  "is_loop": true,
+  "source_video": "design/raw_assets/enemies/silver_sentinel/motions/silver_sentinel_anim_idle.mp4",
+  "stretch_ratio_restored": 1.0,
+  "selected_source_frames": [
+    18,
+    28,
+    38,
+    48,
+    58
+  ],
+  "frame_durations_ms": [
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0
+  ],
+  "total_duration_sec": 1.5
+}

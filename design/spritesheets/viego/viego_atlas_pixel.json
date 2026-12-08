@@ -1,0 +1,1323 @@
+{
+  "entity_id": "viego",
+  "atlas_w": 1232,
+  "atlas_h": 1536,
+  "cell_w": 176,
+  "cell_h": 128,
+  "ppu": 32,
+  "pivot_px": [
+    88,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.109375
+  ],
+  "animations": [
+    {
+      "clip_id": "viego_anim_idle",
+      "action": "idle",
+      "row_index": 0,
+      "frame_count": 5,
+      "is_loop": true,
+      "frame_durations_ms": [
+        294.6,
+        294.6,
+        321.4,
+        294.6,
+        294.6
+      ],
+      "total_duration_sec": 1.4998,
+      "sprites": [
+        "viego_anim_idle_00",
+        "viego_anim_idle_01",
+        "viego_anim_idle_02",
+        "viego_anim_idle_03",
+        "viego_anim_idle_04"
+      ]
+    },
+    {
+      "clip_id": "viego_anim_run",
+      "action": "run",
+      "row_index": 1,
+      "frame_count": 6,
+      "is_loop": true,
+      "frame_durations_ms": [
+        88.8,
+        88.8,
+        88.8,
+        88.8,
+        88.8,
+        88.8
+      ],
+      "total_duration_sec": 0.5328,
+      "sprites": [
+        "viego_anim_run_00",
+        "viego_anim_run_01",
+        "viego_anim_run_02",
+        "viego_anim_run_03",
+        "viego_anim_run_04",
+        "viego_anim_run_05"
+      ]
+    },
+    {
+      "clip_id": "viego_anim_claw_1",
+      "action": "claw_1",
+      "row_index": 2,
+      "frame_count": 6,
+      "is_loop": false,
+      "frame_durations_ms": [
+        284.4,
+        248.9,
+        177.8,
+        266.7,
+        355.6,
+        320.0
+      ],
+      "total_duration_sec": 1.6534,
+      "sprites": [
+        "viego_anim_claw_1_00",
+        "viego_anim_claw_1_01",
+        "viego_anim_claw_1_02",
+        "viego_anim_claw_1_03",
+        "viego_anim_claw_1_04",
+        "viego_anim_claw_1_05"
+      ]
+    },
+    {
+      "clip_id": "viego_anim_claw_2",
+      "action": "claw_2",
+      "row_index": 3,
+      "frame_count": 6,
+      "is_loop": false,
+      "frame_durations_ms": [
+        319.1,
+        184.7,
+        151.1,
+        235.1,
+        369.4,
+        282.1
+      ],
+      "total_duration_sec": 1.5415,
+      "sprites": [
+        "viego_anim_claw_2_00",
+        "viego_anim_claw_2_01",
+        "viego_anim_claw_2_02",
+        "viego_anim_claw_2_03",
+        "viego_anim_claw_2_04",
+        "viego_anim_claw_2_05"
+      ]
+    },
+    {
+      "clip_id": "viego_anim_claw_3",
+      "action": "claw_3",
+      "row_index": 4,
+      "frame_count": 7,
+      "is_loop": false,
+      "frame_durations_ms": [
+        355.6,
+        244.5,
+        200.0,
+        88.9,
+        177.8,
+        444.5,
+        266.7
+      ],
+      "total_duration_sec": 1.778,
+      "sprites": [
+        "viego_anim_claw_3_00",
+        "viego_anim_claw_3_01",
+        "viego_anim_claw_3_02",
+        "viego_anim_claw_3_03",
+        "viego_anim_claw_3_04",
+        "viego_anim_claw_3_05",
+        "viego_anim_claw_3_06"
+      ]
+    },
+    {
+      "clip_id": "viego_anim_jump",
+      "action": "jump",
+      "row_index": 5,
+      "frame_count": 4,
+      "is_loop": false,
+      "frame_durations_ms": [
+        195.6,
+        231.1,
+        240.0,
+        277.3
+      ],
+      "total_duration_sec": 0.944,
+      "sprites": [
+        "viego_anim_jump_00",
+        "viego_anim_jump_01",
+        "viego_anim_jump_02",
+        "viego_anim_jump_03"
+      ]
+    },
+    {
+      "clip_id": "viego_anim_fall_idle",
+      "action": "fall_idle",
+      "row_index": 6,
+      "frame_count": 4,
+      "is_loop": true,
+      "frame_durations_ms": [
+        184.2,
+        184.2,
+        147.4,
+        184.2
+      ],
+      "total_duration_sec": 0.7,
+      "sprites": [
+        "viego_anim_fall_idle_00",
+        "viego_anim_fall_idle_01",
+        "viego_anim_fall_idle_02",
+        "viego_anim_fall_idle_03"
+      ]
+    },
+    {
+      "clip_id": "viego_anim_land",
+      "action": "land",
+      "row_index": 7,
+      "frame_count": 4,
+      "is_loop": false,
+      "frame_durations_ms": [
+        113.8,
+        199.2,
+        369.9,
+        239.0
+      ],
+      "total_duration_sec": 0.9219,
+      "sprites": [
+        "viego_anim_land_00",
+        "viego_anim_land_01",
+        "viego_anim_land_02",
+        "viego_anim_land_03"
+      ]
+    },
+    {
+      "clip_id": "viego_anim_hit",
+      "action": "hit",
+      "row_index": 8,
+      "frame_count": 4,
+      "is_loop": false,
+      "frame_durations_ms": [
+        346.7,
+        266.7,
+        386.7,
+        416.0
+      ],
+      "total_duration_sec": 1.4161,
+      "sprites": [
+        "viego_anim_hit_00",
+        "viego_anim_hit_01",
+        "viego_anim_hit_02",
+        "viego_anim_hit_03"
+      ]
+    },
+    {
+      "clip_id": "viego_anim_death",
+      "action": "death",
+      "row_index": 9,
+      "frame_count": 6,
+      "is_loop": false,
+      "frame_durations_ms": [
+        455.0,
+        617.5,
+        520.0,
+        292.5,
+        455.0,
+        819.0
+      ],
+      "total_duration_sec": 3.159,
+      "sprites": [
+        "viego_anim_death_00",
+        "viego_anim_death_01",
+        "viego_anim_death_02",
+        "viego_anim_death_03",
+        "viego_anim_death_04",
+        "viego_anim_death_05"
+      ]
+    },
+    {
+      "clip_id": "viego_anim_roar",
+      "action": "roar",
+      "row_index": 10,
+      "frame_count": 5,
+      "is_loop": false,
+      "frame_durations_ms": [
+        566.6,
+        251.8,
+        398.7,
+        356.7,
+        453.2
+      ],
+      "total_duration_sec": 2.027,
+      "sprites": [
+        "viego_anim_roar_00",
+        "viego_anim_roar_01",
+        "viego_anim_roar_02",
+        "viego_anim_roar_03",
+        "viego_anim_roar_04"
+      ]
+    },
+    {
+      "clip_id": "viego_anim_dash",
+      "action": "dash",
+      "row_index": 11,
+      "frame_count": 4,
+      "is_loop": true,
+      "frame_durations_ms": [
+        375.0,
+        375.0,
+        354.2,
+        375.0
+      ],
+      "total_duration_sec": 1.4792,
+      "sprites": [
+        "viego_anim_dash_00",
+        "viego_anim_dash_01",
+        "viego_anim_dash_02",
+        "viego_anim_dash_03"
+      ]
+    }
+  ],
+  "rects": [
+    {
+      "name": "viego_anim_idle_00",
+      "clip_id": "viego_anim_idle",
+      "action": "idle",
+      "frame_index": 0,
+      "duration_ms": 294.6,
+      "rect_unity": [
+        0,
+        1408,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_idle_01",
+      "clip_id": "viego_anim_idle",
+      "action": "idle",
+      "frame_index": 1,
+      "duration_ms": 294.6,
+      "rect_unity": [
+        176,
+        1408,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_idle_02",
+      "clip_id": "viego_anim_idle",
+      "action": "idle",
+      "frame_index": 2,
+      "duration_ms": 321.4,
+      "rect_unity": [
+        352,
+        1408,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_idle_03",
+      "clip_id": "viego_anim_idle",
+      "action": "idle",
+      "frame_index": 3,
+      "duration_ms": 294.6,
+      "rect_unity": [
+        528,
+        1408,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_idle_04",
+      "clip_id": "viego_anim_idle",
+      "action": "idle",
+      "frame_index": 4,
+      "duration_ms": 294.6,
+      "rect_unity": [
+        704,
+        1408,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_run_00",
+      "clip_id": "viego_anim_run",
+      "action": "run",
+      "frame_index": 0,
+      "duration_ms": 88.8,
+      "rect_unity": [
+        0,
+        1280,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_run_01",
+      "clip_id": "viego_anim_run",
+      "action": "run",
+      "frame_index": 1,
+      "duration_ms": 88.8,
+      "rect_unity": [
+        176,
+        1280,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_run_02",
+      "clip_id": "viego_anim_run",
+      "action": "run",
+      "frame_index": 2,
+      "duration_ms": 88.8,
+      "rect_unity": [
+        352,
+        1280,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_run_03",
+      "clip_id": "viego_anim_run",
+      "action": "run",
+      "frame_index": 3,
+      "duration_ms": 88.8,
+      "rect_unity": [
+        528,
+        1280,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_run_04",
+      "clip_id": "viego_anim_run",
+      "action": "run",
+      "frame_index": 4,
+      "duration_ms": 88.8,
+      "rect_unity": [
+        704,
+        1280,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_run_05",
+      "clip_id": "viego_anim_run",
+      "action": "run",
+      "frame_index": 5,
+      "duration_ms": 88.8,
+      "rect_unity": [
+        880,
+        1280,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_1_00",
+      "clip_id": "viego_anim_claw_1",
+      "action": "claw_1",
+      "frame_index": 0,
+      "duration_ms": 284.4,
+      "rect_unity": [
+        0,
+        1152,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_1_01",
+      "clip_id": "viego_anim_claw_1",
+      "action": "claw_1",
+      "frame_index": 1,
+      "duration_ms": 248.9,
+      "rect_unity": [
+        176,
+        1152,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_1_02",
+      "clip_id": "viego_anim_claw_1",
+      "action": "claw_1",
+      "frame_index": 2,
+      "duration_ms": 177.8,
+      "rect_unity": [
+        352,
+        1152,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_1_03",
+      "clip_id": "viego_anim_claw_1",
+      "action": "claw_1",
+      "frame_index": 3,
+      "duration_ms": 266.7,
+      "rect_unity": [
+        528,
+        1152,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_1_04",
+      "clip_id": "viego_anim_claw_1",
+      "action": "claw_1",
+      "frame_index": 4,
+      "duration_ms": 355.6,
+      "rect_unity": [
+        704,
+        1152,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_1_05",
+      "clip_id": "viego_anim_claw_1",
+      "action": "claw_1",
+      "frame_index": 5,
+      "duration_ms": 320.0,
+      "rect_unity": [
+        880,
+        1152,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_2_00",
+      "clip_id": "viego_anim_claw_2",
+      "action": "claw_2",
+      "frame_index": 0,
+      "duration_ms": 319.1,
+      "rect_unity": [
+        0,
+        1024,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_2_01",
+      "clip_id": "viego_anim_claw_2",
+      "action": "claw_2",
+      "frame_index": 1,
+      "duration_ms": 184.7,
+      "rect_unity": [
+        176,
+        1024,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_2_02",
+      "clip_id": "viego_anim_claw_2",
+      "action": "claw_2",
+      "frame_index": 2,
+      "duration_ms": 151.1,
+      "rect_unity": [
+        352,
+        1024,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_2_03",
+      "clip_id": "viego_anim_claw_2",
+      "action": "claw_2",
+      "frame_index": 3,
+      "duration_ms": 235.1,
+      "rect_unity": [
+        528,
+        1024,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_2_04",
+      "clip_id": "viego_anim_claw_2",
+      "action": "claw_2",
+      "frame_index": 4,
+      "duration_ms": 369.4,
+      "rect_unity": [
+        704,
+        1024,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_2_05",
+      "clip_id": "viego_anim_claw_2",
+      "action": "claw_2",
+      "frame_index": 5,
+      "duration_ms": 282.1,
+      "rect_unity": [
+        880,
+        1024,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_3_00",
+      "clip_id": "viego_anim_claw_3",
+      "action": "claw_3",
+      "frame_index": 0,
+      "duration_ms": 355.6,
+      "rect_unity": [
+        0,
+        896,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_3_01",
+      "clip_id": "viego_anim_claw_3",
+      "action": "claw_3",
+      "frame_index": 1,
+      "duration_ms": 244.5,
+      "rect_unity": [
+        176,
+        896,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_3_02",
+      "clip_id": "viego_anim_claw_3",
+      "action": "claw_3",
+      "frame_index": 2,
+      "duration_ms": 200.0,
+      "rect_unity": [
+        352,
+        896,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_3_03",
+      "clip_id": "viego_anim_claw_3",
+      "action": "claw_3",
+      "frame_index": 3,
+      "duration_ms": 88.9,
+      "rect_unity": [
+        528,
+        896,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_3_04",
+      "clip_id": "viego_anim_claw_3",
+      "action": "claw_3",
+      "frame_index": 4,
+      "duration_ms": 177.8,
+      "rect_unity": [
+        704,
+        896,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_3_05",
+      "clip_id": "viego_anim_claw_3",
+      "action": "claw_3",
+      "frame_index": 5,
+      "duration_ms": 444.5,
+      "rect_unity": [
+        880,
+        896,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_claw_3_06",
+      "clip_id": "viego_anim_claw_3",
+      "action": "claw_3",
+      "frame_index": 6,
+      "duration_ms": 266.7,
+      "rect_unity": [
+        1056,
+        896,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_jump_00",
+      "clip_id": "viego_anim_jump",
+      "action": "jump",
+      "frame_index": 0,
+      "duration_ms": 195.6,
+      "rect_unity": [
+        0,
+        768,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_jump_01",
+      "clip_id": "viego_anim_jump",
+      "action": "jump",
+      "frame_index": 1,
+      "duration_ms": 231.1,
+      "rect_unity": [
+        176,
+        768,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_jump_02",
+      "clip_id": "viego_anim_jump",
+      "action": "jump",
+      "frame_index": 2,
+      "duration_ms": 240.0,
+      "rect_unity": [
+        352,
+        768,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_jump_03",
+      "clip_id": "viego_anim_jump",
+      "action": "jump",
+      "frame_index": 3,
+      "duration_ms": 277.3,
+      "rect_unity": [
+        528,
+        768,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_fall_idle_00",
+      "clip_id": "viego_anim_fall_idle",
+      "action": "fall_idle",
+      "frame_index": 0,
+      "duration_ms": 184.2,
+      "rect_unity": [
+        0,
+        640,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_fall_idle_01",
+      "clip_id": "viego_anim_fall_idle",
+      "action": "fall_idle",
+      "frame_index": 1,
+      "duration_ms": 184.2,
+      "rect_unity": [
+        176,
+        640,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_fall_idle_02",
+      "clip_id": "viego_anim_fall_idle",
+      "action": "fall_idle",
+      "frame_index": 2,
+      "duration_ms": 147.4,
+      "rect_unity": [
+        352,
+        640,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_fall_idle_03",
+      "clip_id": "viego_anim_fall_idle",
+      "action": "fall_idle",
+      "frame_index": 3,
+      "duration_ms": 184.2,
+      "rect_unity": [
+        528,
+        640,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_land_00",
+      "clip_id": "viego_anim_land",
+      "action": "land",
+      "frame_index": 0,
+      "duration_ms": 113.8,
+      "rect_unity": [
+        0,
+        512,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_land_01",
+      "clip_id": "viego_anim_land",
+      "action": "land",
+      "frame_index": 1,
+      "duration_ms": 199.2,
+      "rect_unity": [
+        176,
+        512,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_land_02",
+      "clip_id": "viego_anim_land",
+      "action": "land",
+      "frame_index": 2,
+      "duration_ms": 369.9,
+      "rect_unity": [
+        352,
+        512,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_land_03",
+      "clip_id": "viego_anim_land",
+      "action": "land",
+      "frame_index": 3,
+      "duration_ms": 239.0,
+      "rect_unity": [
+        528,
+        512,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_hit_00",
+      "clip_id": "viego_anim_hit",
+      "action": "hit",
+      "frame_index": 0,
+      "duration_ms": 346.7,
+      "rect_unity": [
+        0,
+        384,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_hit_01",
+      "clip_id": "viego_anim_hit",
+      "action": "hit",
+      "frame_index": 1,
+      "duration_ms": 266.7,
+      "rect_unity": [
+        176,
+        384,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_hit_02",
+      "clip_id": "viego_anim_hit",
+      "action": "hit",
+      "frame_index": 2,
+      "duration_ms": 386.7,
+      "rect_unity": [
+        352,
+        384,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_hit_03",
+      "clip_id": "viego_anim_hit",
+      "action": "hit",
+      "frame_index": 3,
+      "duration_ms": 416.0,
+      "rect_unity": [
+        528,
+        384,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_death_00",
+      "clip_id": "viego_anim_death",
+      "action": "death",
+      "frame_index": 0,
+      "duration_ms": 455.0,
+      "rect_unity": [
+        0,
+        256,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_death_01",
+      "clip_id": "viego_anim_death",
+      "action": "death",
+      "frame_index": 1,
+      "duration_ms": 617.5,
+      "rect_unity": [
+        176,
+        256,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_death_02",
+      "clip_id": "viego_anim_death",
+      "action": "death",
+      "frame_index": 2,
+      "duration_ms": 520.0,
+      "rect_unity": [
+        352,
+        256,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_death_03",
+      "clip_id": "viego_anim_death",
+      "action": "death",
+      "frame_index": 3,
+      "duration_ms": 292.5,
+      "rect_unity": [
+        528,
+        256,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_death_04",
+      "clip_id": "viego_anim_death",
+      "action": "death",
+      "frame_index": 4,
+      "duration_ms": 455.0,
+      "rect_unity": [
+        704,
+        256,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_death_05",
+      "clip_id": "viego_anim_death",
+      "action": "death",
+      "frame_index": 5,
+      "duration_ms": 819.0,
+      "rect_unity": [
+        880,
+        256,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_roar_00",
+      "clip_id": "viego_anim_roar",
+      "action": "roar",
+      "frame_index": 0,
+      "duration_ms": 566.6,
+      "rect_unity": [
+        0,
+        128,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_roar_01",
+      "clip_id": "viego_anim_roar",
+      "action": "roar",
+      "frame_index": 1,
+      "duration_ms": 251.8,
+      "rect_unity": [
+        176,
+        128,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_roar_02",
+      "clip_id": "viego_anim_roar",
+      "action": "roar",
+      "frame_index": 2,
+      "duration_ms": 398.7,
+      "rect_unity": [
+        352,
+        128,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_roar_03",
+      "clip_id": "viego_anim_roar",
+      "action": "roar",
+      "frame_index": 3,
+      "duration_ms": 356.7,
+      "rect_unity": [
+        528,
+        128,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_roar_04",
+      "clip_id": "viego_anim_roar",
+      "action": "roar",
+      "frame_index": 4,
+      "duration_ms": 453.2,
+      "rect_unity": [
+        704,
+        128,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_dash_00",
+      "clip_id": "viego_anim_dash",
+      "action": "dash",
+      "frame_index": 0,
+      "duration_ms": 375.0,
+      "rect_unity": [
+        0,
+        0,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_dash_01",
+      "clip_id": "viego_anim_dash",
+      "action": "dash",
+      "frame_index": 1,
+      "duration_ms": 375.0,
+      "rect_unity": [
+        176,
+        0,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_dash_02",
+      "clip_id": "viego_anim_dash",
+      "action": "dash",
+      "frame_index": 2,
+      "duration_ms": 354.2,
+      "rect_unity": [
+        352,
+        0,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    },
+    {
+      "name": "viego_anim_dash_03",
+      "clip_id": "viego_anim_dash",
+      "action": "dash",
+      "frame_index": 3,
+      "duration_ms": 375.0,
+      "rect_unity": [
+        528,
+        0,
+        176,
+        128
+      ],
+      "pivot_norm": [
+        0.5,
+        0.109375
+      ]
+    }
+  ]
+}

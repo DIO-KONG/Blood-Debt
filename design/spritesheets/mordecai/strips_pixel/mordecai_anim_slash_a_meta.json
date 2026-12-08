@@ -1,0 +1,40 @@
+{
+  "clip_id": "mordecai_anim_slash_a",
+  "entity_id": "mordecai",
+  "action": "slash_a",
+  "frame_count": 6,
+  "cell_w": 144,
+  "cell_h": 104,
+  "hd_cell_w": 432,
+  "hd_cell_h": 312,
+  "ppu_pixel": 32,
+  "ppu_hd": 96,
+  "pivot_px": [
+    72,
+    14
+  ],
+  "pivot_norm": [
+    0.5,
+    0.134615
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/characters/mordecai/motions/mordecai_anim_slash_a.mp4",
+  "stretch_ratio_restored": 2.083,
+  "selected_source_frames": [
+    0,
+    21,
+    34,
+    44,
+    60,
+    75
+  ],
+  "frame_durations_ms": [
+    420.0,
+    260.0,
+    200.0,
+    320.0,
+    300.0,
+    360.0
+  ],
+  "total_duration_sec": 1.86
+}
