@@ -107,9 +107,9 @@ SFX_ASSETS = [
     ),
     (
         "sfx_door_breach_slowmo.ogg",
-        "Robj1925/free-sfx-library",
+        "lavenderdotpet/CC0-Public-Domain-Sounds",
         "main",
-        "sounds/barty-motion-graphics/impact/fs-177242-cinematic-impact.ogg",
+        "100-CC0-wood-metal-SFX/wood_breaking_01.ogg",
         "CC0 1.0",
     ),
     (

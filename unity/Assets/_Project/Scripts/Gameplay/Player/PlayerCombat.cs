@@ -483,24 +483,6 @@ namespace BloodDebt.Gameplay.Player
                     if (debtSystem != null) debtSystem.AddStacks(Mathf.Max(1, rep.BloodDebtReward));
                 }
             }
-
-            if (relicZonePrefab != null)
-            {
-                RelicHazardZone burst = _pool != null
-                    ? _pool.Spawn(relicZonePrefab, center, Quaternion.identity)
-                    : Instantiate(relicZonePrefab, center, Quaternion.identity);
-                if (burst != null)
-                {
-                    burst.ActivateVisualBurst(
-                        center,
-                        new Vector2(0.5f, 0.5f),
-                        new Vector2(radius * 1.8f, radius * 1.8f),
-                        0.22f,
-                        new Color(0.88f, 0.96f, 1.0f, 0.85f),
-                        _pool,
-                        relicZonePrefab);
-                }
-            }
         }
 
         public void ExecuteOverloadShatter(
@@ -625,24 +607,6 @@ namespace BloodDebt.Gameplay.Player
                             _pool,
                             relicZonePrefab);
                     }
-                }
-            }
-
-            if (relicZonePrefab != null)
-            {
-                RelicHazardZone ring = _pool != null
-                    ? _pool.Spawn(relicZonePrefab, center + new Vector2(0f, 1.0f), Quaternion.identity)
-                    : Instantiate(relicZonePrefab, center + new Vector2(0f, 1.0f), Quaternion.identity);
-                if (ring != null)
-                {
-                    ring.ActivateVisualBurst(
-                        center + new Vector2(0f, 1.0f),
-                        new Vector2(1.0f, 1.0f),
-                        new Vector2(radius * 1.2f, 4.5f),
-                        0.28f,
-                        relicLevel >= 3 ? new Color(1.0f, 0.22f, 0.30f, 0.85f) : new Color(1.0f, 0.45f, 0.24f, 0.75f),
-                        _pool,
-                        relicZonePrefab);
                 }
             }
         }

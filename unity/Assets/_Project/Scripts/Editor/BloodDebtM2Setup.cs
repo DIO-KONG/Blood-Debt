@@ -547,11 +547,11 @@ namespace BloodDebt.Editor
                 auraGo.transform.localPosition = new Vector3(0f, 1.0f, 0f);
                 var auraLight = auraGo.AddComponent<Light2D>();
                 auraLight.lightType = Light2D.LightType.Point;
-                auraLight.pointLightOuterRadius = 7.6f;
-                auraLight.pointLightInnerRadius = 1.35f;
-                auraLight.intensity = 2.10f;
-                auraLight.falloffIntensity = 0.40f;
-                auraLight.color = new Color(1.0f, 0.36f, 0.42f, 1f);
+                auraLight.pointLightOuterRadius = 3.4f;
+                auraLight.pointLightInnerRadius = 0.45f;
+                auraLight.intensity = 0.62f;
+                auraLight.falloffIntensity = 0.64f;
+                auraLight.color = new Color(0.88f, 0.16f, 0.23f, 1f);
                 auraLight.enabled = false;
                 vGo.SetActive(false);
 
@@ -639,10 +639,10 @@ namespace BloodDebt.Editor
                 eyeLightGo.transform.localPosition = new Vector3(0f, 1.35f, 0f);
                 var eyeLight = eyeLightGo.AddComponent<Light2D>();
                 eyeLight.lightType = Light2D.LightType.Point;
-                eyeLight.pointLightOuterRadius = cfg.isElite ? 2.60f : 1.85f;
-                eyeLight.pointLightInnerRadius = 0.35f;
-                eyeLight.intensity = cfg.isElite ? 0.95f : 0.65f;
-                eyeLight.falloffIntensity = 0.50f;
+                eyeLight.pointLightOuterRadius = cfg.isElite ? 1.65f : 1.20f;
+                eyeLight.pointLightInnerRadius = 0.18f;
+                eyeLight.intensity = cfg.isElite ? 0.42f : 0.26f;
+                eyeLight.falloffIntensity = 0.68f;
                 eyeLight.color = new Color(0.9f, 0.18f, 0.24f, 1f);
 
                 return PrefabUtility.SaveAsPrefabAsset(go, path);
@@ -686,7 +686,7 @@ namespace BloodDebt.Editor
             mainCam.orthographic = true;
             mainCam.orthographicSize = BloodDebtConstants.ReferenceHeight / 2f / BloodDebtConstants.PixelsPerUnit;
             mainCam.clearFlags = CameraClearFlags.SolidColor;
-            mainCam.backgroundColor = new Color(0.024f, 0.028f, 0.044f, 1f);
+            mainCam.backgroundColor = new Color(0.014f, 0.017f, 0.028f, 1f);
             mainCam.allowHDR = true;
             mainCam.allowMSAA = false;
             mainCam.allowDynamicResolution = false;
@@ -745,8 +745,8 @@ namespace BloodDebt.Editor
             glGo.transform.SetParent(camLightingRoot.transform, false);
             var globalLight = glGo.AddComponent<Light2D>();
             globalLight.lightType = Light2D.LightType.Global;
-            globalLight.intensity = 0.175f;
-            globalLight.color = new Color(0.68f, 0.75f, 0.88f, 1f);
+            globalLight.intensity = 0.115f;
+            globalLight.color = new Color(0.58f, 0.65f, 0.80f, 1f);
 
             var volGo = new GameObject("PostProcessVolume");
             volGo.transform.SetParent(camLightingRoot.transform, false);

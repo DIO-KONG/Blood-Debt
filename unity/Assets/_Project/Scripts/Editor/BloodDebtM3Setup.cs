@@ -189,16 +189,16 @@ namespace BloodDebt.Editor
             RelicHazardZone zonePrefab = BuildRelicHazardZonePrefab(unlitMat);
             WireRelicsOntoPlayerPrefab(relicConfigs, wavePrefab, zonePrefab);
 
-            // 6. Build 3 ThemeConfigSO assets (T01, T02, T03) with readable dark gothic horror ambience
+            // 6. Build 3 ThemeConfigSO assets (T01, T02, T03): restrained Mordecai background light + classic 39036db Viego horror contrast
             ThemeConfigSO t01 = BuildThemeConfig(
                 "T01_OuterWall",
                 ThemeId.T01_OuterWall,
                 "t01_outer_wall",
                 "第一幕 · 雨夜外城",
                 "Act I · Rain-Swept Outer Wall",
-                new Color(0.024f, 0.028f, 0.044f, 1f),
-                new Color(0.68f, 0.75f, 0.88f, 1f), 0.175f,
-                new Color(0.84f, 0.38f, 0.46f, 1f), 0.220f,
+                new Color(0.014f, 0.017f, 0.028f, 1f),
+                new Color(0.58f, 0.65f, 0.80f, 1f), 0.115f,
+                new Color(0.62f, 0.22f, 0.30f, 1f), 0.085f,
                 40f, 45f, 110f, 35f, 75f, 280f);
 
             ThemeConfigSO t02 = BuildThemeConfig(
@@ -207,9 +207,9 @@ namespace BloodDebt.Editor
                 "t02_blood_fortress",
                 "第二幕 · 血染要塞",
                 "Act II · Crimson Fortress",
-                new Color(0.028f, 0.016f, 0.022f, 1f),
-                new Color(0.74f, 0.60f, 0.64f, 1f), 0.165f,
-                new Color(0.88f, 0.34f, 0.42f, 1f), 0.210f,
+                new Color(0.018f, 0.009f, 0.013f, 1f),
+                new Color(0.64f, 0.50f, 0.54f, 1f), 0.108f,
+                new Color(0.68f, 0.18f, 0.26f, 1f), 0.080f,
                 55f, 60f, 140f, 50f, 95f, 360f);
 
             ThemeConfigSO t03 = BuildThemeConfig(
@@ -218,9 +218,9 @@ namespace BloodDebt.Editor
                 "t03_alchemical_crypt",
                 "第三幕 · 炼金地窖",
                 "Act III · Alchemical Crypt",
-                new Color(0.016f, 0.028f, 0.026f, 1f),
-                new Color(0.60f, 0.76f, 0.70f, 1f), 0.155f,
-                new Color(0.80f, 0.36f, 0.48f, 1f), 0.200f,
+                new Color(0.009f, 0.017f, 0.016f, 1f),
+                new Color(0.50f, 0.66f, 0.60f, 1f), 0.100f,
+                new Color(0.58f, 0.20f, 0.34f, 1f), 0.075f,
                 70f, 75f, 175f, 65f, 120f, 450f);
 
             ThemeConfigSO[] allThemes = { t01, t02, t03 };
@@ -363,14 +363,13 @@ namespace BloodDebt.Editor
         private static BloodwaveProjectile BuildBloodwavePrefab(Material unlitMat)
         {
             string path = $"{VfxPrefabDir}/BloodwaveProjectile.prefab";
-            Sprite whiteSp = AssetDatabase.LoadAssetAtPath<Sprite>($"{VfxPrefabDir}/TinyWhitePixel.png");
             var go = new GameObject("BloodwaveProjectile");
             try
             {
                 var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = whiteSp;
+                sr.sprite = null;
                 sr.sharedMaterial = unlitMat;
-                sr.color = new Color(0.95f, 0.16f, 0.28f, 0.90f);
+                sr.color = Color.white;
                 sr.sortingLayerName = "Fg_Weather_VFX";
                 sr.sortingOrder = 5;
                 go.AddComponent<BloodwaveProjectile>();
@@ -386,14 +385,14 @@ namespace BloodDebt.Editor
         private static RelicHazardZone BuildRelicHazardZonePrefab(Material unlitMat)
         {
             string path = $"{VfxPrefabDir}/RelicHazardZone.prefab";
-            Sprite whiteSp = AssetDatabase.LoadAssetAtPath<Sprite>($"{VfxPrefabDir}/TinyWhitePixel.png");
             var go = new GameObject("RelicHazardZone");
             try
             {
                 var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = whiteSp;
+                sr.sprite = null;
                 sr.sharedMaterial = unlitMat;
-                sr.color = new Color(0.95f, 0.22f, 0.26f, 0.50f);
+                sr.color = Color.clear;
+                sr.enabled = false;
                 sr.sortingLayerName = "Bg_Props_And_AO";
                 sr.sortingOrder = 4;
                 go.AddComponent<RelicHazardZone>();
@@ -473,10 +472,10 @@ namespace BloodDebt.Editor
                 eyeLightGo.transform.localPosition = eyeGlowLocalPos;
                 var eyeLight = eyeLightGo.AddComponent<Light2D>();
                 eyeLight.lightType = Light2D.LightType.Point;
-                eyeLight.pointLightOuterRadius = cfg.isElite ? 2.60f : 1.85f;
-                eyeLight.pointLightInnerRadius = 0.35f;
-                eyeLight.intensity = cfg.isElite ? 0.95f : 0.65f;
-                eyeLight.falloffIntensity = 0.50f;
+                eyeLight.pointLightOuterRadius = cfg.isElite ? 1.65f : 1.20f;
+                eyeLight.pointLightInnerRadius = 0.18f;
+                eyeLight.intensity = cfg.isElite ? 0.42f : 0.26f;
+                eyeLight.falloffIntensity = 0.68f;
                 eyeLight.color = new Color(0.95f, 0.16f, 0.24f, 1f);
 
                 return PrefabUtility.SaveAsPrefabAsset(go, path);

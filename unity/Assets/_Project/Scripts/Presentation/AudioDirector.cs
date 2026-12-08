@@ -238,7 +238,7 @@ namespace BloodDebt.Presentation
 
         private void HandleDoorBreached(DoorBreachContext ctx)
         {
-            if (bank != null) PlaySfxClip(bank.sfxDoorBreachSlowmo, 0.95f, 1.0f);
+            if (bank != null) PlaySfxClip(bank.sfxDoorBreachSlowmo, 1.0f, 0.86f);
         }
 
         private void HandleLightningFlashed()

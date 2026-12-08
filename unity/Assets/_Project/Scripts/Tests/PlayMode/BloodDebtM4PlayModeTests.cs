@@ -76,13 +76,29 @@ namespace BloodDebt.Tests.PlayMode
             Assert.Greater(_audio.HunterBgmWeight, _audio.ViegoBgmWeight, "Mordecai must favor Hunter BGM track.");
             Assert.AreEqual(0f, _lighting.CurrentGlobalBloodScent, 0.05f, "Blood scent outline must stay off in Mordecai form.");
 
+            // Verify Bug 1 fix: all moving thralls (especially the very first spawned mob) face their movement direction
+            yield return new WaitForSeconds(0.25f);
+            var thralls = Object.FindObjectsByType<BloodDebt.Gameplay.Enemies.BloodThrallAI>();
+            Assert.GreaterOrEqual(thralls.Length, 1, "Expected at least one BloodThrallAI in stage.");
+            foreach (var thrall in thralls)
+            {
+                if (thrall == null || !thrall.IsAlive) continue;
+                var rb = thrall.GetComponent<Rigidbody2D>();
+                if (rb != null && Mathf.Abs(rb.linearVelocity.x) > 0.15f)
+                {
+                    Assert.AreEqual(Mathf.Sign(rb.linearVelocity.x), Mathf.Sign(thrall.transform.localScale.x), 0.01f,
+                        $"Enemy '{thrall.name}' facing sign must match movement direction (no moonwalking).");
+                }
+            }
+
             // Trigger T01 Lightning flash
             _lighting.TriggerLightningFlashNow();
             yield return null;
             Assert.IsTrue(_lighting.IsLightningFlashing, "Theme 01 lightning flash must activate.");
 
             // Shatter lantern -> ChromaticAberration pulse + Crimson Vignette + Blood Scent + Viego Frenzy BGM + SFX
-            _player.ForceSetStateForTest(8, 85f);
+            _player.RelicInventory.ForceSetLevelForTest(RelicId.BoilingBloodwave, 3);
+            _player.ForceSetStateForTest(8, 40f); // 40% HP < 50% threshold to verify clean crescent Bloodwave without red rectangle
             _input.SimulatePress(PlayerInputCommand.ShatterLantern);
             yield return new WaitForFixedUpdate();
             yield return null;
@@ -95,6 +111,21 @@ namespace BloodDebt.Tests.PlayMode
             Assert.GreaterOrEqual(_lighting.CurrentVignetteIntensity, 0.36f, "Viego berserk Vignette must surge crimson.");
             Assert.Greater(_lighting.CurrentGlobalBloodScent, 0.50f, "Viego must activate _GlobalBloodScent outline shader.");
             Assert.Greater(_audio.ViegoBgmWeight, _audio.HunterBgmWeight, "Viego form must switch to Frenzy BGM track.");
+
+            // Verify Bug 2 fix: Lv.3 Boiling Bloodwave spawns crescent projectile cleanly while RelicHazardZone hides SpriteRenderer
+            _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
+            yield return new WaitForSeconds(0.22f);
+            var wave = Object.FindAnyObjectByType<BloodwaveProjectile>();
+            Assert.IsNotNull(wave, "Boiling Bloodwave crescent projectile must spawn below 50% HP.");
+            var waveSr = wave.GetComponent<SpriteRenderer>();
+            Assert.IsNotNull(waveSr);
+            Assert.IsTrue(waveSr.enabled && waveSr.sprite != null && waveSr.sprite.name.Contains("vfx_bloodwave_crescent"),
+                "BloodwaveProjectile must render crescent VFX sprite.");
+            foreach (var zone in Object.FindObjectsByType<RelicHazardZone>())
+            {
+                var zSr = zone.GetComponent<SpriteRenderer>();
+                Assert.IsFalse(zSr != null && zSr.enabled, "RelicHazardZone must not render a visible red rectangle.");
+            }
         }
 
         [UnityTest]

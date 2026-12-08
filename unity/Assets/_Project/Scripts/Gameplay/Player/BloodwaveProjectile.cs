@@ -108,11 +108,20 @@ namespace BloodDebt.Gameplay.Player
 
             if (_sr != null)
             {
-                _sr.color = hasFrames
-                    ? Color.white
-                    : (relicLevel >= 3
-                        ? new Color(1.0f, 0.22f, 0.28f, 0.95f)
-                        : new Color(0.92f, 0.14f, 0.24f, 0.90f));
+                if (hasFrames)
+                {
+                    _sr.enabled = true;
+                    _sr.color = Color.white;
+                    if (animationFrames[0] != null)
+                    {
+                        _sr.sprite = animationFrames[0];
+                    }
+                }
+                else
+                {
+                    _sr.sprite = null;
+                    _sr.enabled = false;
+                }
             }
         }
 

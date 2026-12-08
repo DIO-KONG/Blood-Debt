@@ -27,7 +27,7 @@ namespace BloodDebt.Gameplay.Enemies
         protected float SpeedBuffTimerSec;
         protected float SpeedBuffMultiplier = 1f;
         protected Vector2 SpawnOrigin;
-        protected int FacingDir = -1;
+        protected int FacingDir = 1;
         protected float PatrolDir = 1f;
         protected float HitstopTimerSec;
         protected float HitFlashTimerSec;
@@ -83,6 +83,9 @@ namespace BloodDebt.Gameplay.Enemies
 
             PlayerFilter = new ContactFilter2D { useTriggers = false, useLayerMask = true };
             PlayerFilter.SetLayerMask((1 << BloodDebtConstants.LayerPlayer) | (1 << BloodDebtConstants.LayerPlayerDodge));
+
+            SpawnOrigin = transform.position;
+            FacingDir = transform.localScale.x < 0f ? -1 : 1;
 
             InitializeFromConfig();
         }
@@ -157,11 +160,15 @@ namespace BloodDebt.Gameplay.Enemies
         protected void SetFacing(int dir)
         {
             int clean = dir >= 0 ? 1 : -1;
-            if (FacingDir == clean) return;
             FacingDir = clean;
             Vector3 sc = transform.localScale;
-            sc.x = Mathf.Abs(sc.x) * clean;
-            transform.localScale = sc;
+            float magX = Mathf.Abs(sc.x) > 0.001f ? Mathf.Abs(sc.x) : 1f;
+            float targetX = magX * clean;
+            if (!Mathf.Approximately(sc.x, targetX))
+            {
+                sc.x = targetX;
+                transform.localScale = sc;
+            }
         }
 
         protected virtual void Update()

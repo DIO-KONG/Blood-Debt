@@ -33,6 +33,11 @@ namespace BloodDebt.Gameplay.Player
         private void Awake()
         {
             _sr = GetComponent<SpriteRenderer>();
+            if (_sr != null)
+            {
+                _sr.sprite = null;
+                _sr.enabled = false;
+            }
             _enemyFilter = new ContactFilter2D { useTriggers = false, useLayerMask = true };
             _enemyFilter.SetLayerMask(1 << BloodDebtConstants.LayerEnemy);
         }
@@ -67,7 +72,11 @@ namespace BloodDebt.Gameplay.Player
             _pool = pool;
             _prefabKey = prefabKey;
 
-            _sr.color = tint;
+            if (_sr != null)
+            {
+                _sr.sprite = null;
+                _sr.enabled = false;
+            }
         }
 
         public void ActivateVisualBurst(
@@ -97,7 +106,11 @@ namespace BloodDebt.Gameplay.Player
             _pool = pool;
             _prefabKey = prefabKey;
 
-            _sr.color = tint;
+            if (_sr != null)
+            {
+                _sr.sprite = null;
+                _sr.enabled = false;
+            }
         }
 
         private void FixedUpdate()
@@ -109,12 +122,6 @@ namespace BloodDebt.Gameplay.Player
             {
                 float t = 1f - Mathf.Clamp01(_remainingSec / _totalDurationSec);
                 transform.localScale = Vector3.Lerp(_startScale, _endScale, t);
-                if (_sr != null)
-                {
-                    Color c = _baseColor;
-                    c.a = _baseColor.a * (1f - t);
-                    _sr.color = c;
-                }
             }
             else
             {
@@ -123,15 +130,6 @@ namespace BloodDebt.Gameplay.Player
                 {
                     _tickTimerSec = _tickIntervalSec;
                     ApplyBurningTick();
-                }
-
-                if (_sr != null)
-                {
-                    float fade = Mathf.Clamp01(_remainingSec / Mathf.Min(0.45f, _totalDurationSec));
-                    float flicker = 0.80f + 0.20f * Mathf.Sin(Time.time * 18f);
-                    Color c = _baseColor;
-                    c.a = _baseColor.a * fade * flicker;
-                    _sr.color = c;
                 }
             }
 

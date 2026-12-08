@@ -130,6 +130,7 @@ namespace BloodDebt.Tests.EditMode
             Assert.IsNotNull(bank.sfxFlintlockBlast);
             Assert.IsNotNull(bank.sfxLanternShatter);
             Assert.IsNotNull(bank.sfxDoorBreachSlowmo);
+            Assert.Less(bank.sfxDoorBreachSlowmo.length, 2.2f, "Door breach SFX must hit immediately without a slow cinematic riser.");
             Assert.IsNotNull(bank.sfxAltarRekindle);
             Assert.IsNotNull(bank.sfxThunderDistant);
             Assert.IsNotNull(bank.sfxHeartbeatLowHp);
@@ -160,10 +161,10 @@ namespace BloodDebt.Tests.EditMode
             {
                 ThemeConfigSO theme = AssetDatabase.LoadAssetAtPath<ThemeConfigSO>(tp);
                 Assert.IsNotNull(theme);
-                Assert.GreaterOrEqual(theme.mordecaiAmbientIntensity, 0.12f, $"{theme.name} Mordecai ambient too crushed");
-                Assert.LessOrEqual(theme.mordecaiAmbientIntensity, 0.21f, $"{theme.name} Mordecai ambient too bright");
-                Assert.GreaterOrEqual(theme.viegoAmbientIntensity, 0.16f, $"{theme.name} Viego ambient too crushed");
-                Assert.LessOrEqual(theme.viegoAmbientIntensity, 0.26f, $"{theme.name} Viego ambient too bright");
+                Assert.GreaterOrEqual(theme.mordecaiAmbientIntensity, 0.08f, $"{theme.name} Mordecai ambient too crushed");
+                Assert.LessOrEqual(theme.mordecaiAmbientIntensity, 0.14f, $"{theme.name} Mordecai ambient too bright");
+                Assert.GreaterOrEqual(theme.viegoAmbientIntensity, 0.06f, $"{theme.name} Viego ambient too crushed");
+                Assert.LessOrEqual(theme.viegoAmbientIntensity, 0.11f, $"{theme.name} Viego ambient too bright");
             }
 
             GameObject playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Player/PlayerRoot.prefab");
@@ -175,8 +176,10 @@ namespace BloodDebt.Tests.EditMode
 
             Light2D bloodAura = playerPrefab.transform.Find("ViegoVisual/BloodAuraLight2D")?.GetComponent<Light2D>();
             Assert.IsNotNull(bloodAura, "BloodAuraLight2D missing");
-            Assert.GreaterOrEqual(bloodAura.intensity, 1.85f, "BloodAuraLight2D intensity too dim");
-            Assert.GreaterOrEqual(bloodAura.pointLightOuterRadius, 7.0f, "BloodAuraLight2D radius too small");
+            Assert.GreaterOrEqual(bloodAura.intensity, 0.40f, "BloodAuraLight2D intensity out of range");
+            Assert.LessOrEqual(bloodAura.intensity, 0.75f, "BloodAuraLight2D intensity out of range");
+            Assert.GreaterOrEqual(bloodAura.pointLightOuterRadius, 2.5f, "BloodAuraLight2D radius out of range");
+            Assert.LessOrEqual(bloodAura.pointLightOuterRadius, 4.0f, "BloodAuraLight2D radius out of range");
 
             GameObject altarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Interactables/SacredAltar.prefab");
             Light2D altarLight = altarPrefab != null ? altarPrefab.transform.Find("AltarFlameLight")?.GetComponent<Light2D>() : null;

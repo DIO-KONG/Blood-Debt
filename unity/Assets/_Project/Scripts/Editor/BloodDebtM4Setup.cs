@@ -435,28 +435,28 @@ namespace BloodDebt.Editor
             });
             EnsureComp<Bloom>(b =>
             {
-                b.threshold.overrideState = true; b.threshold.value = 1.05f;
-                b.intensity.overrideState = true; b.intensity.value = 0.26f;
+                b.threshold.overrideState = true; b.threshold.value = 1.04f;
+                b.intensity.overrideState = true; b.intensity.value = 0.25f;
                 b.scatter.overrideState = true; b.scatter.value = 0.58f;
                 b.tint.overrideState = true; b.tint.value = new Color(1.0f, 0.82f, 0.78f, 1f);
             });
             EnsureComp<Vignette>(v =>
             {
-                v.intensity.overrideState = true; v.intensity.value = 0.34f;
+                v.intensity.overrideState = true; v.intensity.value = 0.38f;
                 v.smoothness.overrideState = true; v.smoothness.value = 0.44f;
                 v.color.overrideState = true; v.color.value = new Color(0.02f, 0.01f, 0.03f, 1f);
             });
             EnsureComp<ColorAdjustments>(c =>
             {
-                c.postExposure.overrideState = true; c.postExposure.value = 0.06f;
-                c.contrast.overrideState = true; c.contrast.value = 15f;
-                c.saturation.overrideState = true; c.saturation.value = -24f;
-                c.colorFilter.overrideState = true; c.colorFilter.value = new Color(0.95f, 0.97f, 1.0f, 1f);
+                c.postExposure.overrideState = true; c.postExposure.value = 0.02f;
+                c.contrast.overrideState = true; c.contrast.value = 17f;
+                c.saturation.overrideState = true; c.saturation.value = -25f;
+                c.colorFilter.overrideState = true; c.colorFilter.value = new Color(0.94f, 0.96f, 1.0f, 1f);
             });
             EnsureComp<FilmGrain>(g =>
             {
                 g.type.overrideState = true; g.type.value = FilmGrainLookup.Medium3;
-                g.intensity.overrideState = true; g.intensity.value = 0.28f;
+                g.intensity.overrideState = true; g.intensity.value = 0.30f;
                 g.response.overrideState = true; g.response.value = 0.80f;
             });
             EnsureComp<SplitToning>(st =>
@@ -467,9 +467,9 @@ namespace BloodDebt.Editor
             });
             EnsureComp<LiftGammaGain>(lgg =>
             {
-                lgg.lift.overrideState = true; lgg.lift.value = new Vector4(0.97f, 0.98f, 1.02f, 0.014f);
-                lgg.gamma.overrideState = true; lgg.gamma.value = new Vector4(1.00f, 0.99f, 1.01f, 0.025f);
-                lgg.gain.overrideState = true; lgg.gain.value = new Vector4(1.04f, 1.00f, 0.96f, 0.04f);
+                lgg.lift.overrideState = true; lgg.lift.value = new Vector4(0.97f, 0.98f, 1.02f, 0.004f);
+                lgg.gamma.overrideState = true; lgg.gamma.value = new Vector4(1.00f, 0.99f, 1.01f, 0.010f);
+                lgg.gain.overrideState = true; lgg.gain.value = new Vector4(1.04f, 1.00f, 0.96f, 0.03f);
             });
             EnsureComp<ChromaticAberration>(ca =>
             {

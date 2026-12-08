@@ -34,6 +34,7 @@ namespace BloodDebt.Presentation
             public Light2D Light;
             public float BaseIntensity;
             public float PhaseOffset;
+            public bool IsCorridorFiller;
         }
 
         private readonly List<PropLightEntry> _chunkPropLights = new List<PropLightEntry>(16);
@@ -44,16 +45,18 @@ namespace BloodDebt.Presentation
         private ChromaticAberration _chromatic;
         private FilmGrain _filmGrain;
         private SplitToning _splitToning;
+        private LiftGammaGain _liftGammaGain;
 
         private ThemeId _activeTheme = ThemeId.T01_OuterWall;
         private PlayerForm _currentForm = PlayerForm.Mordecai;
         private RunPhase _runPhase = RunPhase.Playing;
         private float _hpFraction = 1f;
+        private float _viegoLightBlend;
 
-        private Color _mordecaiAmbientCol = new Color(0.68f, 0.75f, 0.88f, 1f);
-        private float _mordecaiAmbientInt = 0.175f;
-        private Color _viegoAmbientCol = new Color(0.84f, 0.38f, 0.46f, 1f);
-        private float _viegoAmbientInt = 0.220f;
+        private Color _mordecaiAmbientCol = new Color(0.58f, 0.65f, 0.80f, 1f);
+        private float _mordecaiAmbientInt = 0.115f;
+        private Color _viegoAmbientCol = new Color(0.62f, 0.22f, 0.30f, 1f);
+        private float _viegoAmbientInt = 0.085f;
 
         private float _lanternBaseIntensity = 2.35f;
         private Vector3 _lanternRestLocalPos = new Vector3(0.32f, 1.05f, 0f);
@@ -116,6 +119,7 @@ namespace BloodDebt.Presentation
             if (parallaxController != null)
             {
                 parallaxController.SetLightningFlashFactor(0f);
+                parallaxController.SetViegoFormBlend(0f);
             }
             Shader.SetGlobalFloat(GlobalBloodScentShaderId, 0f);
         }
@@ -182,6 +186,7 @@ namespace BloodDebt.Presentation
             profile.TryGet(out _chromatic);
             profile.TryGet(out _filmGrain);
             profile.TryGet(out _splitToning);
+            profile.TryGet(out _liftGammaGain);
         }
 
         private void HandleThemeStageStarted(ThemeId themeId, int stageIndex, int totalStages, int seed)
@@ -191,6 +196,7 @@ namespace BloodDebt.Presentation
             if (parallaxController != null)
             {
                 parallaxController.SetLightningFlashFactor(0f);
+                parallaxController.SetViegoFormBlend(0f);
             }
             _lightningRng = new System.Random(unchecked(seed ^ ((stageIndex + 1) * 919)));
             _nextLightningCountdownSec = NextLightningInterval();
@@ -363,24 +369,25 @@ namespace BloodDebt.Presentation
                 for (int k = 0; k < candidateXs.Length; k++)
                 {
                     Vector3 worldPos = chunk.transform.TransformPoint(new Vector3(candidateXs[k], localY, 0f));
-                    if (HasNearbyChunkLight(worldPos, 8.2f)) continue;
+                    if (HasNearbyChunkLight(worldPos, 11.5f)) continue;
 
                     var corrGo = new GameObject("AutoCorridorLight2D");
                     corrGo.transform.SetParent(lightsParent, false);
                     corrGo.transform.position = worldPos;
                     var corrLight = corrGo.AddComponent<Light2D>();
                     corrLight.lightType = Light2D.LightType.Point;
-                    corrLight.pointLightOuterRadius = 7.6f;
-                    corrLight.pointLightInnerRadius = 1.30f;
-                    corrLight.intensity = 1.75f;
-                    corrLight.falloffIntensity = 0.42f;
+                    corrLight.pointLightOuterRadius = 6.2f;
+                    corrLight.pointLightInnerRadius = 0.90f;
+                    corrLight.intensity = 1.35f;
+                    corrLight.falloffIntensity = 0.48f;
                     corrLight.color = corridorCol;
 
                     _chunkPropLights.Add(new PropLightEntry
                     {
                         Light = corrLight,
                         BaseIntensity = corrLight.intensity,
-                        PhaseOffset = (worldPos.x * 0.61f) % 6.28f
+                        PhaseOffset = (worldPos.x * 0.61f) % 6.28f,
+                        IsCorridorFiller = true
                     });
                 }
             }
@@ -459,12 +466,20 @@ namespace BloodDebt.Presentation
                 PropLightEntry entry = _chunkPropLights[i];
                 if (entry.Light == null) continue;
                 float wave = 0.90f + 0.10f * Mathf.Sin(t * 6.5f + entry.PhaseOffset) + 0.04f * Mathf.Sin(t * 15.0f + entry.PhaseOffset);
-                entry.Light.intensity = entry.BaseIntensity * wave;
+                float formScale = entry.IsCorridorFiller
+                    ? (1f - _viegoLightBlend)
+                    : Mathf.Lerp(1.0f, 0.32f, _viegoLightBlend);
+                entry.Light.intensity = entry.BaseIntensity * wave * formScale;
             }
         }
 
         private void UpdateGlobalLightAndVolume()
         {
+            _viegoLightBlend = Mathf.MoveTowards(
+                _viegoLightBlend,
+                _currentForm == PlayerForm.Viego ? 1f : 0f,
+                Time.deltaTime * 6f);
+
             float baseInt = _currentForm == PlayerForm.Mordecai ? _mordecaiAmbientInt : _viegoAmbientInt;
             Color baseCol = _currentForm == PlayerForm.Mordecai ? _mordecaiAmbientCol : _viegoAmbientCol;
 
@@ -479,12 +494,13 @@ namespace BloodDebt.Presentation
             if (parallaxController != null)
             {
                 parallaxController.SetLightningFlashFactor(lightningFactor);
+                parallaxController.SetViegoFormBlend(_viegoLightBlend);
             }
 
             if (globalLight2D != null)
             {
                 float breachBoost = _breachFlashTimerSec > 0f ? 0.08f : 0f;
-                globalLight2D.intensity = Mathf.Lerp(baseInt + breachBoost, 0.82f, lightningFactor);
+                globalLight2D.intensity = Mathf.Lerp(baseInt + breachBoost, 0.60f, lightningFactor);
                 globalLight2D.color = Color.Lerp(baseCol, new Color(0.84f, 0.90f, 0.99f, 1f), lightningFactor);
             }
 
@@ -507,12 +523,12 @@ namespace BloodDebt.Presentation
                 _colorAdj.contrast.overrideState = true;
                 _colorAdj.saturation.overrideState = true;
                 _colorAdj.colorFilter.overrideState = true;
-                _colorAdj.postExposure.value = _currentForm == PlayerForm.Viego ? 0.14f : 0.06f;
-                _colorAdj.contrast.value = _currentForm == PlayerForm.Viego ? 22f : 15f;
-                _colorAdj.saturation.value = _currentForm == PlayerForm.Viego ? -16f : -24f;
+                _colorAdj.postExposure.value = _currentForm == PlayerForm.Viego ? -0.20f : 0.02f;
+                _colorAdj.contrast.value = _currentForm == PlayerForm.Viego ? 34f : 17f;
+                _colorAdj.saturation.value = _currentForm == PlayerForm.Viego ? -20f : -25f;
                 _colorAdj.colorFilter.value = _currentForm == PlayerForm.Viego
-                    ? new Color(1.0f, 0.91f, 0.93f, 1f)
-                    : new Color(0.95f, 0.97f, 1.0f, 1f);
+                    ? new Color(0.98f, 0.84f, 0.88f, 1f)
+                    : new Color(0.94f, 0.96f, 1.0f, 1f);
             }
 
             if (_splitToning != null)
@@ -532,8 +548,8 @@ namespace BloodDebt.Presentation
                 _bloom.threshold.overrideState = true;
                 _bloom.intensity.overrideState = true;
                 _bloom.scatter.overrideState = true;
-                _bloom.threshold.value = _currentForm == PlayerForm.Viego ? 0.94f : 1.05f;
-                _bloom.intensity.value = _currentForm == PlayerForm.Viego ? 0.38f : 0.26f;
+                _bloom.threshold.value = _currentForm == PlayerForm.Viego ? 0.92f : 1.04f;
+                _bloom.intensity.value = _currentForm == PlayerForm.Viego ? 0.38f : 0.25f;
                 _bloom.scatter.value = 0.58f;
             }
 
@@ -544,9 +560,28 @@ namespace BloodDebt.Presentation
                 _filmGrain.response.overrideState = true;
                 _filmGrain.type.value = FilmGrainLookup.Medium3;
                 _filmGrain.intensity.value = _currentForm == PlayerForm.Viego
-                    ? Mathf.Lerp(0.34f, 0.48f, lowHp)
-                    : 0.28f;
+                    ? Mathf.Lerp(0.38f, 0.54f, lowHp)
+                    : 0.30f;
                 _filmGrain.response.value = 0.80f;
+            }
+
+            if (_liftGammaGain != null)
+            {
+                _liftGammaGain.lift.overrideState = true;
+                _liftGammaGain.gamma.overrideState = true;
+                _liftGammaGain.gain.overrideState = true;
+                if (_currentForm == PlayerForm.Viego)
+                {
+                    _liftGammaGain.lift.value = new Vector4(0.96f, 0.97f, 1.02f, -0.012f);
+                    _liftGammaGain.gamma.value = new Vector4(0.98f, 0.97f, 1.00f, -0.018f);
+                    _liftGammaGain.gain.value = new Vector4(1.02f, 0.98f, 0.95f, 0.0f);
+                }
+                else
+                {
+                    _liftGammaGain.lift.value = new Vector4(0.97f, 0.98f, 1.02f, 0.004f);
+                    _liftGammaGain.gamma.value = new Vector4(1.00f, 0.99f, 1.01f, 0.010f);
+                    _liftGammaGain.gain.value = new Vector4(1.04f, 1.00f, 0.96f, 0.03f);
+                }
             }
 
             if (_vignette != null)
@@ -562,7 +597,7 @@ namespace BloodDebt.Presentation
                         new Color(0.02f, 0.01f, 0.03f, 1f),
                         new Color(0.24f, 0.01f, 0.03f, 1f),
                         lowHp);
-                    CurrentVignetteIntensity = Mathf.Lerp(0.34f, 0.45f, lowHp);
+                    CurrentVignetteIntensity = Mathf.Lerp(0.38f, 0.48f, lowHp);
                 }
                 else
                 {
@@ -570,7 +605,7 @@ namespace BloodDebt.Presentation
                     float breath = 0.045f * Mathf.Sin(Time.time * breathSpeed);
                     float breach = _breachFlashTimerSec > 0f ? 0.09f : 0f;
                     _vignette.color.value = new Color(0.42f, 0.015f, 0.045f, 1f);
-                    CurrentVignetteIntensity = Mathf.Clamp(0.40f + lowHp * 0.14f + breath + breach, 0.37f, 0.58f);
+                    CurrentVignetteIntensity = Mathf.Clamp(0.50f + lowHp * 0.15f + breath + breach, 0.46f, 0.68f);
                 }
                 _vignette.intensity.value = CurrentVignetteIntensity;
             }

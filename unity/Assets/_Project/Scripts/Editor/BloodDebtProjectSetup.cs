@@ -271,9 +271,9 @@ namespace BloodDebt.Editor
                 bloom = profile.Add<Bloom>(true);
             }
             bloom.threshold.overrideState = true;
-            bloom.threshold.value = 1.05f;
+            bloom.threshold.value = 1.04f;
             bloom.intensity.overrideState = true;
-            bloom.intensity.value = 0.26f;
+            bloom.intensity.value = 0.25f;
             bloom.scatter.overrideState = true;
             bloom.scatter.value = 0.58f;
             bloom.tint.overrideState = true;
@@ -285,7 +285,7 @@ namespace BloodDebt.Editor
                 vignette = profile.Add<Vignette>(true);
             }
             vignette.intensity.overrideState = true;
-            vignette.intensity.value = 0.34f;
+            vignette.intensity.value = 0.38f;
             vignette.smoothness.overrideState = true;
             vignette.smoothness.value = 0.44f;
             vignette.color.overrideState = true;
@@ -297,13 +297,13 @@ namespace BloodDebt.Editor
                 colorAdj = profile.Add<ColorAdjustments>(true);
             }
             colorAdj.postExposure.overrideState = true;
-            colorAdj.postExposure.value = 0.06f;
+            colorAdj.postExposure.value = 0.02f;
             colorAdj.contrast.overrideState = true;
-            colorAdj.contrast.value = 15f;
+            colorAdj.contrast.value = 17f;
             colorAdj.saturation.overrideState = true;
-            colorAdj.saturation.value = -24f;
+            colorAdj.saturation.value = -25f;
             colorAdj.colorFilter.overrideState = true;
-            colorAdj.colorFilter.value = new Color(0.95f, 0.97f, 1.0f, 1f);
+            colorAdj.colorFilter.value = new Color(0.94f, 0.96f, 1.0f, 1f);
             EnsureSubAsset(colorAdj, profile);
 
             if (!profile.TryGet<FilmGrain>(out var grain))
@@ -313,7 +313,7 @@ namespace BloodDebt.Editor
             grain.type.overrideState = true;
             grain.type.value = FilmGrainLookup.Medium3;
             grain.intensity.overrideState = true;
-            grain.intensity.value = 0.28f;
+            grain.intensity.value = 0.30f;
             grain.response.overrideState = true;
             grain.response.value = 0.80f;
             EnsureSubAsset(grain, profile);
@@ -335,11 +335,11 @@ namespace BloodDebt.Editor
                 lgg = profile.Add<LiftGammaGain>(true);
             }
             lgg.lift.overrideState = true;
-            lgg.lift.value = new Vector4(0.97f, 0.98f, 1.02f, 0.014f);
+            lgg.lift.value = new Vector4(0.97f, 0.98f, 1.02f, 0.004f);
             lgg.gamma.overrideState = true;
-            lgg.gamma.value = new Vector4(1.00f, 0.99f, 1.01f, 0.025f);
+            lgg.gamma.value = new Vector4(1.00f, 0.99f, 1.01f, 0.010f);
             lgg.gain.overrideState = true;
-            lgg.gain.value = new Vector4(1.04f, 1.00f, 0.96f, 0.04f);
+            lgg.gain.value = new Vector4(1.04f, 1.00f, 0.96f, 0.03f);
             EnsureSubAsset(lgg, profile);
 
             if (!profile.TryGet<ChromaticAberration>(out var chromatic))
@@ -391,7 +391,7 @@ namespace BloodDebt.Editor
             cam.orthographic = true;
             cam.orthographicSize = BloodDebtConstants.ReferenceHeight / 2f / BloodDebtConstants.PixelsPerUnit;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.024f, 0.028f, 0.044f, 1f);
+            cam.backgroundColor = new Color(0.014f, 0.017f, 0.028f, 1f);
             cam.allowHDR = true;
             cam.allowMSAA = false;
             cam.allowDynamicResolution = false;
@@ -414,8 +414,8 @@ namespace BloodDebt.Editor
             lightGo.transform.SetParent(camLightingRoot.transform, false);
             var globalLight = lightGo.AddComponent<Light2D>();
             globalLight.lightType = Light2D.LightType.Global;
-            globalLight.intensity = 0.175f;
-            globalLight.color = new Color(0.68f, 0.75f, 0.88f, 1f);
+            globalLight.intensity = 0.115f;
+            globalLight.color = new Color(0.58f, 0.65f, 0.80f, 1f);
 
             // PostProcessVolume
             var volGo = new GameObject("PostProcessVolume");

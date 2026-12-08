@@ -19,7 +19,7 @@ All BGM tracks and SFX clips below were sourced under **CC0 1.0 Universal (Publi
 - `sfx_lantern_shatter.ogg`: `lavenderdotpet/CC0-Public-Domain-Sounds` (`75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_02.ogg`) — CC0 1.0
 - `sfx_hit_flesh.ogg`: `lavenderdotpet/CC0-Public-Domain-Sounds` (`warfork-cc0/sounds/weapons/blade_hitflsh2.ogg`) — CC0 1.0 (Warfork CC0)
 - `sfx_kill_burst.ogg`: `lavenderdotpet/CC0-Public-Domain-Sounds` (`40-cc0-water-splash-slime-sfx/splash_04.ogg`) — CC0 1.0
-- `sfx_door_breach_slowmo.ogg`: `Robj1925/free-sfx-library` (`sounds/barty-motion-graphics/impact/fs-177242-cinematic-impact.ogg`) — CC0 1.0
+- `sfx_door_breach_slowmo.ogg`: `lavenderdotpet/CC0-Public-Domain-Sounds` (`100-CC0-wood-metal-SFX/wood_breaking_01.ogg`) — CC0 1.0
 - `sfx_chest_open.ogg`: `lavenderdotpet/CC0-Public-Domain-Sounds` (`100-CC0-wood-metal-SFX/lock_open_01.ogg`) — CC0 1.0
 - `sfx_chest_smash.ogg`: `lavenderdotpet/CC0-Public-Domain-Sounds` (`75-cc0-breaking-falling-hit-sfx/bfh1_breaking_01.ogg`) — CC0 1.0
 - `sfx_altar_rekindle.ogg`: `lavenderdotpet/CC0-Public-Domain-Sounds` (`100-CC0-SFX/gong_01.ogg`) — CC0 1.0

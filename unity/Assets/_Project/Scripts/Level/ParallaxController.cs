@@ -19,13 +19,16 @@ namespace BloodDebt.Level
         [SerializeField] private float farYFollowFactor = 0.58f;
         [SerializeField] private float midYFollowFactor = 0.46f;
         [SerializeField] private float verticalScale = 1.38f;
-        [SerializeField] private Color farDarkTint = new Color(0.70f, 0.73f, 0.80f, 1f);
-        [SerializeField] private Color midDarkTint = new Color(0.76f, 0.78f, 0.84f, 1f);
+        [SerializeField] private Color farDarkTint = new Color(0.48f, 0.51f, 0.58f, 1f);
+        [SerializeField] private Color midDarkTint = new Color(0.54f, 0.57f, 0.64f, 1f);
+        [SerializeField] private Color viegoFarDarkTint = new Color(0.28f, 0.30f, 0.36f, 1f);
+        [SerializeField] private Color viegoMidDarkTint = new Color(0.34f, 0.36f, 0.42f, 1f);
 
         private float _panelWidth = 21.0f;
         private float _farHeight = 9.0f;
         private float _midHeight = 9.0f;
         private float _lightningFlashFactor;
+        private float _viegoBlend;
 
         public float CurrentFarBottomY { get; private set; }
         public float CurrentFarTopY { get; private set; }
@@ -113,11 +116,21 @@ namespace BloodDebt.Level
             ApplyPanelTints();
         }
 
+        public void SetViegoFormBlend(float blend01)
+        {
+            float clamped = Mathf.Clamp01(blend01);
+            if (Mathf.Abs(clamped - _viegoBlend) <= 0.002f) return;
+            _viegoBlend = clamped;
+            ApplyPanelTints();
+        }
+
         private void ApplyPanelTints()
         {
-            Color flashTarget = new Color(0.92f, 0.95f, 1.0f, 1f);
-            Color farCol = Color.Lerp(farDarkTint, flashTarget, _lightningFlashFactor * 0.72f);
-            Color midCol = Color.Lerp(midDarkTint, flashTarget, _lightningFlashFactor * 0.55f);
+            Color flashTarget = new Color(0.78f, 0.85f, 0.96f, 1f);
+            Color baseFar = Color.Lerp(farDarkTint, viegoFarDarkTint, _viegoBlend);
+            Color baseMid = Color.Lerp(midDarkTint, viegoMidDarkTint, _viegoBlend);
+            Color farCol = Color.Lerp(baseFar, flashTarget, _lightningFlashFactor * 0.72f);
+            Color midCol = Color.Lerp(baseMid, flashTarget, _lightningFlashFactor * 0.55f);
 
             ApplyTintToStrip(farPanels, farCol);
             ApplyTintToStrip(midPanels, midCol);
