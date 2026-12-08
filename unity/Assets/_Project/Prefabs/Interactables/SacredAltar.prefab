@@ -257,6 +257,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec8f00cc197ab4f35bc5e7b1745e77cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BloodDebt.Level::BloodDebt.Level.SacredAltar
-  stageTheme: 0
-  minHealFraction: 0.7
-  altarLight: {fileID: 2216213425462634887}
+  themeId: 0

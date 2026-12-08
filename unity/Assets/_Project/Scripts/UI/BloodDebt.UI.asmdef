@@ -3,6 +3,7 @@
   "rootNamespace": "BloodDebt.UI",
   "references": [
     "BloodDebt.Core",
+    "BloodDebt.Level",
     "BloodDebt.Gameplay",
     "Unity.TextMeshPro",
     "Unity.InputSystem",

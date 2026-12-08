@@ -9,68 +9,83 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3d512f42cb3b4f07901cf2ea64bd9df, type: 3}
+  m_Script: {fileID: 11500000, guid: de5e1d43619fc40a691832b1711b540a, type: 3}
   m_Name: PlayerFormConfig
-  m_EditorClassIdentifier: BloodDebt.Gameplay::BloodDebt.Gameplay.PlayerFormConfigSO
-  maxHealth: 100
-  gravityScale: 4.5
-  fallGravityScale: 5.4
-  maxFallSpeed: 24
-  coyoteTime: 0.1
-  jumpBufferTime: 0.12
-  jumpCutMultiplier: 0.48
-  dropThroughDuration: 0.24
-  hurtInvulnDuration: 0.55
-  spikeDamage: 15
-  capsuleSize: {x: 0.72, y: 1.72}
+  m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.PlayerFormConfigSO
+  maxHp: 100
+  capsuleSize: {x: 0.68, y: 1.72}
   capsuleOffset: {x: 0, y: 0.86}
+  upwardGravity: 35
+  fallGravityMultiplier: 1.45
+  maxFallSpeed: 22
+  jumpCutMultiplier: 0.48
+  coyoteTimeSec: 0.1
+  jumpBufferSec: 0.12
+  oneWayDropIgnoreSec: 0.24
+  highFallRollThresholdVelY: -13.5
+  landAnimDurationSec: 0.14
   mordecaiMoveSpeed: 5.8
   mordecaiJumpHeight: 3.55
   rollDistance: 3.4
-  rollDuration: 0.32
-  rollIFrameDuration: 0.28
-  rollCooldown: 0.55
-  maxAmmo: 3
-  swordSlashADamage: 18
-  swordSlashBDamage: 24
-  swordSlashADuration: 0.3
-  swordSlashBDuration: 0.32
-  swordHitDelay: 0.11
-  swordComboWindow: 0.45
-  swordRange: 1.95
-  swordBoxSize: {x: 1.75, y: 1.45}
-  swordHitstop: 0.04
-  swordKillAmmoRefund: 1
-  flintlockDamage: 48
-  flintlockDuration: 0.34
-  flintlockFireDelay: 0.08
-  flintlockCooldown: 0.42
-  flintlockRange: 15
-  flintlockRecoilSpeed: 4.5
-  flintlockRecoilDuration: 0.09
-  flintlockMuzzleLightSec: 0.06
-  flintlockHitstop: 0.05
-  transformDuration: 0.24
+  rollDurationSec: 0.36
+  rollIFrameSec: 0.28
+  rollCooldownSec: 0.55
+  fallToRollDurationSec: 0.4
+  maxSilverBullets: 3
+  slashADamage: 20
+  slashADurationSec: 0.34
+  slashAActiveStartSec: 0.08
+  slashAActiveEndSec: 0.2
+  slashACancelSec: 0.18
+  slashBDamage: 26
+  slashBDurationSec: 0.38
+  slashBActiveStartSec: 0.08
+  slashBActiveEndSec: 0.22
+  slashBCancelSec: 0.22
+  swordHitboxSize: {x: 1.75, y: 1.45}
+  swordHitboxOffset: {x: 1.05, y: 0.95}
+  flintlockDamage: 50
+  flintlockRange: 13.5
+  shootDurationSec: 0.34
+  shootFireAtSec: 0.07
+  flintlockRecoilDistance: 0.4
+  flintlockRecoilDurationSec: 0.1
+  muzzleFlashDurationSec: 0.06
+  reloadAnimDurationSec: 0.42
+  interactAnimDurationSec: 0.28
+  transformAnimDurationSec: 0.52
+  mordecaiHitstunSec: 0.22
+  mordecaiPostHitInvulnSec: 0.55
   viegoBaseMoveSpeed: 9.5
-  viegoMaxMoveSpeed: 12.2
+  viegoMaxMoveSpeedCap: 13.2
   viegoFirstJumpHeight: 3.55
-  viegoDoubleJumpHeight: 2.6
+  viegoDoubleJumpHeight: 2.55
   dashDistance: 6.5
-  dashDuration: 0.22
-  dashCooldown: 0.45
-  dashAirCharges: 1
-  claw1BaseDamage: 32
-  claw2BaseDamage: 36
-  claw3BaseDamage: 48
-  claw1Duration: 0.24
-  claw2Duration: 0.24
-  claw3Duration: 0.3
-  clawHitDelay: 0.08
-  clawComboWindow: 0.48
-  clawRange: 2.35
-  clawBoxSize: {x: 2.15, y: 1.65}
-  clawLungeSpeed: 4.8
-  clawLungeDuration: 0.07
-  clawHitstop1: 0.04
-  clawHitstop2: 0.05
-  clawHitstop3: 0.07
+  dashDurationSec: 0.26
+  dashCooldownSec: 0.35
+  roarAnimDurationSec: 0.28
+  roarCancelAfterSec: 0.12
+  claw1Damage: 28
+  claw1DurationSec: 0.28
+  claw1ActiveStartSec: 0.06
+  claw1ActiveEndSec: 0.16
+  claw1CancelSec: 0.15
+  claw1LungeSpeed: 4.2
+  claw2Damage: 30
+  claw2DurationSec: 0.28
+  claw2ActiveStartSec: 0.06
+  claw2ActiveEndSec: 0.16
+  claw2CancelSec: 0.15
+  claw2LungeSpeed: 4.2
+  claw3Damage: 42
+  claw3DurationSec: 0.38
+  claw3ActiveStartSec: 0.08
+  claw3ActiveEndSec: 0.22
+  claw3CancelSec: 0.22
+  claw3LungeSpeed: 6.5
+  clawHitboxSize: {x: 2.15, y: 1.75}
+  clawHitboxOffset: {x: 1.18, y: 1}
+  viegoHitstunSec: 0.18
+  viegoPostHitInvulnSec: 0.45
+  comboChainWindowSec: 0.24
+  deathAnimDurationSec: 0.85

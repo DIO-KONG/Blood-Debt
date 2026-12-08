@@ -4,6 +4,7 @@
   "references": [
     "BloodDebt.Core",
     "BloodDebt.Level",
+    "BloodDebt.Gameplay",
     "Unity.RenderPipelines.Core.Runtime",
     "Unity.RenderPipelines.Universal.Runtime",
     "Unity.RenderPipelines.Universal.2D.Runtime",

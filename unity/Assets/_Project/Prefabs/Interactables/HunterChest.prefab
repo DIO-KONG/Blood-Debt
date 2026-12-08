@@ -152,11 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92e992cb777784f338e9d33747822c8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BloodDebt.Level::BloodDebt.Level.HunterChest
-  spriteRenderer: {fileID: 0}
   closedSprite: {fileID: 21300000, guid: 188403add45214daea8d6472894d23e7, type: 3}
   openedSprite: {fileID: 21300000, guid: a0552623a74cc4dffbac2beb2b6af6ec, type: 3}
   smashedSprite: {fileID: 21300000, guid: cb4e02026f7884cb0a96e804b078161a, type: 3}
-  isGreedVault: 0
-  standardGoldReward: 40
-  greedGoldReward: 60
-  healFraction: 0.25
+  isGreedTier: 0

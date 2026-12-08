@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5edce0c44760d413e8adb30cfc6ba85e, type: 3}
+  m_Name: BloodThrallConfig
+  m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.EnemyConfigSO
+  entityId: blood_thrall
+  displayName: "\u8840\u5974\u6742\u5175"
+  maxHp: 40
+  moveSpeed: 3.4
+  patrolSpeed: 1.6
+  patrolRadius: 3.5
+  aggroRange: 8
+  attackRange: 1.5
+  windupSec: 0.35
+  activeSec: 0.14
+  recoverySec: 0.35
+  cooldownSec: 0.9
+  attackDamage: 16
+  projectileSpeed: 15.5
+  recoilStepSpeed: 3.2
+  bloodDebtReward: 1
+  goldReward: 8
+  isElite: 0
+  isHighArmor: 0
+  hasFrontShield: 0
+  hasSuperArmor: 0
+  colliderSize: {x: 0.72, y: 1.6}
+  colliderOffset: {x: 0, y: 0.8}

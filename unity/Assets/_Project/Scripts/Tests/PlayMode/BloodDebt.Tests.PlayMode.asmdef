@@ -1,0 +1,28 @@
+{
+  "name": "BloodDebt.Tests.PlayMode",
+  "rootNamespace": "BloodDebt.Tests.PlayMode",
+  "references": [
+    "UnityEngine.TestRunner",
+    "BloodDebt.Core",
+    "BloodDebt.Level",
+    "BloodDebt.Gameplay",
+    "BloodDebt.Presentation",
+    "BloodDebt.UI",
+    "Unity.InputSystem",
+    "Unity.Cinemachine",
+    "Unity.RenderPipelines.Universal.2D.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

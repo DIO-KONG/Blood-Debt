@@ -1,0 +1,148 @@
+using BloodDebt.Core;
+using Unity.Cinemachine;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+namespace BloodDebt.Presentation
+{
+    /// <summary>
+    /// Subscribes to CombatFeedbackBus and GameEventBus to drive Cinemachine impulses,
+    /// dual-form ambient lighting, and runtime PostProcessVolume vignette surges.
+    /// </summary>
+    public class CombatFeedbackDirector : MonoBehaviour
+    {
+        [SerializeField] private CinemachineImpulseSource impulseSource;
+        [SerializeField] private Light2D globalLight2D;
+        [SerializeField] private Volume postProcessVolume;
+
+        private Vignette _runtimeVignette;
+        private PlayerForm _currentForm = PlayerForm.Mordecai;
+        private float _hpFraction = 1f;
+        private float _breachPulseTimerSec;
+
+        private void Awake()
+        {
+            if (impulseSource == null) impulseSource = FindAnyObjectByType<CinemachineImpulseSource>();
+            if (globalLight2D == null)
+            {
+                var lightGo = GameObject.Find("GlobalLight2D");
+                if (lightGo != null) globalLight2D = lightGo.GetComponent<Light2D>();
+            }
+            if (postProcessVolume == null)
+            {
+                postProcessVolume = FindAnyObjectByType<Volume>();
+            }
+            if (postProcessVolume != null && Application.isPlaying)
+            {
+                postProcessVolume.profile.TryGet(out _runtimeVignette);
+            }
+        }
+
+        public void Configure(CinemachineImpulseSource impulse, Light2D globalLight, Volume volume)
+        {
+            impulseSource = impulse;
+            globalLight2D = globalLight;
+            postProcessVolume = volume;
+        }
+
+        private void OnEnable()
+        {
+            CombatFeedbackBus.OnCombatHit += HandleCombatHit;
+            CombatFeedbackBus.OnDoorBreached += HandleDoorBreached;
+            CombatFeedbackBus.OnFlintlockFired += HandleFlintlockFired;
+            GameEventBus.OnFormChanged += HandleFormChanged;
+            GameEventBus.OnHealthChanged += HandleHealthChanged;
+        }
+
+        private void OnDisable()
+        {
+            CombatFeedbackBus.OnCombatHit -= HandleCombatHit;
+            CombatFeedbackBus.OnDoorBreached -= HandleDoorBreached;
+            CombatFeedbackBus.OnFlintlockFired -= HandleFlintlockFired;
+            GameEventBus.OnFormChanged -= HandleFormChanged;
+            GameEventBus.OnHealthChanged -= HandleHealthChanged;
+        }
+
+        private void HandleCombatHit(HitContext ctx)
+        {
+            if (impulseSource == null) return;
+            Vector2 dir = ctx.Direction.sqrMagnitude > 0.001f ? ctx.Direction.normalized : Vector2.right;
+            Vector3 velocity = new Vector3(dir.x, -0.35f, 0f).normalized * Mathf.Max(0.15f, ctx.ImpulseForce);
+            impulseSource.GenerateImpulseAtPositionWithVelocity(ctx.Point, velocity);
+        }
+
+        private void HandleDoorBreached(DoorBreachContext ctx)
+        {
+            _breachPulseTimerSec = ctx.DilationDurationSec;
+            if (impulseSource != null)
+            {
+                Vector3 velocity = new Vector3(ctx.DirectionX * 0.9f, -0.45f, 0f);
+                impulseSource.GenerateImpulseAtPositionWithVelocity(ctx.Position, velocity);
+            }
+        }
+
+        private void HandleFlintlockFired(Vector2 muzzlePos, Vector2 dir)
+        {
+            if (impulseSource == null) return;
+            Vector3 velocity = new Vector3(-dir.x * 0.65f, 0.25f, 0f);
+            impulseSource.GenerateImpulseAtPositionWithVelocity(muzzlePos, velocity);
+        }
+
+        private void HandleFormChanged(PlayerForm form)
+        {
+            _currentForm = form;
+            if (globalLight2D != null)
+            {
+                if (form == PlayerForm.Mordecai)
+                {
+                    globalLight2D.intensity = 0.24f;
+                    globalLight2D.color = new Color(0.60f, 0.68f, 0.80f, 1f);
+                }
+                else
+                {
+                    globalLight2D.intensity = 0.35f;
+                    globalLight2D.color = new Color(0.76f, 0.42f, 0.50f, 1f);
+                }
+            }
+        }
+
+        private void HandleHealthChanged(float current, float max, bool drainFrozen)
+        {
+            _hpFraction = max > 0.01f ? Mathf.Clamp01(current / max) : 0f;
+        }
+
+        private void Update()
+        {
+            if (_breachPulseTimerSec > 0f)
+            {
+                _breachPulseTimerSec = Mathf.Max(0f, _breachPulseTimerSec - Time.deltaTime);
+            }
+
+            if (_runtimeVignette == null && postProcessVolume != null && Application.isPlaying)
+            {
+                postProcessVolume.profile.TryGet(out _runtimeVignette);
+            }
+
+            if (_runtimeVignette != null)
+            {
+                _runtimeVignette.intensity.overrideState = true;
+                _runtimeVignette.color.overrideState = true;
+
+                if (_currentForm == PlayerForm.Mordecai)
+                {
+                    _runtimeVignette.color.value = Color.black;
+                    _runtimeVignette.intensity.value = 0.28f;
+                }
+                else
+                {
+                    float lowHpFactor = 1f - _hpFraction;
+                    float pulse = 0.05f * Mathf.Sin(Time.time * 6.5f);
+                    float breachBoost = _breachPulseTimerSec > 0f ? 0.10f : 0f;
+                    _runtimeVignette.color.value = new Color(0.55f, 0.04f, 0.08f, 1f);
+                    _runtimeVignette.intensity.value = Mathf.Clamp(0.36f + lowHpFactor * 0.20f + pulse + breachBoost, 0.30f, 0.62f);
+                }
+            }
+        }
+    }
+}

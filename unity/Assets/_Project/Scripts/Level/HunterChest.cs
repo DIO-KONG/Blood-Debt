@@ -1,0 +1,143 @@
+using BloodDebt.Core;
+using UnityEngine;
+
+namespace BloodDebt.Level
+{
+    public enum HunterChestState
+    {
+        Closed = 0,
+        Opened = 1,
+        Smashed = 2
+    }
+
+    /// <summary>
+    /// Hunter chest: Mordecai opens safely with [E] for Gold + 25% HP + 3 Silver Bullets;
+    /// Viego contact or claw swings smash it to splinters with 0 loot.
+    /// </summary>
+    [RequireComponent(typeof(BoxCollider2D))]
+    [RequireComponent(typeof(SpriteRenderer))]
+    public class HunterChest : MonoBehaviour, IInteractable
+    {
+        [SerializeField] private Sprite closedSprite;
+        [SerializeField] private Sprite openedSprite;
+        [SerializeField] private Sprite smashedSprite;
+        [SerializeField] private bool isGreedTier;
+
+        private SpriteRenderer _sr;
+
+        public HunterChestState State { get; private set; } = HunterChestState.Closed;
+        public bool IsGreedTier => isGreedTier;
+
+        public InteractableKind Kind => InteractableKind.HunterChest;
+
+        private void Awake()
+        {
+            _sr = GetComponent<SpriteRenderer>();
+            gameObject.layer = BloodDebtConstants.LayerInteractable;
+        }
+
+        public void ConfigureAssets(Sprite closed, Sprite opened, Sprite smashed)
+        {
+            closedSprite = closed;
+            openedSprite = opened;
+            smashedSprite = smashed;
+        }
+
+        public void ConfigureTier(bool greed)
+        {
+            isGreedTier = greed;
+        }
+
+        public void ResetChest()
+        {
+            if (_sr == null) _sr = GetComponent<SpriteRenderer>();
+            State = HunterChestState.Closed;
+            if (closedSprite != null) _sr.sprite = closedSprite;
+        }
+
+        public bool CanInteract(PlayerForm form)
+        {
+            return State == HunterChestState.Closed && form == PlayerForm.Mordecai;
+        }
+
+        public string GetPromptText(PlayerForm form)
+        {
+            if (State != HunterChestState.Closed) return string.Empty;
+            return form == PlayerForm.Mordecai
+                ? "[E] 开启猎人宝箱 (金币 / +25%生命 / 补满银弹)"
+                : "狂暴态无法精细开箱：碰触将直接撞毁！";
+        }
+
+        public void Interact(IPlayerInteractionContext player)
+        {
+            if (player == null || State != HunterChestState.Closed || player.CurrentForm != PlayerForm.Mordecai)
+            {
+                return;
+            }
+
+            if (_sr == null) _sr = GetComponent<SpriteRenderer>();
+            State = HunterChestState.Opened;
+            if (openedSprite != null)
+            {
+                _sr.sprite = openedSprite;
+            }
+
+            int gold = isGreedTier ? 60 : 40;
+            player.GrantChestRewards(gold, 0.25f, true);
+            GameEventBus.RaisePromptChanged($"开启宝箱：+{gold} 金币 · +25% 生命 · 银弹补满", 2.4f);
+        }
+
+        public bool TrySmash()
+        {
+            if (State != HunterChestState.Closed)
+            {
+                return false;
+            }
+
+            if (_sr == null) _sr = GetComponent<SpriteRenderer>();
+            State = HunterChestState.Smashed;
+            if (smashedSprite != null)
+            {
+                _sr.sprite = smashedSprite;
+            }
+
+            CombatFeedbackBus.RaiseCombatHit(new HitContext
+            {
+                Point = (Vector2)transform.position + new Vector2(0f, 0.35f),
+                Direction = Vector2.right,
+                Kind = AttackKind.ViegoClaw,
+                Outcome = DamageOutcome.Hit,
+                IsElite = false,
+                ShieldBroken = false,
+                HitstopSec = 0.02f,
+                ImpulseForce = 0.30f
+            });
+            GameEventBus.RaisePromptChanged("狂暴佛耶戈撞毁了未开启的猎人宝箱！（颗粒无收）", 2.4f);
+            return true;
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            TrySmashIfViego(other);
+        }
+
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            TrySmashIfViego(other);
+        }
+
+        private void TrySmashIfViego(Collider2D other)
+        {
+            if (State != HunterChestState.Closed || other == null)
+            {
+                return;
+            }
+
+            IPlayerInteractionContext ctx = other.GetComponentInParent<IPlayerInteractionContext>();
+            if (ctx != null && ctx.CurrentForm == PlayerForm.Viego)
+            {
+                TrySmash();
+            }
+        }
+    }
+}

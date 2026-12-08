@@ -9,26 +9,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6b1b0bb02f354f56b6779f67eaee5d7, type: 3}
+  m_Script: {fileID: 11500000, guid: f2b97302c9e1f4c13a2b46ed8869f686, type: 3}
   m_Name: BloodDebtFormulaConfig
-  m_EditorClassIdentifier: BloodDebt.Gameplay::BloodDebt.Gameplay.BloodDebtFormulaConfigSO
+  m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.BloodDebtFormulaConfigSO
   awakeningThreshold: 8
   normalMaxStacks: 20
   overflowMaxStacks: 25
-  unawakenedAtkBase: 0.35
-  unawakenedAtkPerStack: 0.06
-  unawakenedSpdPerStack: 0.015
-  awakenedAtkBase: 1.15
+  lowBaseAtkMultiplier: 0.35
+  lowAtkPerStack: 0.06
+  lowSpeedPerStack: 0.015
+  awakenedBaseAtkMultiplier: 1.15
   awakenedAtkPerExtraStack: 0.1
-  awakenedSpdPerStack: 0.025
-  baseDrainPctPerSec: 0.045
-  drainPctPerStackPerSec: 0.0045
-  killHealPctNormal: 0.12
-  killHealPctElite: 0.2
-  killGraceDuration: 0.65
-  eliteHitStanchDuration: 0.3
-  breachDilationDuration: 0.8
-  breachWorldTimeScale: 0.25
-  lastStandMinHpPct: 0.2
-  lastStandBonusDebt: 5
-  lastStandInvulnDuration: 0.55
+  awakenedSpeedPerStack: 0.025
+  baseDrainFractionPerSec: 0.045
+  drainFractionPerStackPerSec: 0.0045
+  killHealNormalFraction: 0.12
+  killHealEliteFraction: 0.2
+  killGraceFreezeSec: 0.65
+  eliteHitStanchSec: 0.3
+  breachDilationScale: 0.25
+  breachDilationDurationSec: 0.8
+  lastStandHpFloorFraction: 0.2
+  lastStandBonusStacks: 5
+  altarRekindleHpFloorFraction: 0.7

@@ -1,0 +1,60 @@
+using System;
+
+namespace BloodDebt.Core
+{
+    /// <summary>
+    /// Static zero-allocation event bus for gameplay state and UI synchronization.
+    /// </summary>
+    public static class GameEventBus
+    {
+        public static event Action<PlayerForm> OnFormChanged;
+        public static event Action<float, float, bool> OnHealthChanged;
+        public static event Action<int, int, bool> OnBloodDebtChanged;
+        public static event Action<int, bool> OnLanternShattered;
+        public static event Action<int, int> OnAmmoChanged;
+        public static event Action<int, int> OnGoldChanged;
+        public static event Action<string, float> OnPromptChanged;
+        public static event Action<ThemeId> OnAltarReached;
+        public static event Action<RunPhase> OnRunPhaseChanged;
+
+        public static void RaiseFormChanged(PlayerForm form)
+            => OnFormChanged?.Invoke(form);
+
+        public static void RaiseHealthChanged(float current, float max, bool drainFrozen)
+            => OnHealthChanged?.Invoke(current, max, drainFrozen);
+
+        public static void RaiseBloodDebtChanged(int stacks, int maxStacks, bool isAwakened)
+            => OnBloodDebtChanged?.Invoke(stacks, maxStacks, isAwakened);
+
+        public static void RaiseLanternShattered(int stacks, bool isForcedLastStand)
+            => OnLanternShattered?.Invoke(stacks, isForcedLastStand);
+
+        public static void RaiseAmmoChanged(int current, int max)
+            => OnAmmoChanged?.Invoke(current, max);
+
+        public static void RaiseGoldChanged(int totalGold, int delta)
+            => OnGoldChanged?.Invoke(totalGold, delta);
+
+        public static void RaisePromptChanged(string message, float durationSec = 2.5f)
+            => OnPromptChanged?.Invoke(message, durationSec);
+
+        public static void RaiseAltarReached(ThemeId completedTheme)
+            => OnAltarReached?.Invoke(completedTheme);
+
+        public static void RaiseRunPhaseChanged(RunPhase phase)
+            => OnRunPhaseChanged?.Invoke(phase);
+
+        public static void ClearAll()
+        {
+            OnFormChanged = null;
+            OnHealthChanged = null;
+            OnBloodDebtChanged = null;
+            OnLanternShattered = null;
+            OnAmmoChanged = null;
+            OnGoldChanged = null;
+            OnPromptChanged = null;
+            OnAltarReached = null;
+            OnRunPhaseChanged = null;
+        }
+    }
+}
