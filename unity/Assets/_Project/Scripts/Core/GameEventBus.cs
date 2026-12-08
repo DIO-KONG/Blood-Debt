@@ -9,10 +9,14 @@ namespace BloodDebt.Core
     {
         public static event Action<PlayerForm> OnFormChanged;
         public static event Action<float, float, bool> OnHealthChanged;
+        public static event Action<float, float> OnShieldChanged;
         public static event Action<int, int, bool> OnBloodDebtChanged;
         public static event Action<int, bool> OnLanternShattered;
         public static event Action<int, int> OnAmmoChanged;
         public static event Action<int, int> OnGoldChanged;
+        public static event Action OnRelicsChanged;
+        public static event Action<ThemeId, int, int, int> OnThemeStageStarted;
+        public static event Action<UnityEngine.Color, float, UnityEngine.Color, float, UnityEngine.Color, PlayerForm> OnThemeLightingChanged;
         public static event Action<string, float> OnPromptChanged;
         public static event Action<ThemeId> OnAltarReached;
         public static event Action<RunPhase> OnRunPhaseChanged;
@@ -22,6 +26,9 @@ namespace BloodDebt.Core
 
         public static void RaiseHealthChanged(float current, float max, bool drainFrozen)
             => OnHealthChanged?.Invoke(current, max, drainFrozen);
+
+        public static void RaiseShieldChanged(float currentShield, float maxHp)
+            => OnShieldChanged?.Invoke(currentShield, maxHp);
 
         public static void RaiseBloodDebtChanged(int stacks, int maxStacks, bool isAwakened)
             => OnBloodDebtChanged?.Invoke(stacks, maxStacks, isAwakened);
@@ -34,6 +41,21 @@ namespace BloodDebt.Core
 
         public static void RaiseGoldChanged(int totalGold, int delta)
             => OnGoldChanged?.Invoke(totalGold, delta);
+
+        public static void RaiseRelicsChanged()
+            => OnRelicsChanged?.Invoke();
+
+        public static void RaiseThemeStageStarted(ThemeId themeId, int stageIndex, int totalStages, int seed)
+            => OnThemeStageStarted?.Invoke(themeId, stageIndex, totalStages, seed);
+
+        public static void RaiseThemeLightingChanged(
+            UnityEngine.Color mordColor,
+            float mordIntensity,
+            UnityEngine.Color viegoColor,
+            float viegoIntensity,
+            UnityEngine.Color camBackground,
+            PlayerForm activeForm)
+            => OnThemeLightingChanged?.Invoke(mordColor, mordIntensity, viegoColor, viegoIntensity, camBackground, activeForm);
 
         public static void RaisePromptChanged(string message, float durationSec = 2.5f)
             => OnPromptChanged?.Invoke(message, durationSec);
@@ -48,10 +70,14 @@ namespace BloodDebt.Core
         {
             OnFormChanged = null;
             OnHealthChanged = null;
+            OnShieldChanged = null;
             OnBloodDebtChanged = null;
             OnLanternShattered = null;
             OnAmmoChanged = null;
             OnGoldChanged = null;
+            OnRelicsChanged = null;
+            OnThemeStageStarted = null;
+            OnThemeLightingChanged = null;
             OnPromptChanged = null;
             OnAltarReached = null;
             OnRunPhaseChanged = null;

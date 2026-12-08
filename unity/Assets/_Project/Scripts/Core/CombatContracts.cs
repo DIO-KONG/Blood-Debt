@@ -32,6 +32,19 @@ namespace BloodDebt.Core
         Death = 19
     }
 
+    public enum RelicId
+    {
+        OverloadShatter = 0,
+        PiercingSilver = 1,
+        BoilingBloodwave = 2
+    }
+
+    public enum RunGameMode
+    {
+        FullThreeThemeRun = 0,
+        SingleStageShowcase = 1
+    }
+
     public enum AttackKind
     {
         MordecaiSword = 0,
@@ -39,7 +52,10 @@ namespace BloodDebt.Core
         ViegoClaw = 2,
         EnemyMelee = 3,
         EnemyProjectile = 4,
-        HazardSpike = 5
+        HazardSpike = 5,
+        RelicOverloadShatter = 6,
+        RelicBoilingBloodwave = 7,
+        RelicBurningZone = 8
     }
 
     public enum DamageOutcome
@@ -60,7 +76,8 @@ namespace BloodDebt.Core
     {
         Playing = 0,
         Victory = 1,
-        Defeat = 2
+        Defeat = 2,
+        AltarSanctuary = 3
     }
 
     public enum PlayerInputCommand
@@ -92,6 +109,7 @@ namespace BloodDebt.Core
         public float AppliedDamage;
         public bool TargetIsElite;
         public bool TargetIsHighArmor;
+        public bool GrantsMajorKillHeal;
         public bool ShieldWasBroken;
         public int BloodDebtReward;
         public int GoldReward;
@@ -127,6 +145,7 @@ namespace BloodDebt.Core
     {
         PlayerForm CurrentForm { get; }
         void GrantChestRewards(int gold, float healFraction, bool refillAmmo);
+        void GrantGreedChestRelicOrGold(int deterministicRollSeed, int fallbackBonusGold);
         void RekindleAtAltar(ThemeId completedTheme);
     }
 
@@ -141,5 +160,6 @@ namespace BloodDebt.Core
     public interface IEnemySpawnInitializable
     {
         void ApplyConfigOverride(EnemyConfigSO configOverride);
+        void ApplyThemeMaxHp(float maxHpOverride);
     }
 }

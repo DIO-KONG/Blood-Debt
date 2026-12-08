@@ -20,6 +20,10 @@ namespace BloodDebt.Presentation
         private PlayerForm _currentForm = PlayerForm.Mordecai;
         private float _hpFraction = 1f;
         private float _breachPulseTimerSec;
+        private Color _mordecaiAmbientCol = new Color(0.60f, 0.68f, 0.80f, 1f);
+        private float _mordecaiAmbientInt = 0.24f;
+        private Color _viegoAmbientCol = new Color(0.76f, 0.42f, 0.50f, 1f);
+        private float _viegoAmbientInt = 0.35f;
 
         private void Awake()
         {
@@ -53,6 +57,7 @@ namespace BloodDebt.Presentation
             CombatFeedbackBus.OnFlintlockFired += HandleFlintlockFired;
             GameEventBus.OnFormChanged += HandleFormChanged;
             GameEventBus.OnHealthChanged += HandleHealthChanged;
+            GameEventBus.OnThemeLightingChanged += ApplyThemeLighting;
         }
 
         private void OnDisable()
@@ -62,6 +67,7 @@ namespace BloodDebt.Presentation
             CombatFeedbackBus.OnFlintlockFired -= HandleFlintlockFired;
             GameEventBus.OnFormChanged -= HandleFormChanged;
             GameEventBus.OnHealthChanged -= HandleHealthChanged;
+            GameEventBus.OnThemeLightingChanged -= ApplyThemeLighting;
         }
 
         private void HandleCombatHit(HitContext ctx)
@@ -89,6 +95,19 @@ namespace BloodDebt.Presentation
             impulseSource.GenerateImpulseAtPositionWithVelocity(muzzlePos, velocity);
         }
 
+        public void ApplyThemeLighting(Color mordCol, float mordInt, Color viegCol, float viegInt, Color camBg, PlayerForm activeForm)
+        {
+            _mordecaiAmbientCol = mordCol;
+            _mordecaiAmbientInt = mordInt;
+            _viegoAmbientCol = viegCol;
+            _viegoAmbientInt = viegInt;
+            if (Camera.main != null)
+            {
+                Camera.main.backgroundColor = camBg;
+            }
+            HandleFormChanged(activeForm);
+        }
+
         private void HandleFormChanged(PlayerForm form)
         {
             _currentForm = form;
@@ -96,13 +115,13 @@ namespace BloodDebt.Presentation
             {
                 if (form == PlayerForm.Mordecai)
                 {
-                    globalLight2D.intensity = 0.24f;
-                    globalLight2D.color = new Color(0.60f, 0.68f, 0.80f, 1f);
+                    globalLight2D.intensity = _mordecaiAmbientInt;
+                    globalLight2D.color = _mordecaiAmbientCol;
                 }
                 else
                 {
-                    globalLight2D.intensity = 0.35f;
-                    globalLight2D.color = new Color(0.76f, 0.42f, 0.50f, 1f);
+                    globalLight2D.intensity = _viegoAmbientInt;
+                    globalLight2D.color = _viegoAmbientCol;
                 }
             }
         }

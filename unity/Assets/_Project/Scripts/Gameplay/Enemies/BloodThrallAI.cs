@@ -41,7 +41,7 @@ namespace BloodDebt.Gameplay.Enemies
                     }
                     SetFacing((int)PatrolDir);
                     AnimDriver.PlayLoop("run", 0.7f);
-                    Rb.linearVelocity = new Vector2(PatrolDir * config.patrolSpeed * worldScale, vy * worldScale);
+                    Rb.linearVelocity = new Vector2(PatrolDir * EffectivePatrolSpeed * worldScale, vy * worldScale);
                     break;
 
                 case State.Chase:
@@ -70,8 +70,8 @@ namespace BloodDebt.Gameplay.Enemies
                     bool canStep = HasGroundAhead(dir) && !HasWallAhead(dir);
                     if (canStep)
                     {
-                        AnimDriver.PlayLoop("run", 1.0f);
-                        Rb.linearVelocity = new Vector2(dir * config.moveSpeed * worldScale, vy * worldScale);
+                        AnimDriver.PlayLoop("run", HasSpeedBuff ? 1.25f : 1.0f);
+                        Rb.linearVelocity = new Vector2(dir * EffectiveMoveSpeed * worldScale, vy * worldScale);
                     }
                     else
                     {

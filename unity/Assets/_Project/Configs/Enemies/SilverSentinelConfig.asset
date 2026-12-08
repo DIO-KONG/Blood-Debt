@@ -31,6 +31,7 @@ MonoBehaviour:
   goldReward: 22
   isElite: 0
   isHighArmor: 1
+  grantsMajorKillHeal: 0
   hasFrontShield: 1
   hasSuperArmor: 1
   colliderSize: {x: 0.84, y: 1.82}

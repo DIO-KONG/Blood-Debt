@@ -5,6 +5,7 @@ using BloodDebt.Gameplay.Enemies;
 using BloodDebt.Gameplay.Input;
 using BloodDebt.Gameplay.Player;
 using BloodDebt.Level;
+using BloodDebt.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -47,6 +48,7 @@ namespace BloodDebt.Tests.PlayMode
             {
                 _input.ClearSimulatedOverrides();
             }
+            RunLaunchConfig.ResetToDefaults();
             LocalTimeScaleService.Reset();
             Time.timeScale = 1.0f;
         }
@@ -337,6 +339,7 @@ namespace BloodDebt.Tests.PlayMode
         [UnityTest]
         public IEnumerator Theme01StitcherAndAltarRekindle_CompleteVerticalSliceAndRestart()
         {
+            RunLaunchConfig.ConfigureShowcase(ThemeId.T01_OuterWall, RunLaunchConfig.DefaultSeed);
             yield return LoadCleanGameplayScene();
 
             Assert.AreEqual(7, _session.Stitcher.ActiveChunks.Count);
@@ -359,6 +362,16 @@ namespace BloodDebt.Tests.PlayMode
             Assert.AreEqual(PlayerForm.Mordecai, _player.CurrentForm);
             Assert.AreEqual(0, _debt.CurrentStacks);
             Assert.GreaterOrEqual(_player.CurrentHp, 70f);
+            Assert.AreEqual(RunPhase.AltarSanctuary, _player.CurrentRunPhase);
+
+            AltarDraftPresenter altarUi = Object.FindAnyObjectByType<AltarDraftPresenter>();
+            Assert.IsNotNull(altarUi, "AltarDraftPresenter missing in Gameplay_Run");
+            Assert.AreEqual(AltarFlowStep.DraftUnlock, altarUi.CurrentStep);
+            Assert.IsTrue(altarUi.SelectDraftOption(0));
+            Assert.AreEqual(AltarFlowStep.GoldForge, altarUi.CurrentStep);
+            altarUi.CompleteAltarAndProceed();
+            yield return null;
+
             Assert.AreEqual(RunPhase.Victory, _player.CurrentRunPhase);
 
             // Restart via [R] input buffer

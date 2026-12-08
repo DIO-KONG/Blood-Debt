@@ -24,9 +24,11 @@ namespace BloodDebt.Level
         [SerializeField] private bool isGreedTier;
 
         private SpriteRenderer _sr;
+        private int _chestSeed;
 
         public HunterChestState State { get; private set; } = HunterChestState.Closed;
         public bool IsGreedTier => isGreedTier;
+        public int ChestSeed => _chestSeed;
 
         public InteractableKind Kind => InteractableKind.HunterChest;
 
@@ -46,6 +48,12 @@ namespace BloodDebt.Level
         public void ConfigureTier(bool greed)
         {
             isGreedTier = greed;
+        }
+
+        public void ConfigureTierAndSeed(bool greed, int deterministicSeed)
+        {
+            isGreedTier = greed;
+            _chestSeed = deterministicSeed;
         }
 
         public void ResetChest()
@@ -82,9 +90,21 @@ namespace BloodDebt.Level
                 _sr.sprite = openedSprite;
             }
 
-            int gold = isGreedTier ? 60 : 40;
+            int seed = _chestSeed != 0
+                ? _chestSeed
+                : Mathf.RoundToInt(transform.position.x * 100f) ^ Mathf.RoundToInt(transform.position.y * 31f);
+            var rng = new System.Random(seed);
+            int gold = isGreedTier ? (50 + rng.Next(0, 21)) : (30 + rng.Next(0, 21));
+
             player.GrantChestRewards(gold, 0.25f, true);
-            GameEventBus.RaisePromptChanged($"开启宝箱：+{gold} 金币 · +25% 生命 · 银弹补满", 2.4f);
+            if (isGreedTier)
+            {
+                player.GrantGreedChestRelicOrGold(seed ^ 0x5A17, 40);
+            }
+            else
+            {
+                GameEventBus.RaisePromptChanged($"开启宝箱：+{gold} 金币 · +25% 生命 · 银弹补满", 2.4f);
+            }
         }
 
         public bool TrySmash()

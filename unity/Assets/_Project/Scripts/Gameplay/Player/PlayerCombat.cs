@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using BloodDebt.Core;
+using BloodDebt.Gameplay.Enemies;
 using BloodDebt.Level;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -7,21 +8,30 @@ using UnityEngine.Rendering.Universal;
 namespace BloodDebt.Gameplay.Player
 {
     /// <summary>
-    /// Executes zero-GC melee hitboxes (Mordecai short sword 2-hit + Viego blood claw 3-hit)
-    /// and Mordecai 3-round flintlock hitscan with muzzle flash illumination.
+    /// Executes zero-GC melee hitboxes, Mordecai flintlock (with Piercing Silver Lv.1-Lv.3),
+    /// Overload Shatter (Lv.1-Lv.3), and Boiling Bloodwave (Lv.1-Lv.3).
     /// </summary>
     public class PlayerCombat : MonoBehaviour
     {
         [SerializeField] private PlayerFormConfigSO config;
         [SerializeField] private Light2D muzzleFlashLight;
         [SerializeField] private LineRenderer bulletTracerLine;
+        [SerializeField] private BloodwaveProjectile bloodwavePrefab;
+        [SerializeField] private RelicHazardZone relicZonePrefab;
 
         private readonly Collider2D[] _overlapBuffer = new Collider2D[16];
+        private readonly Collider2D[] _shatterBuffer = new Collider2D[32];
+        private readonly Collider2D[] _shrapnelBuffer = new Collider2D[16];
         private readonly RaycastHit2D[] _rayBuffer = new RaycastHit2D[16];
         private readonly HashSet<EntityId> _swingHitIds = new HashSet<EntityId>(16);
+        private readonly HashSet<EntityId> _shotHitIds = new HashSet<EntityId>(16);
+        private readonly HashSet<EntityId> _shatterHitIds = new HashSet<EntityId>(32);
+        private readonly HashSet<EntityId> _shrapnelHitIds = new HashSet<EntityId>(16);
 
         private ContactFilter2D _enemyAndInteractableFilter;
-        private ContactFilter2D _enemyOnlyFilter;
+        private ContactFilter2D _enemyOnlyRayFilter;
+        private ContactFilter2D _enemyBoxFilter;
+        private PoolManager _pool;
         private float _muzzleLightTimerSec;
         private float _tracerTimerSec;
 
@@ -33,10 +43,13 @@ namespace BloodDebt.Gameplay.Player
             _enemyAndInteractableFilter = new ContactFilter2D { useTriggers = true, useLayerMask = true };
             _enemyAndInteractableFilter.SetLayerMask((1 << BloodDebtConstants.LayerEnemy) | (1 << BloodDebtConstants.LayerInteractable));
 
-            _enemyOnlyFilter = new ContactFilter2D { useTriggers = false, useLayerMask = true };
-            _enemyOnlyFilter.SetLayerMask((1 << BloodDebtConstants.LayerEnemy) | (1 << BloodDebtConstants.LayerTerrainSolid));
+            _enemyOnlyRayFilter = new ContactFilter2D { useTriggers = false, useLayerMask = true };
+            _enemyOnlyRayFilter.SetLayerMask((1 << BloodDebtConstants.LayerEnemy) | (1 << BloodDebtConstants.LayerTerrainSolid));
 
-            EnsureMuzzleAndTracer();
+            _enemyBoxFilter = new ContactFilter2D { useTriggers = false, useLayerMask = true };
+            _enemyBoxFilter.SetLayerMask(1 << BloodDebtConstants.LayerEnemy);
+
+            EnsurePoolAndVisuals();
             RefillAmmoToFull();
         }
 
@@ -45,12 +58,19 @@ namespace BloodDebt.Gameplay.Player
             config = cfg;
             if (muzzleLight != null) muzzleFlashLight = muzzleLight;
             if (tracer != null) bulletTracerLine = tracer;
-            EnsureMuzzleAndTracer();
+            EnsurePoolAndVisuals();
             RefillAmmoToFull();
         }
 
-        private void EnsureMuzzleAndTracer()
+        public void SetRelicPrefabs(BloodwaveProjectile wavePrefab, RelicHazardZone zonePrefab)
         {
+            if (wavePrefab != null) bloodwavePrefab = wavePrefab;
+            if (zonePrefab != null) relicZonePrefab = zonePrefab;
+        }
+
+        private void EnsurePoolAndVisuals()
+        {
+            if (_pool == null) _pool = FindAnyObjectByType<PoolManager>();
             if (muzzleFlashLight != null)
             {
                 muzzleFlashLight.enabled = false;
@@ -115,9 +135,6 @@ namespace BloodDebt.Gameplay.Player
             }
         }
 
-        /// <summary>
-        /// Evaluates melee overlap during an attack's active frames, returning true if any kill occurred.
-        /// </summary>
         public void ExecuteMeleeActiveWindow(
             PlayerForm form,
             AttackKind kind,
@@ -152,7 +169,6 @@ namespace BloodDebt.Gameplay.Player
                 Collider2D col = _overlapBuffer[i];
                 if (col == null) continue;
 
-                // Viego claws smash closed chests immediately!
                 if (form == PlayerForm.Viego && col.gameObject.layer == BloodDebtConstants.LayerInteractable)
                 {
                     HunterChest chest = col.GetComponentInParent<HunterChest>();
@@ -212,7 +228,7 @@ namespace BloodDebt.Gameplay.Player
                         {
                             playerHp = debtSystem.NotifyEnemyKilled(
                                 form == PlayerForm.Viego,
-                                report.TargetIsElite,
+                                report.GrantsMajorKillHeal,
                                 report.BloodDebtReward,
                                 playerHp,
                                 playerMaxHp);
@@ -243,24 +259,40 @@ namespace BloodDebt.Gameplay.Player
         public void ExecuteFlintlockShot(
             int facingDir,
             BloodDebtSystem debtSystem,
+            PlayerRelicInventory relics,
+            DualFormHFSM owner,
             ref float playerHp,
             float playerMaxHp,
             out int goldEarned)
         {
             goldEarned = 0;
+            EnsurePoolAndVisuals();
+
             float range = config != null ? config.flintlockRange : 13.5f;
             float dmg = config != null ? config.flintlockDamage : 50f;
+            int silverLv = relics != null ? relics.GetLevel(RelicId.PiercingSilver) : 0;
+            RelicConfigSO silverCfg = silverLv > 0 ? relics.GetConfig(RelicId.PiercingSilver) : null;
+            RelicLevelParams silverParams = silverCfg != null ? silverCfg.GetParamsForLevel(silverLv) : default;
+            if (silverLv >= 2 && silverParams.damageMultiplier > 0f)
+            {
+                dmg *= silverParams.damageMultiplier;
+            }
+            else if (silverLv >= 2)
+            {
+                dmg *= 1.25f;
+            }
+
             Vector2 muzzlePos = (Vector2)transform.position + new Vector2(0.75f * facingDir, 1.15f);
             Vector2 dir = new Vector2(facingDir, 0f);
 
             TriggerMuzzleVisual(muzzlePos, muzzlePos + dir * range);
 
-            int hitCount = Physics2D.BoxCast(muzzlePos, new Vector2(0.32f, 0.55f), 0f, dir, _enemyOnlyFilter, _rayBuffer, range);
+            int hitCount = Physics2D.BoxCast(muzzlePos, new Vector2(0.32f, 0.55f), 0f, dir, _enemyOnlyRayFilter, _rayBuffer, range);
             Vector2 endPoint = muzzlePos + dir * range;
+            int enemiesHitCount = 0;
 
             if (hitCount > 0)
             {
-                // Sort nearest distance first (tiny <= 16 insertion sort, zero GC)
                 for (int i = 1; i < hitCount; i++)
                 {
                     RaycastHit2D cur = _rayBuffer[i];
@@ -272,6 +304,8 @@ namespace BloodDebt.Gameplay.Player
                     }
                     _rayBuffer[j + 1] = cur;
                 }
+
+                _shotHitIds.Clear();
 
                 for (int i = 0; i < hitCount; i++)
                 {
@@ -287,7 +321,12 @@ namespace BloodDebt.Gameplay.Player
                     IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
                     if (target == null || !target.IsAlive) continue;
 
+                    EntityId targetKey = ((Component)target).GetEntityId();
+                    if (!_shotHitIds.Add(targetKey)) continue;
+
+                    enemiesHitCount++;
                     endPoint = hit.point;
+
                     DamageReport report = target.ReceiveDamage(new DamageRequest
                     {
                         Amount = dmg,
@@ -300,17 +339,40 @@ namespace BloodDebt.Gameplay.Player
                         KnockbackSpeed = 6.5f
                     });
 
-                    if (report.Outcome == DamageOutcome.Killed)
+                    if (silverLv >= 1)
                     {
-                        goldEarned += report.GoldReward;
+                        // Piercing Silver grants +2 Blood Debt per enemy pierced!
+                        int stacksPerHit = silverParams.stackDamageScale > 0f ? Mathf.RoundToInt(silverParams.stackDamageScale) : 2;
                         if (debtSystem != null)
                         {
-                            playerHp = debtSystem.NotifyEnemyKilled(
-                                false,
-                                report.TargetIsElite,
-                                report.BloodDebtReward,
-                                playerHp,
-                                playerMaxHp);
+                            debtSystem.AddStacks(stacksPerHit, allowOverflow: false);
+                        }
+
+                        if (report.Outcome == DamageOutcome.Killed)
+                        {
+                            goldEarned += report.GoldReward;
+                            if (silverLv >= 3)
+                            {
+                                float shrapnelRadius = silverParams.shrapnelRadius > 0f ? silverParams.shrapnelRadius : 2.5f;
+                                int shrapnelStacks = silverParams.shrapnelBonusStacks > 0 ? silverParams.shrapnelBonusStacks : 3;
+                                TriggerSilverShrapnelBurst(hit.point, shrapnelRadius, shrapnelStacks, targetKey, debtSystem, ref goldEarned);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (report.Outcome == DamageOutcome.Killed)
+                        {
+                            goldEarned += report.GoldReward;
+                            if (debtSystem != null)
+                            {
+                                playerHp = debtSystem.NotifyEnemyKilled(
+                                    false,
+                                    report.GrantsMajorKillHeal,
+                                    report.BloodDebtReward,
+                                    playerHp,
+                                    playerMaxHp);
+                            }
                         }
                     }
 
@@ -325,7 +387,47 @@ namespace BloodDebt.Gameplay.Player
                         HitstopSec = 0.05f,
                         ImpulseForce = 0.65f
                     });
-                    break;
+
+                    // Standard flintlock stops on first enemy; Piercing Silver pierces every enemy along the line!
+                    if (silverLv <= 0)
+                    {
+                        break;
+                    }
+                }
+            }
+
+            if (silverLv >= 2)
+            {
+                int threshold = silverParams.multiHitRefundThreshold > 0 ? silverParams.multiHitRefundThreshold : 2;
+                if (enemiesHitCount >= threshold)
+                {
+                    RefundBullets(1);
+                    GameEventBus.RaisePromptChanged($"贯通银弹连穿 {enemiesHitCount} 敌：+1 银弹立即返还！", 1.8f);
+                }
+            }
+
+            if (silverLv >= 3 && relicZonePrefab != null)
+            {
+                float span = Mathf.Max(1.0f, Vector2.Distance(muzzlePos, endPoint));
+                Vector2 center = (muzzlePos + endPoint) * 0.5f;
+                float trailDur = silverParams.zoneDurationSec > 0f ? silverParams.zoneDurationSec : 1.5f;
+                float tickDmg = silverParams.zoneTickDamage > 0f ? silverParams.zoneTickDamage : 12f;
+                RelicHazardZone zone = _pool != null
+                    ? _pool.Spawn(relicZonePrefab, center, Quaternion.identity)
+                    : Instantiate(relicZonePrefab, center, Quaternion.identity);
+                if (zone != null)
+                {
+                    zone.ActivateZone(
+                        center,
+                        new Vector2(span, 0.85f),
+                        trailDur,
+                        tickDmg,
+                        0.45f,
+                        new Color(0.82f, 0.94f, 1.0f, 0.50f),
+                        AttackKind.RelicBurningZone,
+                        owner,
+                        _pool,
+                        relicZonePrefab);
                 }
             }
 
@@ -336,6 +438,255 @@ namespace BloodDebt.Gameplay.Player
             }
 
             CombatFeedbackBus.RaiseFlintlockFired(muzzlePos, dir);
+        }
+
+        private void TriggerSilverShrapnelBurst(
+            Vector2 center,
+            float radius,
+            int bonusStacks,
+            EntityId killedId,
+            BloodDebtSystem debtSystem,
+            ref int goldEarned)
+        {
+            if (debtSystem != null && bonusStacks > 0)
+            {
+                debtSystem.AddStacks(bonusStacks, allowOverflow: false);
+            }
+
+            int hits = Physics2D.OverlapBox(center, new Vector2(radius * 2f, radius * 2f), 0f, _enemyBoxFilter, _shrapnelBuffer);
+            _shrapnelHitIds.Clear();
+            for (int i = 0; i < hits; i++)
+            {
+                Collider2D col = _shrapnelBuffer[i];
+                if (col == null) continue;
+                IDamageable target = col.GetComponentInParent<IDamageable>();
+                if (target == null || !target.IsAlive) continue;
+                EntityId id = ((Component)target).GetEntityId();
+                if (id == killedId || !_shrapnelHitIds.Add(id)) continue;
+
+                if (Vector2.Distance(center, col.ClosestPoint(center)) > radius) continue;
+
+                DamageReport rep = target.ReceiveDamage(new DamageRequest
+                {
+                    Amount = 26f,
+                    HitPoint = col.ClosestPoint(center),
+                    HitDirection = ((Vector2)col.transform.position - center).normalized,
+                    Kind = AttackKind.MordecaiFlintlock,
+                    BloodDebtStacks = debtSystem != null ? debtSystem.CurrentStacks : 0,
+                    CanBreakFrontShield = false,
+                    HitstopSec = 0f,
+                    KnockbackSpeed = 3.0f
+                });
+                if (rep.Outcome == DamageOutcome.Killed)
+                {
+                    goldEarned += rep.GoldReward;
+                    if (debtSystem != null) debtSystem.AddStacks(Mathf.Max(1, rep.BloodDebtReward));
+                }
+            }
+
+            if (relicZonePrefab != null)
+            {
+                RelicHazardZone burst = _pool != null
+                    ? _pool.Spawn(relicZonePrefab, center, Quaternion.identity)
+                    : Instantiate(relicZonePrefab, center, Quaternion.identity);
+                if (burst != null)
+                {
+                    burst.ActivateVisualBurst(
+                        center,
+                        new Vector2(0.5f, 0.5f),
+                        new Vector2(radius * 1.8f, radius * 1.8f),
+                        0.22f,
+                        new Color(0.88f, 0.96f, 1.0f, 0.85f),
+                        _pool,
+                        relicZonePrefab);
+                }
+            }
+        }
+
+        public void ExecuteOverloadShatter(
+            Vector2 center,
+            int stacks,
+            int relicLevel,
+            RelicConfigSO cfg,
+            BloodDebtSystem debtSystem,
+            DualFormHFSM owner,
+            ref float shieldHp,
+            float maxHp,
+            out int goldEarned,
+            out float pendingDrainImmunitySec)
+        {
+            goldEarned = 0;
+            pendingDrainImmunitySec = 0f;
+            EnsurePoolAndVisuals();
+
+            RelicLevelParams p = cfg != null ? cfg.GetParamsForLevel(relicLevel) : default;
+            float radius = p.radiusOrRange > 0f ? p.radiusOrRange : (relicLevel >= 2 ? 18f : 14f);
+            float baseDmg = p.baseDamage > 0f ? p.baseDamage : (relicLevel >= 2 ? 110f : 80f);
+            float scaleDmg = p.stackDamageScale > 0f ? p.stackDamageScale : (relicLevel >= 2 ? 24f : 18f);
+            float nonEliteDamage = baseDmg + scaleDmg * stacks;
+            float shieldPerHitFrac = p.shieldPerHitFrac > 0f ? p.shieldPerHitFrac : 0.08f;
+            float shieldCapFrac = p.shieldCapFrac > 0f
+                ? p.shieldCapFrac
+                : (relicLevel >= 3 ? 0.70f : (relicLevel == 2 ? 0.55f : 0.40f));
+
+            int count = Physics2D.OverlapBox(center, new Vector2(radius * 2f, 10.0f), 0f, _enemyBoxFilter, _shatterBuffer);
+            _shatterHitIds.Clear();
+            int enemiesHit = 0;
+
+            for (int i = 0; i < count; i++)
+            {
+                Collider2D col = _shatterBuffer[i];
+                if (col == null) continue;
+                IDamageable target = col.GetComponentInParent<IDamageable>();
+                if (target == null || !target.IsAlive) continue;
+
+                EntityId key = ((Component)target).GetEntityId();
+                if (!_shatterHitIds.Add(key)) continue;
+
+                Vector2 closest = col.ClosestPoint(center);
+                if (Vector2.Distance(center, closest) > radius) continue;
+
+                enemiesHit++;
+                EnemyBase eb = target as EnemyBase;
+                bool isElite = eb != null && eb.IsElite;
+
+                if (isElite)
+                {
+                    if (relicLevel >= 2)
+                    {
+                        float staggerSec = p.eliteStaggerSec > 0f ? p.eliteStaggerSec : 1.0f;
+                        eb.ForceStagger(staggerSec);
+                    }
+                    DamageReport chipReport = target.ReceiveDamage(new DamageRequest
+                    {
+                        Amount = relicLevel >= 2 ? 40f : 20f,
+                        HitPoint = closest,
+                        HitDirection = (closest - center).normalized,
+                        Kind = AttackKind.RelicOverloadShatter,
+                        BloodDebtStacks = stacks,
+                        CanBreakFrontShield = relicLevel >= 2,
+                        HitstopSec = 0.02f,
+                        KnockbackSpeed = 0f
+                    });
+                    if (chipReport.Outcome == DamageOutcome.Killed)
+                    {
+                        goldEarned += chipReport.GoldReward;
+                        if (debtSystem != null) debtSystem.AddStacks(Mathf.Max(1, chipReport.BloodDebtReward));
+                    }
+                }
+                else
+                {
+                    DamageReport nukeReport = target.ReceiveDamage(new DamageRequest
+                    {
+                        Amount = nonEliteDamage,
+                        HitPoint = closest,
+                        HitDirection = ((closest - center).sqrMagnitude > 0.01f ? (closest - center).normalized : Vector2.right),
+                        Kind = AttackKind.RelicOverloadShatter,
+                        BloodDebtStacks = stacks,
+                        CanBreakFrontShield = true,
+                        HitstopSec = 0.03f,
+                        KnockbackSpeed = 5.5f
+                    });
+                    if (nukeReport.Outcome == DamageOutcome.Killed)
+                    {
+                        goldEarned += nukeReport.GoldReward;
+                        if (debtSystem != null) debtSystem.AddStacks(Mathf.Max(1, nukeReport.BloodDebtReward));
+                    }
+                }
+            }
+
+            if (enemiesHit > 0)
+            {
+                float gainedShield = maxHp * shieldPerHitFrac * enemiesHit;
+                shieldHp = Mathf.Min(maxHp * shieldCapFrac, shieldHp + gainedShield);
+            }
+
+            if (relicLevel >= 3)
+            {
+                pendingDrainImmunitySec = p.drainImmunitySec > 0f ? p.drainImmunitySec : 3.0f;
+                if (relicZonePrefab != null)
+                {
+                    float zoneDur = p.zoneDurationSec > 0f ? p.zoneDurationSec : 4.0f;
+                    float tickDmg = p.zoneTickDamage > 0f ? p.zoneTickDamage : 16f;
+                    RelicHazardZone domain = _pool != null
+                        ? _pool.Spawn(relicZonePrefab, center + new Vector2(0f, 0.8f), Quaternion.identity)
+                        : Instantiate(relicZonePrefab, center + new Vector2(0f, 0.8f), Quaternion.identity);
+                    if (domain != null)
+                    {
+                        domain.ActivateZone(
+                            center + new Vector2(0f, 0.8f),
+                            new Vector2(10.0f, 3.6f),
+                            zoneDur,
+                            tickDmg,
+                            0.50f,
+                            new Color(0.95f, 0.14f, 0.24f, 0.45f),
+                            AttackKind.RelicBurningZone,
+                            owner,
+                            _pool,
+                            relicZonePrefab);
+                    }
+                }
+            }
+
+            if (relicZonePrefab != null)
+            {
+                RelicHazardZone ring = _pool != null
+                    ? _pool.Spawn(relicZonePrefab, center + new Vector2(0f, 1.0f), Quaternion.identity)
+                    : Instantiate(relicZonePrefab, center + new Vector2(0f, 1.0f), Quaternion.identity);
+                if (ring != null)
+                {
+                    ring.ActivateVisualBurst(
+                        center + new Vector2(0f, 1.0f),
+                        new Vector2(1.0f, 1.0f),
+                        new Vector2(radius * 1.2f, 4.5f),
+                        0.28f,
+                        relicLevel >= 3 ? new Color(1.0f, 0.22f, 0.30f, 0.85f) : new Color(1.0f, 0.45f, 0.24f, 0.75f),
+                        _pool,
+                        relicZonePrefab);
+                }
+            }
+        }
+
+        public void SpawnBoilingBloodwave(
+            int facingDir,
+            int relicLevel,
+            RelicConfigSO cfg,
+            float clawBaseDamage,
+            BloodDebtSystem debtSystem,
+            DualFormHFSM owner)
+        {
+            EnsurePoolAndVisuals();
+            if (bloodwavePrefab == null || relicLevel <= 0) return;
+
+            RelicLevelParams p = cfg != null ? cfg.GetParamsForLevel(relicLevel) : default;
+            float debtMult = debtSystem != null ? debtSystem.AttackMultiplier : 1f;
+            float dmgMult = p.damageMultiplier > 0f ? p.damageMultiplier : (relicLevel >= 2 ? 0.85f : 0.65f);
+            float waveDamage = clawBaseDamage * debtMult * dmgMult;
+            float maxRange = p.radiusOrRange > 0f ? p.radiusOrRange : (relicLevel >= 2 ? 10.0f : 7.5f);
+            float killGraceSec = relicLevel >= 3 ? (p.killGraceOverrideSec > 0f ? p.killGraceOverrideSec : 0.90f) : -1f;
+            float trailDur = relicLevel >= 3 ? (p.zoneDurationSec > 0f ? p.zoneDurationSec : 2.0f) : 0f;
+            float trailTick = p.zoneTickDamage > 0f ? p.zoneTickDamage : 10f;
+
+            Vector2 origin = (Vector2)transform.position + new Vector2(facingDir * 0.95f, 1.05f);
+            BloodwaveProjectile wave = _pool != null
+                ? _pool.Spawn(bloodwavePrefab, origin, Quaternion.identity)
+                : Instantiate(bloodwavePrefab, origin, Quaternion.identity);
+            if (wave != null)
+            {
+                wave.Launch(
+                    origin,
+                    facingDir,
+                    relicLevel,
+                    waveDamage,
+                    maxRange,
+                    killGraceSec,
+                    trailDur,
+                    trailTick,
+                    owner,
+                    _pool,
+                    bloodwavePrefab,
+                    relicZonePrefab);
+            }
         }
 
         private void TriggerMuzzleVisual(Vector2 start, Vector2 defaultEnd)

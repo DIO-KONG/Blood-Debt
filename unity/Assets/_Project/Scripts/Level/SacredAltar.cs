@@ -54,7 +54,7 @@ namespace BloodDebt.Level
             if (IsActivated) return string.Empty;
             return form == PlayerForm.Viego
                 ? "扑入圣油祭坛重燃提灯！"
-                : "[E] 重燃圣油祭坛（结束本关演示）";
+                : "[E] 重燃圣油祭坛（开启圣火抉择与金币锻造）";
         }
 
         public void Interact(IPlayerInteractionContext player)

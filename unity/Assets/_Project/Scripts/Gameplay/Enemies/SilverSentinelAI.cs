@@ -30,6 +30,15 @@ namespace BloodDebt.Gameplay.Enemies
             _turnCooldownTimerSec = 0f;
         }
 
+        public override void ForceStagger(float durationSec)
+        {
+            if (!IsAlive || durationSec <= 0f) return;
+            _guardBrokenTimerSec = Mathf.Max(_guardBrokenTimerSec, durationSec);
+            _state = State.PatrolAdvance;
+            _stateTimerSec = 0f;
+            base.ForceStagger(durationSec);
+        }
+
         public override DamageReport ReceiveDamage(in DamageRequest request)
         {
             if (!IsAlive)
@@ -61,14 +70,19 @@ namespace BloodDebt.Gameplay.Enemies
                     return report;
                 }
 
-                if (request.Kind == AttackKind.ViegoClaw && request.CanBreakFrontShield)
+                if ((request.Kind == AttackKind.ViegoClaw || request.Kind == AttackKind.RelicBoilingBloodwave) &&
+                    request.CanBreakFrontShield)
                 {
-                    // Blood Debt N >= 8 Viego claws permanently shatter front shields
+                    // Blood Debt N >= 8 Viego claws (or Lv.2+ Boiling Bloodwave) shatter front shields
                     ShieldPermanentlyShattered = true;
                     TriggerFlash(new Color(1f, 0.25f, 0.35f, 1f), 0.16f);
                     DamageReport report = base.ReceiveDamage(request);
                     report.ShieldWasBroken = true;
-                    GameEventBus.RaisePromptChanged("狂暴血爪正面撕碎圣银重盾！", 1.8f);
+                    GameEventBus.RaisePromptChanged(
+                        request.Kind == AttackKind.RelicBoilingBloodwave
+                            ? "沸血剑气正面劈碎圣银重盾！"
+                            : "狂暴血爪正面撕碎圣银重盾！",
+                        1.8f);
                     return report;
                 }
 
@@ -126,8 +140,8 @@ namespace BloodDebt.Gameplay.Enemies
 
                         if (HasGroundAhead(FacingDir) && !HasWallAhead(FacingDir))
                         {
-                            AnimDriver.PlayLoop("walk");
-                            Rb.linearVelocity = new Vector2(FacingDir * config.moveSpeed * worldScale, vy * worldScale);
+                            AnimDriver.PlayLoop("walk", HasSpeedBuff ? 1.25f : 1.0f);
+                            Rb.linearVelocity = new Vector2(FacingDir * EffectiveMoveSpeed * worldScale, vy * worldScale);
                         }
                         else
                         {
@@ -147,7 +161,7 @@ namespace BloodDebt.Gameplay.Enemies
                         }
                         SetFacing((int)PatrolDir);
                         AnimDriver.PlayLoop("walk", 0.8f);
-                        Rb.linearVelocity = new Vector2(PatrolDir * config.patrolSpeed * worldScale, vy * worldScale);
+                        Rb.linearVelocity = new Vector2(PatrolDir * EffectivePatrolSpeed * worldScale, vy * worldScale);
                     }
                     break;
 

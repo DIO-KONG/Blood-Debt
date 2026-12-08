@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3a3b8b790d584114bb03951af3d30a9, type: 3}
+  m_Name: BoilingBloodwave
+  m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.RelicConfigSO
+  relicId: 2
+  displayNameZh: "\u6CB8\u8840\u6CE2\u7EB9"
+  displayNameEn: Boiling Bloodwave
+  accentColor: {r: 0.95, g: 0.16, b: 0.3, a: 1}
+  upgradeCostLv2: 60
+  upgradeCostLv3: 110
+  descLv1Zh: "\u4F5B\u8036\u6208 HP<50% \u65F6\u8840\u722A\u53D1\u5C04 7.5u \u7329\u7EA2\u5251\u6C14\uFF0865% \u4F24\uFF0C\u89E6\u53D1\u7CBE\u82F1 0.30s \u7F13\u6D41\uFF09"
+  descLv2Zh: "\u9608\u503C\u653E\u5BBD\u81F3 <65%\uFF1B\u5C04\u7A0B\u6269\u81F3 10.0u\uFF0885% \u4F24\uFF09\uFF0C\u5251\u6C14\u81EA\u5E26\u6B63\u9762\u7834\u76FE"
+  descLv3Zh: "\u9608\u503C\u653E\u5BBD\u81F3 <80%\uFF1B\u5251\u6C14\u51FB\u6740\u5C06\u6B62\u8840\u9501\u5EF6\u81F3 0.90s \u5E76\u6B8B\u7559 2.0s \u71C3\u70E7\u8840\u5F84"
+  lv1:
+    radiusOrRange: 7.5
+    baseDamage: 0
+    stackDamageScale: 0
+    damageMultiplier: 0.65
+    hpThreshold: 0.5
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 0
+    zoneTickDamage: 0
+    killGraceOverrideSec: 0
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0
+  lv2:
+    radiusOrRange: 10
+    baseDamage: 0
+    stackDamageScale: 0
+    damageMultiplier: 0.85
+    hpThreshold: 0.65
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 0
+    zoneTickDamage: 0
+    killGraceOverrideSec: 0
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0
+  lv3:
+    radiusOrRange: 10
+    baseDamage: 0
+    stackDamageScale: 0
+    damageMultiplier: 0.85
+    hpThreshold: 0.8
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 2
+    zoneTickDamage: 10
+    killGraceOverrideSec: 0.9
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0

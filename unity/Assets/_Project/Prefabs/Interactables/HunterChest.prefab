@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5166725284034936642}
   - component: {fileID: 5394212537356617138}
   - component: {fileID: 5537408534612386063}
-  - component: {fileID: 503819279123448959}
+  - component: {fileID: 171760819157720808}
   m_Layer: 16
   m_Name: HunterChest
   m_TagString: Untagged
@@ -140,7 +140,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 0.75}
   m_EdgeRadius: 0
---- !u!114 &503819279123448959
+--- !u!114 &171760819157720808
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

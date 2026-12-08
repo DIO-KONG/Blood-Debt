@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5edce0c44760d413e8adb30cfc6ba85e, type: 3}
+  m_Name: BloodBatConfig
+  m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.EnemyConfigSO
+  entityId: blood_bat
+  displayName: "\u8840\u8760\u65A5\u5019"
+  maxHp: 35
+  moveSpeed: 12.5
+  patrolSpeed: 2.6
+  patrolRadius: 3.5
+  aggroRange: 9
+  attackRange: 9
+  windupSec: 0.45
+  activeSec: 0.42
+  recoverySec: 0.55
+  cooldownSec: 1.35
+  attackDamage: 18
+  projectileSpeed: 15.5
+  recoilStepSpeed: 3.2
+  bloodDebtReward: 1
+  goldReward: 10
+  isElite: 0
+  isHighArmor: 0
+  grantsMajorKillHeal: 0
+  hasFrontShield: 0
+  hasSuperArmor: 0
+  colliderSize: {x: 0.78, y: 0.65}
+  colliderOffset: {x: 0, y: 0}

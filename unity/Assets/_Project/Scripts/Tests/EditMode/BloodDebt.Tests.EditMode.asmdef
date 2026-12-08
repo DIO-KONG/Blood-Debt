@@ -12,7 +12,9 @@
     "BloodDebt.Editor",
     "Unity.InputSystem",
     "Unity.Cinemachine",
-    "Unity.RenderPipelines.Universal.2D.Runtime"
+    "Unity.RenderPipelines.Universal.2D.Runtime",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
   ],
   "includePlatforms": [
     "Editor"

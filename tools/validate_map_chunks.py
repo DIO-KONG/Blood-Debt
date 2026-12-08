@@ -476,48 +476,52 @@ def main() -> int:
         return 1
 
     all_errors: List[str] = []
-    by_theme: Dict[str, Dict[str, dict]] = {}
+    by_theme: Dict[str, Dict[str, List[dict]]] = {}
 
     for cf in chunk_files:
         errs, meta = validate_chunk(cf, props_by_theme)
         all_errors.extend(errs)
-        by_theme.setdefault(meta["theme_id"], {})[meta["slot_type"]] = meta
+        by_theme.setdefault(meta["theme_id"], {}).setdefault(meta["slot_type"], []).append(meta)
         status = "PASS" if not errs else "FAIL"
         print(f"  [{status}] {meta['chunk_id']:32s} {meta['width']}x{meta['height']} enemies={meta['enemies']} doors={meta['doors']} chests={meta['chests']}")
 
-    # Stitched 7-chunk full-run validation per theme
-    print("\n=== Full 7-Chunk Stitched Theme Runs ===")
+    # Stitched 7-chunk full-run validation per theme (validating ALL adjacent variant pairs)
+    print("\n=== Full 7-Chunk Stitched Theme Runs (All Variant Permutations) ===")
     for theme_id in ("t01_outer_wall", "t02_blood_fortress", "t03_alchemical_crypt"):
         slots = by_theme.get(theme_id, {})
-        missing = [s for s, _ in SLOT_ORDER if s not in slots]
+        missing = [s for s, _ in SLOT_ORDER if not slots.get(s)]
         if missing:
             all_errors.append(f"{theme_id}: missing slot chunks {missing}")
             continue
 
-        total_w = 0
-        global_nodes: List[int] = []
-        for sname, _ in SLOT_ORDER:
-            m = slots[sname]
-            for nx in m["nodes"]:
-                global_nodes.append(total_w + nx)
-            total_w += m["width"]
+        baseline_w = sum(slots[sname][0]["width"] for sname, _ in SLOT_ORDER)
+        if not (185 <= baseline_w <= 210):
+            all_errors.append(f"{theme_id}: stitched width {baseline_w} outside [185, 210]")
 
-        if not (185 <= total_w <= 210):
-            all_errors.append(f"{theme_id}: stitched width {total_w} outside [185, 210]")
+        # Validate every cross-chunk boundary across slots CombatFork(1) -> BastionMid -> BloodHighway -> EliteArena(5)
+        max_cross_gap = 0
+        for idx in range(1, 5):
+            prev_slot_name = SLOT_ORDER[idx][0]
+            next_slot_name = SLOT_ORDER[idx + 1][0]
+            for a_meta in slots[prev_slot_name]:
+                for b_meta in slots[next_slot_name]:
+                    last_a = max(a_meta["nodes"])
+                    first_b = min(b_meta["nodes"])
+                    cross_gap = (a_meta["width"] - last_a) + first_b
+                    max_cross_gap = max(max_cross_gap, cross_gap)
+                    if cross_gap > 14:
+                        all_errors.append(
+                            f"{theme_id}: cross-chunk gap {cross_gap} > 14 between {a_meta['chunk_id']} (last={last_a}/{a_meta['width']}) and {b_meta['chunk_id']} (first={first_b})"
+                        )
 
-        # Check consecutive gap across stitched combat highway (slots 02..06)
-        max_gap = 0
-        max_pair = (0, 0)
-        for a, b in zip(global_nodes, global_nodes[1:]):
-            if b - a > max_gap:
-                max_gap = b - a
-                max_pair = (a, b)
-            if b - a > 14:
-                all_errors.append(
-                    f"{theme_id}: stitched Viego blood-pack gap {b - a} > 14 between global x={a} and x={b}"
-                )
-
-        print(f"  [RUN] {theme_id:24s} total_width={total_w}u, blood_nodes={len(global_nodes)}, max_gap={max_gap}u {max_pair}")
+        variant_counts = "/".join(str(len(slots[s])) for s, _ in SLOT_ORDER)
+        max_intra_gap = max(
+            (b - a)
+            for s, _ in SLOT_ORDER[1:6]
+            for m in slots[s]
+            for a, b in zip(m["nodes"], m["nodes"][1:])
+        )
+        print(f"  [RUN] {theme_id:24s} total_width={baseline_w}u, variants=[{variant_counts}], max_intra_gap={max_intra_gap}u, max_cross_gap={max_cross_gap}u")
 
     if all_errors:
         print("\n[VALIDATION ERRORS]")

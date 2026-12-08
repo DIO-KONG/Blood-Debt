@@ -27,6 +27,7 @@ namespace BloodDebt.Core
         public int goldReward = 8;
         public bool isElite;
         public bool isHighArmor;
+        public bool grantsMajorKillHeal;
         public bool hasFrontShield;
         public bool hasSuperArmor;
         public Vector2 colliderSize = new Vector2(0.76f, 1.72f);

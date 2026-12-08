@@ -44,6 +44,36 @@ namespace BloodDebt.Level
             midPanels = mid;
         }
 
+        public void ApplyThemeSprites(Sprite farSprite, Sprite midSprite)
+        {
+            if (farPanels != null && farSprite != null)
+            {
+                for (int i = 0; i < farPanels.Length; i++)
+                {
+                    if (farPanels[i] == null) continue;
+                    SpriteRenderer sr = farPanels[i].GetComponent<SpriteRenderer>();
+                    if (sr != null)
+                    {
+                        sr.sprite = farSprite;
+                    }
+                }
+                _panelWidth = farSprite.bounds.size.x;
+            }
+
+            if (midPanels != null && midSprite != null)
+            {
+                for (int i = 0; i < midPanels.Length; i++)
+                {
+                    if (midPanels[i] == null) continue;
+                    SpriteRenderer sr = midPanels[i].GetComponent<SpriteRenderer>();
+                    if (sr != null)
+                    {
+                        sr.sprite = midSprite;
+                    }
+                }
+            }
+        }
+
         private void LateUpdate()
         {
             if (targetCamera == null)

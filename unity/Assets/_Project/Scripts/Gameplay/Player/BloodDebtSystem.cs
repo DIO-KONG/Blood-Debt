@@ -87,6 +87,12 @@ namespace BloodDebt.Gameplay.Player
             return Mathf.Max(0f, currentHp - loss);
         }
 
+        public void GrantDrainImmunity(float durationSec)
+        {
+            if (durationSec <= 0f) return;
+            DrainFreezeRemainingSec = Mathf.Max(DrainFreezeRemainingSec, durationSec);
+        }
+
         /// <summary>
         /// Valve #2: Hit Stanch — hitting an elite or high-armor enemy pauses drain for 0.30s without healing.
         /// </summary>
@@ -102,11 +108,22 @@ namespace BloodDebt.Gameplay.Player
         }
 
         /// <summary>
-        /// Valve #1: Kill Grace Period — Viego kills heal 12% MaxHP (20% Elite) and freeze drain for 0.65s (refreshes, does not stack).
+        /// Valve #1: Kill Grace Period — Viego kills heal 12% MaxHP (20% Elite/Priest) and freeze drain for 0.65s
+        /// (or optional relic override e.g. 0.90s), refreshing without stacking.
         /// </summary>
-        public float NotifyEnemyKilled(bool isViego, bool targetIsElite, int bloodDebtReward, float currentHp, float maxHp)
+        public float NotifyEnemyKilled(
+            bool isViego,
+            bool grantsMajorKillHeal,
+            int bloodDebtReward,
+            float currentHp,
+            float maxHp,
+            float killGraceOverrideSec = -1f,
+            bool addBloodDebtStacks = true)
         {
-            AddStacks(Mathf.Max(1, bloodDebtReward), allowOverflow: false);
+            if (addBloodDebtStacks)
+            {
+                AddStacks(Mathf.Max(1, bloodDebtReward), allowOverflow: false);
+            }
 
             if (!isViego)
             {
@@ -114,9 +131,10 @@ namespace BloodDebt.Gameplay.Player
             }
 
             float healFrac = formulaConfig != null
-                ? (targetIsElite ? formulaConfig.killHealEliteFraction : formulaConfig.killHealNormalFraction)
-                : (targetIsElite ? 0.20f : 0.12f);
-            float freezeSec = formulaConfig != null ? formulaConfig.killGraceFreezeSec : 0.65f;
+                ? (grantsMajorKillHeal ? formulaConfig.killHealEliteFraction : formulaConfig.killHealNormalFraction)
+                : (grantsMajorKillHeal ? 0.20f : 0.12f);
+            float baseFreeze = formulaConfig != null ? formulaConfig.killGraceFreezeSec : 0.65f;
+            float freezeSec = killGraceOverrideSec > 0f ? Mathf.Max(baseFreeze, killGraceOverrideSec) : baseFreeze;
 
             // Refresh freeze duration without stacking cumulatively.
             DrainFreezeRemainingSec = Mathf.Max(DrainFreezeRemainingSec, freezeSec);

@@ -10,28 +10,29 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5edce0c44760d413e8adb30cfc6ba85e, type: 3}
-  m_Name: BloodPriestTempConfig
+  m_Name: BloodKnightConfig
   m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.EnemyConfigSO
-  entityId: blood_priest
-  displayName: "\u9AD8\u9636\u7763\u6218\u94F3\u624B"
-  maxHp: 65
-  moveSpeed: 2
-  patrolSpeed: 1.1
-  patrolRadius: 2
+  entityId: blood_knight
+  displayName: "\u91CD\u7532\u8840\u9A91"
+  maxHp: 280
+  moveSpeed: 2.3
+  patrolSpeed: 1.2
+  patrolRadius: 3.8
   aggroRange: 12
-  attackRange: 11.5
-  windupSec: 0.8
-  activeSec: 0.12
-  recoverySec: 0.3
-  cooldownSec: 1.7
-  attackDamage: 24
-  projectileSpeed: 16
+  attackRange: 2.65
+  windupSec: 0.65
+  activeSec: 0.22
+  recoverySec: 0.5
+  cooldownSec: 1.25
+  attackDamage: 38
+  projectileSpeed: 15.5
   recoilStepSpeed: 3.2
   bloodDebtReward: 3
-  goldReward: 18
+  goldReward: 45
   isElite: 1
   isHighArmor: 1
+  grantsMajorKillHeal: 1
   hasFrontShield: 0
-  hasSuperArmor: 0
-  colliderSize: {x: 0.72, y: 1.72}
-  colliderOffset: {x: 0, y: 0.86}
+  hasSuperArmor: 1
+  colliderSize: {x: 1.08, y: 2.35}
+  colliderOffset: {x: 0, y: 1.18}

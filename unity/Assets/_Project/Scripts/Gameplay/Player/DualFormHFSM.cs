@@ -31,6 +31,7 @@ namespace BloodDebt.Gameplay.Player
         private PlayerInputStateMachine _input;
         private BloodDebtSystem _debt;
         private PlayerCombat _combat;
+        private PlayerRelicInventory _relics;
         private SpriteRenderer _mordecaiSr;
         private SpriteRenderer _viegoSr;
 
@@ -43,7 +44,9 @@ namespace BloodDebt.Gameplay.Player
         private float _postHitInvulnSec;
         private float _hitstopRemainingSec;
         private float _interactPromptCooldownSec;
+        private float _pendingPostShatterDrainImmunitySec;
         private bool _hasFiredThisAttack;
+        private bool _hasFiredWaveThisSwing;
 
         // Post-swing combo chain tracking (allows brief idle/run gap without breaking combo feel)
         private int _comboStepIndex;
@@ -56,7 +59,9 @@ namespace BloodDebt.Gameplay.Player
         public RunPhase CurrentRunPhase { get; private set; } = RunPhase.Playing;
         public float CurrentHp { get; private set; } = 100f;
         public float MaxHp => config != null ? config.maxHp : 100f;
+        public float CurrentShieldHp { get; private set; }
         public int Gold { get; private set; }
+        public PlayerRelicInventory RelicInventory => _relics;
         public bool IsAlive => CurrentState != PlayerActionState.Death && CurrentHp > 0f;
         public bool IsViegoDashing => CurrentForm == PlayerForm.Viego && CurrentState == PlayerActionState.Dash;
         public float HitstopRemainingSec => _hitstopRemainingSec;
@@ -68,6 +73,7 @@ namespace BloodDebt.Gameplay.Player
             _input = GetComponent<PlayerInputStateMachine>();
             _debt = GetComponent<BloodDebtSystem>();
             _combat = GetComponent<PlayerCombat>();
+            _relics = GetComponent<PlayerRelicInventory>();
 
             if (mordecaiVisual != null) _mordecaiSr = mordecaiVisual.GetComponent<SpriteRenderer>();
             if (viegoVisual != null) _viegoSr = viegoVisual.GetComponent<SpriteRenderer>();
@@ -103,6 +109,7 @@ namespace BloodDebt.Gameplay.Player
             if (_motor == null) _motor = GetComponent<PlayerController2D>();
             if (_debt == null) _debt = GetComponent<BloodDebtSystem>();
             if (_combat == null) _combat = GetComponent<PlayerCombat>();
+            if (_relics == null) _relics = GetComponent<PlayerRelicInventory>();
 
             _motor.SetConfigAndVisuals(formCfg, new[]
             {
@@ -118,10 +125,40 @@ namespace BloodDebt.Gameplay.Player
             CurrentRunPhase = RunPhase.Playing;
             CurrentForm = PlayerForm.Mordecai;
             CurrentHp = MaxHp;
+            CurrentShieldHp = 0f;
             Gold = 0;
             _dodgeCooldownTimerSec = 0f;
             _postHitInvulnSec = 0f;
             _hitstopRemainingSec = 0f;
+            _pendingPostShatterDrainImmunitySec = 0f;
+            _comboStepIndex = 0;
+            _comboExpireAtUnscaled = 0f;
+
+            _motor.ResetMotor(spawnPos, facing: 1);
+            _debt.ResetDebt();
+            _combat.RefillAmmoToFull();
+            if (_relics != null) _relics.ResetAll();
+            _input.FlushAllBuffers();
+
+            SwitchVisualRoot(PlayerForm.Mordecai, "idle", isLoop: true);
+            EnterState(PlayerActionState.Idle, 0f);
+
+            GameEventBus.RaiseFormChanged(CurrentForm);
+            GameEventBus.RaiseHealthChanged(CurrentHp, MaxHp, false);
+            GameEventBus.RaiseShieldChanged(CurrentShieldHp, MaxHp);
+            GameEventBus.RaiseGoldChanged(Gold, 0);
+            GameEventBus.RaiseRunPhaseChanged(RunPhase.Playing);
+        }
+
+        public void PlaceAtNewThemeStageStart(Vector3 spawnPos)
+        {
+            CurrentRunPhase = RunPhase.Playing;
+            CurrentForm = PlayerForm.Mordecai;
+            CurrentShieldHp = 0f;
+            _dodgeCooldownTimerSec = 0f;
+            _postHitInvulnSec = 0f;
+            _hitstopRemainingSec = 0f;
+            _pendingPostShatterDrainImmunitySec = 0f;
             _comboStepIndex = 0;
             _comboExpireAtUnscaled = 0f;
 
@@ -135,8 +172,33 @@ namespace BloodDebt.Gameplay.Player
 
             GameEventBus.RaiseFormChanged(CurrentForm);
             GameEventBus.RaiseHealthChanged(CurrentHp, MaxHp, false);
+            GameEventBus.RaiseShieldChanged(CurrentShieldHp, MaxHp);
             GameEventBus.RaiseGoldChanged(Gold, 0);
+            GameEventBus.RaiseRelicsChanged();
             GameEventBus.RaiseRunPhaseChanged(RunPhase.Playing);
+        }
+
+        public void CompleteFinalVictory()
+        {
+            CurrentRunPhase = RunPhase.Victory;
+            _motor.ClearHorizontalOverride();
+            GameEventBus.RaiseRunPhaseChanged(RunPhase.Victory);
+            GameEventBus.RaisePromptChanged("圣油重燃 · 终结血债征途！按 [R] 开启新一轮征战", 8.0f);
+        }
+
+        public bool TrySpendGold(int amount)
+        {
+            if (amount <= 0) return true;
+            if (Gold < amount) return false;
+            Gold -= amount;
+            GameEventBus.RaiseGoldChanged(Gold, -amount);
+            return true;
+        }
+
+        public void HealToFull()
+        {
+            CurrentHp = MaxHp;
+            GameEventBus.RaiseHealthChanged(CurrentHp, MaxHp, _debt.IsDrainFrozen);
         }
 
         private void Update()
@@ -213,7 +275,7 @@ namespace BloodDebt.Gameplay.Player
                 {
                     CurrentRunPhase = RunPhase.Defeat;
                     GameEventBus.RaiseRunPhaseChanged(RunPhase.Defeat);
-                    GameEventBus.RaisePromptChanged("鲜血流尽或陨落 — 按 [R] 重新挑战 Theme 01", 6.0f);
+                    GameEventBus.RaisePromptChanged("鲜血流尽或陨落 — 按 [R] 重新开始本局", 6.0f);
                 }
                 return;
             }
@@ -363,7 +425,7 @@ namespace BloodDebt.Gameplay.Player
                     {
                         _hasFiredThisAttack = true;
                         float hpBeforeShot = CurrentHp;
-                        _combat.ExecuteFlintlockShot(_motor.FacingDirection, _debt, ref hpBeforeShot, MaxHp, out int g);
+                        _combat.ExecuteFlintlockShot(_motor.FacingDirection, _debt, _relics, this, ref hpBeforeShot, MaxHp, out int g);
                         if (!Mathf.Approximately(hpBeforeShot, CurrentHp))
                         {
                             CurrentHp = hpBeforeShot;
@@ -589,6 +651,12 @@ namespace BloodDebt.Gameplay.Player
 
             if (_stateElapsedSec >= actStart && _stateElapsedSec <= actEnd)
             {
+                if (!isMordecai && !_hasFiredWaveThisSwing)
+                {
+                    _hasFiredWaveThisSwing = true;
+                    TryTriggerBoilingBloodwave(dmg);
+                }
+
                 float hpBeforeSwing = CurrentHp;
                 _combat.ExecuteMeleeActiveWindow(
                     CurrentForm,
@@ -675,10 +743,29 @@ namespace BloodDebt.Gameplay.Player
             }
         }
 
+        private void TryTriggerBoilingBloodwave(float clawBaseDamage)
+        {
+            if (_relics == null) return;
+            int waveLv = _relics.GetLevel(RelicId.BoilingBloodwave);
+            if (waveLv <= 0) return;
+
+            RelicConfigSO cfg = _relics.GetConfig(RelicId.BoilingBloodwave);
+            RelicLevelParams p = cfg != null ? cfg.GetParamsForLevel(waveLv) : default;
+            float threshold = p.hpThreshold > 0f
+                ? p.hpThreshold
+                : (waveLv >= 3 ? 0.80f : (waveLv == 2 ? 0.65f : 0.50f));
+
+            if (CurrentHp < MaxHp * threshold)
+            {
+                _combat.SpawnBoilingBloodwave(_motor.FacingDirection, waveLv, cfg, clawBaseDamage, _debt, this);
+            }
+        }
+
         private void StartAttackState(PlayerActionState attackState)
         {
             _combat.BeginNewSwing();
             _hasFiredThisAttack = false;
+            _hasFiredWaveThisSwing = false;
             switch (attackState)
             {
                 case PlayerActionState.SlashA:
@@ -740,6 +827,7 @@ namespace BloodDebt.Gameplay.Player
             _motor.SetDodgeLayer(true);
             _comboStepIndex = 0;
             _comboExpireAtUnscaled = 0f;
+            _pendingPostShatterDrainImmunitySec = 0f;
 
             if (lanternLight != null)
             {
@@ -748,6 +836,33 @@ namespace BloodDebt.Gameplay.Player
 
             EnterOneShotState(PlayerActionState.Transform, "transform", config.transformAnimDurationSec);
             GameEventBus.RaiseLanternShattered(_debt.CurrentStacks, isForcedLastStand);
+
+            // Relic #1: Overload Shatter detonates on active Lantern Shatter [F]
+            if (!isForcedLastStand && _relics != null)
+            {
+                int shatterLv = _relics.GetLevel(RelicId.OverloadShatter);
+                if (shatterLv > 0)
+                {
+                    RelicConfigSO cfg = _relics.GetConfig(RelicId.OverloadShatter);
+                    float shield = CurrentShieldHp;
+                    _combat.ExecuteOverloadShatter(
+                        transform.position,
+                        _debt.CurrentStacks,
+                        shatterLv,
+                        cfg,
+                        _debt,
+                        this,
+                        ref shield,
+                        MaxHp,
+                        out int goldEarned,
+                        out float drainImmunitySec);
+                    CurrentShieldHp = shield;
+                    _pendingPostShatterDrainImmunitySec = drainImmunitySec;
+                    AddGold(goldEarned);
+                    GameEventBus.RaiseShieldChanged(CurrentShieldHp, MaxHp);
+                }
+            }
+
             GameEventBus.RaisePromptChanged(
                 isForcedLastStand
                     ? "【濒死强制接管】提灯碎裂！+5 血债 · 血量锁底 20%！"
@@ -763,9 +878,16 @@ namespace BloodDebt.Gameplay.Player
             _motor.SetDodgeLayer(false);
             _motor.ResetAirResources(PlayerForm.Viego);
 
+            if (_pendingPostShatterDrainImmunitySec > 0f)
+            {
+                _debt.GrantDrainImmunity(_pendingPostShatterDrainImmunitySec);
+                _pendingPostShatterDrainImmunitySec = 0f;
+            }
+
             SwitchVisualRoot(PlayerForm.Viego, "roar", isLoop: false, config.roarAnimDurationSec);
             EnterState(PlayerActionState.Roar, config.roarAnimDurationSec);
             GameEventBus.RaiseFormChanged(PlayerForm.Viego);
+            GameEventBus.RaiseHealthChanged(CurrentHp, MaxHp, _debt.IsDrainFrozen);
         }
 
         private void SwitchVisualRoot(PlayerForm targetForm, string initialAction, bool isLoop, float oneShotDur = 0f)
@@ -808,7 +930,30 @@ namespace BloodDebt.Gameplay.Player
                 return new DamageReport { Outcome = DamageOutcome.IgnoredInvulnerable };
             }
 
-            float nextHp = CurrentHp - request.Amount;
+            float incomingAmount = Mathf.Max(0f, request.Amount);
+            if (CurrentShieldHp > 0f)
+            {
+                float absorbed = Mathf.Min(CurrentShieldHp, incomingAmount);
+                CurrentShieldHp -= absorbed;
+                incomingAmount -= absorbed;
+                GameEventBus.RaiseShieldChanged(CurrentShieldHp, MaxHp);
+                if (incomingAmount <= 0f)
+                {
+                    _postHitInvulnSec = 0.22f;
+                    CombatFeedbackBus.RaiseCombatHit(new HitContext
+                    {
+                        Point = request.HitPoint,
+                        Direction = request.HitDirection,
+                        Kind = request.Kind,
+                        Outcome = DamageOutcome.Hit,
+                        HitstopSec = 0.02f,
+                        ImpulseForce = 0.25f
+                    });
+                    return new DamageReport { Outcome = DamageOutcome.Hit, AppliedDamage = request.Amount };
+                }
+            }
+
+            float nextHp = CurrentHp - incomingAmount;
 
             // Valve #4: Last Stand Shatter in Mordecai form
             if (nextHp <= 0f && CurrentForm == PlayerForm.Mordecai)
@@ -880,6 +1025,47 @@ namespace BloodDebt.Gameplay.Player
             }
         }
 
+        public void GrantGreedChestRelicOrGold(int deterministicRollSeed, int fallbackBonusGold)
+        {
+            var rng = new System.Random(deterministicRollSeed);
+            if (_relics != null && !_relics.AllOwned && rng.NextDouble() < 0.80 && _relics.TryUnlockRandomUnowned(rng, out RelicId unlocked))
+            {
+                RelicConfigSO rCfg = _relics.GetConfig(unlocked);
+                string rName = rCfg != null ? rCfg.displayNameZh : unlocked.ToString();
+                GameEventBus.RaisePromptChanged($"【贪婪宝库】开启高危宝箱：解锁 Lv.1 圣物 [{rName}] · 银弹补满！", 3.2f);
+                return;
+            }
+
+            AddGold(fallbackBonusGold);
+            GameEventBus.RaisePromptChanged($"【贪婪宝库】额外收获 +{fallbackBonusGold} 金币（用于圣坛锻造）！", 2.8f);
+        }
+
+        public void ReportRelicHitOrKill(in DamageReport report, float killGraceOverrideSec, bool addBloodDebtStacks)
+        {
+            if (report.Outcome == DamageOutcome.Hit || report.Outcome == DamageOutcome.Killed)
+            {
+                _debt.NotifyMeleeHit(CurrentForm == PlayerForm.Viego, report.TargetIsElite || report.TargetIsHighArmor);
+            }
+
+            if (report.Outcome == DamageOutcome.Killed)
+            {
+                AddGold(report.GoldReward);
+                float nextHp = _debt.NotifyEnemyKilled(
+                    CurrentForm == PlayerForm.Viego,
+                    report.GrantsMajorKillHeal,
+                    report.BloodDebtReward,
+                    CurrentHp,
+                    MaxHp,
+                    killGraceOverrideSec,
+                    addBloodDebtStacks);
+                if (!Mathf.Approximately(nextHp, CurrentHp))
+                {
+                    CurrentHp = nextHp;
+                }
+                GameEventBus.RaiseHealthChanged(CurrentHp, MaxHp, _debt.IsDrainFrozen);
+            }
+        }
+
         public void RekindleAtAltar(ThemeId completedTheme)
         {
             if (CurrentRunPhase != RunPhase.Playing)
@@ -888,6 +1074,7 @@ namespace BloodDebt.Gameplay.Player
             }
 
             CurrentForm = PlayerForm.Mordecai;
+            CurrentShieldHp = 0f;
             _debt.ClearStacks();
 
             float floorFrac = _debt.Config != null ? _debt.Config.altarRekindleHpFloorFraction : 0.70f;
@@ -898,14 +1085,17 @@ namespace BloodDebt.Gameplay.Player
 
             SwitchVisualRoot(PlayerForm.Mordecai, "interact", isLoop: false, config.interactAnimDurationSec);
             EnterState(PlayerActionState.Idle, 0f);
-            CurrentRunPhase = RunPhase.Victory;
+            CurrentRunPhase = RunPhase.AltarSanctuary;
 
             GameEventBus.RaiseFormChanged(PlayerForm.Mordecai);
             GameEventBus.RaiseHealthChanged(CurrentHp, MaxHp, false);
+            GameEventBus.RaiseShieldChanged(0f, MaxHp);
             GameEventBus.RaiseAltarReached(completedTheme);
-            GameEventBus.RaiseRunPhaseChanged(RunPhase.Victory);
-            GameEventBus.RaisePromptChanged("圣油重燃！Theme 01 外城防线突破 — 按 [R] 再次演示", 8.0f);
+            GameEventBus.RaiseRunPhaseChanged(RunPhase.AltarSanctuary);
+            GameEventBus.RaisePromptChanged("圣油重燃！请在祭坛完成【圣火抉择与金币锻造】", 4.0f);
         }
+
+        public void GrantGoldForTest(int delta) => AddGold(delta);
 
         private void AddGold(int delta)
         {

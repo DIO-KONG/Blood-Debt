@@ -10,28 +10,29 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5edce0c44760d413e8adb30cfc6ba85e, type: 3}
-  m_Name: SilverSentinelEliteConfig
+  m_Name: BloodPriestConfig
   m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.EnemyConfigSO
-  entityId: blood_knight
-  displayName: "\u91CD\u76FE\u5B88\u5173\u7CBE\u82F1"
-  maxHp: 220
-  moveSpeed: 2.1
+  entityId: blood_priest
+  displayName: "\u7329\u7EA2\u8840\u796D\u53F8"
+  maxHp: 75
+  moveSpeed: 2.4
   patrolSpeed: 1.2
-  patrolRadius: 4
-  aggroRange: 10.5
-  attackRange: 2
-  windupSec: 0.6
-  activeSec: 0.18
-  recoverySec: 0.5
-  cooldownSec: 1.2
-  attackDamage: 34
+  patrolRadius: 2.5
+  aggroRange: 13
+  attackRange: 10
+  windupSec: 1
+  activeSec: 0.1
+  recoverySec: 0.2
+  cooldownSec: 4.5
+  attackDamage: 0
   projectileSpeed: 15.5
   recoilStepSpeed: 3.2
   bloodDebtReward: 3
-  goldReward: 40
-  isElite: 1
-  isHighArmor: 1
-  hasFrontShield: 1
-  hasSuperArmor: 1
-  colliderSize: {x: 0.92, y: 1.92}
-  colliderOffset: {x: 0, y: 0.96}
+  goldReward: 24
+  isElite: 0
+  isHighArmor: 0
+  grantsMajorKillHeal: 1
+  hasFrontShield: 0
+  hasSuperArmor: 0
+  colliderSize: {x: 0.76, y: 1.72}
+  colliderOffset: {x: 0, y: 0.86}

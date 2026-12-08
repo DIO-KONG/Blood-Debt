@@ -6,45 +6,92 @@ using UnityEngine;
 namespace BloodDebt.Gameplay.Player
 {
     /// <summary>
-    /// Coordinates Theme 01 stage construction, player spawn/restart, and LocalTimeScaleService real-time ticking.
+    /// Orchestrates seeded multi-theme runs (T01 -> T02 -> T03 streaming transitions or Single-Stage Showcase),
+    /// parallax/ambient lighting swaps, PoolManager reclamation, and clean [R] restart.
     /// </summary>
     public class RunSessionController : MonoBehaviour
     {
         [SerializeField] private ChunkStitcher chunkStitcher;
         [SerializeField] private DualFormHFSM player;
         [SerializeField] private PlayerInputStateMachine playerInput;
+        [SerializeField] private ParallaxController parallaxController;
+        [SerializeField] private PoolManager poolManager;
+        [SerializeField] private ThemeConfigSO[] themeConfigs;
 
         public ChunkStitcher Stitcher => chunkStitcher;
         public DualFormHFSM Player => player;
+        public RunGameMode ActiveMode { get; private set; } = RunGameMode.FullThreeThemeRun;
+        public int CurrentRunSeed { get; private set; } = RunLaunchConfig.DefaultSeed;
+        public int CurrentStageIndex { get; private set; }
+        public int TotalStages => ActiveMode == RunGameMode.SingleStageShowcase ? 1 : (themeConfigs != null && themeConfigs.Length > 0 ? themeConfigs.Length : 1);
+        public ThemeConfigSO CurrentThemeConfig { get; private set; }
+
+        private ThemeId _showcaseTheme = ThemeId.T01_OuterWall;
 
         private void Awake()
         {
-            if (chunkStitcher == null) chunkStitcher = FindAnyObjectByType<ChunkStitcher>();
-            if (player == null) player = FindAnyObjectByType<DualFormHFSM>();
-            if (playerInput == null && player != null) playerInput = player.GetComponent<PlayerInputStateMachine>();
+            ResolveSceneDependencies();
         }
 
         private void Start()
         {
-            StartOrRestartRun();
+            if (RunLaunchConfig.IsConfigured)
+            {
+                StartNewRun(RunLaunchConfig.Seed, RunLaunchConfig.Mode, RunLaunchConfig.ShowcaseTheme);
+            }
+            else
+            {
+                StartNewRun(RunLaunchConfig.DefaultSeed, RunGameMode.FullThreeThemeRun, ThemeId.T01_OuterWall);
+            }
         }
 
-        public void Configure(ChunkStitcher stitcher, DualFormHFSM playerHfsm)
+        public void Configure(
+            ChunkStitcher stitcher,
+            DualFormHFSM playerHfsm,
+            ThemeConfigSO[] themes = null,
+            ParallaxController parallax = null,
+            PoolManager pool = null)
         {
             chunkStitcher = stitcher;
             player = playerHfsm;
             playerInput = playerHfsm != null ? playerHfsm.GetComponent<PlayerInputStateMachine>() : null;
+            if (themes != null) themeConfigs = themes;
+            if (parallax != null) parallaxController = parallax;
+            if (pool != null) poolManager = pool;
+        }
+
+        private void ResolveSceneDependencies()
+        {
+            if (chunkStitcher == null) chunkStitcher = FindAnyObjectByType<ChunkStitcher>();
+            if (player == null) player = FindAnyObjectByType<DualFormHFSM>();
+            if (playerInput == null && player != null) playerInput = player.GetComponent<PlayerInputStateMachine>();
+            if (parallaxController == null) parallaxController = FindAnyObjectByType<ParallaxController>();
+            if (poolManager == null) poolManager = FindAnyObjectByType<PoolManager>();
         }
 
         public void StartOrRestartRun()
         {
+            StartNewRun(CurrentRunSeed, ActiveMode, _showcaseTheme);
+        }
+
+        public void StartNewRun(int seed, RunGameMode mode, ThemeId showcaseTheme = ThemeId.T01_OuterWall)
+        {
+            ResolveSceneDependencies();
+            CurrentRunSeed = seed;
+            ActiveMode = mode;
+            _showcaseTheme = showcaseTheme;
+            CurrentStageIndex = 0;
+
             LocalTimeScaleService.Reset();
             Time.timeScale = 1.0f;
-
-            if (chunkStitcher != null)
+            if (poolManager != null)
             {
-                chunkStitcher.BuildStage();
+                poolManager.ReclaimAllActive();
             }
+
+            ThemeConfigSO firstTheme = ResolveThemeForStageIndex(0);
+            CurrentThemeConfig = firstTheme;
+            BuildActiveThemeStage(firstTheme);
 
             if (player != null)
             {
@@ -52,9 +99,103 @@ namespace BloodDebt.Gameplay.Player
                 player.ResetRunAtSpawn(spawnPos);
             }
 
-            GameEventBus.RaisePromptChanged(
-                "M2 垂直切片：[A/D] 移动 · [W/Space] 跳 · [S+Space] 下穿平台 · [J/LMB] 短剑回弹 · [K/RMB] 银弹 · [F] 摔灯变身 · [Shift/L] 血影破门",
-                5.0f);
+            ApplyThemePresentation(firstTheme);
+            GameEventBus.RaiseThemeStageStarted(
+                firstTheme != null ? firstTheme.themeId : ThemeId.T01_OuterWall,
+                CurrentStageIndex,
+                TotalStages,
+                CurrentRunSeed);
+
+            string modeLabel = ActiveMode == RunGameMode.FullThreeThemeRun ? "完整三幕肉鸽" : "单关速通演示";
+            string themeName = firstTheme != null ? firstTheme.displayNameZh : "第一幕 · 雨夜外城";
+            GameEventBus.RaisePromptChanged($"{modeLabel} · {themeName} (Seed {CurrentRunSeed})", 4.0f);
+        }
+
+        public bool AdvanceAfterAltar()
+        {
+            ResolveSceneDependencies();
+            if (player == null) return false;
+
+            if (ActiveMode == RunGameMode.FullThreeThemeRun && CurrentStageIndex + 1 < TotalStages)
+            {
+                CurrentStageIndex++;
+                ThemeConfigSO nextTheme = ResolveThemeForStageIndex(CurrentStageIndex);
+                CurrentThemeConfig = nextTheme;
+
+                LocalTimeScaleService.Reset();
+                Time.timeScale = 1.0f;
+                if (poolManager != null)
+                {
+                    poolManager.ReclaimAllActive();
+                }
+
+                BuildActiveThemeStage(nextTheme);
+                Vector3 spawnPos = chunkStitcher != null ? chunkStitcher.PlayerSpawnPosition : new Vector3(4.5f, 4.0f, 0f);
+                player.PlaceAtNewThemeStageStart(spawnPos);
+                ApplyThemePresentation(nextTheme);
+
+                GameEventBus.RaiseThemeStageStarted(
+                    nextTheme != null ? nextTheme.themeId : ThemeId.T01_OuterWall,
+                    CurrentStageIndex,
+                    TotalStages,
+                    CurrentRunSeed);
+
+                string themeName = nextTheme != null ? nextTheme.displayNameZh : nextTheme.themeId.ToString();
+                GameEventBus.RaisePromptChanged($"踏入雾门 · 进入 {themeName}（{CurrentStageIndex + 1}/{TotalStages}）", 4.0f);
+                return true;
+            }
+
+            player.CompleteFinalVictory();
+            return false;
+        }
+
+        private void BuildActiveThemeStage(ThemeConfigSO themeConfig)
+        {
+            if (chunkStitcher == null) return;
+            if (themeConfig != null)
+            {
+                chunkStitcher.BuildThemeStage(themeConfig, CurrentRunSeed);
+            }
+            else
+            {
+                chunkStitcher.BuildStage();
+            }
+        }
+
+        private void ApplyThemePresentation(ThemeConfigSO themeConfig)
+        {
+            if (themeConfig == null) return;
+            if (parallaxController != null)
+            {
+                parallaxController.ApplyThemeSprites(themeConfig.parallaxFarSprite, themeConfig.parallaxMidSprite);
+            }
+            GameEventBus.RaiseThemeLightingChanged(
+                themeConfig.mordecaiAmbientColor,
+                themeConfig.mordecaiAmbientIntensity,
+                themeConfig.viegoAmbientColor,
+                themeConfig.viegoAmbientIntensity,
+                themeConfig.cameraBackgroundColor,
+                player != null ? player.CurrentForm : PlayerForm.Mordecai);
+        }
+
+        private ThemeConfigSO ResolveThemeForStageIndex(int stageIndex)
+        {
+            if (themeConfigs == null || themeConfigs.Length == 0) return null;
+
+            if (ActiveMode == RunGameMode.SingleStageShowcase)
+            {
+                for (int i = 0; i < themeConfigs.Length; i++)
+                {
+                    if (themeConfigs[i] != null && themeConfigs[i].themeId == _showcaseTheme)
+                    {
+                        return themeConfigs[i];
+                    }
+                }
+                return themeConfigs[0];
+            }
+
+            int clamped = Mathf.Clamp(stageIndex, 0, themeConfigs.Length - 1);
+            return themeConfigs[clamped];
         }
 
         private void Update()
@@ -62,7 +203,7 @@ namespace BloodDebt.Gameplay.Player
             LocalTimeScaleService.Tick(Time.deltaTime);
 
             if (playerInput != null && player != null &&
-                player.CurrentRunPhase != RunPhase.Playing &&
+                (player.CurrentRunPhase == RunPhase.Victory || player.CurrentRunPhase == RunPhase.Defeat) &&
                 playerInput.TryConsume(PlayerInputCommand.Restart))
             {
                 StartOrRestartRun();

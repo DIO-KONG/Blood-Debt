@@ -22,9 +22,12 @@ MonoBehaviour:
   - entityId: silver_sentinel
     prefab: {fileID: 5351711077322990999, guid: 8f1053867379a4b9dac5be354de015a8, type: 3}
     configOverride: {fileID: 11400000, guid: 90b5a69edc34e4f43b28310027d36010, type: 2}
-  - entityId: blood_knight
-    prefab: {fileID: 5351711077322990999, guid: 8f1053867379a4b9dac5be354de015a8, type: 3}
-    configOverride: {fileID: 11400000, guid: 5d9caa9ea55624920a48ddccfa21248e, type: 2}
+  - entityId: blood_bat
+    prefab: {fileID: 8680105871749760902, guid: 13d9a1e847dc4468791ab605017030ba, type: 3}
+    configOverride: {fileID: 11400000, guid: 5d99eec0722904aaea63171a7780bad6, type: 2}
   - entityId: blood_priest
-    prefab: {fileID: 7411623327042555140, guid: 31c462c17ae574f199a2d104b1cb4e23, type: 3}
-    configOverride: {fileID: 11400000, guid: a6d8d5fbe9b8f4407a12f9970acaf717, type: 2}
+    prefab: {fileID: 5205049910611684040, guid: 9cfc148c56e3b40e3a1c5288732fb69b, type: 3}
+    configOverride: {fileID: 11400000, guid: fae28fffd9d9f4b17b4aabae0a13bb5e, type: 2}
+  - entityId: blood_knight
+    prefab: {fileID: 4109907676067149927, guid: 112cb44abfb954019b5b4a952e5cc7aa, type: 3}
+    configOverride: {fileID: 11400000, guid: db5baec1e46d248918bcaad3ddce0af5, type: 2}

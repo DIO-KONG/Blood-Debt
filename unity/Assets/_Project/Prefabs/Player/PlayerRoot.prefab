@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 8041832636448506064
+    rid: 8041832636448506263
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 0.86, b: 0.62, a: 1}
   m_Intensity: 2.6
@@ -96,7 +96,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 8041832636448506064
+    - rid: 8041832636448506263
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3
@@ -120,6 +120,7 @@ GameObject:
   - component: {fileID: 7674327036602481302}
   - component: {fileID: 7560658100422094453}
   - component: {fileID: 6713826695736755347}
+  - component: {fileID: 7053175991386305601}
   m_Layer: 10
   m_Name: PlayerRoot
   m_TagString: Player
@@ -272,6 +273,8 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: 268dce172073b452281dccce6e4156d6, type: 2}
   muzzleFlashLight: {fileID: 7032006262489203472}
   bulletTracerLine: {fileID: 953128978787313329}
+  bloodwavePrefab: {fileID: 6315726356582244797, guid: 423eb3dc07eb94465952a321113826f7, type: 3}
+  relicZonePrefab: {fileID: 7647638434066486841, guid: 9bb215865fdef4eacb4c647ed8878111, type: 3}
 --- !u!114 &6713826695736755347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -291,6 +294,22 @@ MonoBehaviour:
   viegoAnimator: {fileID: 5855859928337521541}
   lanternLight: {fileID: 5405076014305094447}
   bloodAuraLight: {fileID: 1722176835045162102}
+--- !u!114 &7053175991386305601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998204176847654022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d20fb6d0bbde147a0a41673714139d77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BloodDebt.Gameplay::BloodDebt.Gameplay.Player.PlayerRelicInventory
+  relicConfigs:
+  - {fileID: 11400000, guid: 4ca06f6593c9f4ad781e80b572fca077, type: 2}
+  - {fileID: 11400000, guid: 8c0559a6ae5f04ed8ae534d8864de4f8, type: 2}
+  - {fileID: 11400000, guid: 3abbb8cfdaa854b8484a161a06803993, type: 2}
 --- !u!1 &2299120721806408063
 GameObject:
   m_ObjectHideFlags: 0
@@ -341,7 +360,7 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 8041832636448506065
+    rid: 8041832636448506264
   m_FalloffIntensity: 0.5
   m_Color: {r: 0.863, g: 0.149, b: 0.22, a: 1}
   m_Intensity: 0.95
@@ -387,7 +406,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 8041832636448506065
+    - rid: 8041832636448506264
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3
@@ -855,7 +874,7 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 8041832636448506063
+    rid: 8041832636448506262
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 0.706, b: 0.329, a: 1}
   m_Intensity: 1.15
@@ -901,7 +920,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 8041832636448506063
+    - rid: 8041832636448506262
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3

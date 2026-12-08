@@ -1,13 +1,14 @@
-using System.Collections.Generic;
 using BloodDebt.Core;
+using BloodDebt.Gameplay.Player;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace BloodDebt.UI
 {
     /// <summary>
-    /// Screen-Space Overlay HUD presenter rendering player vitals, Blood Debt bar, 3 Silver Bullets,
-    /// Gold counter, combat prompts, and Victory/Defeat banner with runtime OS CJK TMP fallback.
+    /// Screen-Space Overlay HUD presenter rendering player vitals, blood shield, Blood Debt bar,
+    /// 3 Silver Bullets, Gold, owned Relics, Stage/Seed indicator, prompts, and Victory/Defeat banner.
     /// </summary>
     public class HudPresenter : MonoBehaviour
     {
@@ -20,20 +21,30 @@ namespace BloodDebt.UI
         [SerializeField] private TextMeshProUGUI debtText;
         [SerializeField] private UnityEngine.UI.Image[] bulletPips;
         [SerializeField] private TextMeshProUGUI goldText;
+        [SerializeField] private TextMeshProUGUI stageSeedText;
+        [SerializeField] private TextMeshProUGUI relicsText;
         [SerializeField] private GameObject promptContainer;
         [SerializeField] private TextMeshProUGUI promptText;
         [SerializeField] private GameObject endBannerPanel;
         [SerializeField] private TextMeshProUGUI endBannerTitleText;
         [SerializeField] private TextMeshProUGUI endBannerSubText;
+        [SerializeField] private UnityEngine.UI.Button endRestartButton;
+        [SerializeField] private UnityEngine.UI.Button endMainMenuButton;
 
         private float _targetHpFrac = 1f;
         private float _displayHpFrac = 1f;
         private float _promptTimerSec;
         private int _currentStacks;
+        private float _currentHp = 100f;
+        private float _maxHp = 100f;
+        private float _currentShieldHp;
+        private bool _drainFrozen;
         private PlayerForm _currentForm = PlayerForm.Mordecai;
 
         private TMP_FontAsset _runtimeClonedFont;
         private TMP_FontAsset _runtimeCjkFallback;
+        private DualFormHFSM _player;
+        private RunSessionController _session;
 
         private static readonly Color MordecaiHpColor = new Color(0.84f, 0.24f, 0.26f, 1f);
         private static readonly Color ViegoHpColor = new Color(0.96f, 0.14f, 0.24f, 1f);
@@ -45,16 +56,20 @@ namespace BloodDebt.UI
 
         private void Awake()
         {
-            InstallRuntimeCjkFallback();
+            CjkTmpFontInstaller.Install(this, out _runtimeClonedFont, out _runtimeCjkFallback);
+            BindEndBannerButtons();
         }
 
         private void OnEnable()
         {
             GameEventBus.OnFormChanged += HandleFormChanged;
             GameEventBus.OnHealthChanged += HandleHealthChanged;
+            GameEventBus.OnShieldChanged += HandleShieldChanged;
             GameEventBus.OnBloodDebtChanged += HandleBloodDebtChanged;
             GameEventBus.OnAmmoChanged += HandleAmmoChanged;
             GameEventBus.OnGoldChanged += HandleGoldChanged;
+            GameEventBus.OnRelicsChanged += HandleRelicsChanged;
+            GameEventBus.OnThemeStageStarted += HandleThemeStageStarted;
             GameEventBus.OnPromptChanged += HandlePromptChanged;
             GameEventBus.OnRunPhaseChanged += HandleRunPhaseChanged;
         }
@@ -63,17 +78,19 @@ namespace BloodDebt.UI
         {
             GameEventBus.OnFormChanged -= HandleFormChanged;
             GameEventBus.OnHealthChanged -= HandleHealthChanged;
+            GameEventBus.OnShieldChanged -= HandleShieldChanged;
             GameEventBus.OnBloodDebtChanged -= HandleBloodDebtChanged;
             GameEventBus.OnAmmoChanged -= HandleAmmoChanged;
             GameEventBus.OnGoldChanged -= HandleGoldChanged;
+            GameEventBus.OnRelicsChanged -= HandleRelicsChanged;
+            GameEventBus.OnThemeStageStarted -= HandleThemeStageStarted;
             GameEventBus.OnPromptChanged -= HandlePromptChanged;
             GameEventBus.OnRunPhaseChanged -= HandleRunPhaseChanged;
         }
 
         private void OnDestroy()
         {
-            if (_runtimeCjkFallback != null) Destroy(_runtimeCjkFallback);
-            if (_runtimeClonedFont != null) Destroy(_runtimeClonedFont);
+            CjkTmpFontInstaller.Cleanup(ref _runtimeClonedFont, ref _runtimeCjkFallback);
         }
 
         public void WireReferences(
@@ -90,7 +107,11 @@ namespace BloodDebt.UI
             TextMeshProUGUI promptTxt,
             GameObject endPanel,
             TextMeshProUGUI endTitle,
-            TextMeshProUGUI endSub)
+            TextMeshProUGUI endSub,
+            TextMeshProUGUI stageSeedTxt = null,
+            TextMeshProUGUI relicsTxt = null,
+            UnityEngine.UI.Button restartBtn = null,
+            UnityEngine.UI.Button menuBtn = null)
         {
             hpFillRect = hpFillR;
             hpFillImage = hpFillImg;
@@ -101,42 +122,33 @@ namespace BloodDebt.UI
             debtText = debtTxt;
             bulletPips = pips;
             goldText = goldTxt;
+            stageSeedText = stageSeedTxt;
+            relicsText = relicsTxt;
             promptContainer = promptBox;
             promptText = promptTxt;
             endBannerPanel = endPanel;
             endBannerTitleText = endTitle;
             endBannerSubText = endSub;
+            endRestartButton = restartBtn;
+            endMainMenuButton = menuBtn;
+            BindEndBannerButtons();
         }
 
-        private void InstallRuntimeCjkFallback()
+        private void BindEndBannerButtons()
         {
-            if (!Application.isPlaying) return;
-
-            string[] osCandidates = { "PingFang SC", "Hiragino Sans GB", "Heiti SC", "STHeiti", "Arial Unicode MS", "Microsoft YaHei" };
-            Font osFont = Font.CreateDynamicFontFromOSFont(osCandidates, 32);
-            if (osFont == null) return;
-
-            _runtimeCjkFallback = TMP_FontAsset.CreateFontAsset(osFont);
-            if (_runtimeCjkFallback == null) return;
-
-            TMP_Text[] texts = GetComponentsInChildren<TMP_Text>(true);
-            TMP_FontAsset baseFont = texts.Length > 0 && texts[0].font != null ? texts[0].font : TMP_Settings.defaultFontAsset;
-            if (baseFont == null)
+            if (endRestartButton != null)
             {
-                for (int i = 0; i < texts.Length; i++) texts[i].font = _runtimeCjkFallback;
-                return;
+                endRestartButton.onClick.RemoveAllListeners();
+                endRestartButton.onClick.AddListener(() =>
+                {
+                    if (_session == null) _session = Object.FindAnyObjectByType<RunSessionController>();
+                    if (_session != null) _session.StartOrRestartRun();
+                });
             }
-
-            // Clone in-memory so disk LiberationSans SDF.asset is never dirtied in Git.
-            _runtimeClonedFont = Instantiate(baseFont);
-            _runtimeClonedFont.fallbackFontAssetTable = new List<TMP_FontAsset>(baseFont.fallbackFontAssetTable ?? new List<TMP_FontAsset>())
+            if (endMainMenuButton != null)
             {
-                _runtimeCjkFallback
-            };
-
-            for (int i = 0; i < texts.Length; i++)
-            {
-                texts[i].font = _runtimeClonedFont;
+                endMainMenuButton.onClick.RemoveAllListeners();
+                endMainMenuButton.onClick.AddListener(() => SceneManager.LoadScene("MainMenu"));
             }
         }
 
@@ -144,21 +156,37 @@ namespace BloodDebt.UI
         {
             _currentForm = form;
             RefreshFormBadge();
+            RefreshHealthText();
         }
 
         private void HandleHealthChanged(float current, float max, bool drainFrozen)
         {
+            _currentHp = current;
+            _maxHp = max;
+            _drainFrozen = drainFrozen;
             _targetHpFrac = max > 0.01f ? Mathf.Clamp01(current / max) : 0f;
+            RefreshHealthText();
+        }
+
+        private void HandleShieldChanged(float currentShield, float maxHp)
+        {
+            _currentShieldHp = currentShield;
+            RefreshHealthText();
+        }
+
+        private void RefreshHealthText()
+        {
             if (hpValueText != null)
             {
+                string shieldSuffix = _currentShieldHp > 0.5f ? $" (+护盾{Mathf.CeilToInt(_currentShieldHp)})" : string.Empty;
                 string suffix = _currentForm == PlayerForm.Viego
-                    ? (drainFrozen ? " [止血锁]" : " [失血中]")
+                    ? (_drainFrozen ? " [止血锁]" : " [失血中]")
                     : string.Empty;
-                hpValueText.text = $"{Mathf.CeilToInt(current)} / {Mathf.RoundToInt(max)}{suffix}";
+                hpValueText.text = $"{Mathf.CeilToInt(_currentHp)} / {Mathf.RoundToInt(_maxHp)}{shieldSuffix}{suffix}";
             }
             if (hpFillImage != null)
             {
-                hpFillImage.color = drainFrozen
+                hpFillImage.color = _drainFrozen
                     ? FrozenHpColor
                     : (_currentForm == PlayerForm.Viego ? ViegoHpColor : MordecaiHpColor);
             }
@@ -205,6 +233,43 @@ namespace BloodDebt.UI
             }
         }
 
+        private void HandleThemeStageStarted(ThemeId themeId, int stageIndex, int totalStages, int seed)
+        {
+            if (stageSeedText == null) return;
+            string actName = themeId == ThemeId.T01_OuterWall
+                ? "雨夜外城"
+                : (themeId == ThemeId.T02_BloodFortress ? "血染要塞" : "炼金地窖");
+            stageSeedText.text = $"第 {stageIndex + 1}/{totalStages} 幕 · {actName} | Seed: {seed}";
+        }
+
+        private void HandleRelicsChanged()
+        {
+            if (relicsText == null) return;
+            if (_player == null) _player = Object.FindAnyObjectByType<DualFormHFSM>();
+            if (_player == null || _player.RelicInventory == null)
+            {
+                relicsText.text = "圣物: 无";
+                return;
+            }
+
+            PlayerRelicInventory inv = _player.RelicInventory;
+            int lv0 = inv.GetLevel(RelicId.OverloadShatter);
+            int lv1 = inv.GetLevel(RelicId.PiercingSilver);
+            int lv2 = inv.GetLevel(RelicId.BoilingBloodwave);
+            if (lv0 + lv1 + lv2 == 0)
+            {
+                relicsText.text = "圣物: 尚未解锁（探索高台或祭坛获取）";
+                return;
+            }
+
+            string txt = "圣物: ";
+            bool first = true;
+            if (lv0 > 0) { txt += $"过载爆裂 Lv.{lv0}"; first = false; }
+            if (lv1 > 0) { txt += (first ? "" : " · ") + $"贯通银弹 Lv.{lv1}"; first = false; }
+            if (lv2 > 0) { txt += (first ? "" : " · ") + $"沸血波纹 Lv.{lv2}"; }
+            relicsText.text = txt;
+        }
+
         private void HandlePromptChanged(string message, float durationSec)
         {
             if (promptText != null)
@@ -221,7 +286,7 @@ namespace BloodDebt.UI
         private void HandleRunPhaseChanged(RunPhase phase)
         {
             if (endBannerPanel == null) return;
-            if (phase == RunPhase.Playing)
+            if (phase == RunPhase.Playing || phase == RunPhase.AltarSanctuary)
             {
                 endBannerPanel.SetActive(false);
                 return;
@@ -230,16 +295,18 @@ namespace BloodDebt.UI
             endBannerPanel.SetActive(true);
             if (endBannerTitleText != null)
             {
-                endBannerTitleText.text = phase == RunPhase.Victory ? "圣油重燃 · 防线突破" : "血竭而亡 · 重陷长夜";
+                endBannerTitleText.text = phase == RunPhase.Victory ? "圣油重燃 · 征途胜利" : "血竭而亡 · 重陷长夜";
                 endBannerTitleText.color = phase == RunPhase.Victory
                     ? new Color(1.0f, 0.80f, 0.36f, 1f)
                     : new Color(0.92f, 0.18f, 0.24f, 1f);
             }
             if (endBannerSubText != null)
             {
+                if (_session == null) _session = Object.FindAnyObjectByType<RunSessionController>();
+                int seed = _session != null ? _session.CurrentRunSeed : RunLaunchConfig.DefaultSeed;
                 endBannerSubText.text = phase == RunPhase.Victory
-                    ? "Theme 01 外城垂直切片通关！按 [R] 再次游玩"
-                    : "按 [R] 立即重置 Theme 01 再次挑战";
+                    ? $"种子 {seed} 通关成功！按 [R] 重新开始或点击下方按钮"
+                    : $"种子 {seed} 征途中断 — 按 [R] 立即重置";
             }
         }
 
@@ -265,7 +332,6 @@ namespace BloodDebt.UI
 
         private void Update()
         {
-            // Smooth HP bar interpolation without snapping
             if (hpFillRect != null && Mathf.Abs(_displayHpFrac - _targetHpFrac) > 0.001f)
             {
                 _displayHpFrac = Mathf.MoveTowards(_displayHpFrac, _targetHpFrac, Time.unscaledDeltaTime * 3.5f);

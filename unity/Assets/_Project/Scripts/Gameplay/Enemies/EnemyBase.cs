@@ -21,7 +21,11 @@ namespace BloodDebt.Gameplay.Enemies
         protected SpriteRenderer Sr;
         protected ActorAnimatorDriver AnimDriver;
 
+        protected float CurrentMaxHp;
         protected float CurrentHp;
+        protected float BloodShieldHp;
+        protected float SpeedBuffTimerSec;
+        protected float SpeedBuffMultiplier = 1f;
         protected Vector2 SpawnOrigin;
         protected int FacingDir = -1;
         protected float PatrolDir = 1f;
@@ -44,6 +48,12 @@ namespace BloodDebt.Gameplay.Enemies
 
         public bool IsAlive { get; protected set; } = true;
         public float Hp => CurrentHp;
+        public float MaxHp => CurrentMaxHp;
+        public float CurrentBloodShield => BloodShieldHp;
+        public bool IsElite => config != null && config.isElite;
+        public bool HasSpeedBuff => SpeedBuffTimerSec > 0f;
+        public float EffectiveMoveSpeed => (config != null ? config.moveSpeed : 3f) * (SpeedBuffTimerSec > 0f ? SpeedBuffMultiplier : 1f);
+        public float EffectivePatrolSpeed => (config != null ? config.patrolSpeed : 1.5f) * (SpeedBuffTimerSec > 0f ? SpeedBuffMultiplier : 1f);
         public EnemyConfigSO Config => config;
         public int Facing => FacingDir;
 
@@ -85,15 +95,49 @@ namespace BloodDebt.Gameplay.Enemies
             InitializeFromConfig();
         }
 
+        public virtual void ApplyThemeMaxHp(float maxHpOverride)
+        {
+            if (maxHpOverride <= 0f) return;
+            CurrentMaxHp = maxHpOverride;
+            CurrentHp = maxHpOverride;
+            BloodShieldHp = 0f;
+        }
+
         protected virtual void InitializeFromConfig()
         {
             if (config == null) return;
-            CurrentHp = config.maxHp;
+            CurrentMaxHp = config.maxHp;
+            CurrentHp = CurrentMaxHp;
+            BloodShieldHp = 0f;
+            SpeedBuffTimerSec = 0f;
+            SpeedBuffMultiplier = 1f;
             IsAlive = true;
             if (Capsule != null)
             {
                 Capsule.size = config.colliderSize;
                 Capsule.offset = config.colliderOffset;
+            }
+        }
+
+        public void ApplyBloodPriestBuff(float shieldFraction, float speedMult, float durationSec)
+        {
+            if (!IsAlive) return;
+            float shieldAmt = CurrentMaxHp * Mathf.Max(0f, shieldFraction);
+            BloodShieldHp = Mathf.Max(BloodShieldHp, shieldAmt);
+            SpeedBuffMultiplier = Mathf.Max(SpeedBuffMultiplier, speedMult);
+            SpeedBuffTimerSec = Mathf.Max(SpeedBuffTimerSec, durationSec);
+            TriggerFlash(new Color(0.95f, 0.25f, 0.45f, 1f), 0.16f);
+        }
+
+        public virtual void ForceStagger(float durationSec)
+        {
+            if (!IsAlive || durationSec <= 0f) return;
+            HitstunTimerSec = Mathf.Max(HitstunTimerSec, durationSec);
+            KnockbackVelX = 0f;
+            TriggerFlash(new Color(1f, 0.35f, 0.20f, 1f), 0.18f);
+            if (AnimDriver != null && AnimDriver.HasAction("hit"))
+            {
+                AnimDriver.PlayOneShot("hit", Mathf.Min(0.35f, durationSec), forceRestart: true);
             }
         }
 
@@ -116,10 +160,18 @@ namespace BloodDebt.Gameplay.Enemies
 
         protected virtual void Update()
         {
+            _baseTint = (BloodShieldHp > 0f || SpeedBuffTimerSec > 0f)
+                ? new Color(1f, 0.72f, 0.80f, 1f)
+                : Color.white;
+
             if (HitFlashTimerSec > 0f)
             {
                 HitFlashTimerSec = Mathf.Max(0f, HitFlashTimerSec - Time.deltaTime);
                 Sr.color = HitFlashTimerSec > 0f ? _flashTint : _baseTint;
+            }
+            else if (IsAlive && Sr != null)
+            {
+                Sr.color = _baseTint;
             }
         }
 
@@ -134,6 +186,7 @@ namespace BloodDebt.Gameplay.Enemies
                 AnimDriver.SetWorldScaleAndHitstop(false, worldScale);
                 Rb.linearVelocity = Vector2.zero;
                 DeathCleanupTimerSec -= dtWorld;
+                TickDying(dtWorld);
                 if (DeathCleanupTimerSec <= 0f)
                 {
                     gameObject.SetActive(false);
@@ -151,6 +204,14 @@ namespace BloodDebt.Gameplay.Enemies
 
             AnimDriver.SetWorldScaleAndHitstop(false, worldScale);
             CooldownTimerSec = Mathf.Max(0f, CooldownTimerSec - dtWorld);
+            if (SpeedBuffTimerSec > 0f)
+            {
+                SpeedBuffTimerSec = Mathf.Max(0f, SpeedBuffTimerSec - dtWorld);
+                if (SpeedBuffTimerSec <= 0f)
+                {
+                    SpeedBuffMultiplier = 1f;
+                }
+            }
 
             if (TargetPlayer == null)
             {
@@ -169,9 +230,11 @@ namespace BloodDebt.Gameplay.Enemies
             TickAI(dtWorld, worldScale);
         }
 
+        protected virtual void TickDying(float dtWorld) { }
+
         protected abstract void TickAI(float dtWorld, float worldScale);
 
-        protected float IntegrateVerticalVelocity(float dtWorld)
+        protected virtual float IntegrateVerticalVelocity(float dtWorld)
         {
             Vector2 feet = (Vector2)transform.position + new Vector2(0f, -0.02f);
             bool grounded = Physics2D.OverlapBox(feet, new Vector2(Capsule.size.x * 0.8f, 0.08f), 0f, SolidAndOneWayFilter, ProbeHits) > 0;
@@ -228,6 +291,12 @@ namespace BloodDebt.Gameplay.Enemies
             }
 
             float dmg = Mathf.Max(0f, request.Amount);
+            if (BloodShieldHp > 0f)
+            {
+                float absorbed = Mathf.Min(BloodShieldHp, dmg);
+                BloodShieldHp -= absorbed;
+                dmg -= absorbed;
+            }
             CurrentHp -= dmg;
             HitstopTimerSec = Mathf.Max(HitstopTimerSec, request.HitstopSec);
             TriggerFlash(Color.white, 0.08f);
@@ -238,9 +307,10 @@ namespace BloodDebt.Gameplay.Enemies
                 return new DamageReport
                 {
                     Outcome = DamageOutcome.Killed,
-                    AppliedDamage = dmg,
+                    AppliedDamage = request.Amount,
                     TargetIsElite = config != null && config.isElite,
                     TargetIsHighArmor = config != null && config.isHighArmor,
+                    GrantsMajorKillHeal = config != null && (config.isElite || config.grantsMajorKillHeal),
                     BloodDebtReward = config != null ? config.bloodDebtReward : 1,
                     GoldReward = config != null ? config.goldReward : 8
                 };
@@ -251,9 +321,10 @@ namespace BloodDebt.Gameplay.Enemies
             return new DamageReport
             {
                 Outcome = DamageOutcome.Hit,
-                AppliedDamage = dmg,
+                AppliedDamage = request.Amount,
                 TargetIsElite = config != null && config.isElite,
-                TargetIsHighArmor = config != null && config.isHighArmor
+                TargetIsHighArmor = config != null && config.isHighArmor,
+                GrantsMajorKillHeal = config != null && (config.isElite || config.grantsMajorKillHeal)
             };
         }
 

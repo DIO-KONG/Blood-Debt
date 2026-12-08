@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9baa366415600425e97174a6818d6c9f, type: 3}
+  m_Name: T02_BloodFortress
+  m_EditorClassIdentifier: BloodDebt.Level::BloodDebt.Level.ThemeConfigSO
+  themeId: 1
+  displayNameZh: "\u7B2C\u4E8C\u5E55 \xB7 \u8840\u67D3\u8981\u585E"
+  displayNameEn: "Act II \xB7 Crimson Fortress"
+  parallaxFarSprite: {fileID: 21300000, guid: 8365ccc792a5340809d4173fa0de839c, type: 3}
+  parallaxMidSprite: {fileID: 21300000, guid: d89d2daa04db0488d9c8663f3b68e1e3, type: 3}
+  cameraBackgroundColor: {r: 0.09411765, g: 0.047058824, b: 0.0627451, a: 1}
+  mordecaiAmbientColor: {r: 0.7, g: 0.56, b: 0.58, a: 1}
+  mordecaiAmbientIntensity: 0.24
+  viegoAmbientColor: {r: 0.84, g: 0.34, b: 0.42, a: 1}
+  viegoAmbientIntensity: 0.38
+  slotPools:
+  - slotType: 0
+    variantPrefabs:
+    - {fileID: 6958269083222125119, guid: c6a70f1be9fbc4a059444e52c208e4a4, type: 3}
+  - slotType: 1
+    variantPrefabs:
+    - {fileID: 5258814510730607299, guid: ac956dcd2374446f4b52a0f8b3f5231c, type: 3}
+    - {fileID: 7666256645822162113, guid: 5805f2672ce8d465c91be0e49c5c6c3f, type: 3}
+  - slotType: 2
+    variantPrefabs:
+    - {fileID: 1120115102904486259, guid: 9cd07e011d34e4864aefffc8c447f331, type: 3}
+    - {fileID: 2346681585579625630, guid: b250c8cdbcc2d4d2c8a04527b9cdc5dc, type: 3}
+  - slotType: 3
+    variantPrefabs:
+    - {fileID: 372952501372162268, guid: ffff19fd96d6c49ee9201899d6cf3642, type: 3}
+    - {fileID: 7344093065118398384, guid: b302424d758244a4185ff9ad8045616f, type: 3}
+  - slotType: 4
+    variantPrefabs:
+    - {fileID: 4580713727169226209, guid: 8000ad8bd10ab44a7b15475ac507db85, type: 3}
+    - {fileID: 6579575981116770176, guid: 9cc5db034197b4aa99edd6e71e4afd5d, type: 3}
+  - slotType: 5
+    variantPrefabs:
+    - {fileID: 3449784325191332705, guid: e9887bcaf6a4e41799a0f8606d084bd1, type: 3}
+  - slotType: 6
+    variantPrefabs:
+    - {fileID: 6066708132863388993, guid: b7b02ccf050ca41578e6fc552383b2e1, type: 3}
+  enemyHpTable:
+  - entityId: blood_thrall
+    maxHp: 55
+  - entityId: inquisitor
+    maxHp: 60
+  - entityId: silver_sentinel
+    maxHp: 140
+  - entityId: blood_bat
+    maxHp: 50
+  - entityId: blood_priest
+    maxHp: 95
+  - entityId: blood_knight
+    maxHp: 360

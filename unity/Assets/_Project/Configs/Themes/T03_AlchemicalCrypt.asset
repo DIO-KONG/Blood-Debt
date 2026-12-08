@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9baa366415600425e97174a6818d6c9f, type: 3}
+  m_Name: T03_AlchemicalCrypt
+  m_EditorClassIdentifier: BloodDebt.Level::BloodDebt.Level.ThemeConfigSO
+  themeId: 2
+  displayNameZh: "\u7B2C\u4E09\u5E55 \xB7 \u70BC\u91D1\u5730\u7A96"
+  displayNameEn: "Act III \xB7 Alchemical Crypt"
+  parallaxFarSprite: {fileID: 21300000, guid: 1c79b233b3014416e98209c91101671a, type: 3}
+  parallaxMidSprite: {fileID: 21300000, guid: 6c796f408f89d42568224f3526e2c470, type: 3}
+  cameraBackgroundColor: {r: 0.039215688, g: 0.08627451, b: 0.078431375, a: 1}
+  mordecaiAmbientColor: {r: 0.5, g: 0.72, b: 0.66, a: 1}
+  mordecaiAmbientIntensity: 0.24
+  viegoAmbientColor: {r: 0.72, g: 0.44, b: 0.58, a: 1}
+  viegoAmbientIntensity: 0.38
+  slotPools:
+  - slotType: 0
+    variantPrefabs:
+    - {fileID: 2093726741191908939, guid: 1c77024be60dc4d178286a1620bf2ea7, type: 3}
+  - slotType: 1
+    variantPrefabs:
+    - {fileID: 765014363885231706, guid: 8f5566825f05849d99c9f008819c2b8b, type: 3}
+    - {fileID: 5743839371720705685, guid: 11dca69d346b84ed79e55680a5d71315, type: 3}
+  - slotType: 2
+    variantPrefabs:
+    - {fileID: 7390508599867554091, guid: 4bcc66c8828af4b4a9162dade5d8bd58, type: 3}
+    - {fileID: 1462069787783944398, guid: 240b9ecf46e5048de99f7b1315253f71, type: 3}
+  - slotType: 3
+    variantPrefabs:
+    - {fileID: 3634579228834783773, guid: 56baeecdec17946dfbc546edb35b42cc, type: 3}
+    - {fileID: 6242304437611370502, guid: 93348a2b002d24941a69d675f73f7c5a, type: 3}
+  - slotType: 4
+    variantPrefabs:
+    - {fileID: 2564678003869948611, guid: b7dac340d74754c75be070ca90599cb3, type: 3}
+    - {fileID: 8468670308506725126, guid: 6420ea0f6e94248df9efe4600f53799a, type: 3}
+  - slotType: 5
+    variantPrefabs:
+    - {fileID: 4035377080696702205, guid: 5b5ffab88280a42c6bb5190a1a9766ec, type: 3}
+  - slotType: 6
+    variantPrefabs:
+    - {fileID: 7376608742605061093, guid: 8f6c1e4debffe40399c534bebc8b1b34, type: 3}
+  enemyHpTable:
+  - entityId: blood_thrall
+    maxHp: 70
+  - entityId: inquisitor
+    maxHp: 75
+  - entityId: silver_sentinel
+    maxHp: 175
+  - entityId: blood_bat
+    maxHp: 65
+  - entityId: blood_priest
+    maxHp: 120
+  - entityId: blood_knight
+    maxHp: 450

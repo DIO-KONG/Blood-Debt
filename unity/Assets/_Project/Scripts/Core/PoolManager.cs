@@ -12,6 +12,8 @@ namespace BloodDebt.Core
 
         private readonly Dictionary<EntityId, Stack<Component>> _availableByPrefab = new Dictionary<EntityId, Stack<Component>>();
         private readonly Dictionary<EntityId, EntityId> _prefabIdByInstance = new Dictionary<EntityId, EntityId>();
+        private readonly List<Component> _activeInstances = new List<Component>(64);
+        private readonly HashSet<EntityId> _activeIds = new HashSet<EntityId>();
 
         private void Awake()
         {
@@ -58,7 +60,12 @@ namespace BloodDebt.Core
                 instance.gameObject.SetActive(true);
             }
 
-            _prefabIdByInstance[instance.GetEntityId()] = key;
+            EntityId instId = instance.GetEntityId();
+            _prefabIdByInstance[instId] = key;
+            if (_activeIds.Add(instId))
+            {
+                _activeInstances.Add(instance);
+            }
             return instance;
         }
 
@@ -87,6 +94,11 @@ namespace BloodDebt.Core
                 _availableByPrefab[key] = stack;
             }
 
+            if (_activeIds.Remove(instId))
+            {
+                _activeInstances.Remove(instance);
+            }
+
             instance.gameObject.SetActive(false);
             if (poolRoot != null && instance.transform.parent != poolRoot)
             {
@@ -95,8 +107,23 @@ namespace BloodDebt.Core
             stack.Push(instance);
         }
 
+        public void ReclaimAllActive()
+        {
+            for (int i = _activeInstances.Count - 1; i >= 0; i--)
+            {
+                Component comp = _activeInstances[i];
+                if (comp != null && comp.gameObject != null)
+                {
+                    Despawn(comp);
+                }
+            }
+            _activeInstances.Clear();
+            _activeIds.Clear();
+        }
+
         public void ClearAllPools()
         {
+            ReclaimAllActive();
             foreach (var kv in _availableByPrefab)
             {
                 while (kv.Value.Count > 0)
