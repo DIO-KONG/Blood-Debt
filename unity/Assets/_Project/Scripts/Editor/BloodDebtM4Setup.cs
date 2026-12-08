@@ -435,28 +435,28 @@ namespace BloodDebt.Editor
             });
             EnsureComp<Bloom>(b =>
             {
-                b.threshold.overrideState = true; b.threshold.value = 1.02f;
-                b.intensity.overrideState = true; b.intensity.value = 0.24f;
+                b.threshold.overrideState = true; b.threshold.value = 1.05f;
+                b.intensity.overrideState = true; b.intensity.value = 0.26f;
                 b.scatter.overrideState = true; b.scatter.value = 0.58f;
                 b.tint.overrideState = true; b.tint.value = new Color(1.0f, 0.82f, 0.78f, 1f);
             });
             EnsureComp<Vignette>(v =>
             {
-                v.intensity.overrideState = true; v.intensity.value = 0.46f;
+                v.intensity.overrideState = true; v.intensity.value = 0.34f;
                 v.smoothness.overrideState = true; v.smoothness.value = 0.44f;
                 v.color.overrideState = true; v.color.value = new Color(0.02f, 0.01f, 0.03f, 1f);
             });
             EnsureComp<ColorAdjustments>(c =>
             {
-                c.postExposure.overrideState = true; c.postExposure.value = -0.36f;
-                c.contrast.overrideState = true; c.contrast.value = 26f;
-                c.saturation.overrideState = true; c.saturation.value = -28f;
-                c.colorFilter.overrideState = true; c.colorFilter.value = new Color(0.88f, 0.91f, 0.98f, 1f);
+                c.postExposure.overrideState = true; c.postExposure.value = 0.06f;
+                c.contrast.overrideState = true; c.contrast.value = 15f;
+                c.saturation.overrideState = true; c.saturation.value = -24f;
+                c.colorFilter.overrideState = true; c.colorFilter.value = new Color(0.95f, 0.97f, 1.0f, 1f);
             });
             EnsureComp<FilmGrain>(g =>
             {
                 g.type.overrideState = true; g.type.value = FilmGrainLookup.Medium3;
-                g.intensity.overrideState = true; g.intensity.value = 0.32f;
+                g.intensity.overrideState = true; g.intensity.value = 0.28f;
                 g.response.overrideState = true; g.response.value = 0.80f;
             });
             EnsureComp<SplitToning>(st =>
@@ -467,9 +467,9 @@ namespace BloodDebt.Editor
             });
             EnsureComp<LiftGammaGain>(lgg =>
             {
-                lgg.lift.overrideState = true; lgg.lift.value = new Vector4(0.96f, 0.97f, 1.02f, -0.032f);
-                lgg.gamma.overrideState = true; lgg.gamma.value = new Vector4(0.98f, 0.97f, 1.00f, -0.038f);
-                lgg.gain.overrideState = true; lgg.gain.value = new Vector4(1.02f, 0.98f, 0.95f, 0.0f);
+                lgg.lift.overrideState = true; lgg.lift.value = new Vector4(0.97f, 0.98f, 1.02f, 0.014f);
+                lgg.gamma.overrideState = true; lgg.gamma.value = new Vector4(1.00f, 0.99f, 1.01f, 0.025f);
+                lgg.gain.overrideState = true; lgg.gain.value = new Vector4(1.04f, 1.00f, 0.96f, 0.04f);
             });
             EnsureComp<ChromaticAberration>(ca =>
             {
@@ -1162,10 +1162,10 @@ namespace BloodDebt.Editor
             Sprite farBgSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Tilesets/t01_outer_wall/parallax_far.png");
             if (farBgSp != null)
             {
-                var artBg = CreateUiSpriteBox(canvasGo.transform, "BackdropArtwork", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, farBgSp, UnityEngine.UI.Image.Type.Simple, new Color(0.24f, 0.22f, 0.28f, 0.92f));
+                var artBg = CreateUiSpriteBox(canvasGo.transform, "BackdropArtwork", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, farBgSp, UnityEngine.UI.Image.Type.Simple, new Color(0.56f, 0.54f, 0.62f, 0.95f));
                 artBg.GetComponent<UnityEngine.UI.Image>().preserveAspect = false;
             }
-            CreateUiPanel(canvasGo.transform, "BgVeil", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.02f, 0.01f, 0.02f, 0.58f));
+            CreateUiPanel(canvasGo.transform, "BgVeil", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.02f, 0.01f, 0.02f, 0.38f));
 
             // Center Reliquary Panel (9-sliced wrought iron & tarnished brass)
             var panel = CreateUiSpriteBox(canvasGo.transform, "MenuPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1140f, 790f), uiKit.Panel, UnityEngine.UI.Image.Type.Sliced, new Color(0.96f, 0.94f, 0.92f, 0.96f));

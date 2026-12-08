@@ -189,16 +189,16 @@ namespace BloodDebt.Editor
             RelicHazardZone zonePrefab = BuildRelicHazardZonePrefab(unlitMat);
             WireRelicsOntoPlayerPrefab(relicConfigs, wavePrefab, zonePrefab);
 
-            // 6. Build 3 ThemeConfigSO assets (T01, T02, T03) with deeply darkened gothic horror ambience
+            // 6. Build 3 ThemeConfigSO assets (T01, T02, T03) with readable dark gothic horror ambience
             ThemeConfigSO t01 = BuildThemeConfig(
                 "T01_OuterWall",
                 ThemeId.T01_OuterWall,
                 "t01_outer_wall",
                 "第一幕 · 雨夜外城",
                 "Act I · Rain-Swept Outer Wall",
-                new Color(0.012f, 0.015f, 0.024f, 1f),
-                new Color(0.42f, 0.50f, 0.66f, 1f), 0.055f,
-                new Color(0.62f, 0.22f, 0.30f, 1f), 0.085f,
+                new Color(0.024f, 0.028f, 0.044f, 1f),
+                new Color(0.68f, 0.75f, 0.88f, 1f), 0.175f,
+                new Color(0.84f, 0.38f, 0.46f, 1f), 0.220f,
                 40f, 45f, 110f, 35f, 75f, 280f);
 
             ThemeConfigSO t02 = BuildThemeConfig(
@@ -207,9 +207,9 @@ namespace BloodDebt.Editor
                 "t02_blood_fortress",
                 "第二幕 · 血染要塞",
                 "Act II · Crimson Fortress",
-                new Color(0.016f, 0.008f, 0.011f, 1f),
-                new Color(0.52f, 0.38f, 0.42f, 1f), 0.048f,
-                new Color(0.68f, 0.18f, 0.26f, 1f), 0.080f,
+                new Color(0.028f, 0.016f, 0.022f, 1f),
+                new Color(0.74f, 0.60f, 0.64f, 1f), 0.165f,
+                new Color(0.88f, 0.34f, 0.42f, 1f), 0.210f,
                 55f, 60f, 140f, 50f, 95f, 360f);
 
             ThemeConfigSO t03 = BuildThemeConfig(
@@ -218,9 +218,9 @@ namespace BloodDebt.Editor
                 "t03_alchemical_crypt",
                 "第三幕 · 炼金地窖",
                 "Act III · Alchemical Crypt",
-                new Color(0.008f, 0.015f, 0.014f, 1f),
-                new Color(0.36f, 0.54f, 0.48f, 1f), 0.042f,
-                new Color(0.58f, 0.20f, 0.34f, 1f), 0.075f,
+                new Color(0.016f, 0.028f, 0.026f, 1f),
+                new Color(0.60f, 0.76f, 0.70f, 1f), 0.155f,
+                new Color(0.80f, 0.36f, 0.48f, 1f), 0.200f,
                 70f, 75f, 175f, 65f, 120f, 450f);
 
             ThemeConfigSO[] allThemes = { t01, t02, t03 };
@@ -473,10 +473,10 @@ namespace BloodDebt.Editor
                 eyeLightGo.transform.localPosition = eyeGlowLocalPos;
                 var eyeLight = eyeLightGo.AddComponent<Light2D>();
                 eyeLight.lightType = Light2D.LightType.Point;
-                eyeLight.pointLightOuterRadius = cfg.isElite ? 1.50f : 1.05f;
-                eyeLight.pointLightInnerRadius = 0.15f;
-                eyeLight.intensity = cfg.isElite ? 0.32f : 0.20f;
-                eyeLight.falloffIntensity = 0.72f;
+                eyeLight.pointLightOuterRadius = cfg.isElite ? 2.60f : 1.85f;
+                eyeLight.pointLightInnerRadius = 0.35f;
+                eyeLight.intensity = cfg.isElite ? 0.95f : 0.65f;
+                eyeLight.falloffIntensity = 0.50f;
                 eyeLight.color = new Color(0.95f, 0.16f, 0.24f, 1f);
 
                 return PrefabUtility.SaveAsPrefabAsset(go, path);

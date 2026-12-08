@@ -484,7 +484,7 @@ namespace BloodDebt.Editor
                 isTrigger: false,
                 addWarmLight: false);
 
-            // 2. HunterChest (1x0.75u, Layer Interactable)
+            // 2. HunterChest (1x0.75u, Layer Interactable + subtle gold glint Light2D)
             Sprite chestSprite = AssetDatabase.LoadAssetAtPath<Sprite>(TilesetsRoot + "/common/prop_chest_closed.png");
             common.chestPrefab = SaveSimpleInteractablePrefab(
                 $"{InteractablesOutDir}/HunterChest.prefab",
@@ -496,7 +496,8 @@ namespace BloodDebt.Editor
                 boxSize: new Vector2(1.0f, 0.75f),
                 boxOffset: new Vector2(0f, 0.375f),
                 isTrigger: true,
-                addWarmLight: false);
+                addWarmLight: false,
+                addChestGlint: true);
 
             // 3. SacredAltar (3x3u, Layer Interactable + Warm Flame Light2D)
             Sprite altarSprite = AssetDatabase.LoadAssetAtPath<Sprite>(TilesetsRoot + "/common/prop_sacred_altar_idle.png");
@@ -523,7 +524,8 @@ namespace BloodDebt.Editor
             Vector2 boxSize,
             Vector2 boxOffset,
             bool isTrigger,
-            bool addWarmLight)
+            bool addWarmLight,
+            bool addChestGlint = false)
         {
             var go = new GameObject(goName);
             try
@@ -547,11 +549,24 @@ namespace BloodDebt.Editor
                     lightGo.transform.localPosition = new Vector3(0f, 1.8f, 0f);
                     var light2d = lightGo.AddComponent<Light2D>();
                     light2d.lightType = Light2D.LightType.Point;
-                    light2d.pointLightOuterRadius = 4.5f;
-                    light2d.pointLightInnerRadius = 0.45f;
-                    light2d.intensity = 0.56f;
-                    light2d.falloffIntensity = 0.66f;
-                    light2d.color = new Color(1.0f, 0.706f, 0.329f, 1f);
+                    light2d.pointLightOuterRadius = 8.5f;
+                    light2d.pointLightInnerRadius = 1.50f;
+                    light2d.intensity = 2.40f;
+                    light2d.falloffIntensity = 0.40f;
+                    light2d.color = new Color(1.0f, 0.78f, 0.44f, 1f);
+                }
+                else if (addChestGlint)
+                {
+                    var glintGo = new GameObject("ChestGlintLight");
+                    glintGo.transform.SetParent(go.transform, false);
+                    glintGo.transform.localPosition = new Vector3(0f, 0.55f, 0f);
+                    var glint2d = glintGo.AddComponent<Light2D>();
+                    glint2d.lightType = Light2D.LightType.Point;
+                    glint2d.pointLightOuterRadius = 3.4f;
+                    glint2d.pointLightInnerRadius = 0.45f;
+                    glint2d.intensity = 1.05f;
+                    glint2d.falloffIntensity = 0.46f;
+                    glint2d.color = new Color(1.0f, 0.82f, 0.46f, 1f);
                 }
 
                 return PrefabUtility.SaveAsPrefabAsset(go, path);
@@ -837,11 +852,11 @@ namespace BloodDebt.Editor
                             lGo.transform.localPosition = new Vector3(sx + 0.5f, sy + 0.5f, 0f);
                             var l2d = lGo.AddComponent<Light2D>();
                             l2d.lightType = Light2D.LightType.Point;
-                            l2d.pointLightOuterRadius = rad * 0.80f;
-                            l2d.pointLightInnerRadius = rad * 0.12f;
-                            l2d.intensity = Mathf.Clamp(inten * 0.46f, 0.28f, 0.50f);
-                            l2d.falloffIntensity = 0.68f;
-                            l2d.color = ParseHexColor(colHex, new Color(1f, 0.706f, 0.329f, 1f));
+                            l2d.pointLightOuterRadius = rad * 1.65f;
+                            l2d.pointLightInnerRadius = rad * 0.34f;
+                            l2d.intensity = Mathf.Clamp(inten * 2.35f, 1.75f, 2.65f);
+                            l2d.falloffIntensity = 0.40f;
+                            l2d.color = ParseHexColor(colHex, new Color(1f, 0.74f, 0.38f, 1f));
                         }
                         else if (stype == "player_start" || stype == "enemy" || stype == "exit_portal")
                         {

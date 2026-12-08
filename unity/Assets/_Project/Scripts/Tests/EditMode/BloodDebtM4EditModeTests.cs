@@ -160,8 +160,40 @@ namespace BloodDebt.Tests.EditMode
             {
                 ThemeConfigSO theme = AssetDatabase.LoadAssetAtPath<ThemeConfigSO>(tp);
                 Assert.IsNotNull(theme);
-                Assert.LessOrEqual(theme.mordecaiAmbientIntensity, 0.08f, $"{theme.name} Mordecai ambient too bright");
-                Assert.LessOrEqual(theme.viegoAmbientIntensity, 0.12f, $"{theme.name} Viego ambient too bright");
+                Assert.GreaterOrEqual(theme.mordecaiAmbientIntensity, 0.12f, $"{theme.name} Mordecai ambient too crushed");
+                Assert.LessOrEqual(theme.mordecaiAmbientIntensity, 0.21f, $"{theme.name} Mordecai ambient too bright");
+                Assert.GreaterOrEqual(theme.viegoAmbientIntensity, 0.16f, $"{theme.name} Viego ambient too crushed");
+                Assert.LessOrEqual(theme.viegoAmbientIntensity, 0.26f, $"{theme.name} Viego ambient too bright");
+            }
+
+            GameObject playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Player/PlayerRoot.prefab");
+            Assert.IsNotNull(playerPrefab);
+            Light2D lantern = playerPrefab.transform.Find("MordecaiVisual/LanternLight2D")?.GetComponent<Light2D>();
+            Assert.IsNotNull(lantern, "LanternLight2D missing");
+            Assert.GreaterOrEqual(lantern.intensity, 2.10f, "LanternLight2D intensity too dim");
+            Assert.GreaterOrEqual(lantern.pointLightOuterRadius, 8.2f, "LanternLight2D radius too small");
+
+            Light2D bloodAura = playerPrefab.transform.Find("ViegoVisual/BloodAuraLight2D")?.GetComponent<Light2D>();
+            Assert.IsNotNull(bloodAura, "BloodAuraLight2D missing");
+            Assert.GreaterOrEqual(bloodAura.intensity, 1.85f, "BloodAuraLight2D intensity too dim");
+            Assert.GreaterOrEqual(bloodAura.pointLightOuterRadius, 7.0f, "BloodAuraLight2D radius too small");
+
+            GameObject altarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Interactables/SacredAltar.prefab");
+            Light2D altarLight = altarPrefab != null ? altarPrefab.transform.Find("AltarFlameLight")?.GetComponent<Light2D>() : null;
+            Assert.IsNotNull(altarLight, "SacredAltar AltarFlameLight missing");
+            Assert.GreaterOrEqual(altarLight.intensity, 2.10f, "AltarFlameLight intensity too dim");
+            Assert.GreaterOrEqual(altarLight.pointLightOuterRadius, 8.0f, "AltarFlameLight radius too small");
+
+            GameObject sampleChunk = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Chunks/t01_outer_wall/t01_01_start_porch_v1.prefab");
+            Assert.IsNotNull(sampleChunk);
+            Transform lightsNode = sampleChunk.transform.Find("_Lights");
+            Assert.IsNotNull(lightsNode, "Chunk _Lights node missing");
+            Light2D[] chunkLights = lightsNode.GetComponentsInChildren<Light2D>(true);
+            Assert.GreaterOrEqual(chunkLights.Length, 1, "Sample chunk expected baked ChunkLight");
+            foreach (Light2D cl in chunkLights)
+            {
+                Assert.GreaterOrEqual(cl.intensity, 1.65f, $"ChunkLight '{cl.name}' intensity too dim");
+                Assert.GreaterOrEqual(cl.pointLightOuterRadius, 7.0f, $"ChunkLight '{cl.name}' radius too small");
             }
 
             string[] chunkDirs =

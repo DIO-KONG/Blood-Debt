@@ -61,6 +61,7 @@ namespace BloodDebt.Level
             if (_sr == null) _sr = GetComponent<SpriteRenderer>();
             State = HunterChestState.Closed;
             if (closedSprite != null) _sr.sprite = closedSprite;
+            SetGlintActive(true);
         }
 
         public bool CanInteract(PlayerForm form)
@@ -89,6 +90,7 @@ namespace BloodDebt.Level
             {
                 _sr.sprite = openedSprite;
             }
+            SetGlintActive(false);
 
             int seed = _chestSeed != 0
                 ? _chestSeed
@@ -121,6 +123,7 @@ namespace BloodDebt.Level
             {
                 _sr.sprite = smashedSprite;
             }
+            SetGlintActive(false);
 
             GameEventBus.RaiseChestSmashed();
             CombatFeedbackBus.RaiseCombatHit(new HitContext
@@ -159,6 +162,15 @@ namespace BloodDebt.Level
             if (ctx != null && ctx.CurrentForm == PlayerForm.Viego)
             {
                 TrySmash();
+            }
+        }
+
+        private void SetGlintActive(bool active)
+        {
+            Transform tf = transform.Find("ChestGlintLight");
+            if (tf != null)
+            {
+                tf.gameObject.SetActive(active);
             }
         }
     }

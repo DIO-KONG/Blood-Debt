@@ -50,10 +50,10 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 8041832636448506737
-  m_FalloffIntensity: 0.72
+    rid: 8041832642890695132
+  m_FalloffIntensity: 0.5
   m_Color: {r: 0.95, g: 0.16, b: 0.24, a: 1}
-  m_Intensity: 0.2
+  m_Intensity: 0.65
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000e9030000ea030000eb030000ec030000ed030000ee030000ef030000f0030000i
@@ -79,8 +79,8 @@ MonoBehaviour:
     m_Extent: {x: 0, y: 0, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
-  m_PointLightInnerRadius: 0.15
-  m_PointLightOuterRadius: 1.05
+  m_PointLightInnerRadius: 0.35
+  m_PointLightOuterRadius: 1.85
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -96,7 +96,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 8041832636448506737
+    - rid: 8041832642890695132
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3
@@ -104,7 +104,7 @@ MonoBehaviour:
           rid: -2
         m_Provider2DCache:
           rid: -2
---- !u!1 &5072902416125555854
+--- !u!1 &711490785345780845
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -112,8 +112,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1009740677641737692}
-  - component: {fileID: 1442137733499404458}
+  - component: {fileID: 2682390903103449677}
+  - component: {fileID: 8420354860791847424}
   m_Layer: 0
   m_Name: ContactShadow
   m_TagString: Untagged
@@ -121,13 +121,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1009740677641737692
+--- !u!4 &2682390903103449677
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5072902416125555854}
+  m_GameObject: {fileID: 711490785345780845}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -136,14 +136,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7420555588548150030}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &1442137733499404458
+--- !u!212 &8420354860791847424
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5072902416125555854}
+  m_GameObject: {fileID: 711490785345780845}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -211,7 +211,7 @@ GameObject:
   - component: {fileID: 5906584331276992672}
   - component: {fileID: 2984251935590651096}
   - component: {fileID: 8067236678832056858}
-  - component: {fileID: 150352206528096240}
+  - component: {fileID: 3617175657455664676}
   m_Layer: 12
   m_Name: BloodBat
   m_TagString: Untagged
@@ -233,7 +233,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 469080132772995733}
-  - {fileID: 1009740677641737692}
+  - {fileID: 2682390903103449677}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &2604026902616370910
@@ -407,7 +407,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: BloodDebt.Gameplay::BloodDebt.Gameplay.Enemies.BloodBatAI
   config: {fileID: 11400000, guid: 5d99eec0722904aaea63171a7780bad6, type: 2}
---- !u!114 &150352206528096240
+--- !u!114 &3617175657455664676
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -419,7 +419,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39041ba6c7d4b45da8ef723ae777c97e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BloodDebt.Gameplay::BloodDebt.Gameplay.Animation.ActorContactShadow
-  shadowRenderer: {fileID: 1442137733499404458}
+  shadowRenderer: {fileID: 8420354860791847424}
   rayOriginOffsetY: 0
   maxGroundDistance: 4.5
   baseScale: {x: 0.85, y: 0.72}

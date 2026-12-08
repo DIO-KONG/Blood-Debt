@@ -19,8 +19,8 @@ namespace BloodDebt.Level
         [SerializeField] private float farYFollowFactor = 0.58f;
         [SerializeField] private float midYFollowFactor = 0.46f;
         [SerializeField] private float verticalScale = 1.38f;
-        [SerializeField] private Color farDarkTint = new Color(0.28f, 0.30f, 0.36f, 1f);
-        [SerializeField] private Color midDarkTint = new Color(0.34f, 0.36f, 0.42f, 1f);
+        [SerializeField] private Color farDarkTint = new Color(0.70f, 0.73f, 0.80f, 1f);
+        [SerializeField] private Color midDarkTint = new Color(0.76f, 0.78f, 0.84f, 1f);
 
         private float _panelWidth = 21.0f;
         private float _farHeight = 9.0f;
@@ -115,7 +115,7 @@ namespace BloodDebt.Level
 
         private void ApplyPanelTints()
         {
-            Color flashTarget = new Color(0.74f, 0.82f, 0.94f, 1f);
+            Color flashTarget = new Color(0.92f, 0.95f, 1.0f, 1f);
             Color farCol = Color.Lerp(farDarkTint, flashTarget, _lightningFlashFactor * 0.72f);
             Color midCol = Color.Lerp(midDarkTint, flashTarget, _lightningFlashFactor * 0.55f);
 

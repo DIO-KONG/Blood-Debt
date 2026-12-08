@@ -57,7 +57,7 @@ namespace BloodDebt.Gameplay.Player
         private int _comboStepIndex;
         private float _comboExpireAtUnscaled;
 
-        private float _lanternBaseIntensity = 1.1f;
+        private float _lanternBaseIntensity = 2.35f;
 
         public PlayerForm CurrentForm { get; private set; } = PlayerForm.Mordecai;
         public PlayerActionState CurrentState { get; private set; } = PlayerActionState.Idle;
