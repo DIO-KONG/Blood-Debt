@@ -1,0 +1,20 @@
+{
+  "name": "BloodDebt.Level",
+  "rootNamespace": "BloodDebt.Level",
+  "references": [
+    "BloodDebt.Core",
+    "Unity.2D.Tilemap.Extras",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Universal.2D.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

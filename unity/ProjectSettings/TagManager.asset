@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags: []
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - 
+  - 
+  - TerrainSolid
+  - TerrainOneWay
+  - Player
+  - PlayerDodge
+  - Enemy
+  - PlayerHitbox
+  - EnemyHitbox
+  - DestructibleDoor
+  - Interactable
+  - Debris
+  - Hazard
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Parallax_Far
+    uniqueID: 1001
+    locked: 0
+  - name: Parallax_Mid
+    uniqueID: 1002
+    locked: 0
+  - name: Bg_Wall
+    uniqueID: 1003
+    locked: 0
+  - name: Bg_Props_And_AO
+    uniqueID: 1004
+    locked: 0
+  - name: Terrain_OneWay
+    uniqueID: 1005
+    locked: 0
+  - name: Terrain_Solid
+    uniqueID: 1006
+    locked: 0
+  - name: Gameplay_Actors
+    uniqueID: 1007
+    locked: 0
+  - name: Fg_Weather_VFX
+    uniqueID: 1008
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []

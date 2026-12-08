@@ -11,8 +11,9 @@
 | :--- | :--- | :---: | :--- |
 | **Phase 0：AIGC 原始母图收集** | `design/raw_assets/{props,environments}/` 共 **23 张静态原图**（其中三主题 `far`/`mid` 视差层已拓宽至 **`21:9` (`1584×672`)**） | ✅ **已完成** | 23/23 全数到位 |
 | **Phase 1：Tilemap 与角色 HD 连续返工** | [`tools/build_tilesets.py`](../../tools/build_tilesets.py) + [`design/tilesets/`](../../design/tilesets/tileset_manifest.json)（`81` 份 **HD `64×64 @ PPU=64`** 地图资产）；同步升级 [`design/spritesheets/`](../../design/spritesheets/pipeline_manifest.json) 全 8 实体为 **HD Continuous `128px @ PPU=64`** + [`BloodDebtSpriteSheetImporter.cs`](../../tools/unity/BloodDebtSpriteSheetImporter.cs) `maxTextureSize=8192` | ✅ **已完成（HD 返工验收通过，当前暂停点）** | `empty_cells=0`，`bg/fg` 明度比 `0.37–0.43`，`1×2u` 门/`1×0.75u` 宝箱/无顶外城/`0.5×` 暗墙已核验 |
-| **Phase 2：肉鸽语义房间蓝图与验图** | `design/maps/chunks/*.json`（15–21 个区块）+ `tools/validate_map_chunks.py` | ⏸️ **暂停待命** | 等候整体游戏施工统筹后启动 |
-| **Phase 3：Unity 6 导入与运行时拼接** | `tools/unity/BloodDebtMapImporter.cs` + `Scripts/Level/{ChunkStitcher,ParallaxController,DestructibleDoor,HunterChest,SacredAltar,MapLightingDirector}.cs` | ⏸️ **暂停待命** | 等候整体游戏施工统筹后启动 |
+| **Phase 2：肉鸽语义房间蓝图与验图** | [`design/maps/chunks/`](../../design/maps/chunks/)（`21` 个区块）+ [`tools/validate_map_chunks.py`](../../tools/validate_map_chunks.py) | ✅ **已完成（M1 验收通过）** | `21/21` 区块 & `3` 条 `196u` 主题串联均零报错通过（最大血包间距 `12–13u <= 14u`） |
+| **Phase 3A：Unity 6 地图资产与区块预制体导入** | [`tools/unity/BloodDebtMapImporter.cs`](../../tools/unity/BloodDebtMapImporter.cs) | ✅ **已完成（M1 验收通过）** | 3 主题 47-RuleTile（`27/27` 3×3 `GetSprite` 实测全绿）、3 Palettes、3 交互件、21 Chunk Prefab |
+| **Phase 3B：运行时肉鸽拼接与交互逻辑** | `Scripts/Level/{ChunkStitcher,ParallaxController,DestructibleDoor,HunterChest,SacredAltar}.cs` | 🔜 **M2/M3 排期** | 见 [`05_Development_Roadmap.md`](../gdd/05_Development_Roadmap.md) |
 
 ---
 
@@ -156,9 +157,9 @@ flowchart LR
    - `common/`：`prop_chest_{closed,opened,smashed}`（`64×48` / `64×64`，`1×0.75u`）、`prop_wooden_door_cracked`（`64×128`，`1×2u`）+ `8` 块物理碎片 `prop_wooden_door_debris`、`prop_sacred_altar_idle`（`192×192`）、`oneway_platform_sheet`（`5×1` 含独栋 `1×1`）、`chain_vertical_sheet`（`3×1`）、`floor_spikes_sheet`（`3×1`）、`bg_fake_ao_sheet`（`4×3`）及配套 `_normal.png`；
    - `t01_outer_wall/` · `t02_blood_fortress/` · `t03_alchemical_crypt/`：每主题包含 `terrain_ruletile_47`（`512×384`、`8×6`）、`terrain_fill_16`（`256×256`、`4×4`）、`bg_wall_plain_16`（`256×256`、`0.5×` 密砖）、`bg_wall_panel_2x2`（`128×128`、`2×2` 盲拱/花窗/壁龛模块）、`4` 件独立场景装饰 `props/*.png`、21:9 无缝纵深衰减视差 `parallax_{far,mid}.png`（`1344×576`）、配套 `_normal.png`；
    - `previews/`：`qa_common_kit.png`、三主题 `qa_*_tileset.png` 及含真实 **HD `1:1` 莫德凯像素帧（`128px @ PPU=64`）**、无顶外城/立柱室内隔离与模拟提灯法线渲染的 `qa_*_mock_room.png`。
-2. **⏸️ [待启动] 结构化房间蓝图库与自动验图器（`design/maps/chunks/*.json` + `tools/validate_map_chunks.py`）**：待整体游戏施工统筹确认后，编写 `15–21` 个覆盖三大主题的语义网格房间模板（含地形 `#`、室内墙 `.`、拱窗透景 `~`、单向台 `=`、木门 `D`、宝箱 `C`、祭坛 `A`、光源 `L` 与双势力怪物刷点），自动跑通跳跃可达性与佛耶戈血线间距校验。
-3. **⏸️ [待启动] Unity 6 一键地图资产导入器（`tools/unity/BloodDebtMapImporter.cs`）**：待整体游戏施工统筹确认后，在 Unity 6 中自动创建 `RuleTile`、`TilePalette`（保留随时在编辑器内手改地图的自由度）并批量烘出全部 `Chunk Prefab`。
-4. **⏸️ [待启动] 运行时肉鸽拼接与交互系统（`Scripts/Level/`）**：待整体游戏施工统筹确认后，交付 `ChunkStitcher`（随机种子抽样 + 端口对齐拼接）、`ParallaxController`、`DestructibleDoor`（联动 `0.8s` 局部时间减速与碎木刚体）、`HunterChest`（猎人开箱掉落 vs 疯王碰撞撞毁）与 `SacredAltar`（重燃提灯与跨关切换）。
+2. **✅ [已完成 · M1] 结构化房间蓝图库与自动验图器（[`design/maps/chunks/`](../../design/maps/chunks/) + [`tools/validate_map_chunks.py`](../../tools/validate_map_chunks.py)）**：已建成覆盖三大主题 7 槽位的 **21 个**语义网格房间模板（`196u`/主题），并通过跳跃可达性、露天不封顶、立柱框景与佛耶戈血线间距（`<= 13u`）全绿校验。
+3. **✅ [已完成 · M1] Unity 6 一键地图资产导入器（[`tools/unity/BloodDebtMapImporter.cs`](../../tools/unity/BloodDebtMapImporter.cs)）**：已导入三主题 47-`RuleTile`（实测 `27/27` 3×3 邻域命中）、`GridPalette`、3 个核心交互件预制体与全部 **21 个 `Chunk Prefab`**。
+4. **🔜 [M2/M3 排期] 运行时肉鸽拼接与交互系统（`Scripts/Level/`）**：在 M2/M3 里程碑交付 `ChunkStitcher`、`ParallaxController`、`DestructibleDoor`（联动 `0.8s` 局部时间减速与碎木刚体）、`HunterChest` 与 `SacredAltar`。
 
 ---
 

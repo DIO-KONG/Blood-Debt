@@ -1,0 +1,9 @@
+﻿<Solution>
+  <Project Path="BloodDebt.Level.csproj" />
+  <Project Path="BloodDebt.Gameplay.csproj" />
+  <Project Path="BloodDebt.Editor.csproj" />
+  <Project Path="Unity.2D.Welcome.csproj" />
+  <Project Path="BloodDebt.Core.csproj" />
+  <Project Path="BloodDebt.UI.csproj" />
+  <Project Path="BloodDebt.Presentation.csproj" />
+</Solution>

@@ -1,0 +1,1163 @@
+{
+  "entity_id": "blood_thrall",
+  "atlas_w": 3328,
+  "atlas_h": 960,
+  "cell_w": 256,
+  "cell_h": 192,
+  "ppu": 64,
+  "pivot_px": [
+    128,
+    28
+  ],
+  "pivot_norm": [
+    0.5,
+    0.145833
+  ],
+  "animations": [
+    {
+      "clip_id": "blood_thrall_anim_idle",
+      "action": "idle",
+      "row_index": 0,
+      "frame_count": 10,
+      "is_loop": true,
+      "frame_durations_ms": [
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0
+      ],
+      "total_duration_sec": 1.5,
+      "sprites": [
+        "blood_thrall_anim_idle_00",
+        "blood_thrall_anim_idle_01",
+        "blood_thrall_anim_idle_02",
+        "blood_thrall_anim_idle_03",
+        "blood_thrall_anim_idle_04",
+        "blood_thrall_anim_idle_05",
+        "blood_thrall_anim_idle_06",
+        "blood_thrall_anim_idle_07",
+        "blood_thrall_anim_idle_08",
+        "blood_thrall_anim_idle_09"
+      ]
+    },
+    {
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "row_index": 1,
+      "frame_count": 12,
+      "is_loop": true,
+      "frame_durations_ms": [
+        84.2,
+        50.0,
+        84.2,
+        50.0,
+        84.2,
+        84.2,
+        50.0,
+        84.2,
+        50.0,
+        84.2,
+        50.0,
+        84.2
+      ],
+      "total_duration_sec": 0.8394,
+      "sprites": [
+        "blood_thrall_anim_run_00",
+        "blood_thrall_anim_run_01",
+        "blood_thrall_anim_run_02",
+        "blood_thrall_anim_run_03",
+        "blood_thrall_anim_run_04",
+        "blood_thrall_anim_run_05",
+        "blood_thrall_anim_run_06",
+        "blood_thrall_anim_run_07",
+        "blood_thrall_anim_run_08",
+        "blood_thrall_anim_run_09",
+        "blood_thrall_anim_run_10",
+        "blood_thrall_anim_run_11"
+      ]
+    },
+    {
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "row_index": 2,
+      "frame_count": 13,
+      "is_loop": false,
+      "frame_durations_ms": [
+        153.6,
+        131.6,
+        131.6,
+        131.7,
+        109.7,
+        153.6,
+        153.6,
+        153.6,
+        45.0,
+        131.7,
+        175.5,
+        153.6,
+        171.2
+      ],
+      "total_duration_sec": 1.796,
+      "sprites": [
+        "blood_thrall_anim_attack_00",
+        "blood_thrall_anim_attack_01",
+        "blood_thrall_anim_attack_02",
+        "blood_thrall_anim_attack_03",
+        "blood_thrall_anim_attack_04",
+        "blood_thrall_anim_attack_05",
+        "blood_thrall_anim_attack_06",
+        "blood_thrall_anim_attack_07",
+        "blood_thrall_anim_attack_08",
+        "blood_thrall_anim_attack_09",
+        "blood_thrall_anim_attack_10",
+        "blood_thrall_anim_attack_11",
+        "blood_thrall_anim_attack_12"
+      ]
+    },
+    {
+      "clip_id": "blood_thrall_anim_hit",
+      "action": "hit",
+      "row_index": 3,
+      "frame_count": 9,
+      "is_loop": false,
+      "frame_durations_ms": [
+        133.3,
+        120.0,
+        120.0,
+        106.7,
+        106.7,
+        120.0,
+        120.0,
+        146.7,
+        144.0
+      ],
+      "total_duration_sec": 1.1174,
+      "sprites": [
+        "blood_thrall_anim_hit_00",
+        "blood_thrall_anim_hit_01",
+        "blood_thrall_anim_hit_02",
+        "blood_thrall_anim_hit_03",
+        "blood_thrall_anim_hit_04",
+        "blood_thrall_anim_hit_05",
+        "blood_thrall_anim_hit_06",
+        "blood_thrall_anim_hit_07",
+        "blood_thrall_anim_hit_08"
+      ]
+    },
+    {
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "row_index": 4,
+      "frame_count": 13,
+      "is_loop": false,
+      "frame_durations_ms": [
+        148.3,
+        173.1,
+        123.6,
+        148.3,
+        123.6,
+        148.4,
+        123.6,
+        123.6,
+        98.9,
+        148.3,
+        222.5,
+        49.4,
+        244.7
+      ],
+      "total_duration_sec": 1.8763,
+      "sprites": [
+        "blood_thrall_anim_death_00",
+        "blood_thrall_anim_death_01",
+        "blood_thrall_anim_death_02",
+        "blood_thrall_anim_death_03",
+        "blood_thrall_anim_death_04",
+        "blood_thrall_anim_death_05",
+        "blood_thrall_anim_death_06",
+        "blood_thrall_anim_death_07",
+        "blood_thrall_anim_death_08",
+        "blood_thrall_anim_death_09",
+        "blood_thrall_anim_death_10",
+        "blood_thrall_anim_death_11",
+        "blood_thrall_anim_death_12"
+      ]
+    }
+  ],
+  "rects": [
+    {
+      "name": "blood_thrall_anim_idle_00",
+      "clip_id": "blood_thrall_anim_idle",
+      "action": "idle",
+      "frame_index": 0,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        0,
+        768,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_idle_01",
+      "clip_id": "blood_thrall_anim_idle",
+      "action": "idle",
+      "frame_index": 1,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        256,
+        768,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_idle_02",
+      "clip_id": "blood_thrall_anim_idle",
+      "action": "idle",
+      "frame_index": 2,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        512,
+        768,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_idle_03",
+      "clip_id": "blood_thrall_anim_idle",
+      "action": "idle",
+      "frame_index": 3,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        768,
+        768,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_idle_04",
+      "clip_id": "blood_thrall_anim_idle",
+      "action": "idle",
+      "frame_index": 4,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        1024,
+        768,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_idle_05",
+      "clip_id": "blood_thrall_anim_idle",
+      "action": "idle",
+      "frame_index": 5,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        1280,
+        768,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_idle_06",
+      "clip_id": "blood_thrall_anim_idle",
+      "action": "idle",
+      "frame_index": 6,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        1536,
+        768,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_idle_07",
+      "clip_id": "blood_thrall_anim_idle",
+      "action": "idle",
+      "frame_index": 7,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        1792,
+        768,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_idle_08",
+      "clip_id": "blood_thrall_anim_idle",
+      "action": "idle",
+      "frame_index": 8,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        2048,
+        768,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_idle_09",
+      "clip_id": "blood_thrall_anim_idle",
+      "action": "idle",
+      "frame_index": 9,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        2304,
+        768,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_00",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 0,
+      "duration_ms": 84.2,
+      "rect_unity": [
+        0,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_01",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 1,
+      "duration_ms": 50.0,
+      "rect_unity": [
+        256,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_02",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 2,
+      "duration_ms": 84.2,
+      "rect_unity": [
+        512,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_03",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 3,
+      "duration_ms": 50.0,
+      "rect_unity": [
+        768,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_04",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 4,
+      "duration_ms": 84.2,
+      "rect_unity": [
+        1024,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_05",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 5,
+      "duration_ms": 84.2,
+      "rect_unity": [
+        1280,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_06",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 6,
+      "duration_ms": 50.0,
+      "rect_unity": [
+        1536,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_07",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 7,
+      "duration_ms": 84.2,
+      "rect_unity": [
+        1792,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_08",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 8,
+      "duration_ms": 50.0,
+      "rect_unity": [
+        2048,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_09",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 9,
+      "duration_ms": 84.2,
+      "rect_unity": [
+        2304,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_10",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 10,
+      "duration_ms": 50.0,
+      "rect_unity": [
+        2560,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_run_11",
+      "clip_id": "blood_thrall_anim_run",
+      "action": "run",
+      "frame_index": 11,
+      "duration_ms": 84.2,
+      "rect_unity": [
+        2816,
+        576,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_00",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 0,
+      "duration_ms": 153.6,
+      "rect_unity": [
+        0,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_01",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 1,
+      "duration_ms": 131.6,
+      "rect_unity": [
+        256,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_02",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 2,
+      "duration_ms": 131.6,
+      "rect_unity": [
+        512,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_03",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 3,
+      "duration_ms": 131.7,
+      "rect_unity": [
+        768,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_04",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 4,
+      "duration_ms": 109.7,
+      "rect_unity": [
+        1024,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_05",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 5,
+      "duration_ms": 153.6,
+      "rect_unity": [
+        1280,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_06",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 6,
+      "duration_ms": 153.6,
+      "rect_unity": [
+        1536,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_07",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 7,
+      "duration_ms": 153.6,
+      "rect_unity": [
+        1792,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_08",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 8,
+      "duration_ms": 45.0,
+      "rect_unity": [
+        2048,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_09",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 9,
+      "duration_ms": 131.7,
+      "rect_unity": [
+        2304,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_10",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 10,
+      "duration_ms": 175.5,
+      "rect_unity": [
+        2560,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_11",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 11,
+      "duration_ms": 153.6,
+      "rect_unity": [
+        2816,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_attack_12",
+      "clip_id": "blood_thrall_anim_attack",
+      "action": "attack",
+      "frame_index": 12,
+      "duration_ms": 171.2,
+      "rect_unity": [
+        3072,
+        384,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_hit_00",
+      "clip_id": "blood_thrall_anim_hit",
+      "action": "hit",
+      "frame_index": 0,
+      "duration_ms": 133.3,
+      "rect_unity": [
+        0,
+        192,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_hit_01",
+      "clip_id": "blood_thrall_anim_hit",
+      "action": "hit",
+      "frame_index": 1,
+      "duration_ms": 120.0,
+      "rect_unity": [
+        256,
+        192,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_hit_02",
+      "clip_id": "blood_thrall_anim_hit",
+      "action": "hit",
+      "frame_index": 2,
+      "duration_ms": 120.0,
+      "rect_unity": [
+        512,
+        192,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_hit_03",
+      "clip_id": "blood_thrall_anim_hit",
+      "action": "hit",
+      "frame_index": 3,
+      "duration_ms": 106.7,
+      "rect_unity": [
+        768,
+        192,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_hit_04",
+      "clip_id": "blood_thrall_anim_hit",
+      "action": "hit",
+      "frame_index": 4,
+      "duration_ms": 106.7,
+      "rect_unity": [
+        1024,
+        192,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_hit_05",
+      "clip_id": "blood_thrall_anim_hit",
+      "action": "hit",
+      "frame_index": 5,
+      "duration_ms": 120.0,
+      "rect_unity": [
+        1280,
+        192,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_hit_06",
+      "clip_id": "blood_thrall_anim_hit",
+      "action": "hit",
+      "frame_index": 6,
+      "duration_ms": 120.0,
+      "rect_unity": [
+        1536,
+        192,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_hit_07",
+      "clip_id": "blood_thrall_anim_hit",
+      "action": "hit",
+      "frame_index": 7,
+      "duration_ms": 146.7,
+      "rect_unity": [
+        1792,
+        192,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_hit_08",
+      "clip_id": "blood_thrall_anim_hit",
+      "action": "hit",
+      "frame_index": 8,
+      "duration_ms": 144.0,
+      "rect_unity": [
+        2048,
+        192,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_00",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 0,
+      "duration_ms": 148.3,
+      "rect_unity": [
+        0,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_01",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 1,
+      "duration_ms": 173.1,
+      "rect_unity": [
+        256,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_02",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 2,
+      "duration_ms": 123.6,
+      "rect_unity": [
+        512,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_03",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 3,
+      "duration_ms": 148.3,
+      "rect_unity": [
+        768,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_04",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 4,
+      "duration_ms": 123.6,
+      "rect_unity": [
+        1024,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_05",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 5,
+      "duration_ms": 148.4,
+      "rect_unity": [
+        1280,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_06",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 6,
+      "duration_ms": 123.6,
+      "rect_unity": [
+        1536,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_07",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 7,
+      "duration_ms": 123.6,
+      "rect_unity": [
+        1792,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_08",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 8,
+      "duration_ms": 98.9,
+      "rect_unity": [
+        2048,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_09",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 9,
+      "duration_ms": 148.3,
+      "rect_unity": [
+        2304,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_10",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 10,
+      "duration_ms": 222.5,
+      "rect_unity": [
+        2560,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_11",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 11,
+      "duration_ms": 49.4,
+      "rect_unity": [
+        2816,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    },
+    {
+      "name": "blood_thrall_anim_death_12",
+      "clip_id": "blood_thrall_anim_death",
+      "action": "death",
+      "frame_index": 12,
+      "duration_ms": 244.7,
+      "rect_unity": [
+        3072,
+        0,
+        256,
+        192
+      ],
+      "pivot_norm": [
+        0.5,
+        0.145833
+      ]
+    }
+  ]
+}

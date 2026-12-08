@@ -1,0 +1,980 @@
+{
+  "entity_id": "silver_sentinel",
+  "atlas_w": 3744,
+  "atlas_h": 832,
+  "cell_w": 288,
+  "cell_h": 208,
+  "ppu": 64,
+  "pivot_px": [
+    144,
+    28
+  ],
+  "pivot_norm": [
+    0.5,
+    0.134615
+  ],
+  "animations": [
+    {
+      "clip_id": "silver_sentinel_anim_idle",
+      "action": "idle",
+      "row_index": 0,
+      "frame_count": 10,
+      "is_loop": true,
+      "frame_durations_ms": [
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0,
+        150.0
+      ],
+      "total_duration_sec": 1.5,
+      "sprites": [
+        "silver_sentinel_anim_idle_00",
+        "silver_sentinel_anim_idle_01",
+        "silver_sentinel_anim_idle_02",
+        "silver_sentinel_anim_idle_03",
+        "silver_sentinel_anim_idle_04",
+        "silver_sentinel_anim_idle_05",
+        "silver_sentinel_anim_idle_06",
+        "silver_sentinel_anim_idle_07",
+        "silver_sentinel_anim_idle_08",
+        "silver_sentinel_anim_idle_09"
+      ]
+    },
+    {
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "row_index": 1,
+      "frame_count": 12,
+      "is_loop": true,
+      "frame_durations_ms": [
+        88.0,
+        88.0,
+        88.0,
+        88.0,
+        88.0,
+        132.0,
+        88.0,
+        88.0,
+        88.0,
+        88.0,
+        88.0,
+        88.0
+      ],
+      "total_duration_sec": 1.1,
+      "sprites": [
+        "silver_sentinel_anim_walk_00",
+        "silver_sentinel_anim_walk_01",
+        "silver_sentinel_anim_walk_02",
+        "silver_sentinel_anim_walk_03",
+        "silver_sentinel_anim_walk_04",
+        "silver_sentinel_anim_walk_05",
+        "silver_sentinel_anim_walk_06",
+        "silver_sentinel_anim_walk_07",
+        "silver_sentinel_anim_walk_08",
+        "silver_sentinel_anim_walk_09",
+        "silver_sentinel_anim_walk_10",
+        "silver_sentinel_anim_walk_11"
+      ]
+    },
+    {
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "row_index": 2,
+      "frame_count": 13,
+      "is_loop": false,
+      "frame_durations_ms": [
+        80.0,
+        66.7,
+        80.0,
+        66.7,
+        66.7,
+        93.3,
+        45.0,
+        66.7,
+        80.0,
+        66.7,
+        80.0,
+        80.0,
+        90.0
+      ],
+      "total_duration_sec": 0.9618,
+      "sprites": [
+        "silver_sentinel_anim_attack_00",
+        "silver_sentinel_anim_attack_01",
+        "silver_sentinel_anim_attack_02",
+        "silver_sentinel_anim_attack_03",
+        "silver_sentinel_anim_attack_04",
+        "silver_sentinel_anim_attack_05",
+        "silver_sentinel_anim_attack_06",
+        "silver_sentinel_anim_attack_07",
+        "silver_sentinel_anim_attack_08",
+        "silver_sentinel_anim_attack_09",
+        "silver_sentinel_anim_attack_10",
+        "silver_sentinel_anim_attack_11",
+        "silver_sentinel_anim_attack_12"
+      ]
+    },
+    {
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "row_index": 3,
+      "frame_count": 13,
+      "is_loop": false,
+      "frame_durations_ms": [
+        162.5,
+        162.5,
+        195.0,
+        227.5,
+        162.5,
+        195.0,
+        195.0,
+        162.5,
+        162.5,
+        97.5,
+        162.5,
+        227.5,
+        292.5
+      ],
+      "total_duration_sec": 2.405,
+      "sprites": [
+        "silver_sentinel_anim_death_00",
+        "silver_sentinel_anim_death_01",
+        "silver_sentinel_anim_death_02",
+        "silver_sentinel_anim_death_03",
+        "silver_sentinel_anim_death_04",
+        "silver_sentinel_anim_death_05",
+        "silver_sentinel_anim_death_06",
+        "silver_sentinel_anim_death_07",
+        "silver_sentinel_anim_death_08",
+        "silver_sentinel_anim_death_09",
+        "silver_sentinel_anim_death_10",
+        "silver_sentinel_anim_death_11",
+        "silver_sentinel_anim_death_12"
+      ]
+    }
+  ],
+  "rects": [
+    {
+      "name": "silver_sentinel_anim_idle_00",
+      "clip_id": "silver_sentinel_anim_idle",
+      "action": "idle",
+      "frame_index": 0,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        0,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_idle_01",
+      "clip_id": "silver_sentinel_anim_idle",
+      "action": "idle",
+      "frame_index": 1,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        288,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_idle_02",
+      "clip_id": "silver_sentinel_anim_idle",
+      "action": "idle",
+      "frame_index": 2,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        576,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_idle_03",
+      "clip_id": "silver_sentinel_anim_idle",
+      "action": "idle",
+      "frame_index": 3,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        864,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_idle_04",
+      "clip_id": "silver_sentinel_anim_idle",
+      "action": "idle",
+      "frame_index": 4,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        1152,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_idle_05",
+      "clip_id": "silver_sentinel_anim_idle",
+      "action": "idle",
+      "frame_index": 5,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        1440,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_idle_06",
+      "clip_id": "silver_sentinel_anim_idle",
+      "action": "idle",
+      "frame_index": 6,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        1728,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_idle_07",
+      "clip_id": "silver_sentinel_anim_idle",
+      "action": "idle",
+      "frame_index": 7,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        2016,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_idle_08",
+      "clip_id": "silver_sentinel_anim_idle",
+      "action": "idle",
+      "frame_index": 8,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        2304,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_idle_09",
+      "clip_id": "silver_sentinel_anim_idle",
+      "action": "idle",
+      "frame_index": 9,
+      "duration_ms": 150.0,
+      "rect_unity": [
+        2592,
+        624,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_00",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 0,
+      "duration_ms": 88.0,
+      "rect_unity": [
+        0,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_01",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 1,
+      "duration_ms": 88.0,
+      "rect_unity": [
+        288,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_02",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 2,
+      "duration_ms": 88.0,
+      "rect_unity": [
+        576,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_03",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 3,
+      "duration_ms": 88.0,
+      "rect_unity": [
+        864,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_04",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 4,
+      "duration_ms": 88.0,
+      "rect_unity": [
+        1152,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_05",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 5,
+      "duration_ms": 132.0,
+      "rect_unity": [
+        1440,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_06",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 6,
+      "duration_ms": 88.0,
+      "rect_unity": [
+        1728,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_07",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 7,
+      "duration_ms": 88.0,
+      "rect_unity": [
+        2016,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_08",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 8,
+      "duration_ms": 88.0,
+      "rect_unity": [
+        2304,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_09",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 9,
+      "duration_ms": 88.0,
+      "rect_unity": [
+        2592,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_10",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 10,
+      "duration_ms": 88.0,
+      "rect_unity": [
+        2880,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_walk_11",
+      "clip_id": "silver_sentinel_anim_walk",
+      "action": "walk",
+      "frame_index": 11,
+      "duration_ms": 88.0,
+      "rect_unity": [
+        3168,
+        416,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_00",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 0,
+      "duration_ms": 80.0,
+      "rect_unity": [
+        0,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_01",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 1,
+      "duration_ms": 66.7,
+      "rect_unity": [
+        288,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_02",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 2,
+      "duration_ms": 80.0,
+      "rect_unity": [
+        576,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_03",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 3,
+      "duration_ms": 66.7,
+      "rect_unity": [
+        864,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_04",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 4,
+      "duration_ms": 66.7,
+      "rect_unity": [
+        1152,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_05",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 5,
+      "duration_ms": 93.3,
+      "rect_unity": [
+        1440,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_06",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 6,
+      "duration_ms": 45.0,
+      "rect_unity": [
+        1728,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_07",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 7,
+      "duration_ms": 66.7,
+      "rect_unity": [
+        2016,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_08",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 8,
+      "duration_ms": 80.0,
+      "rect_unity": [
+        2304,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_09",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 9,
+      "duration_ms": 66.7,
+      "rect_unity": [
+        2592,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_10",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 10,
+      "duration_ms": 80.0,
+      "rect_unity": [
+        2880,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_11",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 11,
+      "duration_ms": 80.0,
+      "rect_unity": [
+        3168,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_attack_12",
+      "clip_id": "silver_sentinel_anim_attack",
+      "action": "attack",
+      "frame_index": 12,
+      "duration_ms": 90.0,
+      "rect_unity": [
+        3456,
+        208,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_00",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 0,
+      "duration_ms": 162.5,
+      "rect_unity": [
+        0,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_01",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 1,
+      "duration_ms": 162.5,
+      "rect_unity": [
+        288,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_02",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 2,
+      "duration_ms": 195.0,
+      "rect_unity": [
+        576,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_03",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 3,
+      "duration_ms": 227.5,
+      "rect_unity": [
+        864,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_04",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 4,
+      "duration_ms": 162.5,
+      "rect_unity": [
+        1152,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_05",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 5,
+      "duration_ms": 195.0,
+      "rect_unity": [
+        1440,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_06",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 6,
+      "duration_ms": 195.0,
+      "rect_unity": [
+        1728,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_07",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 7,
+      "duration_ms": 162.5,
+      "rect_unity": [
+        2016,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_08",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 8,
+      "duration_ms": 162.5,
+      "rect_unity": [
+        2304,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_09",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 9,
+      "duration_ms": 97.5,
+      "rect_unity": [
+        2592,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_10",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 10,
+      "duration_ms": 162.5,
+      "rect_unity": [
+        2880,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_11",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 11,
+      "duration_ms": 227.5,
+      "rect_unity": [
+        3168,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    },
+    {
+      "name": "silver_sentinel_anim_death_12",
+      "clip_id": "silver_sentinel_anim_death",
+      "action": "death",
+      "frame_index": 12,
+      "duration_ms": 292.5,
+      "rect_unity": [
+        3456,
+        0,
+        288,
+        208
+      ],
+      "pivot_norm": [
+        0.5,
+        0.134615
+      ]
+    }
+  ]
+}

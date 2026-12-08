@@ -1,12 +1,11 @@
-// Blood Debt — Unity 6 URP 2D Sprite Atlas, Normal Map & AnimationClip Importer
-// Drop into Assets/_Project/Scripts/Editor/ inside your Unity 6 project, copy or symlink
-// design/spritesheets/<entity_id>/ into Assets/_Project/Art/Spritesheets/<entity_id>/,
-// and run: Tools -> Blood Debt -> Import All Sprite Atlases (or -executeMethod).
+// Blood Debt — Unity 6 URP 2D Sprite Atlas, Normal Map, AnimationClip & AnimatorController Importer
+// Canonical source in tools/unity/BloodDebtSpriteSheetImporter.cs (synced to Assets/_Project/Scripts/Editor/).
 
 using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
+using UnityEditor.Animations;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
@@ -57,37 +56,48 @@ namespace BloodDebt.Editor
         }
 
         [MenuItem("Blood Debt/Sprites/Import All Sprite Atlases")]
-        public static void ImportAllAtlases()
+        public static void MenuImportAllAtlases()
+        {
+            Debug.Log(ImportAllAtlases());
+        }
+
+        public static string ImportAllAtlases()
         {
             if (!AssetDatabase.IsValidFolder(DefaultSearchRoot))
             {
-                Debug.LogWarning($"[BloodDebtImporter] Folder not found: {DefaultSearchRoot}");
-                return;
+                throw new DirectoryNotFoundException($"[BloodDebtImporter] Folder not found: {DefaultSearchRoot}");
             }
+
+            AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
 
             string absRoot = Path.GetFullPath(DefaultSearchRoot);
             string[] jsonFiles = Directory.GetFiles(absRoot, "*_atlas_pixel.json", SearchOption.AllDirectories);
-            int importedCount = 0;
+            Array.Sort(jsonFiles, StringComparer.Ordinal);
+
+            int importedEntities = 0;
+            int totalSprites = 0;
+            int totalClips = 0;
 
             foreach (string absJson in jsonFiles)
             {
-                ImportSingleAtlas(absJson);
-                importedCount++;
+                var (sprites, clips) = ImportSingleAtlas(absJson);
+                importedEntities++;
+                totalSprites += sprites;
+                totalClips += clips;
             }
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log($"[BloodDebtImporter] Completed import for {importedCount} entity atlases.");
+            return $"[BloodDebtImporter] Imported {importedEntities} entities, {totalSprites} sprites, {totalClips} clips + AnimatorControllers.";
         }
 
-        public static void ImportSingleAtlas(string absJsonPath)
+        public static (int spriteCount, int clipCount) ImportSingleAtlas(string absJsonPath)
         {
             string jsonText = File.ReadAllText(absJsonPath);
             AtlasMetadata meta = JsonUtility.FromJson<AtlasMetadata>(jsonText);
             if (meta == null || meta.rects == null || meta.rects.Length == 0)
             {
-                Debug.LogError($"[BloodDebtImporter] Invalid or empty atlas JSON: {absJsonPath}");
-                return;
+                throw new Exception($"[BloodDebtImporter] Invalid or empty atlas JSON: {absJsonPath}");
             }
 
             string pngPath = absJsonPath.Replace("_atlas_pixel.json", "_atlas_pixel.png");
@@ -96,35 +106,36 @@ namespace BloodDebt.Editor
             string assetPng = ToUnityAssetPath(pngPath);
             string assetNormal = ToUnityAssetPath(normalPath);
 
-            // 1. Configure companion normal map first (No compression, Linear/Normal, Point filter)
+            // 1. Configure companion normal map first (No compression, NormalMap, Point filter, maxTextureSize=8192)
             Texture2D normalTex = null;
             if (File.Exists(normalPath))
             {
                 TextureImporter normImp = AssetImporter.GetAtPath(assetNormal) as TextureImporter;
-                if (normImp != null)
+                if (normImp == null)
                 {
-                    normImp.textureType = TextureImporterType.NormalMap;
-                    normImp.filterMode = FilterMode.Point;
-                    normImp.mipmapEnabled = false;
-                    normImp.textureCompression = TextureImporterCompression.Uncompressed;
-                    normImp.npotScale = TextureImporterNPOTScale.None;
-                    normImp.maxTextureSize = 8192;
-                    normImp.SaveAndReimport();
-                    normalTex = AssetDatabase.LoadAssetAtPath<Texture2D>(assetNormal);
+                    throw new Exception($"[BloodDebtImporter] Normal map TextureImporter missing: {assetNormal}");
                 }
+                normImp.textureType = TextureImporterType.NormalMap;
+                normImp.filterMode = FilterMode.Point;
+                normImp.mipmapEnabled = false;
+                normImp.textureCompression = TextureImporterCompression.Uncompressed;
+                normImp.npotScale = TextureImporterNPOTScale.None;
+                normImp.maxTextureSize = 8192;
+                EditorUtility.SetDirty(normImp);
+                normImp.SaveAndReimport();
+                normalTex = AssetDatabase.LoadAssetAtPath<Texture2D>(assetNormal);
             }
 
             // 2. Configure Albedo atlas TextureImporter
             TextureImporter imp = AssetImporter.GetAtPath(assetPng) as TextureImporter;
             if (imp == null)
             {
-                Debug.LogError($"[BloodDebtImporter] TextureImporter not found: {assetPng}");
-                return;
+                throw new Exception($"[BloodDebtImporter] TextureImporter not found: {assetPng}");
             }
 
             imp.textureType = TextureImporterType.Sprite;
             imp.spriteImportMode = SpriteImportMode.Multiple;
-            imp.spritePixelsPerUnit = meta.ppu > 0 ? meta.ppu : 32;
+            imp.spritePixelsPerUnit = meta.ppu > 0 ? meta.ppu : 64;
             imp.filterMode = FilterMode.Point;
             imp.mipmapEnabled = false;
             imp.textureCompression = TextureImporterCompression.Uncompressed;
@@ -142,39 +153,75 @@ namespace BloodDebt.Editor
             EditorUtility.SetDirty(imp);
             imp.SaveAndReimport();
 
-            // 3. Slice exact SpriteRects via ISpriteEditorDataProvider
+            // 3. Slice exact SpriteRects via ISpriteEditorDataProvider with mandatory capability check
             var factories = new SpriteDataProviderFactories();
             factories.Init();
             ISpriteEditorDataProvider dataProvider = factories.GetSpriteEditorDataProviderFromObject(imp);
             if (dataProvider == null)
             {
-                Debug.LogError($"[BloodDebtImporter] ISpriteEditorDataProvider unavailable for {assetPng}");
-                return;
+                throw new Exception($"[BloodDebtImporter] ISpriteEditorDataProvider unavailable for {assetPng}");
             }
 
             dataProvider.InitSpriteEditorDataProvider();
+
+            var editCapability = dataProvider.GetDataProvider<ISpriteFrameEditCapability>();
+            if (editCapability == null)
+            {
+                throw new Exception($"[BloodDebtImporter] ISpriteFrameEditCapability unavailable for {assetPng}. Aborted.");
+            }
+            EditCapability cap = editCapability.GetEditCapability();
+            if (!cap.HasCapability(EEditCapability.CreateAndDeleteSprite) ||
+                !cap.HasCapability(EEditCapability.EditSpriteName) ||
+                !cap.HasCapability(EEditCapability.EditSpriteRect) ||
+                !cap.HasCapability(EEditCapability.EditPivot))
+            {
+                throw new Exception($"[BloodDebtImporter] Required sprite edit capability missing on {assetPng}. Aborted.");
+            }
+
+            // Preserve existing GUIDs for idempotency
+            SpriteRect[] existingRects = dataProvider.GetSpriteRects();
+            var existingIdByName = new Dictionary<string, GUID>(StringComparer.Ordinal);
+            if (existingRects != null)
+            {
+                foreach (SpriteRect ex in existingRects)
+                {
+                    if (!string.IsNullOrEmpty(ex.name) && !existingIdByName.ContainsKey(ex.name))
+                    {
+                        existingIdByName[ex.name] = ex.spriteID;
+                    }
+                }
+            }
+
             var spriteRects = new List<SpriteRect>(meta.rects.Length);
+            var pairs = new List<SpriteNameFileIdPair>(meta.rects.Length);
             foreach (SpriteRectMeta r in meta.rects)
             {
+                GUID sid = existingIdByName.TryGetValue(r.name, out GUID prevId) ? prevId : GUID.Generate();
                 var sr = new SpriteRect
                 {
                     name = r.name,
-                    spriteID = GUID.Generate(),
+                    spriteID = sid,
                     rect = new Rect(r.rect_unity[0], r.rect_unity[1], r.rect_unity[2], r.rect_unity[3]),
                     alignment = SpriteAlignment.Custom,
                     pivot = new Vector2(r.pivot_norm[0], r.pivot_norm[1]),
                     border = Vector4.zero,
                 };
                 spriteRects.Add(sr);
+                pairs.Add(new SpriteNameFileIdPair(sr.name, sr.spriteID));
             }
 
             dataProvider.SetSpriteRects(spriteRects.ToArray());
+            var nameFileIdProvider = dataProvider.GetDataProvider<ISpriteNameFileIdDataProvider>();
+            if (nameFileIdProvider != null)
+            {
+                nameFileIdProvider.SetNameFileIdPairs(pairs);
+            }
             dataProvider.Apply();
-            AssetDatabase.ImportAsset(assetPng, ImportAssetOptions.ForceUpdate);
+            imp.SaveAndReimport();
 
             // 4. Build lookup of sliced Sub-Asset Sprites
             UnityEngine.Object[] subAssets = AssetDatabase.LoadAllAssetsAtPath(assetPng);
-            var spriteByName = new Dictionary<string, Sprite>();
+            var spriteByName = new Dictionary<string, Sprite>(StringComparer.Ordinal);
             foreach (UnityEngine.Object obj in subAssets)
             {
                 if (obj is Sprite sp)
@@ -183,10 +230,16 @@ namespace BloodDebt.Editor
                 }
             }
 
+            if (spriteByName.Count != meta.rects.Length)
+            {
+                throw new Exception($"[BloodDebtImporter] Expected {meta.rects.Length} sprites on {assetPng}, got {spriteByName.Count}");
+            }
+
             // 5. Generate AnimationClips preserving non-uniform restored durations (ms)
             string animFolder = $"{DefaultAnimOutRoot}/{meta.entity_id}";
             EnsureFolderHierarchy(animFolder);
 
+            var clipsByAction = new Dictionary<string, AnimationClip>(StringComparer.Ordinal);
             foreach (AnimationMeta anim in meta.animations)
             {
                 string clipAssetPath = $"{animFolder}/{anim.clip_id}.anim";
@@ -207,14 +260,21 @@ namespace BloodDebt.Editor
                     {
                         keyframes.Add(new ObjectReferenceKeyframe { time = tSec, value = sp });
                     }
+                    else
+                    {
+                        throw new Exception($"[BloodDebtImporter] Missing sprite '{anim.sprites[i]}' for clip '{anim.clip_id}'");
+                    }
                     float durSec = (i < anim.frame_durations_ms.Length ? anim.frame_durations_ms[i] : 100f) / 1000f;
                     tSec += Mathf.Max(0.016f, durSec);
                 }
 
-                // Extend last keyframe hold cleanly using repeat or final boundary
                 if (keyframes.Count > 0 && anim.sprites.Length > 0 && spriteByName.TryGetValue(anim.sprites[anim.sprites.Length - 1], out Sprite lastSp))
                 {
-                    keyframes.Add(new ObjectReferenceKeyframe { time = Mathf.Max(tSec - 0.016f, keyframes[keyframes.Count - 1].time), value = lastSp });
+                    keyframes.Add(new ObjectReferenceKeyframe
+                    {
+                        time = Mathf.Max(tSec - 0.016f, keyframes[keyframes.Count - 1].time),
+                        value = lastSp
+                    });
                 }
 
                 EditorCurveBinding binding = new EditorCurveBinding
@@ -230,7 +290,84 @@ namespace BloodDebt.Editor
                 AnimationUtility.SetAnimationClipSettings(clip, settings);
 
                 EditorUtility.SetDirty(clip);
+                clipsByAction[anim.action] = clip;
             }
+
+            // 6. Generate/Update AnimatorController
+            BuildAnimatorController(meta.entity_id, animFolder, clipsByAction);
+
+            return (spriteByName.Count, meta.animations.Length);
+        }
+
+        private static void BuildAnimatorController(string entityId, string animFolder, Dictionary<string, AnimationClip> clipsByAction)
+        {
+            string ctrlPath = $"{animFolder}/{entityId}_Controller.controller";
+            if (File.Exists(ctrlPath))
+            {
+                AssetDatabase.DeleteAsset(ctrlPath);
+            }
+
+            AnimatorController ctrl = AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);
+            ctrl.AddParameter("IsRunning", AnimatorControllerParameterType.Bool);
+
+            AnimatorStateMachine sm = ctrl.layers[0].stateMachine;
+            var statesByAction = new Dictionary<string, AnimatorState>(StringComparer.Ordinal);
+            AnimatorState defaultState = null;
+
+            int idx = 0;
+            foreach (var kv in clipsByAction)
+            {
+                Vector3 pos = new Vector3(260 + (idx % 4) * 240, 40 + (idx / 4) * 70, 0);
+                AnimatorState st = sm.AddState(kv.Value.name, pos);
+                st.motion = kv.Value;
+                statesByAction[kv.Key] = st;
+
+                if (kv.Key == "idle" || (defaultState == null && kv.Key == "hover"))
+                {
+                    defaultState = st;
+                }
+                idx++;
+            }
+
+            if (defaultState == null && statesByAction.Count > 0)
+            {
+                foreach (var st in statesByAction.Values)
+                {
+                    defaultState = st;
+                    break;
+                }
+            }
+            if (defaultState != null)
+            {
+                sm.defaultState = defaultState;
+            }
+
+            // Add clean locomotion transitions when idle + (run | walk) exist
+            if (statesByAction.TryGetValue("idle", out AnimatorState idleState))
+            {
+                AnimatorState moveState = null;
+                if (!statesByAction.TryGetValue("run", out moveState))
+                {
+                    statesByAction.TryGetValue("walk", out moveState);
+                }
+
+                if (moveState != null)
+                {
+                    var toRun = idleState.AddTransition(moveState);
+                    toRun.hasExitTime = false;
+                    toRun.duration = 0f;
+                    toRun.canTransitionToSelf = false;
+                    toRun.AddCondition(AnimatorConditionMode.If, 0f, "IsRunning");
+
+                    var toIdle = moveState.AddTransition(idleState);
+                    toIdle.hasExitTime = false;
+                    toIdle.duration = 0f;
+                    toIdle.canTransitionToSelf = false;
+                    toIdle.AddCondition(AnimatorConditionMode.IfNot, 0f, "IsRunning");
+                }
+            }
+
+            EditorUtility.SetDirty(ctrl);
         }
 
         private static string ToUnityAssetPath(string absPath)

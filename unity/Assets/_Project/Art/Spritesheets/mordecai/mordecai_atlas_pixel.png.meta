@@ -1,0 +1,4897 @@
+fileFormatVersion: 2
+guid: a73838dcb488541479c3c9c9ed23b962
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 32113209202536004
+    second: mordecai_atlas_pixel_0
+  - first:
+      213: 6515123979655125423
+    second: mordecai_atlas_pixel_1
+  - first:
+      213: -2896584855984884862
+    second: mordecai_atlas_pixel_2
+  - first:
+      213: -2870786517117551455
+    second: mordecai_atlas_pixel_3
+  - first:
+      213: -8247924155215958717
+    second: mordecai_atlas_pixel_4
+  - first:
+      213: -8801377343873192347
+    second: mordecai_atlas_pixel_5
+  - first:
+      213: -5866178252317376853
+    second: mordecai_atlas_pixel_6
+  - first:
+      213: -4578836218212396833
+    second: mordecai_atlas_pixel_7
+  - first:
+      213: 4139454232863470251
+    second: mordecai_atlas_pixel_8
+  - first:
+      213: -2115158403257227066
+    second: mordecai_atlas_pixel_9
+  - first:
+      213: -4008044101111350077
+    second: mordecai_atlas_pixel_10
+  - first:
+      213: 2553248199932425229
+    second: mordecai_atlas_pixel_11
+  - first:
+      213: -4791387219711162486
+    second: mordecai_atlas_pixel_12
+  - first:
+      213: 1947866841682361601
+    second: mordecai_atlas_pixel_13
+  - first:
+      213: -8914263567195839319
+    second: mordecai_atlas_pixel_14
+  - first:
+      213: 8075075845969965823
+    second: mordecai_atlas_pixel_15
+  - first:
+      213: 7458764636111211191
+    second: mordecai_atlas_pixel_16
+  - first:
+      213: 185217966334627958
+    second: mordecai_atlas_pixel_17
+  - first:
+      213: -2663706026631565390
+    second: mordecai_atlas_pixel_18
+  - first:
+      213: 5186210744167148032
+    second: mordecai_atlas_pixel_19
+  - first:
+      213: -1484537246301494870
+    second: mordecai_atlas_pixel_20
+  - first:
+      213: -7722112401575680731
+    second: mordecai_atlas_pixel_21
+  - first:
+      213: -2172207211533649157
+    second: mordecai_atlas_pixel_22
+  - first:
+      213: -5169170450952594511
+    second: mordecai_atlas_pixel_23
+  - first:
+      213: 1879708758016914423
+    second: mordecai_atlas_pixel_24
+  - first:
+      213: -5108187243870929388
+    second: mordecai_atlas_pixel_25
+  - first:
+      213: -2734567853679535900
+    second: mordecai_atlas_pixel_26
+  - first:
+      213: -6535896527910841997
+    second: mordecai_atlas_pixel_27
+  - first:
+      213: 5266478866848246675
+    second: mordecai_atlas_pixel_28
+  - first:
+      213: -1026547496940603810
+    second: mordecai_atlas_pixel_29
+  - first:
+      213: -5528606217749110815
+    second: mordecai_atlas_pixel_30
+  - first:
+      213: 3569009027360820953
+    second: mordecai_atlas_pixel_31
+  - first:
+      213: -8022211760546348710
+    second: mordecai_atlas_pixel_32
+  - first:
+      213: -7093126455981412564
+    second: mordecai_atlas_pixel_33
+  - first:
+      213: -8158354006531423149
+    second: mordecai_atlas_pixel_34
+  - first:
+      213: -3885968712526242734
+    second: mordecai_atlas_pixel_35
+  - first:
+      213: -6807969352934756059
+    second: mordecai_atlas_pixel_36
+  - first:
+      213: 2390103729871917793
+    second: mordecai_atlas_pixel_37
+  - first:
+      213: -5279506452456395465
+    second: mordecai_atlas_pixel_38
+  - first:
+      213: 4502992833198604057
+    second: mordecai_atlas_pixel_39
+  - first:
+      213: -6458670728211437934
+    second: mordecai_atlas_pixel_40
+  - first:
+      213: -6816273164067646966
+    second: mordecai_atlas_pixel_41
+  - first:
+      213: 5037433794931410990
+    second: mordecai_atlas_pixel_42
+  - first:
+      213: -259262763331980222
+    second: mordecai_atlas_pixel_43
+  - first:
+      213: -3733033134359191739
+    second: mordecai_atlas_pixel_44
+  - first:
+      213: -4140102217154081521
+    second: mordecai_atlas_pixel_45
+  - first:
+      213: 754078090224940611
+    second: mordecai_atlas_pixel_46
+  - first:
+      213: 397124887649580070
+    second: mordecai_atlas_pixel_47
+  - first:
+      213: 3279250776069796714
+    second: mordecai_atlas_pixel_48
+  - first:
+      213: 16006665216157450
+    second: mordecai_atlas_pixel_49
+  - first:
+      213: -2248570010267843083
+    second: mordecai_atlas_pixel_50
+  - first:
+      213: -6963849916568265996
+    second: mordecai_atlas_pixel_51
+  - first:
+      213: 1635068681857037447
+    second: mordecai_atlas_pixel_52
+  - first:
+      213: -4222506150021286065
+    second: mordecai_atlas_pixel_53
+  - first:
+      213: -3321663136916122160
+    second: mordecai_atlas_pixel_54
+  - first:
+      213: 3641670879324840805
+    second: mordecai_atlas_pixel_55
+  - first:
+      213: 7577283551416988496
+    second: mordecai_atlas_pixel_56
+  - first:
+      213: -3807561424458052971
+    second: mordecai_atlas_pixel_57
+  - first:
+      213: 2497586615768727135
+    second: mordecai_atlas_pixel_58
+  - first:
+      213: 6405720393962501025
+    second: mordecai_atlas_pixel_59
+  - first:
+      213: 7341442546803571618
+    second: mordecai_atlas_pixel_60
+  - first:
+      213: 5373501996570067321
+    second: mordecai_atlas_pixel_61
+  - first:
+      213: 2329809587050642512
+    second: mordecai_atlas_pixel_62
+  - first:
+      213: 6890764066794446733
+    second: mordecai_atlas_pixel_63
+  - first:
+      213: -6086131466357137957
+    second: mordecai_atlas_pixel_64
+  - first:
+      213: 5190304320880779082
+    second: mordecai_atlas_pixel_65
+  - first:
+      213: -7722860522505305361
+    second: mordecai_atlas_pixel_66
+  - first:
+      213: -7288128414450969448
+    second: mordecai_atlas_pixel_67
+  - first:
+      213: -1569447016652132360
+    second: mordecai_atlas_pixel_68
+  - first:
+      213: -3577502227823516458
+    second: mordecai_atlas_pixel_69
+  - first:
+      213: -300783021826028834
+    second: mordecai_atlas_pixel_70
+  - first:
+      213: 8961475168269201290
+    second: mordecai_atlas_pixel_71
+  - first:
+      213: 7661241630747662647
+    second: mordecai_atlas_pixel_72
+  - first:
+      213: -8596963243387930601
+    second: mordecai_atlas_pixel_73
+  - first:
+      213: 8341903861138195357
+    second: mordecai_atlas_pixel_74
+  - first:
+      213: -7192787661812569681
+    second: mordecai_atlas_pixel_75
+  - first:
+      213: 897543766755480889
+    second: mordecai_atlas_pixel_76
+  - first:
+      213: -1085954487789108865
+    second: mordecai_atlas_pixel_77
+  - first:
+      213: 3408171732455238892
+    second: mordecai_atlas_pixel_78
+  - first:
+      213: 7804650842802198414
+    second: mordecai_atlas_pixel_79
+  - first:
+      213: 7603114641535797912
+    second: mordecai_atlas_pixel_80
+  - first:
+      213: -856553126071025137
+    second: mordecai_atlas_pixel_81
+  - first:
+      213: 774501413361082869
+    second: mordecai_atlas_pixel_82
+  - first:
+      213: -667998531553115632
+    second: mordecai_atlas_pixel_83
+  - first:
+      213: -6058470732592841363
+    second: mordecai_atlas_pixel_84
+  - first:
+      213: -926721510672796132
+    second: mordecai_atlas_pixel_85
+  - first:
+      213: -8829816185422745689
+    second: mordecai_atlas_pixel_86
+  - first:
+      213: 1941847564758803802
+    second: mordecai_atlas_pixel_87
+  - first:
+      213: -8636346915385766209
+    second: mordecai_atlas_pixel_88
+  - first:
+      213: 7039367084427648073
+    second: mordecai_atlas_pixel_89
+  - first:
+      213: -4120826522941976818
+    second: mordecai_atlas_pixel_90
+  - first:
+      213: 8159848982113689444
+    second: mordecai_atlas_pixel_91
+  - first:
+      213: -7780926421929451894
+    second: mordecai_atlas_pixel_92
+  - first:
+      213: -2706425054470996155
+    second: mordecai_atlas_pixel_93
+  - first:
+      213: 737791983818776957
+    second: mordecai_atlas_pixel_94
+  - first:
+      213: 1721326497867140122
+    second: mordecai_atlas_pixel_95
+  - first:
+      213: 3936205324055111237
+    second: mordecai_atlas_pixel_96
+  - first:
+      213: 2523822673545761167
+    second: mordecai_atlas_pixel_97
+  - first:
+      213: -4926086068536260392
+    second: mordecai_atlas_pixel_98
+  - first:
+      213: 1844004921856397157
+    second: mordecai_atlas_pixel_99
+  - first:
+      213: -4716159581023876117
+    second: mordecai_atlas_pixel_100
+  - first:
+      213: 3417837022989209794
+    second: mordecai_atlas_pixel_101
+  - first:
+      213: 2490679792211196572
+    second: mordecai_atlas_pixel_102
+  - first:
+      213: 8774585277834863367
+    second: mordecai_atlas_pixel_103
+  - first:
+      213: -7836634889757408475
+    second: mordecai_atlas_pixel_104
+  - first:
+      213: -498969010103152571
+    second: mordecai_atlas_pixel_105
+  - first:
+      213: -6603927193597703886
+    second: mordecai_atlas_pixel_106
+  - first:
+      213: -5302219666582600068
+    second: mordecai_atlas_pixel_107
+  - first:
+      213: -2069084762614158210
+    second: mordecai_atlas_pixel_108
+  - first:
+      213: 1530483538846502439
+    second: mordecai_atlas_pixel_109
+  - first:
+      213: 5084707607635529729
+    second: mordecai_atlas_pixel_110
+  - first:
+      213: -2056673118110999199
+    second: mordecai_atlas_pixel_111
+  - first:
+      213: -2491732321156103584
+    second: mordecai_atlas_pixel_112
+  - first:
+      213: 4978874416679455852
+    second: mordecai_atlas_pixel_113
+  - first:
+      213: -5553414055886119382
+    second: mordecai_atlas_pixel_114
+  - first:
+      213: 1575353017423638513
+    second: mordecai_atlas_pixel_115
+  - first:
+      213: 6714205006622018215
+    second: mordecai_atlas_pixel_116
+  - first:
+      213: 5913862897487419026
+    second: mordecai_atlas_pixel_117
+  - first:
+      213: 3853833240587230291
+    second: mordecai_atlas_pixel_118
+  - first:
+      213: 2165465292283540622
+    second: mordecai_atlas_pixel_119
+  - first:
+      213: -3965350931699741498
+    second: mordecai_atlas_pixel_120
+  - first:
+      213: -6636429413548665789
+    second: mordecai_atlas_pixel_121
+  - first:
+      213: 7940461637258594318
+    second: mordecai_atlas_pixel_122
+  - first:
+      213: -779822918759812519
+    second: mordecai_atlas_pixel_123
+  - first:
+      213: 5926384411012280382
+    second: mordecai_atlas_pixel_124
+  - first:
+      213: -4852120478613208942
+    second: mordecai_atlas_pixel_125
+  - first:
+      213: -4201833208351358816
+    second: mordecai_atlas_pixel_126
+  - first:
+      213: -3015244362656692780
+    second: mordecai_atlas_pixel_127
+  - first:
+      213: 5387337359135121498
+    second: mordecai_atlas_pixel_128
+  - first:
+      213: -4484265638003508483
+    second: mordecai_atlas_pixel_129
+  - first:
+      213: 2931820935027218678
+    second: mordecai_atlas_pixel_130
+  - first:
+      213: 7595291136656042384
+    second: mordecai_atlas_pixel_131
+  - first:
+      213: 682654722214297821
+    second: mordecai_atlas_pixel_132
+  - first:
+      213: 4303631522853325412
+    second: mordecai_atlas_pixel_133
+  - first:
+      213: 8685408627258522809
+    second: mordecai_atlas_pixel_134
+  - first:
+      213: 6082046553506821736
+    second: mordecai_atlas_pixel_135
+  - first:
+      213: 6753589607321687922
+    second: mordecai_atlas_pixel_136
+  - first:
+      213: -6075466728538849296
+    second: mordecai_atlas_pixel_137
+  - first:
+      213: 5598492955221808713
+    second: mordecai_atlas_pixel_138
+  - first:
+      213: 6033871099724842801
+    second: mordecai_atlas_pixel_139
+  - first:
+      213: -2814753196033559346
+    second: mordecai_atlas_pixel_140
+  - first:
+      213: 8852426130424206772
+    second: mordecai_atlas_pixel_141
+  - first:
+      213: -7270421381143776287
+    second: mordecai_atlas_pixel_142
+  - first:
+      213: 3678343675902046900
+    second: mordecai_atlas_pixel_143
+  - first:
+      213: 7483816193722829654
+    second: mordecai_atlas_pixel_144
+  - first:
+      213: 2414738728321070912
+    second: mordecai_atlas_pixel_145
+  - first:
+      213: 2380347827585882534
+    second: mordecai_atlas_pixel_146
+  - first:
+      213: -2725040316336567246
+    second: mordecai_atlas_pixel_147
+  - first:
+      213: 6379799917680833182
+    second: mordecai_atlas_pixel_148
+  - first:
+      213: -2977428157055935827
+    second: mordecai_atlas_pixel_149
+  - first:
+      213: -5037472383509231969
+    second: mordecai_atlas_pixel_150
+  - first:
+      213: -5727468581254007248
+    second: mordecai_atlas_pixel_151
+  - first:
+      213: -4931165616458066738
+    second: mordecai_atlas_pixel_152
+  - first:
+      213: 622194152475032716
+    second: mordecai_atlas_pixel_153
+  - first:
+      213: 7834474670429226670
+    second: mordecai_atlas_pixel_154
+  - first:
+      213: -4683165862426661817
+    second: mordecai_atlas_pixel_155
+  - first:
+      213: 6756204980309168339
+    second: mordecai_atlas_pixel_156
+  - first:
+      213: -2839644707367542297
+    second: mordecai_atlas_pixel_157
+  - first:
+      213: 9141517520797114144
+    second: mordecai_atlas_pixel_158
+  - first:
+      213: -1619837420937481997
+    second: mordecai_atlas_pixel_159
+  - first:
+      213: 8407371910582892991
+    second: mordecai_atlas_pixel_160
+  - first:
+      213: -3354264893211172473
+    second: mordecai_atlas_pixel_161
+  - first:
+      213: 5102959159310847799
+    second: mordecai_atlas_pixel_162
+  - first:
+      213: -8906621167386708219
+    second: mordecai_atlas_pixel_163
+  - first:
+      213: -4247904607689739201
+    second: mordecai_atlas_pixel_164
+  - first:
+      213: 1889052721449073173
+    second: mordecai_atlas_pixel_165
+  - first:
+      213: -2295694707210209216
+    second: mordecai_atlas_pixel_166
+  - first:
+      213: 711167388284930938
+    second: mordecai_atlas_pixel_167
+  - first:
+      213: -2344649422403268431
+    second: mordecai_atlas_pixel_168
+  - first:
+      213: -1763177896080078785
+    second: mordecai_atlas_pixel_169
+  - first:
+      213: -6320312417805628108
+    second: mordecai_atlas_pixel_170
+  - first:
+      213: 9084868315218233581
+    second: mordecai_atlas_pixel_171
+  - first:
+      213: 5181026263889427071
+    second: mordecai_atlas_pixel_172
+  - first:
+      213: -1498534421729834446
+    second: mordecai_atlas_pixel_173
+  - first:
+      213: -7154773496402824288
+    second: mordecai_atlas_pixel_174
+  - first:
+      213: 3577484266860669344
+    second: mordecai_atlas_pixel_175
+  - first:
+      213: 7106727478127405056
+    second: mordecai_atlas_pixel_176
+  - first:
+      213: 7516774904211094028
+    second: mordecai_atlas_pixel_177
+  - first:
+      213: 4473176079431770468
+    second: mordecai_atlas_pixel_178
+  - first:
+      213: -2915766711977598272
+    second: mordecai_atlas_pixel_179
+  - first:
+      213: 5126370722304072156
+    second: mordecai_atlas_pixel_180
+  - first:
+      213: 7000125047819868135
+    second: mordecai_atlas_pixel_181
+  - first:
+      213: -7655010003264142706
+    second: mordecai_atlas_pixel_182
+  - first:
+      213: -7016589813472275859
+    second: mordecai_atlas_pixel_183
+  - first:
+      213: 4909578477340094589
+    second: mordecai_atlas_pixel_184
+  - first:
+      213: 6716519994138677637
+    second: mordecai_atlas_pixel_185
+  - first:
+      213: 3222578993710445827
+    second: mordecai_atlas_pixel_186
+  - first:
+      213: 3226031686860777442
+    second: mordecai_atlas_pixel_187
+  - first:
+      213: -6889099537546719027
+    second: mordecai_atlas_pixel_188
+  - first:
+      213: -453454121159427299
+    second: mordecai_atlas_pixel_189
+  - first:
+      213: 310151768409921927
+    second: mordecai_atlas_pixel_190
+  - first:
+      213: -6285383498570856130
+    second: mordecai_atlas_pixel_191
+  - first:
+      213: -6004232830750166797
+    second: mordecai_atlas_pixel_192
+  - first:
+      213: -864485413433103841
+    second: mordecai_atlas_pixel_193
+  - first:
+      213: -8338759883316893792
+    second: mordecai_atlas_pixel_194
+  - first:
+      213: 7903383208016111092
+    second: mordecai_atlas_pixel_195
+  - first:
+      213: -4682844410152691964
+    second: mordecai_atlas_pixel_196
+  - first:
+      213: 6373540090315592654
+    second: mordecai_atlas_pixel_197
+  - first:
+      213: 8937106358847037222
+    second: mordecai_atlas_pixel_198
+  - first:
+      213: -4687329443123200144
+    second: mordecai_atlas_pixel_199
+  - first:
+      213: -2395302981241060120
+    second: mordecai_atlas_pixel_200
+  - first:
+      213: -3002861715343226642
+    second: mordecai_atlas_pixel_201
+  - first:
+      213: 2444019711272683802
+    second: mordecai_atlas_pixel_202
+  - first:
+      213: 5511986852832286328
+    second: mordecai_atlas_pixel_203
+  - first:
+      213: -6872470453729316125
+    second: mordecai_atlas_pixel_204
+  - first:
+      213: 8535461714966447700
+    second: mordecai_atlas_pixel_205
+  - first:
+      213: -6772278708877145671
+    second: mordecai_atlas_pixel_206
+  - first:
+      213: 3863771080884981117
+    second: mordecai_atlas_pixel_207
+  - first:
+      213: 1561495668413654818
+    second: mordecai_atlas_pixel_208
+  - first:
+      213: -6046414328599745862
+    second: mordecai_atlas_pixel_209
+  - first:
+      213: -2462139339679398073
+    second: mordecai_atlas_pixel_210
+  - first:
+      213: -577944903602066150
+    second: mordecai_atlas_pixel_211
+  - first:
+      213: -3679187878924412080
+    second: mordecai_atlas_pixel_212
+  - first:
+      213: -1222308540012793372
+    second: mordecai_atlas_pixel_213
+  - first:
+      213: 1955743066402229130
+    second: mordecai_atlas_pixel_214
+  - first:
+      213: -4846451371966099328
+    second: mordecai_atlas_pixel_215
+  - first:
+      213: -8200814056385492135
+    second: mordecai_atlas_pixel_216
+  - first:
+      213: -2268833941108945400
+    second: mordecai_atlas_pixel_217
+  - first:
+      213: 5036658286687274536
+    second: mordecai_atlas_pixel_218
+  - first:
+      213: -9161374082460889381
+    second: mordecai_atlas_pixel_219
+  - first:
+      213: 535068171177027769
+    second: mordecai_atlas_pixel_220
+  - first:
+      213: 5325110833156332615
+    second: mordecai_atlas_pixel_221
+  - first:
+      213: 6279155832885788110
+    second: mordecai_atlas_pixel_222
+  - first:
+      213: 9130291255453009325
+    second: mordecai_atlas_pixel_223
+  - first:
+      213: -4661567086728847146
+    second: mordecai_atlas_pixel_224
+  - first:
+      213: -5775116063325665756
+    second: mordecai_atlas_pixel_225
+  - first:
+      213: -6780609952141453701
+    second: mordecai_atlas_pixel_226
+  - first:
+      213: 3783600281398956770
+    second: mordecai_atlas_pixel_227
+  - first:
+      213: -8861238378089979028
+    second: mordecai_atlas_pixel_228
+  - first:
+      213: -1308844147237540750
+    second: mordecai_atlas_pixel_229
+  - first:
+      213: 8614218252600964791
+    second: mordecai_atlas_pixel_230
+  - first:
+      213: -4552721311569408444
+    second: mordecai_atlas_pixel_231
+  - first:
+      213: -9000413163667033626
+    second: mordecai_atlas_pixel_232
+  - first:
+      213: 510759960311858761
+    second: mordecai_atlas_pixel_233
+  - first:
+      213: -7004002171071930827
+    second: mordecai_atlas_pixel_234
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mordecai_anim_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2912
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 166474e457f8c45a98924642171758f3
+      internalID: -863856116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_idle_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 2912
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9e9096ca1dc44fb6b5db435638c4f66
+      internalID: -1803971036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_idle_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 2912
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c30cf44df78744cf48b8d67ecb924f49
+      internalID: -703129973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_idle_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 2912
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 286f336d123ae4a0a8412be63deb4e90
+      internalID: 947248290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_idle_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 2912
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b3948a724a9844ea9226706582f7e11
+      internalID: -756538392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_idle_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2912
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa4044f48a6934f6ea0edba51f3222f6
+      internalID: 965650076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_idle_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 2912
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9293f70e11e964955a1f6dcf561f825d
+      internalID: -1520210888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_idle_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 2912
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f22f125d72c714951b5ce201f2986749
+      internalID: 833184302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_idle_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 2912
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91ededf26b30f44938a9aca3c32dcd95
+      internalID: -620881416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_idle_09
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 2912
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddde85c2c79fa4274b97cac3adfa8c54
+      internalID: 1098395627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0742360350f04c498f722f978f3a03c
+      internalID: 834618627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a2406e5a68404f6e85cf019a6551c55
+      internalID: 1834964918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e1e9aa1713c349d6833ab7e2321f241
+      internalID: -1425144335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cb75ca42d6aa494c9f40f9ee01c7cb8
+      internalID: -1235948005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccc6360344d724b0598f9bb4fb21cc11
+      internalID: 108380406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae1633b79b71c4f378acc5a28f8336a2
+      internalID: 1426685504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d92c7a9e40be414aa39859acb36038f
+      internalID: 217528093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b0745aea21f54f3c9bb1055c1a045ca
+      internalID: 2046061122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9de97d93200847d2802ded047925368
+      internalID: 1592153721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_09
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad57a3eab7ce04b64903638701b96ce5
+      internalID: -296579363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_10
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06fc44b15e1af4f359261a9ac0811f59
+      internalID: 1000760648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_run_11
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 2704
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8deced3459b2450e84425bc2cb915d9
+      internalID: 1707673769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5015b598400d74e6baebe0a4d38898b8
+      internalID: -720177121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acda2223285a94e028b0206f764fdd8c
+      internalID: -611238595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 365219f8444604c919f900aa1044e6f2
+      internalID: -937367425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 088ffca7a8d124f06a0de9ae7ad41ffe
+      internalID: 1264281715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f44c77fa0f714248b1154aa2dd943c0
+      internalID: -754241441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 033a445af12604c0293ac678470ee304
+      internalID: -165948919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c79e7b4f61a6d44aeb037fcff01c93ab
+      internalID: -962397389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb01e982e71d944a3b60dfd4cebb4787
+      internalID: 1289973758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e6f35cc8455f4f11afeb41a89c4befe
+      internalID: 1186372571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_09
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3fe20c714bd942e29736b058cb86c4b
+      internalID: -550513571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_10
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 301a156aac7434f8390457617772753a
+      internalID: -1236955483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_11
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5641301d3daab4e87ad946b2d807f89f
+      internalID: -1941537660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_a_12
+      rect:
+        serializedVersion: 2
+        x: 3456
+        y: 2496
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fddf34fa4bcde4defb6eda127a3877d2
+      internalID: 1357168275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a76c7537f34064718b18e55660d83290
+      internalID: 570946523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 134a9bfee16dc4a368008259568a2d57
+      internalID: 1720873320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd4696b42c9234fe69027b8ea2a2a397
+      internalID: 35411785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fdb665cb2e704d02943de4f68aaf646
+      internalID: -1514278815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1179db44f40e4dac8c415e83a47ae6b
+      internalID: -2063307559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 402616c159e2141889b86d33880aabfc
+      internalID: -634853703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14233b7deb8df482d95c155bfb301670
+      internalID: 497215997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19c128b6f08b94ab3bf502f47a1acd43
+      internalID: 1524565346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9740151b3db7a4111a6c31535b36b7c1
+      internalID: 670317798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_09
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29a767634a7124a8a92e11262bbed088
+      internalID: 28592718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_10
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4bd68ca99ac04d35bb78c3c4f25f069
+      internalID: 73048150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_11
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9422b1d3d5b16474dbd6ad77d3dc69e9
+      internalID: 447875788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_slash_b_12
+      rect:
+        serializedVersion: 2
+        x: 3456
+        y: 2288
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc7e2f6aace154592be7beec94d302fc
+      internalID: 336238197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_shoot_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2080
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c528f1f407654048aafae64ff75392f
+      internalID: -101451043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_shoot_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 2080
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69bc7021ec7264fd6915082c0d263564
+      internalID: -1572591074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_shoot_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 2080
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2cabba53ff984743911156a62f6c4cc
+      internalID: 355536364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_shoot_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 2080
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2acb7ab86b5c74e7683395d853896d4e
+      internalID: 1595438823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_shoot_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 2080
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4056782b072d1480fb5fed1aee4c117c
+      internalID: -1325213407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_shoot_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 2080
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28c08a81fd6d240348666e22c14d7cb4
+      internalID: -1900857763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_shoot_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 2080
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a02db01efda04f898e32991e11b1a40
+      internalID: -1476534117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_shoot_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 2080
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7eb78ec430c843f792cc0e01fcf77a4
+      internalID: -189707657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_shoot_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 2080
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c96242c2adaed4552889b81c2437d534
+      internalID: 637254222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_shoot_09
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 2080
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2589c9473d8fc402e88199c764c2e065
+      internalID: -1706447255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_shoot_10
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 2080
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 783d2232cfec44617b7d68b6ac2fb28a
+      internalID: 495116822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b75c5a84d49cf4a4184b437a01e46670
+      internalID: -1718990369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aeb386e907894cd687effc258b5646e
+      internalID: -912500633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1586b9679fcc34f67934f3bf46cb6988
+      internalID: 773635651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ddb222709ffe461b9f28c690ed9592a
+      internalID: 1413400883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8358e9c42a7754a06be3c9ae5ad58ed1
+      internalID: -219132399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24f43938d09964d0e8992f9e416159d9
+      internalID: 1233906101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ec61943787bf47e3b5b8f63f3b371cd
+      internalID: 836966790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 450d03e7ef3b541a0994e38eaa785cf8
+      internalID: 1419351504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d57ebd4e933f418483ff03b7d22dd5e
+      internalID: 2122778999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_09
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 611ff14f418994c7d8e1f0c2e7079f5e
+      internalID: 915262269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_10
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b36cd8a25891c49d58a1260a74917b33
+      internalID: 1494217484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_11
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1daaf77c7c9804134a465833f1e76f0e
+      internalID: -1153038047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_roll_12
+      rect:
+        serializedVersion: 2
+        x: 3456
+        y: 1872
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f80d9bff218446aca45a0a71d598058
+      internalID: -321728289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d41d44b370dc4d38944a07adc2bed4a
+      internalID: 974181754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0d5d804557e645078e5886d5a4c7d85
+      internalID: 1790371380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46650755c88ff4e65a973c88886fbf68
+      internalID: 1878478705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0366322fd222b416ab1586b9f825c678
+      internalID: 2002350248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d9b2e9f619054c9eb6167eaef674777
+      internalID: -503411899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70eb823292d5e47e28c9aed22f23eeef
+      internalID: -2044981030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6e0b90b825c340c08284216c8e5c3eb
+      internalID: 1330765651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4083924619784d5dae6d7e0b7724c7b
+      internalID: -195111208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90a2efbc7ca804da6b0b4e64de2471fd
+      internalID: 828318177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_09
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d85e881de9374228af7615c485addbb
+      internalID: -400844771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_10
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca47fbb21ee0344b7a33a6574384f60c
+      internalID: -908127182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_11
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a4837f40ef2c4e8da367b974ba5be32
+      internalID: 670645524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_to_roll_12
+      rect:
+        serializedVersion: 2
+        x: 3456
+        y: 1664
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7864ad6b21794b949d481953f512340
+      internalID: -332716016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_jump_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1456
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e30b97cb237804eb68700ba5f442a7cd
+      internalID: -236955947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_jump_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1456
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21533b56a87b945bb9500a3a0847ea97
+      internalID: -912005057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_jump_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1456
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1b930304ec8140a6a377e0130f697f7
+      internalID: 1347293883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_jump_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1456
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f7f12850b91248f88d2cae895c0de7d
+      internalID: 1930398399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_jump_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1456
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cbae118a80af4e0e9148cea0b9f2977
+      internalID: 1481013126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_jump_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1456
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0a8ae92af9d941bc99ca5d6c63ae1d5
+      internalID: 1363597528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_jump_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1456
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1e45478c48e14ab5bd16aa722e13f3b
+      internalID: -2057842123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_jump_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 1456
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b862cdf0e76624db4b5cd5fc1afbabfd
+      internalID: -1759081132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_jump_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 1456
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b413cdc2ea36245c4a6a422d6867585d
+      internalID: -175134797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1248
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e973c8a9f9d77437bb4518318c5b1726
+      internalID: 1121289774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_idle_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1248
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9707a04beced041788be8748a34dd648
+      internalID: 1187998849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_idle_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1248
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b209123d87db743bc82316a1ae5645e6
+      internalID: 281601489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_idle_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1248
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51905e1f3e82d48b3a3e25833c00e376
+      internalID: 1026114582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_idle_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1248
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cb9c28ae24444ccea0c330ba226b02f
+      internalID: -1208930200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_idle_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1248
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 039c74b192c6749c0bb138793bec4eee
+      internalID: 59319298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_idle_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1248
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8278d59148d3b4cac9da0488b4950bfd
+      internalID: -1286398005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_fall_idle_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 1248
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b758628423fd84270a43e995c49eac2c
+      internalID: 2878137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_land_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1040
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21a2a86dd40384e13937974c0d32e2c1
+      internalID: 132922008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_land_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1040
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 022dc42a59be6424283921c2d96edac5
+      internalID: 528765962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_land_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1040
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1ca0dd242ec54e9a843351ea0a79c86
+      internalID: -2110310918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_land_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1040
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2b6c8d9c08424bad83a47a9d902090d
+      internalID: -1674742325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_land_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1040
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d8b92167fead4cc1b37e6ed398a734f
+      internalID: 128632640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_land_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1040
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6298845629c154fe6ba516e27a424512
+      internalID: -1540126699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_land_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1040
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db66d6e82202a4b71bd14979af403c0a
+      internalID: 1386981004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_land_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 1040
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb90150e30bc24c54a3c19797365a638
+      internalID: -1053892109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_land_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 1040
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b8b9c301e4a546c0bb26de1704db6cb
+      internalID: -2134363353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_hit_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 832
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f9b92be7041d4db6ba2937ceacf2413
+      internalID: -833632422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_hit_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 832
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8e83b049604e4f8aa96212e1ce71fc0
+      internalID: 1011550633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_hit_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 832
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26d3ad0e41dd44ab18a4390a28f3b890
+      internalID: 605087145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_hit_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 832
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d1a6f72baed44f7e83df1a8fba28a6f
+      internalID: -858856375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_hit_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 832
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4503f358f8c324a2b8ace60791e818cc
+      internalID: 1446450541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_hit_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 832
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2248ab72c3d04ed98b961444823cb5f
+      internalID: -2052607065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_hit_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 832
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afff899161aa049f6ae5295f2308e9de
+      internalID: 1921407864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_hit_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 832
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7956ff083bbdc41778ce78a329855d09
+      internalID: -1454222303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_hit_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 832
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab7a6bbd327c1479bb98ae78d48bd19f
+      internalID: -1370332509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d919cf4ded7de457eab90549da40c397
+      internalID: 704320892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f97bc691d00a8432db2c62d9cd5724e5
+      internalID: 147076131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 650e734a939ae4032b1672f532190932
+      internalID: -461517098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36cf4493503644add83f09eb68ec7874
+      internalID: -1355974355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62728ba89b57e4946870ce5f2c72f811
+      internalID: -1485155893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ee45b23fec884f7d9f14c222256cdd1
+      internalID: -1511534542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82f177f58005a43fba1354f0e010aba3
+      internalID: -1697016799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14bc45bddd71241efb60bcb430f23c6d
+      internalID: -1215717088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76ff6b69a75b34aea91c79d444706771
+      internalID: -1475637457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_09
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e168af26514e4cfd9981c5699772bf2
+      internalID: -1894858723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_10
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 604bfb6b4263d4d028257f59e0cabc97
+      internalID: 1766118510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_11
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3073ed3d549d54ab99a88f702f483afa
+      internalID: 1484839669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_death_12
+      rect:
+        serializedVersion: 2
+        x: 3456
+        y: 624
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fca1bc950c4464f809e14033f03e4f5b
+      internalID: -50972412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_interact_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 416
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4818e2de744640faa426677d54603e9
+      internalID: 1747105206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_interact_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 416
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ce960394d723497582dcaf7b0e23f5d
+      internalID: 312852586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_interact_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 416
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48a80b063a6764006a816a06eea5c8b1
+      internalID: -342572601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_interact_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 416
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4f292fa24c1c4ce6a2eb637ef5df2c9
+      internalID: -1004252450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_interact_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 416
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 371a9b8479ead4b73b1b35077c26d533
+      internalID: 440663952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_interact_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 416
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03970a7c5f29748a197ab0badb11efe3
+      internalID: 790385453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_interact_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 416
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c9d9d9699ff341c584935e8ce610607
+      internalID: 2111658518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_interact_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 416
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bfe6ebd7c9cb46568e8a77f8c5fd0a6
+      internalID: -1142520368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_interact_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 416
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a29d1d19e7804c158363935b85f4e8b
+      internalID: -922305981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_interact_09
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 416
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1514f8af57a834a6986fd6cbb75b733b
+      internalID: 1777874102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_interact_10
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 416
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f285129cb4fd4fc794ae721f2c67972
+      internalID: -1920457271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 578efc2a58df94d40aa73b13f53890b6
+      internalID: -1638388565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fbd137150f5d4554ab64d99c8b91d5d
+      internalID: -2008413338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65de7e152c8094e17b494cbc5ee86f86
+      internalID: 1270821626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67aa874215cea4170b34162e23ac0616
+      internalID: -1628619515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba8ed3d1e7363420ea1a8917b696daff
+      internalID: 1997821052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9106938cfcc804a74b7d608a5e4f3301
+      internalID: 689608027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f562fa76b14c4030afa2913b09b3516
+      internalID: 607015906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44a1ac091d5c34a1295255476845c049
+      internalID: 1844684497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 686e65c56dffb40e094ce436cdf80193
+      internalID: 723668052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_09
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b305c85ed90424b659edc764c72ca3fa
+      internalID: -1202689057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_10
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 234271d8b6ed24ee58403ee5cd375e72
+      internalID: -441973868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_11
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1864162f99359438b8da48fcb8f9080f
+      internalID: 1867561416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_reload_12
+      rect:
+        serializedVersion: 2
+        x: 3456
+        y: 208
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db746a8a82419446caaae573f49bbc21
+      internalID: 310011858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65d0352e18f8f4424b632d1492dffbfd
+      internalID: -843287918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_01
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 915ba4fd67c95437ba4d778eb824e86a
+      internalID: 545918855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_02
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a6c84c1fe2e745598fa0a954eb5fb1a
+      internalID: -1055725232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_03
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a287ff6882f540f085243143996bd90
+      internalID: -571794129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_04
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab3e0e54c46ea4d5d99ffa868fc0d260
+      internalID: 389638407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_05
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96d70ea1c9e19418e8beb5b08806401f
+      internalID: 434775671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_06
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68423d7bc39864481b558dede2e02a64
+      internalID: -115151087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_07
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf1839e3f2ea94f589d98f38c7ab0cff
+      internalID: -854019857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_08
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8963b343433d487eb60644165a77cff
+      internalID: -869397419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_09
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37e388c6cf5c84c64815b65d7a182e58
+      internalID: 1348485512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_10
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc5e29be8851245fda7e2e940652dde0
+      internalID: 1015702622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_11
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de45678528de84a03b827cbeb11b12d3
+      internalID: -1363662953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_12
+      rect:
+        serializedVersion: 2
+        x: 3456
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cf11e20ac3d44f998fd7d850e711f15
+      internalID: 1890847799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_13
+      rect:
+        serializedVersion: 2
+        x: 3744
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02f9c19bd723345a985bc59195c60189
+      internalID: -726541527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_14
+      rect:
+        serializedVersion: 2
+        x: 4032
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f49f52dd18ad4404bcf478823f2bb89
+      internalID: 491918447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_15
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14f8358024bfd45fe8524fc1c8df96ab
+      internalID: -86028571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_16
+      rect:
+        serializedVersion: 2
+        x: 4608
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e7dbaa3e758049b2b1725d42da96742
+      internalID: 1484597198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_17
+      rect:
+        serializedVersion: 2
+        x: 4896
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 118f23d6923c24bad8de99e516232d9d
+      internalID: -579753548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_18
+      rect:
+        serializedVersion: 2
+        x: 5184
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7ae81a2b758c486ca3c02f272f53a8d
+      internalID: -63798756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mordecai_anim_transform_19
+      rect:
+        serializedVersion: 2
+        x: 5472
+        y: 0
+        width: 288
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.134615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35cda05da7fc54194b9983566c300a6c
+      internalID: -1656960257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d565a5fcefb554d8db96d579cacd8323
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: d65a7267bd7ed4ffdbbc877f11361353, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mordecai_anim_death_00: 704320892
+      mordecai_anim_death_01: 147076131
+      mordecai_anim_death_02: -461517098
+      mordecai_anim_death_03: -1355974355
+      mordecai_anim_death_04: -1485155893
+      mordecai_anim_death_05: -1511534542
+      mordecai_anim_death_06: -1697016799
+      mordecai_anim_death_07: -1215717088
+      mordecai_anim_death_08: -1475637457
+      mordecai_anim_death_09: -1894858723
+      mordecai_anim_death_10: 1766118510
+      mordecai_anim_death_11: 1484839669
+      mordecai_anim_death_12: -50972412
+      mordecai_anim_fall_idle_00: 1121289774
+      mordecai_anim_fall_idle_01: 1187998849
+      mordecai_anim_fall_idle_02: 281601489
+      mordecai_anim_fall_idle_03: 1026114582
+      mordecai_anim_fall_idle_04: -1208930200
+      mordecai_anim_fall_idle_05: 59319298
+      mordecai_anim_fall_idle_06: -1286398005
+      mordecai_anim_fall_idle_07: 2878137
+      mordecai_anim_fall_to_roll_00: 974181754
+      mordecai_anim_fall_to_roll_01: 1790371380
+      mordecai_anim_fall_to_roll_02: 1878478705
+      mordecai_anim_fall_to_roll_03: 2002350248
+      mordecai_anim_fall_to_roll_04: -503411899
+      mordecai_anim_fall_to_roll_05: -2044981030
+      mordecai_anim_fall_to_roll_06: 1330765651
+      mordecai_anim_fall_to_roll_07: -195111208
+      mordecai_anim_fall_to_roll_08: 828318177
+      mordecai_anim_fall_to_roll_09: -400844771
+      mordecai_anim_fall_to_roll_10: -908127182
+      mordecai_anim_fall_to_roll_11: 670645524
+      mordecai_anim_fall_to_roll_12: -332716016
+      mordecai_anim_hit_00: -833632422
+      mordecai_anim_hit_01: 1011550633
+      mordecai_anim_hit_02: 605087145
+      mordecai_anim_hit_03: -858856375
+      mordecai_anim_hit_04: 1446450541
+      mordecai_anim_hit_05: -2052607065
+      mordecai_anim_hit_06: 1921407864
+      mordecai_anim_hit_07: -1454222303
+      mordecai_anim_hit_08: -1370332509
+      mordecai_anim_idle_00: -863856116
+      mordecai_anim_idle_01: -1803971036
+      mordecai_anim_idle_02: -703129973
+      mordecai_anim_idle_03: 947248290
+      mordecai_anim_idle_04: -756538392
+      mordecai_anim_idle_05: 965650076
+      mordecai_anim_idle_06: -1520210888
+      mordecai_anim_idle_07: 833184302
+      mordecai_anim_idle_08: -620881416
+      mordecai_anim_idle_09: 1098395627
+      mordecai_anim_interact_00: 1747105206
+      mordecai_anim_interact_01: 312852586
+      mordecai_anim_interact_02: -342572601
+      mordecai_anim_interact_03: -1004252450
+      mordecai_anim_interact_04: 440663952
+      mordecai_anim_interact_05: 790385453
+      mordecai_anim_interact_06: 2111658518
+      mordecai_anim_interact_07: -1142520368
+      mordecai_anim_interact_08: -922305981
+      mordecai_anim_interact_09: 1777874102
+      mordecai_anim_interact_10: -1920457271
+      mordecai_anim_jump_00: -236955947
+      mordecai_anim_jump_01: -912005057
+      mordecai_anim_jump_02: 1347293883
+      mordecai_anim_jump_03: 1930398399
+      mordecai_anim_jump_04: 1481013126
+      mordecai_anim_jump_05: 1363597528
+      mordecai_anim_jump_06: -2057842123
+      mordecai_anim_jump_07: -1759081132
+      mordecai_anim_jump_08: -175134797
+      mordecai_anim_land_00: 132922008
+      mordecai_anim_land_01: 528765962
+      mordecai_anim_land_02: -2110310918
+      mordecai_anim_land_03: -1674742325
+      mordecai_anim_land_04: 128632640
+      mordecai_anim_land_05: -1540126699
+      mordecai_anim_land_06: 1386981004
+      mordecai_anim_land_07: -1053892109
+      mordecai_anim_land_08: -2134363353
+      mordecai_anim_reload_00: -1638388565
+      mordecai_anim_reload_01: -2008413338
+      mordecai_anim_reload_02: 1270821626
+      mordecai_anim_reload_03: -1628619515
+      mordecai_anim_reload_04: 1997821052
+      mordecai_anim_reload_05: 689608027
+      mordecai_anim_reload_06: 607015906
+      mordecai_anim_reload_07: 1844684497
+      mordecai_anim_reload_08: 723668052
+      mordecai_anim_reload_09: -1202689057
+      mordecai_anim_reload_10: -441973868
+      mordecai_anim_reload_11: 1867561416
+      mordecai_anim_reload_12: 310011858
+      mordecai_anim_roll_00: -1718990369
+      mordecai_anim_roll_01: -912500633
+      mordecai_anim_roll_02: 773635651
+      mordecai_anim_roll_03: 1413400883
+      mordecai_anim_roll_04: -219132399
+      mordecai_anim_roll_05: 1233906101
+      mordecai_anim_roll_06: 836966790
+      mordecai_anim_roll_07: 1419351504
+      mordecai_anim_roll_08: 2122778999
+      mordecai_anim_roll_09: 915262269
+      mordecai_anim_roll_10: 1494217484
+      mordecai_anim_roll_11: -1153038047
+      mordecai_anim_roll_12: -321728289
+      mordecai_anim_run_00: 834618627
+      mordecai_anim_run_01: 1834964918
+      mordecai_anim_run_02: -1425144335
+      mordecai_anim_run_03: -1235948005
+      mordecai_anim_run_04: 108380406
+      mordecai_anim_run_05: 1426685504
+      mordecai_anim_run_06: 217528093
+      mordecai_anim_run_07: 2046061122
+      mordecai_anim_run_08: 1592153721
+      mordecai_anim_run_09: -296579363
+      mordecai_anim_run_10: 1000760648
+      mordecai_anim_run_11: 1707673769
+      mordecai_anim_shoot_00: -101451043
+      mordecai_anim_shoot_01: -1572591074
+      mordecai_anim_shoot_02: 355536364
+      mordecai_anim_shoot_03: 1595438823
+      mordecai_anim_shoot_04: -1325213407
+      mordecai_anim_shoot_05: -1900857763
+      mordecai_anim_shoot_06: -1476534117
+      mordecai_anim_shoot_07: -189707657
+      mordecai_anim_shoot_08: 637254222
+      mordecai_anim_shoot_09: -1706447255
+      mordecai_anim_shoot_10: 495116822
+      mordecai_anim_slash_a_00: -720177121
+      mordecai_anim_slash_a_01: -611238595
+      mordecai_anim_slash_a_02: -937367425
+      mordecai_anim_slash_a_03: 1264281715
+      mordecai_anim_slash_a_04: -754241441
+      mordecai_anim_slash_a_05: -165948919
+      mordecai_anim_slash_a_06: -962397389
+      mordecai_anim_slash_a_07: 1289973758
+      mordecai_anim_slash_a_08: 1186372571
+      mordecai_anim_slash_a_09: -550513571
+      mordecai_anim_slash_a_10: -1236955483
+      mordecai_anim_slash_a_11: -1941537660
+      mordecai_anim_slash_a_12: 1357168275
+      mordecai_anim_slash_b_00: 570946523
+      mordecai_anim_slash_b_01: 1720873320
+      mordecai_anim_slash_b_02: 35411785
+      mordecai_anim_slash_b_03: -1514278815
+      mordecai_anim_slash_b_04: -2063307559
+      mordecai_anim_slash_b_05: -634853703
+      mordecai_anim_slash_b_06: 497215997
+      mordecai_anim_slash_b_07: 1524565346
+      mordecai_anim_slash_b_08: 670317798
+      mordecai_anim_slash_b_09: 28592718
+      mordecai_anim_slash_b_10: 73048150
+      mordecai_anim_slash_b_11: 447875788
+      mordecai_anim_slash_b_12: 336238197
+      mordecai_anim_transform_00: -843287918
+      mordecai_anim_transform_01: 545918855
+      mordecai_anim_transform_02: -1055725232
+      mordecai_anim_transform_03: -571794129
+      mordecai_anim_transform_04: 389638407
+      mordecai_anim_transform_05: 434775671
+      mordecai_anim_transform_06: -115151087
+      mordecai_anim_transform_07: -854019857
+      mordecai_anim_transform_08: -869397419
+      mordecai_anim_transform_09: 1348485512
+      mordecai_anim_transform_10: 1015702622
+      mordecai_anim_transform_11: -1363662953
+      mordecai_anim_transform_12: 1890847799
+      mordecai_anim_transform_13: -726541527
+      mordecai_anim_transform_14: 491918447
+      mordecai_anim_transform_15: -86028571
+      mordecai_anim_transform_16: 1484597198
+      mordecai_anim_transform_17: -579753548
+      mordecai_anim_transform_18: -63798756
+      mordecai_anim_transform_19: -1656960257
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

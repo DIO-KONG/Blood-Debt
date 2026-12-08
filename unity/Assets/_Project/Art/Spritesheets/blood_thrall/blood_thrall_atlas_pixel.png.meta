@@ -1,0 +1,1615 @@
+fileFormatVersion: 2
+guid: dfa5e3269926e4031aa362b325564cf9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7955578815704607237
+    second: blood_thrall_atlas_pixel_0
+  - first:
+      213: -201997202267919322
+    second: blood_thrall_atlas_pixel_1
+  - first:
+      213: -5640383078225849626
+    second: blood_thrall_atlas_pixel_2
+  - first:
+      213: -7485309408833190575
+    second: blood_thrall_atlas_pixel_3
+  - first:
+      213: 6573048530275846826
+    second: blood_thrall_atlas_pixel_4
+  - first:
+      213: -9075477495914851196
+    second: blood_thrall_atlas_pixel_5
+  - first:
+      213: -1508115203848540007
+    second: blood_thrall_atlas_pixel_6
+  - first:
+      213: -951721531350256905
+    second: blood_thrall_atlas_pixel_7
+  - first:
+      213: 3570425733204609848
+    second: blood_thrall_atlas_pixel_8
+  - first:
+      213: -5548233196853793362
+    second: blood_thrall_atlas_pixel_9
+  - first:
+      213: -1722945973829996373
+    second: blood_thrall_atlas_pixel_10
+  - first:
+      213: 1067451955900365568
+    second: blood_thrall_atlas_pixel_11
+  - first:
+      213: 2181529198611836372
+    second: blood_thrall_atlas_pixel_12
+  - first:
+      213: -6611710260436412715
+    second: blood_thrall_atlas_pixel_13
+  - first:
+      213: 1764183715472226234
+    second: blood_thrall_atlas_pixel_14
+  - first:
+      213: 1661958665128864799
+    second: blood_thrall_atlas_pixel_15
+  - first:
+      213: 5953425608085487072
+    second: blood_thrall_atlas_pixel_16
+  - first:
+      213: -7450041704807822250
+    second: blood_thrall_atlas_pixel_17
+  - first:
+      213: -6514396691084266126
+    second: blood_thrall_atlas_pixel_18
+  - first:
+      213: 6451657824999853936
+    second: blood_thrall_atlas_pixel_19
+  - first:
+      213: 1393700240210136439
+    second: blood_thrall_atlas_pixel_20
+  - first:
+      213: -5417111710408511741
+    second: blood_thrall_atlas_pixel_21
+  - first:
+      213: -5346469111110966002
+    second: blood_thrall_atlas_pixel_22
+  - first:
+      213: -3746208556078437554
+    second: blood_thrall_atlas_pixel_23
+  - first:
+      213: 525597591487258975
+    second: blood_thrall_atlas_pixel_24
+  - first:
+      213: 3005980190403768521
+    second: blood_thrall_atlas_pixel_25
+  - first:
+      213: 2466276922764672572
+    second: blood_thrall_atlas_pixel_26
+  - first:
+      213: 8511356567440661475
+    second: blood_thrall_atlas_pixel_27
+  - first:
+      213: 2075025089671267418
+    second: blood_thrall_atlas_pixel_28
+  - first:
+      213: 5238231324661074016
+    second: blood_thrall_atlas_pixel_29
+  - first:
+      213: 7563162320504249007
+    second: blood_thrall_atlas_pixel_30
+  - first:
+      213: 1414315944752241655
+    second: blood_thrall_atlas_pixel_31
+  - first:
+      213: 8925327690803498055
+    second: blood_thrall_atlas_pixel_32
+  - first:
+      213: -8049337015882891357
+    second: blood_thrall_atlas_pixel_33
+  - first:
+      213: -4173096235104597045
+    second: blood_thrall_atlas_pixel_34
+  - first:
+      213: -5197221188602450930
+    second: blood_thrall_atlas_pixel_35
+  - first:
+      213: 4291045521845256107
+    second: blood_thrall_atlas_pixel_36
+  - first:
+      213: -4133356255457697113
+    second: blood_thrall_atlas_pixel_37
+  - first:
+      213: 4685238694461919886
+    second: blood_thrall_atlas_pixel_38
+  - first:
+      213: 6372020139195938685
+    second: blood_thrall_atlas_pixel_39
+  - first:
+      213: 5735514415063183735
+    second: blood_thrall_atlas_pixel_40
+  - first:
+      213: -1202787629803740790
+    second: blood_thrall_atlas_pixel_41
+  - first:
+      213: 3051362020546498217
+    second: blood_thrall_atlas_pixel_42
+  - first:
+      213: 3078749090848208393
+    second: blood_thrall_atlas_pixel_43
+  - first:
+      213: -7576966044868504137
+    second: blood_thrall_atlas_pixel_44
+  - first:
+      213: 2277775524333920688
+    second: blood_thrall_atlas_pixel_45
+  - first:
+      213: 7874137892014459915
+    second: blood_thrall_atlas_pixel_46
+  - first:
+      213: 1742017324813245650
+    second: blood_thrall_atlas_pixel_47
+  - first:
+      213: -5732456232397298148
+    second: blood_thrall_atlas_pixel_48
+  - first:
+      213: 8049055099492468286
+    second: blood_thrall_atlas_pixel_49
+  - first:
+      213: 8952536605220479603
+    second: blood_thrall_atlas_pixel_50
+  - first:
+      213: -2620419646980339452
+    second: blood_thrall_atlas_pixel_51
+  - first:
+      213: -2903318766882873409
+    second: blood_thrall_atlas_pixel_52
+  - first:
+      213: -4334127694099072649
+    second: blood_thrall_atlas_pixel_53
+  - first:
+      213: -1499578755623114395
+    second: blood_thrall_atlas_pixel_54
+  - first:
+      213: 5134460718872106383
+    second: blood_thrall_atlas_pixel_55
+  - first:
+      213: -169312274861732799
+    second: blood_thrall_atlas_pixel_56
+  - first:
+      213: -5155765064598312538
+    second: blood_thrall_atlas_pixel_57
+  - first:
+      213: -6792536396969430959
+    second: blood_thrall_atlas_pixel_58
+  - first:
+      213: 3473031132224978528
+    second: blood_thrall_atlas_pixel_59
+  - first:
+      213: 1128236328394397082
+    second: blood_thrall_atlas_pixel_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: blood_thrall_anim_idle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f43a6707beaf54633a02ee084e5231f5
+      internalID: -257504885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_idle_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 095202241841a49d68c73bc33891caa9
+      internalID: 1576488412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_idle_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 262b0e679632643fb806ff9d38f6c8d1
+      internalID: 1724962511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_idle_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b86ad53b78ede442dac8e4412fa9973a
+      internalID: 2067002995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_idle_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 768
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cac0d94f70d0743e09d678d94e076d02
+      internalID: 1291007431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_idle_05
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 768
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 519997cfc795241f78b0ca7c21777e2d
+      internalID: -706694492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_idle_06
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 768
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d39e1366fcaf41afadf88531996ead7
+      internalID: 1039912939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_idle_07
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 768
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34d610f83c643442cb081d6ab4c367c8
+      internalID: -651088381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_idle_08
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 768
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3388e0d12b18d49ee94aaccc24b5189a
+      internalID: 15618737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_idle_09
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 768
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 010b2c10d19e54c53af7bfa5bd3331d8
+      internalID: -241930215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cacffd55fac0e4bac9bdc2379adee90f
+      internalID: -701284922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 540eb720b9b1d42558c7fb5ee138a235
+      internalID: -1563810827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6761be2acf50d4cffa72ca9aca28e9ba
+      internalID: -1985384163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c560b3f692aac45a2a3d0b43d1805924
+      internalID: 730168090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ef1f210366eb43778512c9455428cff
+      internalID: 1961544131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_05
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 438ee0e67df594bf39000d1d5c94a68b
+      internalID: -1042394831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_06
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06efbde76a78b461785d41c48aadf86a
+      internalID: 406390621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_07
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19008b44c3d904687864e51f3611af0e
+      internalID: -848696831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_08
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4acd6b1059f4b49e49b1b49c8e4a4d99
+      internalID: -350675091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_09
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3feb16448e92e48d2885846691696d3d
+      internalID: -221234716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_10
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3de9c332e0051415c8a0127632d9ba61
+      internalID: -1760291466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_run_11
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 576
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 025ed02a502ac49708e5bd92d7bbd7b4
+      internalID: 2058905616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c03d8a6098eaf424ea5f05d2a1789a79
+      internalID: -2014990167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba7ed92a0d5bd4b51a834dc4bee57966
+      internalID: -819614911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02508c4abaa1a40f39675be8185b68b2
+      internalID: -944774803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 207ad3736b88047c68c8232eddf923d9
+      internalID: 1297912367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed4332df192524dce84ac8d838d48e60
+      internalID: -1410075742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_05
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21d409deaedc3479587d434f93e187db
+      internalID: -2101062024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_06
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 191990d63d096443da5215f8e1714e3f
+      internalID: -1247969343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_07
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dd1a6295fe814b0f9b743493eba05fe
+      internalID: 279285725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_08
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 855f1e28d18a04c06a97a62f2d758cb9
+      internalID: -284648183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_09
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2593442b6a1d34f93a97640727507484
+      internalID: 1451522625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_10
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84e8acd9907684363b6d29dd6087b4fd
+      internalID: 713529216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_11
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a340c135b1552400fab9c13f9cd2033f
+      internalID: -410969989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_attack_12
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 384
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b9e1fd0d4f3a491c987257948fff425
+      internalID: 1268407188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_hit_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 320997d4ae6884893a0caafab293e3ee
+      internalID: -596181047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_hit_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bea46552158d640ac8cab0c5bb23fa95
+      internalID: -56827111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_hit_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 192
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4fa806c408344cba8ec71cd822225d2
+      internalID: -335826206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_hit_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a84ff3bf18f5143fda696c86edf9434f
+      internalID: -1008330788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_hit_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 192
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e1bcd0ff0d07426cbaa2113a202f651
+      internalID: -1064163602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_hit_05
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 192
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dc5d81fe0c6045b5938267b36e5d168
+      internalID: 993959842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_hit_06
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 192
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 660aa726787d94f50adcb4697192337c
+      internalID: -1163714650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_hit_07
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 192
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2dc0db5af9064049be85d0a1425932f
+      internalID: 1574545024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_hit_08
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 192
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7eab27bec3bb4747b2c0d7304d2d285
+      internalID: -1334135998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ae86299ff6484ef4bb9f63ea52ce808
+      internalID: -112323622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42a175b5811bc451d9bb6d6061881a7c
+      internalID: 961021531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57c5fb359fb384d1c8f7942bb5d3f549
+      internalID: -627423409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8936dc867a5f473796ecaef51d47ffb
+      internalID: -1097711841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9d3cf7e939b14d23ad03fda7615dc09
+      internalID: -675765715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_05
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 881be102c7e624ee69adf710363ec61f
+      internalID: -375480183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_06
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5ba8e4cf0e6145698f1ebb26c0764bd
+      internalID: 20984771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_07
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7ab5bb008ec7490c8bc58e2cb0673a3
+      internalID: -1868710711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_08
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 179d361f411a14dc88586a22a8f1fa73
+      internalID: 1726177907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_09
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3771c1de3ad56447a8188bb8a60a538f
+      internalID: -646705028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_10
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e716c527d63944878d6cdef78b917ed
+      internalID: 46645666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_11
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64d41ab7d1bb147e28ec3610ce4a289e
+      internalID: -1434639203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blood_thrall_anim_death_12
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 256
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.145833}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99eba5fe51c364de1b0869831e783f2e
+      internalID: 124504908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 32b1da1bcb65d4dcfbfe72bdc75e0431
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 4ed2d9772401c46cbbb3930255dd0323, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      blood_thrall_anim_attack_00: -2014990167
+      blood_thrall_anim_attack_01: -819614911
+      blood_thrall_anim_attack_02: -944774803
+      blood_thrall_anim_attack_03: 1297912367
+      blood_thrall_anim_attack_04: -1410075742
+      blood_thrall_anim_attack_05: -2101062024
+      blood_thrall_anim_attack_06: -1247969343
+      blood_thrall_anim_attack_07: 279285725
+      blood_thrall_anim_attack_08: -284648183
+      blood_thrall_anim_attack_09: 1451522625
+      blood_thrall_anim_attack_10: 713529216
+      blood_thrall_anim_attack_11: -410969989
+      blood_thrall_anim_attack_12: 1268407188
+      blood_thrall_anim_death_00: -112323622
+      blood_thrall_anim_death_01: 961021531
+      blood_thrall_anim_death_02: -627423409
+      blood_thrall_anim_death_03: -1097711841
+      blood_thrall_anim_death_04: -675765715
+      blood_thrall_anim_death_05: -375480183
+      blood_thrall_anim_death_06: 20984771
+      blood_thrall_anim_death_07: -1868710711
+      blood_thrall_anim_death_08: 1726177907
+      blood_thrall_anim_death_09: -646705028
+      blood_thrall_anim_death_10: 46645666
+      blood_thrall_anim_death_11: -1434639203
+      blood_thrall_anim_death_12: 124504908
+      blood_thrall_anim_hit_00: -596181047
+      blood_thrall_anim_hit_01: -56827111
+      blood_thrall_anim_hit_02: -335826206
+      blood_thrall_anim_hit_03: -1008330788
+      blood_thrall_anim_hit_04: -1064163602
+      blood_thrall_anim_hit_05: 993959842
+      blood_thrall_anim_hit_06: -1163714650
+      blood_thrall_anim_hit_07: 1574545024
+      blood_thrall_anim_hit_08: -1334135998
+      blood_thrall_anim_idle_00: -257504885
+      blood_thrall_anim_idle_01: 1576488412
+      blood_thrall_anim_idle_02: 1724962511
+      blood_thrall_anim_idle_03: 2067002995
+      blood_thrall_anim_idle_04: 1291007431
+      blood_thrall_anim_idle_05: -706694492
+      blood_thrall_anim_idle_06: 1039912939
+      blood_thrall_anim_idle_07: -651088381
+      blood_thrall_anim_idle_08: 15618737
+      blood_thrall_anim_idle_09: -241930215
+      blood_thrall_anim_run_00: -701284922
+      blood_thrall_anim_run_01: -1563810827
+      blood_thrall_anim_run_02: -1985384163
+      blood_thrall_anim_run_03: 730168090
+      blood_thrall_anim_run_04: 1961544131
+      blood_thrall_anim_run_05: -1042394831
+      blood_thrall_anim_run_06: 406390621
+      blood_thrall_anim_run_07: -848696831
+      blood_thrall_anim_run_08: -350675091
+      blood_thrall_anim_run_09: -221234716
+      blood_thrall_anim_run_10: -1760291466
+      blood_thrall_anim_run_11: 2058905616
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
