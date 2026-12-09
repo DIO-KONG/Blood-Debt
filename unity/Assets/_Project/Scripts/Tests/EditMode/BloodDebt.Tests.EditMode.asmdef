@@ -10,6 +10,7 @@
     "BloodDebt.Presentation",
     "BloodDebt.UI",
     "BloodDebt.Editor",
+    "Unity.2D.Sprite.Editor",
     "Unity.InputSystem",
     "Unity.Cinemachine",
     "Unity.RenderPipelines.Core.Runtime",

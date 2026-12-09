@@ -24,6 +24,9 @@ namespace BloodDebt.Core
         public static event Action<int> OnIntroCueTriggered;
         public static event Action OnUiClickTriggered;
         public static event Action<RunPhase> OnRunPhaseChanged;
+        public static event Action<bool> OnLightingComparisonModeChanged;
+
+        public static bool IsLightingComparisonModeActive { get; private set; }
 
         public static void RaiseFormChanged(PlayerForm form)
             => OnFormChanged?.Invoke(form);
@@ -82,6 +85,12 @@ namespace BloodDebt.Core
         public static void RaiseRunPhaseChanged(RunPhase phase)
             => OnRunPhaseChanged?.Invoke(phase);
 
+        public static void SetLightingComparisonMode(bool flatComparisonActive)
+        {
+            IsLightingComparisonModeActive = flatComparisonActive;
+            OnLightingComparisonModeChanged?.Invoke(flatComparisonActive);
+        }
+
         public static void ClearAll()
         {
             OnFormChanged = null;
@@ -101,6 +110,8 @@ namespace BloodDebt.Core
             OnIntroCueTriggered = null;
             OnUiClickTriggered = null;
             OnRunPhaseChanged = null;
+            OnLightingComparisonModeChanged = null;
+            IsLightingComparisonModeActive = false;
         }
     }
 }

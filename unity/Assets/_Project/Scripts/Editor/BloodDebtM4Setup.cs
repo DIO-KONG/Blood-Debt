@@ -121,11 +121,14 @@ namespace BloodDebt.Editor
             UpgradeMainMenuScene(locTable, cjkFont, audioBank, uiKit);
             UpgradeGameplayRunScene(locTable, cjkFont, audioBank, pixelVfxPrefab, ghostPrefab, weatherMat, litMat, vfxSprites, uiKit);
 
+            // 7. Generate & pack all 6 Built-in SpriteAtlas V2 atlases (anti-seam pixel settings)
+            string atlasSummary = SpriteAtlasV2Prebuild.GenerateAndPackAllAtlases(EditorUserBuildSettings.activeBuildTarget, packForPreview: true);
+
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             EditorSceneManager.OpenScene($"{ScenesDir}/Gameplay_Run.unity", OpenSceneMode.Single);
 
-            return $"M4 Polish Built | VFX={vfxSprites.Count} UI=9 Audio=19 LocKeys={locTable.entries.Length} Font={cjkFont.name}";
+            return $"M4+M5 Built | VFX={vfxSprites.Count} UI=9 Audio=19 LocKeys={locTable.entries.Length} Font={cjkFont.name} | {atlasSummary}";
         }
 
         private static UiSpriteKit ImportAllUiSprites()
@@ -665,7 +668,22 @@ namespace BloodDebt.Editor
                 E("PROMPT_SENTINEL_WAVE_SHATTER", BarkSpeaker.None, "沸血剑气正面劈碎圣银重盾！", "Boiling Bloodwave cleaved the Silver Shield apart!"),
                 E("PROMPT_SENTINEL_CLAW_SHATTER", BarkSpeaker.None, "狂暴血爪正面撕碎圣银重盾！", "Awakened Blood Claws tore the Silver Shield to pieces!"),
                 E("PROMPT_SENTINEL_CLANG", BarkSpeaker.None, "圣银重盾正面弹刀！用【右键 / K】火铳破防、翻滚绕背，或攒满 8 层血债狂暴撕碎！", "Frontal shield deflection! Break guard with Flintlock [RMB / K], roll behind, or awaken 8+ Blood Debt!"),
-                E("PROMPT_DEBT_GOLDEN_8", BarkSpeaker.None, "血债已满八层！黄金转折点达成——按【F】摔灯破防碾碎防线！", "8 Blood Debt Reached! Golden Turning Point — Press [F] to shatter lantern & tear through!")
+                E("PROMPT_DEBT_GOLDEN_8", BarkSpeaker.None, "血债已满八层！黄金转折点达成——按【F】摔灯破防碾碎防线！", "8 Blood Debt Reached! Golden Turning Point — Press [F] to shatter lantern & tear through!"),
+
+                // M5 Classroom / Showcase DemoDebugOverlay (F1-F5 & F9)
+                E("DEMO_PANEL_TITLE", BarkSpeaker.None, "课堂演示控制台【F9 折叠】", "Showcase Console [F9]"),
+                E("DEMO_F1_BTN", BarkSpeaker.None, "【F1】血债 +5 层", "[F1] +5 Blood Debt"),
+                E("DEMO_F2_LIT", BarkSpeaker.None, "【F2】法线光影：已开启", "[F2] Normal Light: ON"),
+                E("DEMO_F2_FLAT", BarkSpeaker.None, "【F2】法线光影：平光对比", "[F2] Normal Light: FLAT"),
+                E("DEMO_F3_BTN", BarkSpeaker.None, "【F3】重燃提灯与满弹", "[F3] Relight & Refill"),
+                E("DEMO_F4_BTN", BarkSpeaker.None, "【F4】切换下一幕关卡", "[F4] Next Theme Act"),
+                E("DEMO_F5_BTN", BarkSpeaker.None, "【F5】全圣物升阶 +200金", "[F5] All Relics +200G"),
+                E("DEMO_PROMPT_F1", BarkSpeaker.None, "【演示】已注入 +5 层血债（当前 {0} 层）", "[Demo] Added +5 Blood Debt ({0} total)"),
+                E("DEMO_PROMPT_F2_FLAT", BarkSpeaker.None, "【演示】已切至平光无后处理对比视图（再次按 F2 恢复法线动态光影）", "[Demo] Flat Comparison View ON (Press F2 to restore 2D Normal Lighting)"),
+                E("DEMO_PROMPT_F2_LIT", BarkSpeaker.None, "【演示】已恢复 URP 2D 法线动态光影与暗黑后处理", "[Demo] Restored URP 2D Normal-Map Lighting & Horror Post-FX"),
+                E("DEMO_PROMPT_F3", BarkSpeaker.None, "【演示】圣油提灯已重燃 · 血气与 5 枚银弹全满", "[Demo] Lantern Relit · Full Vitality & 5/5 Silver Bullets"),
+                E("DEMO_PROMPT_F4", BarkSpeaker.None, "【演示】已无缝切入：{0}", "[Demo] Jumped to: {0}"),
+                E("DEMO_PROMPT_F5", BarkSpeaker.None, "【演示】全部三枚圣物已升至 {0} 阶 · 另赠 200 金币", "[Demo] All 3 Relics upgraded to Lv.{0} · +200 Gold")
             };
 
             LocalizationTableSO table = AssetDatabase.LoadAssetAtPath<LocalizationTableSO>(LocalizationTableAssetPath);
@@ -1520,7 +1538,20 @@ namespace BloodDebt.Editor
                 fBtns, fLabels, fCosts, healBtn, healLbl, proceedBtn, proceedLbl,
                 dFoot0, dFoot1, altarQuote);
 
-            // 6. 5-Second Non-Blocking Black-Screen Intro Curtain (topmost layer)
+            // 6. M5 Classroom / Showcase DemoDebugOverlay (Top-Right compact panel below Language Toggle, F1-F5 & F9)
+            var demoPanel = CreateUiSpriteBox(canvasGo.transform, "DemoDebugOverlayPanel", new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -86f), new Vector2(336f, 240f), uiKit.Panel, UnityEngine.UI.Image.Type.Sliced, new Color(0.94f, 0.92f, 0.90f, 0.90f));
+            TextMeshProUGUI demoHeader = CreateTmpText(demoPanel.transform, "DemoHeader", "课堂演示控制台【F9 折叠】", 15, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(14f, -34f), new Vector2(-14f, -10f), TextAlignmentOptions.Center, goldColor, cjkFont);
+
+            UnityEngine.UI.Button f1Btn = CreateGothicButton(demoPanel.transform, "BtnDemoF1", "【F1】血债 +5 层", 14, new Vector2(0.5f, 0.77f), new Vector2(300f, 34f), uiKit.BtnDark, parchmentColor, cjkFont, out TextMeshProUGUI f1Lbl);
+            UnityEngine.UI.Button f2Btn = CreateGothicButton(demoPanel.transform, "BtnDemoF2", "【F2】法线光影：已开启", 14, new Vector2(0.5f, 0.61f), new Vector2(300f, 34f), uiKit.BtnDark, parchmentColor, cjkFont, out TextMeshProUGUI f2Lbl);
+            UnityEngine.UI.Button f3Btn = CreateGothicButton(demoPanel.transform, "BtnDemoF3", "【F3】重燃提灯与满弹", 14, new Vector2(0.5f, 0.45f), new Vector2(300f, 34f), uiKit.BtnDark, parchmentColor, cjkFont, out TextMeshProUGUI f3Lbl);
+            UnityEngine.UI.Button f4Btn = CreateGothicButton(demoPanel.transform, "BtnDemoF4", "【F4】切换下一幕关卡", 14, new Vector2(0.5f, 0.29f), new Vector2(300f, 34f), uiKit.BtnDark, parchmentColor, cjkFont, out TextMeshProUGUI f4Lbl);
+            UnityEngine.UI.Button f5Btn = CreateGothicButton(demoPanel.transform, "BtnDemoF5", "【F5】全圣物升阶 +200金", 14, new Vector2(0.5f, 0.13f), new Vector2(300f, 34f), uiKit.BtnCrimson, parchmentColor, cjkFont, out TextMeshProUGUI f5Lbl);
+
+            var demoOverlay = GetOrAddComponent<DemoDebugOverlay>(canvasGo);
+            demoOverlay.WireReferences(demoPanel, demoHeader, f1Btn, f1Lbl, f2Btn, f2Lbl, f3Btn, f3Lbl, f4Btn, f4Lbl, f5Btn, f5Lbl);
+
+            // 7. 5-Second Non-Blocking Black-Screen Intro Curtain (topmost layer)
             var introPanel = CreateUiPanel(canvasGo.transform, "IntroCurtainPanel", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.012f, 0.010f, 0.016f, 0.95f));
             var introCg = introPanel.AddComponent<CanvasGroup>();
             introCg.blocksRaycasts = false;

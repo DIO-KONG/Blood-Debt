@@ -1151,6 +1151,40 @@ namespace BloodDebt.Gameplay.Player
 
         public void GrantGoldForTest(int delta) => AddGold(delta);
 
+        /// <summary>
+        /// Demo/Showcase F3 helper: rekindles lantern back into Mordecai form in-place,
+        /// clears Blood Debt &amp; fatigue, restores full vitality, and refills all 5 Silver Bullets.
+        /// </summary>
+        public void DebugResetLanternAndRefillAll()
+        {
+            CurrentRunPhase = RunPhase.Playing;
+            CurrentForm = PlayerForm.Mordecai;
+            CurrentHp = MaxHp;
+            CurrentShieldHp = 0f;
+            _dodgeCooldownTimerSec = 0f;
+            _mordecaiMeleeFatigueTimerSec = 0f;
+            _mordecaiShootFatigueTimerSec = 0f;
+            _postHitInvulnSec = 0f;
+            _hitstopRemainingSec = 0f;
+            _pendingPostShatterDrainImmunitySec = 0f;
+            _comboStepIndex = 0;
+            _comboExpireAtUnscaled = 0f;
+
+            _motor.ClearHorizontalOverride();
+            _motor.SetDodgeLayer(false);
+            _debt.ResetDebt();
+            _combat.RefillAmmoToFull();
+            _input.FlushAllBuffers();
+
+            SwitchVisualRoot(PlayerForm.Mordecai, "idle", isLoop: true);
+            EnterState(PlayerActionState.Idle, 0f);
+
+            GameEventBus.RaiseFormChanged(CurrentForm);
+            GameEventBus.RaiseHealthChanged(CurrentHp, MaxHp, false);
+            GameEventBus.RaiseShieldChanged(0f, MaxHp);
+            GameEventBus.RaiseRunPhaseChanged(RunPhase.Playing);
+        }
+
         private void AddGold(int delta)
         {
             if (delta <= 0) return;

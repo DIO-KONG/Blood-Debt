@@ -67,11 +67,14 @@ namespace BloodDebt.Presentation
         private float _lightningPulseTimerSec;
         private float _nextLightningCountdownSec = 14f;
         private System.Random _lightningRng;
+        private bool _flatComparisonMode;
+        private Light2D _playerBloodAuraLight;
 
         public float CurrentChromaticAberration { get; private set; }
         public float CurrentVignetteIntensity { get; private set; }
         public float CurrentGlobalBloodScent { get; private set; }
         public bool IsLightningFlashing => _lightningPulseTimerSec > 0f;
+        public bool IsFlatComparisonViewActive => _flatComparisonMode;
         public event Action OnLightningFlashed;
 
         private static readonly int GlobalBloodScentShaderId = Shader.PropertyToID("_GlobalBloodScent");
@@ -100,9 +103,11 @@ namespace BloodDebt.Presentation
             GameEventBus.OnHealthChanged += HandleHealthChanged;
             GameEventBus.OnLanternShattered += HandleLanternShattered;
             GameEventBus.OnRunPhaseChanged += HandleRunPhaseChanged;
+            GameEventBus.OnLightingComparisonModeChanged += HandleLightingComparisonModeChanged;
             CombatFeedbackBus.OnCombatHit += HandleCombatHit;
             CombatFeedbackBus.OnDoorBreached += HandleDoorBreached;
             CombatFeedbackBus.OnFlintlockFired += HandleFlintlockFired;
+            _flatComparisonMode = GameEventBus.IsLightingComparisonModeActive;
         }
 
         private void OnDisable()
@@ -113,6 +118,7 @@ namespace BloodDebt.Presentation
             GameEventBus.OnHealthChanged -= HandleHealthChanged;
             GameEventBus.OnLanternShattered -= HandleLanternShattered;
             GameEventBus.OnRunPhaseChanged -= HandleRunPhaseChanged;
+            GameEventBus.OnLightingComparisonModeChanged -= HandleLightingComparisonModeChanged;
             CombatFeedbackBus.OnCombatHit -= HandleCombatHit;
             CombatFeedbackBus.OnDoorBreached -= HandleDoorBreached;
             CombatFeedbackBus.OnFlintlockFired -= HandleFlintlockFired;
@@ -121,7 +127,58 @@ namespace BloodDebt.Presentation
                 parallaxController.SetLightningFlashFactor(0f);
                 parallaxController.SetViegoFormBlend(0f);
             }
+            if (postProcessVolume != null)
+            {
+                postProcessVolume.weight = 1f;
+            }
             Shader.SetGlobalFloat(GlobalBloodScentShaderId, 0f);
+        }
+
+        private void HandleLightingComparisonModeChanged(bool flatComparisonActive)
+        {
+            _flatComparisonMode = flatComparisonActive;
+            ApplyFlatComparisonToggleState();
+        }
+
+        private void ApplyFlatComparisonToggleState()
+        {
+            if (postProcessVolume != null)
+            {
+                postProcessVolume.weight = _flatComparisonMode ? 0f : 1f;
+            }
+
+            if (playerLanternLight != null)
+            {
+                playerLanternLight.enabled = !_flatComparisonMode && _currentForm == PlayerForm.Mordecai;
+            }
+            if (_playerBloodAuraLight != null)
+            {
+                _playerBloodAuraLight.enabled = !_flatComparisonMode && _currentForm == PlayerForm.Viego;
+            }
+
+            for (int i = 0; i < _chunkPropLights.Count; i++)
+            {
+                if (_chunkPropLights[i].Light != null)
+                {
+                    _chunkPropLights[i].Light.enabled = !_flatComparisonMode;
+                }
+            }
+
+            if (_flatComparisonMode)
+            {
+                if (globalLight2D != null)
+                {
+                    globalLight2D.intensity = 1.0f;
+                    globalLight2D.color = Color.white;
+                }
+                CurrentGlobalBloodScent = 0f;
+                Shader.SetGlobalFloat(GlobalBloodScentShaderId, 0f);
+                if (parallaxController != null)
+                {
+                    parallaxController.SetLightningFlashFactor(0f);
+                    parallaxController.SetViegoFormBlend(0f);
+                }
+            }
         }
 
         public void Configure(Light2D globalLight, Volume volume, DualFormHFSM playerHfsm, ParallaxController parallax = null)
@@ -168,6 +225,14 @@ namespace BloodDebt.Presentation
                     playerLanternLight = lanternTf.GetComponent<Light2D>();
                 }
             }
+            if (_playerBloodAuraLight == null && player != null)
+            {
+                Transform auraTf = player.transform.Find("ViegoVisual/BloodAuraLight2D");
+                if (auraTf != null)
+                {
+                    _playerBloodAuraLight = auraTf.GetComponent<Light2D>();
+                }
+            }
             if (playerLanternLight != null)
             {
                 _lanternBaseIntensity = Mathf.Max(1.20f, playerLanternLight.intensity);
@@ -201,6 +266,7 @@ namespace BloodDebt.Presentation
             _lightningRng = new System.Random(unchecked(seed ^ ((stageIndex + 1) * 919)));
             _nextLightningCountdownSec = NextLightningInterval();
             CollectChunkPropLights();
+            ApplyFlatComparisonToggleState();
         }
 
         private void HandleThemeLightingChanged(
@@ -432,6 +498,12 @@ namespace BloodDebt.Presentation
             else
             {
                 _lightningPulseTimerSec = 0f;
+            }
+
+            if (_flatComparisonMode)
+            {
+                ApplyFlatComparisonToggleState();
+                return;
             }
 
             UpdateLanternSwayAndFlicker();

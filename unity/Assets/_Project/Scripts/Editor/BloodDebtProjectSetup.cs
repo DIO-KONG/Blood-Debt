@@ -42,7 +42,12 @@ namespace BloodDebt.Editor
             // 1. Player & Editor settings
             PlayerSettings.productName = "Blood Debt";
             PlayerSettings.companyName = "BloodDebtStudio";
+            PlayerSettings.bundleVersion = "1.0.0";
             PlayerSettings.runInBackground = true;
+            PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+            PlayerSettings.defaultScreenWidth = 1280;
+            PlayerSettings.defaultScreenHeight = 720;
+            PlayerSettings.resizableWindow = true;
 
             // Fixed timestep 1/60s
             Time.fixedDeltaTime = 1f / 60f;

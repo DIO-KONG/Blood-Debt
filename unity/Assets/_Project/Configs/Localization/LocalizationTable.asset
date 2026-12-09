@@ -477,3 +477,55 @@ MonoBehaviour:
     speaker: 0
     zh: "\u8840\u503A\u5DF2\u6EE1\u516B\u5C42\uFF01\u9EC4\u91D1\u8F6C\u6298\u70B9\u8FBE\u6210\u2014\u2014\u6309\u3010F\u3011\u6454\u706F\u7834\u9632\u78BE\u788E\u9632\u7EBF\uFF01"
     en: "8 Blood Debt Reached! Golden Turning Point \u2014 Press [F] to shatter lantern & tear through!"
+  - key: DEMO_PANEL_TITLE
+    speaker: 0
+    zh: "\u8BFE\u5802\u6F14\u793A\u63A7\u5236\u53F0\u3010F9 \u6298\u53E0\u3011"
+    en: 'Showcase Console [F9]'
+  - key: DEMO_F1_BTN
+    speaker: 0
+    zh: "\u3010F1\u3011\u8840\u503A +5 \u5C42"
+    en: '[F1] +5 Blood Debt'
+  - key: DEMO_F2_LIT
+    speaker: 0
+    zh: "\u3010F2\u3011\u6CD5\u7EBF\u5149\u5F71\uFF1A\u5DF2\u5F00\u542F"
+    en: '[F2] Normal Light: ON'
+  - key: DEMO_F2_FLAT
+    speaker: 0
+    zh: "\u3010F2\u3011\u6CD5\u7EBF\u5149\u5F71\uFF1A\u5E73\u5149\u5BF9\u6BD4"
+    en: '[F2] Normal Light: FLAT'
+  - key: DEMO_F3_BTN
+    speaker: 0
+    zh: "\u3010F3\u3011\u91CD\u71C3\u63D0\u706F\u4E0E\u6EE1\u5F39"
+    en: '[F3] Relight & Refill'
+  - key: DEMO_F4_BTN
+    speaker: 0
+    zh: "\u3010F4\u3011\u5207\u6362\u4E0B\u4E00\u5E55\u5173\u5361"
+    en: '[F4] Next Theme Act'
+  - key: DEMO_F5_BTN
+    speaker: 0
+    zh: "\u3010F5\u3011\u5168\u5723\u7269\u5347\u9636 +200\u91D1"
+    en: '[F5] All Relics +200G'
+  - key: DEMO_PROMPT_F1
+    speaker: 0
+    zh: "\u3010\u6F14\u793A\u3011\u5DF2\u6CE8\u5165 +5 \u5C42\u8840\u503A\uFF08\u5F53\u524D {0} \u5C42\uFF09"
+    en: '[Demo] Added +5 Blood Debt ({0} total)'
+  - key: DEMO_PROMPT_F2_FLAT
+    speaker: 0
+    zh: "\u3010\u6F14\u793A\u3011\u5DF2\u5207\u81F3\u5E73\u5149\u65E0\u540E\u5904\u7406\u5BF9\u6BD4\u89C6\u56FE\uFF08\u518D\u6B21\u6309 F2 \u6062\u590D\u6CD5\u7EBF\u52A8\u6001\u5149\u5F71\uFF09"
+    en: '[Demo] Flat Comparison View ON (Press F2 to restore 2D Normal Lighting)'
+  - key: DEMO_PROMPT_F2_LIT
+    speaker: 0
+    zh: "\u3010\u6F14\u793A\u3011\u5DF2\u6062\u590D URP 2D \u6CD5\u7EBF\u52A8\u6001\u5149\u5F71\u4E0E\u6697\u9ED1\u540E\u5904\u7406"
+    en: '[Demo] Restored URP 2D Normal-Map Lighting & Horror Post-FX'
+  - key: DEMO_PROMPT_F3
+    speaker: 0
+    zh: "\u3010\u6F14\u793A\u3011\u5723\u6CB9\u63D0\u706F\u5DF2\u91CD\u71C3 \xB7 \u8840\u6C14\u4E0E 5 \u679A\u94F6\u5F39\u5168\u6EE1"
+    en: "[Demo] Lantern Relit \xB7 Full Vitality & 5/5 Silver Bullets"
+  - key: DEMO_PROMPT_F4
+    speaker: 0
+    zh: "\u3010\u6F14\u793A\u3011\u5DF2\u65E0\u7F1D\u5207\u5165\uFF1A{0}"
+    en: '[Demo] Jumped to: {0}'
+  - key: DEMO_PROMPT_F5
+    speaker: 0
+    zh: "\u3010\u6F14\u793A\u3011\u5168\u90E8\u4E09\u679A\u5723\u7269\u5DF2\u5347\u81F3 {0} \u9636 \xB7 \u53E6\u8D60 200 \u91D1\u5E01"
+    en: "[Demo] All 3 Relics upgraded to Lv.{0} \xB7 +200 Gold"

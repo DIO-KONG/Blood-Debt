@@ -155,6 +155,51 @@ namespace BloodDebt.Gameplay.Player
             return false;
         }
 
+        /// <summary>
+        /// Demo/Showcase F4 helper: cycles seamlessly across T01 -> T02 -> T03 -> T01 in-place
+        /// while preserving player gold, relics, and ammo for live multi-theme demonstration.
+        /// </summary>
+        public ThemeId DebugCycleToNextThemeStage()
+        {
+            ResolveSceneDependencies();
+            if (themeConfigs == null || themeConfigs.Length == 0)
+            {
+                return ThemeId.T01_OuterWall;
+            }
+
+            int nextIdx = (CurrentStageIndex + 1) % themeConfigs.Length;
+            CurrentStageIndex = nextIdx;
+            ThemeConfigSO nextTheme = themeConfigs[nextIdx];
+            if (ActiveMode == RunGameMode.SingleStageShowcase && nextTheme != null)
+            {
+                _showcaseTheme = nextTheme.themeId;
+            }
+            CurrentThemeConfig = nextTheme;
+
+            LocalTimeScaleService.Reset();
+            Time.timeScale = 1.0f;
+            if (poolManager != null)
+            {
+                poolManager.ReclaimAllActive();
+            }
+
+            BuildActiveThemeStage(nextTheme);
+            if (player != null)
+            {
+                Vector3 spawnPos = chunkStitcher != null ? chunkStitcher.PlayerSpawnPosition : new Vector3(4.5f, 4.0f, 0f);
+                player.PlaceAtNewThemeStageStart(spawnPos);
+            }
+            ApplyThemePresentation(nextTheme);
+
+            ThemeId resolvedId = nextTheme != null ? nextTheme.themeId : ThemeId.T01_OuterWall;
+            GameEventBus.RaiseThemeStageStarted(
+                resolvedId,
+                CurrentStageIndex,
+                themeConfigs.Length,
+                CurrentRunSeed);
+            return resolvedId;
+        }
+
         private void BuildActiveThemeStage(ThemeConfigSO themeConfig)
         {
             if (chunkStitcher == null) return;
