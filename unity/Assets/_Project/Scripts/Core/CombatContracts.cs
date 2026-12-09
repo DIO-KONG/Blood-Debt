@@ -113,6 +113,7 @@ namespace BloodDebt.Core
         public bool ShieldWasBroken;
         public int BloodDebtReward;
         public int GoldReward;
+        public int AmmoReward;
     }
 
     public struct HitContext

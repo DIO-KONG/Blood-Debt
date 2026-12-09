@@ -60,4 +60,4 @@ MonoBehaviour:
   - entityId: blood_priest
     maxHp: 95
   - entityId: blood_knight
-    maxHp: 360
+    maxHp: 520

@@ -36,7 +36,7 @@ namespace BloodDebt.Gameplay.Player
         private float _tracerTimerSec;
 
         public int CurrentAmmo { get; private set; }
-        public int MaxAmmo => config != null ? config.maxSilverBullets : 3;
+        public int MaxAmmo => config != null ? config.maxSilverBullets : 5;
 
         private void Awake()
         {
@@ -98,15 +98,17 @@ namespace BloodDebt.Gameplay.Player
             return true;
         }
 
-        public void RefundBullets(int amount)
+        public bool RefundBullets(int amount)
         {
-            if (amount <= 0) return;
+            if (amount <= 0) return false;
             int next = Mathf.Min(MaxAmmo, CurrentAmmo + amount);
             if (next != CurrentAmmo)
             {
                 CurrentAmmo = next;
                 GameEventBus.RaiseAmmoChanged(CurrentAmmo, MaxAmmo);
+                return true;
             }
+            return false;
         }
 
         public void BeginNewSwing()
@@ -234,9 +236,8 @@ namespace BloodDebt.Gameplay.Player
                                 playerMaxHp);
                         }
 
-                        if (form == PlayerForm.Mordecai && CurrentAmmo < MaxAmmo)
+                        if (report.AmmoReward > 0 && RefundBullets(report.AmmoReward))
                         {
-                            RefundBullets(1);
                             refundedBullet = true;
                         }
                     }
@@ -269,7 +270,7 @@ namespace BloodDebt.Gameplay.Player
             EnsurePoolAndVisuals();
 
             float range = config != null ? config.flintlockRange : 13.5f;
-            float dmg = config != null ? config.flintlockDamage : 50f;
+            float dmg = config != null ? config.flintlockDamage : 36f;
             int silverLv = relics != null ? relics.GetLevel(RelicId.PiercingSilver) : 0;
             RelicConfigSO silverCfg = silverLv > 0 ? relics.GetConfig(RelicId.PiercingSilver) : null;
             RelicLevelParams silverParams = silverCfg != null ? silverCfg.GetParamsForLevel(silverLv) : default;
@@ -279,7 +280,7 @@ namespace BloodDebt.Gameplay.Player
             }
             else if (silverLv >= 2)
             {
-                dmg *= 1.25f;
+                dmg *= 1.35f;
             }
 
             Vector2 muzzlePos = (Vector2)transform.position + new Vector2(0.75f * facingDir, 1.15f);
@@ -351,6 +352,10 @@ namespace BloodDebt.Gameplay.Player
                         if (report.Outcome == DamageOutcome.Killed)
                         {
                             goldEarned += report.GoldReward;
+                            if (report.AmmoReward > 0 && RefundBullets(report.AmmoReward))
+                            {
+                                GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_BULLET_REFUND"), 1.5f);
+                            }
                             if (silverLv >= 3)
                             {
                                 float shrapnelRadius = silverParams.shrapnelRadius > 0f ? silverParams.shrapnelRadius : 2.5f;
@@ -364,6 +369,10 @@ namespace BloodDebt.Gameplay.Player
                         if (report.Outcome == DamageOutcome.Killed)
                         {
                             goldEarned += report.GoldReward;
+                            if (report.AmmoReward > 0 && RefundBullets(report.AmmoReward))
+                            {
+                                GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_BULLET_REFUND"), 1.5f);
+                            }
                             if (debtSystem != null)
                             {
                                 playerHp = debtSystem.NotifyEnemyKilled(
@@ -401,7 +410,10 @@ namespace BloodDebt.Gameplay.Player
                 int threshold = silverParams.multiHitRefundThreshold > 0 ? silverParams.multiHitRefundThreshold : 2;
                 if (enemiesHitCount >= threshold)
                 {
-                    RefundBullets(1);
+                    if (debtSystem != null)
+                    {
+                        debtSystem.AddStacks(3, allowOverflow: false);
+                    }
                     GameEventBus.RaisePromptChanged(LocalizationService.Format("PROMPT_PIERCE_REFUND", enemiesHitCount), 1.8f);
                 }
             }
@@ -480,6 +492,10 @@ namespace BloodDebt.Gameplay.Player
                 if (rep.Outcome == DamageOutcome.Killed)
                 {
                     goldEarned += rep.GoldReward;
+                    if (rep.AmmoReward > 0 && RefundBullets(rep.AmmoReward))
+                    {
+                        GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_BULLET_REFUND"), 1.5f);
+                    }
                     if (debtSystem != null) debtSystem.AddStacks(Mathf.Max(1, rep.BloodDebtReward));
                 }
             }
@@ -553,6 +569,10 @@ namespace BloodDebt.Gameplay.Player
                     if (chipReport.Outcome == DamageOutcome.Killed)
                     {
                         goldEarned += chipReport.GoldReward;
+                        if (chipReport.AmmoReward > 0 && RefundBullets(chipReport.AmmoReward))
+                        {
+                            GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_BULLET_REFUND"), 1.5f);
+                        }
                         if (debtSystem != null) debtSystem.AddStacks(Mathf.Max(1, chipReport.BloodDebtReward));
                     }
                 }
@@ -572,6 +592,10 @@ namespace BloodDebt.Gameplay.Player
                     if (nukeReport.Outcome == DamageOutcome.Killed)
                     {
                         goldEarned += nukeReport.GoldReward;
+                        if (nukeReport.AmmoReward > 0 && RefundBullets(nukeReport.AmmoReward))
+                        {
+                            GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_BULLET_REFUND"), 1.5f);
+                        }
                         if (debtSystem != null) debtSystem.AddStacks(Mathf.Max(1, nukeReport.BloodDebtReward));
                     }
                 }
@@ -650,6 +674,7 @@ namespace BloodDebt.Gameplay.Player
                     _pool,
                     bloodwavePrefab,
                     relicZonePrefab);
+                CombatFeedbackBus.RaiseBloodwaveLaunched(origin, facingDir);
             }
         }
 

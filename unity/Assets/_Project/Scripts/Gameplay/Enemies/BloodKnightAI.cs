@@ -97,7 +97,7 @@ namespace BloodDebt.Gameplay.Enemies
                     break;
 
                 case KnightState.CleaveStrike:
-                    float lungeVx = HasGroundAhead(FacingDir) && !HasWallAhead(FacingDir) ? FacingDir * 4.5f : 0f;
+                    float lungeVx = HasGroundAhead(FacingDir) && !HasWallAhead(FacingDir) ? FacingDir * 5.4f : 0f;
                     Rb.linearVelocity = new Vector2(lungeVx * worldScale, vy * worldScale);
                     if (!_didCleaveHit)
                     {
@@ -107,12 +107,12 @@ namespace BloodDebt.Gameplay.Enemies
 
                     if (_stateTimerSec >= config.activeSec)
                     {
-                        // Enraged 2-hit cleave follow-up when under 65% HP and target remains close
-                        if (_comboSwingCount == 0 && CurrentHp <= CurrentMaxHp * 0.65f &&
+                        // Enraged 2-hit cleave follow-up when under 70% HP and target remains close
+                        if (_comboSwingCount == 0 && CurrentHp <= CurrentMaxHp * 0.70f &&
                             TargetPlayer != null && Mathf.Abs(TargetPlayer.position.x - transform.position.x) <= config.attackRange * 1.25f)
                         {
                             SetFacing(TargetPlayer.position.x >= transform.position.x ? 1 : -1);
-                            BeginCleaveWindup(Mathf.Max(0.42f, config.windupSec * 0.72f), comboIndex: 1);
+                            BeginCleaveWindup(Mathf.Max(0.26f, config.windupSec * 0.68f), comboIndex: 1);
                         }
                         else
                         {

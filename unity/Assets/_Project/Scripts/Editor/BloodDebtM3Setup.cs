@@ -86,6 +86,7 @@ namespace BloodDebt.Editor
                 so.attackDamage = 18f;
                 so.bloodDebtReward = 1;
                 so.goldReward = 10;
+                so.ammoRewardOnKill = 0;
                 so.isElite = false;
                 so.isHighArmor = false;
                 so.grantsMajorKillHeal = false;
@@ -113,6 +114,7 @@ namespace BloodDebt.Editor
                 so.attackDamage = 0f;
                 so.bloodDebtReward = 3;
                 so.goldReward = 24;
+                so.ammoRewardOnKill = 0;
                 so.isElite = false;
                 so.isHighArmor = false;
                 so.grantsMajorKillHeal = true;
@@ -126,19 +128,20 @@ namespace BloodDebt.Editor
             {
                 so.entityId = "blood_knight";
                 so.displayName = "重甲血骑";
-                so.maxHp = 280f;
-                so.moveSpeed = 2.3f;
-                so.patrolSpeed = 1.2f;
+                so.maxHp = 400f;
+                so.moveSpeed = 2.8f;
+                so.patrolSpeed = 1.4f;
                 so.patrolRadius = 3.8f;
                 so.aggroRange = 12.0f;
                 so.attackRange = 2.65f;
-                so.windupSec = 0.65f;
-                so.activeSec = 0.22f;
-                so.recoverySec = 0.50f;
-                so.cooldownSec = 1.25f;
+                so.windupSec = 0.42f;
+                so.activeSec = 0.16f;
+                so.recoverySec = 0.30f;
+                so.cooldownSec = 0.65f;
                 so.attackDamage = 38f;
                 so.bloodDebtReward = 3;
                 so.goldReward = 45;
+                so.ammoRewardOnKill = 0;
                 so.isElite = true;
                 so.isHighArmor = true;
                 so.grantsMajorKillHeal = true;
@@ -199,7 +202,7 @@ namespace BloodDebt.Editor
                 new Color(0.014f, 0.017f, 0.028f, 1f),
                 new Color(0.58f, 0.65f, 0.80f, 1f), 0.115f,
                 new Color(0.62f, 0.22f, 0.30f, 1f), 0.085f,
-                40f, 45f, 110f, 35f, 75f, 280f);
+                40f, 45f, 110f, 35f, 75f, 400f);
 
             ThemeConfigSO t02 = BuildThemeConfig(
                 "T02_BloodFortress",
@@ -210,7 +213,7 @@ namespace BloodDebt.Editor
                 new Color(0.018f, 0.009f, 0.013f, 1f),
                 new Color(0.64f, 0.50f, 0.54f, 1f), 0.108f,
                 new Color(0.68f, 0.18f, 0.26f, 1f), 0.080f,
-                55f, 60f, 140f, 50f, 95f, 360f);
+                55f, 60f, 140f, 50f, 95f, 520f);
 
             ThemeConfigSO t03 = BuildThemeConfig(
                 "T03_AlchemicalCrypt",
@@ -221,7 +224,7 @@ namespace BloodDebt.Editor
                 new Color(0.009f, 0.017f, 0.016f, 1f),
                 new Color(0.50f, 0.66f, 0.60f, 1f), 0.100f,
                 new Color(0.58f, 0.20f, 0.34f, 1f), 0.075f,
-                70f, 75f, 175f, 65f, 120f, 450f);
+                70f, 75f, 175f, 65f, 120f, 650f);
 
             ThemeConfigSO[] allThemes = { t01, t02, t03 };
 
@@ -298,7 +301,7 @@ namespace BloodDebt.Editor
                 so.upgradeCostLv2 = 60;
                 so.upgradeCostLv3 = 110;
                 so.descLv1Zh = "火铳升级为贯穿直线全体敌军的穿甲银弹，每次命中双倍叠加血债（每人 +2 层）";
-                so.descLv2Zh = "贯穿伤害提升 25%；单发贯穿命中两名以上敌军时，立即返还 1 枚银弹";
+                so.descLv2Zh = "贯穿伤害提升 35%；单发贯穿命中两名以上敌军时，额外叠加 3 层血债";
                 so.descLv3Zh = "弹道残留 1.5 秒炽银灼烧火线；击杀目标触发 2.5 米银屑爆散（额外 +3 层血债）";
                 so.lv1 = new RelicLevelParams
                 {
@@ -308,13 +311,13 @@ namespace BloodDebt.Editor
                 so.lv2 = new RelicLevelParams
                 {
                     stackDamageScale = 2f,
-                    damageMultiplier = 1.25f,
+                    damageMultiplier = 1.35f,
                     multiHitRefundThreshold = 2
                 };
                 so.lv3 = new RelicLevelParams
                 {
                     stackDamageScale = 2f,
-                    damageMultiplier = 1.25f,
+                    damageMultiplier = 1.35f,
                     multiHitRefundThreshold = 2,
                     zoneDurationSec = 1.5f,
                     zoneTickDamage = 12f,
@@ -722,13 +725,13 @@ namespace BloodDebt.Editor
             debtFillRect.anchorMax = new Vector2(0f, 1f);
             TextMeshProUGUI debtTxt = CreateTmpText(debtBg.transform, "DebtValue", "血债 0/20 (需>=8层)", 17, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, TextAlignmentOptions.Center, Color.white);
 
-            var bulletPips = new UnityEngine.UI.Image[3];
-            for (int i = 0; i < 3; i++)
+            var bulletPips = new UnityEngine.UI.Image[5];
+            for (int i = 0; i < 5; i++)
             {
-                var pip = CreateUiPanel(topLeft.transform, $"BulletPip_{i}", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(18f + i * 34f, 52f), new Vector2(22f, 22f), new Color(0.92f, 0.95f, 1f, 1f));
+                var pip = CreateUiPanel(topLeft.transform, $"BulletPip_{i}", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(18f + i * 28f, 52f), new Vector2(20f, 20f), new Color(0.92f, 0.95f, 1f, 1f));
                 bulletPips[i] = pip.GetComponent<UnityEngine.UI.Image>();
             }
-            TextMeshProUGUI goldTxt = CreateTmpText(topLeft.transform, "GoldText", "金币: 0 G", 22, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(140f, 48f), new Vector2(-16f, 78f), TextAlignmentOptions.Right, new Color(1.0f, 0.84f, 0.32f, 1f));
+            TextMeshProUGUI goldTxt = CreateTmpText(topLeft.transform, "GoldText", "金币: 0 G", 22, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(170f, 48f), new Vector2(-16f, 78f), TextAlignmentOptions.Right, new Color(1.0f, 0.84f, 0.32f, 1f));
             TextMeshProUGUI relicsTxt = CreateTmpText(topLeft.transform, "RelicsText", "圣物: 无", 16, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(16f, 10f), new Vector2(-16f, 42f), TextAlignmentOptions.Left, new Color(0.92f, 0.72f, 0.76f, 1f));
 
             // 2. Bottom Prompt Banner

@@ -96,23 +96,33 @@ namespace BloodDebt.Tests.PlayMode
             yield return new WaitForFixedUpdate();
             yield return new WaitForFixedUpdate();
 
-            // 3. Mordecai SlashA -> SlashB combo animation speed & clean recovery to Idle
+            // 3. Mordecai SlashA -> SlashB combo animation speed, inter-attack fatigue, & clean recovery to Idle
             _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
             yield return new WaitForFixedUpdate();
             Assert.AreEqual(PlayerActionState.SlashA, _player.CurrentState);
             Assert.AreEqual("mordecai_anim_slash_a", _player.ActiveAnimator.CurrentClipName);
-            Assert.Greater(_player.ActiveAnimator.CurrentBaseSpeed, 2.5f, "Long raw slash clip must play sped-up to fit 0.34s combat window.");
+            Assert.Greater(_player.ActiveAnimator.CurrentBaseSpeed, 1.8f, "Long raw slash clip must play sped-up to fit combat window.");
 
-            // Wait into cancel window (>= 0.18s) then buffer SlashB
-            yield return new WaitForSeconds(0.20f);
+            // Wait into cancel window (>= 0.32s) then buffer SlashB
+            yield return new WaitForSeconds(0.35f);
             _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
             yield return new WaitForFixedUpdate();
             Assert.AreEqual(PlayerActionState.SlashB, _player.CurrentState);
             Assert.AreEqual("mordecai_anim_slash_b", _player.ActiveAnimator.CurrentClipName);
 
-            yield return new WaitForSeconds(0.45f);
+            yield return new WaitForSeconds(0.58f);
             Assert.AreEqual(PlayerActionState.Idle, _player.CurrentState, "Combo must recover cleanly back to Idle without locking Animator.");
             Assert.AreEqual("idle", _player.ActiveAnimator.CurrentAction);
+            Assert.Greater(_player.MordecaiMeleeFatigueRemainingSec, 0.10f, "Mordecai must enter inter-attack fatigue after SlashB.");
+
+            // Pressing attack immediately during fatigue must not trigger SlashA yet
+            _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
+            yield return new WaitForFixedUpdate();
+            Assert.AreEqual(PlayerActionState.Idle, _player.CurrentState, "Mordecai fatigue must delay immediate follow-up swing.");
+
+            // Wait for fatigue to expire cleanly before proceeding
+            yield return new WaitForSeconds(0.48f);
+            _input.FlushAllBuffers();
 
             // 4. Universal [F] Shatter interrupt mid-attack -> Transform -> Viego Roar -> Claw 3-hit & Double Jump
             _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
@@ -206,22 +216,47 @@ namespace BloodDebt.Tests.PlayMode
             Assert.AreEqual(RunPhase.Playing, _player.CurrentRunPhase);
             Assert.AreEqual(PlayerForm.Mordecai, _player.CurrentForm);
 
-            // Find a BloodThrall and test Mordecai melee bullet refund (+1) & Blood Debt stack gain
+            // Verify MaxAmmo == 5, BloodThrall kill does NOT refund ammo, Inquisitor kill DOES refund +1 ammo
+            Assert.AreEqual(5, _combat.MaxAmmo, "Mordecai max silver bullets must be 5.");
+            Assert.AreEqual(5, _combat.CurrentAmmo);
+            Assert.IsTrue(_combat.TrySpendBullet());
+            Assert.IsTrue(_combat.TrySpendBullet());
+            Assert.AreEqual(3, _combat.CurrentAmmo);
+
             BloodThrallAI thrall = Object.FindAnyObjectByType<BloodThrallAI>();
             Assert.IsNotNull(thrall);
-            Assert.IsTrue(_combat.TrySpendBullet());
-            Assert.AreEqual(2, _combat.CurrentAmmo);
-
-            _motor.ResetMotor(thrall.transform.position + new Vector3(-1.1f, 0f, 0f), 1);
-            // Kill thrall with 2 short sword strikes
-            for (int s = 0; s < 3 && thrall.IsAlive; s++)
+            thrall.ReceiveDamage(new DamageRequest
             {
-                _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
-                yield return new WaitForSeconds(0.42f);
-            }
+                Amount = 32f,
+                HitPoint = thrall.transform.position,
+                HitDirection = Vector2.right,
+                Kind = AttackKind.MordecaiSword
+            });
+            _motor.ResetMotor(thrall.transform.position + new Vector3(-1.1f, 0f, 0f), 1);
+            yield return new WaitForFixedUpdate();
+            _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
+            yield return new WaitForSeconds(0.50f);
             Assert.IsFalse(thrall.IsAlive);
-            Assert.AreEqual(3, _combat.CurrentAmmo, "Mordecai melee kill must refund +1 silver bullet.");
+            Assert.AreEqual(3, _combat.CurrentAmmo, "Killing non-Inquisitor enemies (BloodThrall) must NOT replenish ammo.");
             Assert.GreaterOrEqual(_debt.CurrentStacks, 1);
+
+            // Kill Inquisitor -> replenishes +1 silver bullet (3 -> 4)
+            yield return new WaitForSeconds(0.32f);
+            InquisitorAI inquisitor = Object.FindAnyObjectByType<InquisitorAI>();
+            Assert.IsNotNull(inquisitor, "Expected InquisitorAI in Theme 01");
+            inquisitor.ReceiveDamage(new DamageRequest
+            {
+                Amount = 36f,
+                HitPoint = inquisitor.transform.position,
+                HitDirection = Vector2.right,
+                Kind = AttackKind.MordecaiSword
+            });
+            _motor.ResetMotor(inquisitor.transform.position + new Vector3(-1.1f, 0f, 0f), 1);
+            yield return new WaitForFixedUpdate();
+            _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
+            yield return new WaitForSeconds(0.50f);
+            Assert.IsFalse(inquisitor.IsAlive);
+            Assert.AreEqual(4, _combat.CurrentAmmo, "Killing Inquisitor must replenish +1 silver bullet.");
 
             // Valve #4: Last Stand Shatter in Mordecai form
             _player.ForceSetStateForTest(3, 15f);
@@ -276,7 +311,7 @@ namespace BloodDebt.Tests.PlayMode
             yield return new WaitForSeconds(0.32f);
             Assert.AreEqual(HunterChestState.Opened, chestA.State);
             Assert.Greater(_player.Gold, 0);
-            Assert.AreEqual(3, _combat.CurrentAmmo);
+            Assert.AreEqual(5, _combat.CurrentAmmo, "Opening HunterChest must replenish silver bullets to full (5/5).");
             Assert.Greater(_player.CurrentHp, 65f);
 
             // Shatter to Viego and touch chestB -> Smash
@@ -303,8 +338,11 @@ namespace BloodDebt.Tests.PlayMode
             _motor.ResetMotor(new Vector3(highwayDoor.transform.position.x - 1.5f, 4.0f, 0f), 1);
             yield return new WaitForFixedUpdate();
 
-            float expectedDashSpeed = _player.GetComponent<PlayerController2D>().Config.dashDistance /
-                                      _player.GetComponent<PlayerController2D>().Config.dashDurationSec;
+            float dashCfgDist = _player.GetComponent<PlayerController2D>().Config.dashDistance;
+            float dashCfgDur = _player.GetComponent<PlayerController2D>().Config.dashDurationSec;
+            Assert.AreEqual(3.9f, dashCfgDist, 0.05f, "Viego dash distance must be shortened to 60% of 6.5u (3.9u).");
+            float expectedDashSpeed = dashCfgDist / dashCfgDur;
+            float startDashX = _player.transform.position.x;
 
             _input.SimulatePress(PlayerInputCommand.DodgeDash);
             float minVelWhileCrossing = float.MaxValue;
@@ -330,6 +368,8 @@ namespace BloodDebt.Tests.PlayMode
                 "Player horizontal dash velocity must NOT drop when breaching DestructibleDoor!");
             Assert.Greater(_player.transform.position.x, highwayDoor.transform.position.x + 1.5f,
                 "Viego must pass cleanly through the 1x2u doorway without colliding with lintel.");
+            Assert.LessOrEqual(_player.transform.position.x - startDashX, 4.45f,
+                "Shortened Viego dash must travel ~3.9u (60% of original 6.5u).");
             Assert.GreaterOrEqual(_player.transform.position.y, 3.9f, "Zero floor tunneling.");
 
             DoorDebrisShard[] shards = Object.FindObjectsByType<DoorDebrisShard>();

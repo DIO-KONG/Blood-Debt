@@ -34,24 +34,27 @@ namespace BloodDebt.Core
         public float fallToRollDurationSec = 0.40f;
 
         [Header("Mordecai Combat & Actions")]
-        public int maxSilverBullets = 3;
-        public float slashADamage = 20f;
-        public float slashADurationSec = 0.34f;
-        public float slashAActiveStartSec = 0.08f;
-        public float slashAActiveEndSec = 0.20f;
-        public float slashACancelSec = 0.18f;
-        public float slashBDamage = 26f;
-        public float slashBDurationSec = 0.38f;
-        public float slashBActiveStartSec = 0.08f;
-        public float slashBActiveEndSec = 0.22f;
-        public float slashBCancelSec = 0.22f;
+        public int maxSilverBullets = 5;
+        public float slashADamage = 14f;
+        public float slashADurationSec = 0.46f;
+        public float slashAActiveStartSec = 0.12f;
+        public float slashAActiveEndSec = 0.26f;
+        public float slashACancelSec = 0.32f;
+        public float slashBDamage = 18f;
+        public float slashBDurationSec = 0.52f;
+        public float slashBActiveStartSec = 0.13f;
+        public float slashBActiveEndSec = 0.28f;
+        public float slashBCancelSec = 0.38f;
+        public float mordecaiSlashAFatigueSec = 0.24f;
+        public float mordecaiSlashBFatigueSec = 0.42f;
         public Vector2 swordHitboxSize = new Vector2(1.75f, 1.45f);
         public Vector2 swordHitboxOffset = new Vector2(1.05f, 0.95f);
 
-        public float flintlockDamage = 50f;
+        public float flintlockDamage = 36f;
         public float flintlockRange = 13.5f;
-        public float shootDurationSec = 0.34f;
-        public float shootFireAtSec = 0.07f;
+        public float shootDurationSec = 0.46f;
+        public float shootFireAtSec = 0.10f;
+        public float mordecaiShootFatigueSec = 0.45f;
         public float flintlockRecoilDistance = 0.40f;
         public float flintlockRecoilDurationSec = 0.10f;
         public float muzzleFlashDurationSec = 0.06f;
@@ -66,8 +69,8 @@ namespace BloodDebt.Core
         public float viegoMaxMoveSpeedCap = 13.2f;
         public float viegoFirstJumpHeight = 3.55f;
         public float viegoDoubleJumpHeight = 2.55f;
-        public float dashDistance = 6.5f;
-        public float dashDurationSec = 0.26f;
+        public float dashDistance = 3.9f;
+        public float dashDurationSec = 0.16f;
         public float dashCooldownSec = 0.35f;
         public float roarAnimDurationSec = 0.28f;
         public float roarCancelAfterSec = 0.12f;

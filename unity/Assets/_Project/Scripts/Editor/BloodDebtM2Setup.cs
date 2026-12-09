@@ -69,6 +69,25 @@ namespace BloodDebt.Editor
                 so.maxHp = 100f;
                 so.capsuleSize = new Vector2(0.68f, 1.72f);
                 so.capsuleOffset = new Vector2(0f, 0.86f);
+                so.maxSilverBullets = 5;
+                so.slashADamage = 14f;
+                so.slashADurationSec = 0.46f;
+                so.slashAActiveStartSec = 0.12f;
+                so.slashAActiveEndSec = 0.26f;
+                so.slashACancelSec = 0.32f;
+                so.slashBDamage = 18f;
+                so.slashBDurationSec = 0.52f;
+                so.slashBActiveStartSec = 0.13f;
+                so.slashBActiveEndSec = 0.28f;
+                so.slashBCancelSec = 0.38f;
+                so.mordecaiSlashAFatigueSec = 0.24f;
+                so.mordecaiSlashBFatigueSec = 0.42f;
+                so.flintlockDamage = 36f;
+                so.shootDurationSec = 0.46f;
+                so.shootFireAtSec = 0.10f;
+                so.mordecaiShootFatigueSec = 0.45f;
+                so.dashDistance = 3.9f;
+                so.dashDurationSec = 0.16f;
             });
 
             BloodDebtFormulaConfigSO debtCfg = CreateOrUpdateAsset<BloodDebtFormulaConfigSO>($"{ConfigsDir}/BloodDebtFormulaConfig.asset", _ => { });
@@ -90,6 +109,7 @@ namespace BloodDebt.Editor
                 so.attackDamage = 16f;
                 so.bloodDebtReward = 1;
                 so.goldReward = 8;
+                so.ammoRewardOnKill = 0;
                 so.isElite = false;
                 so.isHighArmor = false;
                 so.hasFrontShield = false;
@@ -117,6 +137,7 @@ namespace BloodDebt.Editor
                 so.recoilStepSpeed = 3.2f;
                 so.bloodDebtReward = 1;
                 so.goldReward = 12;
+                so.ammoRewardOnKill = 1;
                 so.isElite = false;
                 so.isHighArmor = false;
                 so.hasFrontShield = false;
@@ -142,6 +163,7 @@ namespace BloodDebt.Editor
                 so.attackDamage = 30f;
                 so.bloodDebtReward = 2;
                 so.goldReward = 22;
+                so.ammoRewardOnKill = 0;
                 so.isElite = false;
                 so.isHighArmor = true;
                 so.hasFrontShield = true;
@@ -167,6 +189,7 @@ namespace BloodDebt.Editor
                 so.attackDamage = 34f;
                 so.bloodDebtReward = 3;
                 so.goldReward = 40;
+                so.ammoRewardOnKill = 0;
                 so.isElite = true;
                 so.isHighArmor = true;
                 so.hasFrontShield = true;
@@ -194,6 +217,7 @@ namespace BloodDebt.Editor
                 so.recoilStepSpeed = 3.2f;
                 so.bloodDebtReward = 3;
                 so.goldReward = 18;
+                so.ammoRewardOnKill = 0;
                 so.isElite = true;
                 so.isHighArmor = true;
                 so.hasFrontShield = false;
@@ -862,14 +886,14 @@ namespace BloodDebt.Editor
             debtFillRect.anchorMax = new Vector2(0f, 1f);
             TextMeshProUGUI debtTxt = CreateTmpText(debtBg.transform, "DebtValue", "血债 0/20 (需>=8层)", 17, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero, TextAlignmentOptions.Center);
 
-            // Silver Bullets (3 pips) + Gold
-            var bulletPips = new UnityEngine.UI.Image[3];
-            for (int i = 0; i < 3; i++)
+            // Silver Bullets (5 pips) + Gold
+            var bulletPips = new UnityEngine.UI.Image[5];
+            for (int i = 0; i < 5; i++)
             {
-                var pip = CreateUiPanel(topLeft.transform, $"BulletPip_{i}", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(18f + i * 34f, 20f), new Vector2(22f, 22f), new Color(0.92f, 0.95f, 1f, 1f));
+                var pip = CreateUiPanel(topLeft.transform, $"BulletPip_{i}", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(18f + i * 28f, 20f), new Vector2(20f, 20f), new Color(0.92f, 0.95f, 1f, 1f));
                 bulletPips[i] = pip.GetComponent<UnityEngine.UI.Image>();
             }
-            TextMeshProUGUI goldTxt = CreateTmpText(topLeft.transform, "GoldText", "金币: 0 G", 22, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(140f, 16f), new Vector2(-16f, 32f), TextAlignmentOptions.Right);
+            TextMeshProUGUI goldTxt = CreateTmpText(topLeft.transform, "GoldText", "金币: 0 G", 22, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(170f, 16f), new Vector2(-16f, 32f), TextAlignmentOptions.Right);
 
             // Bottom-Center Prompt Box
             var promptBox = CreateUiPanel(canvasGo.transform, "PromptBanner", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 34f), new Vector2(980f, 54f), new Color(0.05f, 0.06f, 0.09f, 0.84f));

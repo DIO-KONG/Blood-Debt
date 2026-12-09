@@ -126,6 +126,45 @@ namespace BloodDebt.Tests.PlayMode
                 var zSr = zone.GetComponent<SpriteRenderer>();
                 Assert.IsFalse(zSr != null && zSr.enabled, "RelicHazardZone must not render a visible red rectangle.");
             }
+
+            // Verify Bug 1 fix: after Viego breaks a wooden door, EVERY subsequent claw attack & one-shot thrall kill reliably triggers attack + hit flesh SFX
+            DestructibleDoor highwayDoor = null;
+            foreach (var d in Object.FindObjectsByType<DestructibleDoor>())
+            {
+                if (d.transform.position.x > 105f && !d.IsShattered) { highwayDoor = d; break; }
+            }
+            Assert.IsNotNull(highwayDoor, "Expected intact DestructibleDoor in BloodHighway.");
+
+            var motor = _player.GetComponent<PlayerController2D>();
+            _player.ForceSetStateForTest(14, 90f);
+            motor.ResetMotor(new Vector3(highwayDoor.transform.position.x - 1.4f, 4.0f, 0f), 1);
+            yield return new WaitForFixedUpdate();
+
+            _input.SimulatePress(PlayerInputCommand.DodgeDash);
+            yield return new WaitForSeconds(0.22f);
+            Assert.IsTrue(highwayDoor.IsShattered, "Viego Dash must shatter wooden door.");
+
+            // Place a fresh BloodThrall directly in claw range to verify one-shot kill also triggers HitFlesh + Attack SFX under slow-mo
+            BloodDebt.Gameplay.Enemies.BloodThrallAI victim = null;
+            foreach (var th in Object.FindObjectsByType<BloodDebt.Gameplay.Enemies.BloodThrallAI>())
+            {
+                if (th != null && th.IsAlive) { victim = th; break; }
+            }
+            Assert.IsNotNull(victim);
+            victim.transform.position = new Vector3(_player.transform.position.x + 1.15f, 4.0f, 0f);
+            yield return new WaitForFixedUpdate();
+
+            int atkBefore = _audio.AttackSfxPlayedCount;
+            int fleshBefore = _audio.HitFleshSfxPlayedCount;
+            _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
+            yield return new WaitForSeconds(0.18f);
+            _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
+            yield return new WaitForSeconds(0.18f);
+            _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
+            yield return new WaitForSeconds(0.22f);
+
+            Assert.AreEqual(atkBefore + 3, _audio.AttackSfxPlayedCount, "All 3 Viego claw swings after door breach must trigger attack SFX.");
+            Assert.Greater(_audio.HitFleshSfxPlayedCount, fleshBefore, "One-shot kill after door breach must also layer hit-flesh impact SFX.");
         }
 
         [UnityTest]

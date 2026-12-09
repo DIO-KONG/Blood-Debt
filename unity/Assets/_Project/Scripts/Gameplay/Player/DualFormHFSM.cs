@@ -46,6 +46,8 @@ namespace BloodDebt.Gameplay.Player
         private float _stateElapsedSec;
         private float _stateDurationSec;
         private float _dodgeCooldownTimerSec;
+        private float _mordecaiMeleeFatigueTimerSec;
+        private float _mordecaiShootFatigueTimerSec;
         private float _postHitInvulnSec;
         private float _hitstopRemainingSec;
         private float _interactPromptCooldownSec;
@@ -70,6 +72,8 @@ namespace BloodDebt.Gameplay.Player
         public bool IsAlive => CurrentState != PlayerActionState.Death && CurrentHp > 0f;
         public bool IsViegoDashing => CurrentForm == PlayerForm.Viego && CurrentState == PlayerActionState.Dash;
         public float HitstopRemainingSec => _hitstopRemainingSec;
+        public float MordecaiMeleeFatigueRemainingSec => _mordecaiMeleeFatigueTimerSec;
+        public float MordecaiShootFatigueRemainingSec => _mordecaiShootFatigueTimerSec;
         public ActorAnimatorDriver ActiveAnimator => CurrentForm == PlayerForm.Viego ? viegoAnimator : mordecaiAnimator;
 
         private void Awake()
@@ -133,6 +137,8 @@ namespace BloodDebt.Gameplay.Player
             CurrentShieldHp = 0f;
             Gold = 0;
             _dodgeCooldownTimerSec = 0f;
+            _mordecaiMeleeFatigueTimerSec = 0f;
+            _mordecaiShootFatigueTimerSec = 0f;
             _postHitInvulnSec = 0f;
             _hitstopRemainingSec = 0f;
             _pendingPostShatterDrainImmunitySec = 0f;
@@ -161,6 +167,8 @@ namespace BloodDebt.Gameplay.Player
             CurrentForm = PlayerForm.Mordecai;
             CurrentShieldHp = 0f;
             _dodgeCooldownTimerSec = 0f;
+            _mordecaiMeleeFatigueTimerSec = 0f;
+            _mordecaiShootFatigueTimerSec = 0f;
             _postHitInvulnSec = 0f;
             _hitstopRemainingSec = 0f;
             _pendingPostShatterDrainImmunitySec = 0f;
@@ -169,7 +177,7 @@ namespace BloodDebt.Gameplay.Player
 
             _motor.ResetMotor(spawnPos, facing: 1);
             _debt.ResetDebt();
-            _combat.RefillAmmoToFull();
+            GameEventBus.RaiseAmmoChanged(_combat.CurrentAmmo, _combat.MaxAmmo);
             _input.FlushAllBuffers();
 
             SwitchVisualRoot(PlayerForm.Mordecai, "idle", isLoop: true);
@@ -278,6 +286,8 @@ namespace BloodDebt.Gameplay.Player
             }
 
             _dodgeCooldownTimerSec = Mathf.Max(0f, _dodgeCooldownTimerSec - Time.fixedDeltaTime);
+            _mordecaiMeleeFatigueTimerSec = Mathf.Max(0f, _mordecaiMeleeFatigueTimerSec - Time.fixedDeltaTime);
+            _mordecaiShootFatigueTimerSec = Mathf.Max(0f, _mordecaiShootFatigueTimerSec - Time.fixedDeltaTime);
             _stateElapsedSec += Time.fixedDeltaTime;
 
             _motor.SampleGroundState(CurrentForm);
@@ -387,18 +397,19 @@ namespace BloodDebt.Gameplay.Player
                     break;
 
                 case PlayerActionState.Dash:
-                    _motor.SetDodgeLayer(true);
                     float dashSpeed = config.dashDistance / Mathf.Max(0.05f, config.dashDurationSec);
-                    _motor.SweepForwardDoorBreach(_motor.FacingDirection, dashSpeed);
-                    _motor.SetHorizontalOverride(_motor.FacingDirection * dashSpeed);
-                    _motor.IntegrateMovementStep(0f, suspendGravity: true);
-                    if (_stateElapsedSec >= _stateDurationSec)
+                    if (_stateElapsedSec >= _stateDurationSec - 0.0005f)
                     {
                         _motor.SetDodgeLayer(false);
                         _motor.ClearHorizontalOverride();
-                        _motor.ZeroVerticalVelocity();
+                        _motor.Rb.linearVelocity = Vector2.zero;
                         TransitionToIdleOrFall();
+                        break;
                     }
+                    _motor.SetDodgeLayer(true);
+                    _motor.SweepForwardDoorBreach(_motor.FacingDirection, dashSpeed);
+                    _motor.SetHorizontalOverride(_motor.FacingDirection * dashSpeed);
+                    _motor.IntegrateMovementStep(0f, suspendGravity: true);
                     break;
 
                 case PlayerActionState.SlashA:
@@ -452,6 +463,7 @@ namespace BloodDebt.Gameplay.Player
                     _motor.IntegrateMovementStep(0f, suspendGravity: false);
                     if (_stateElapsedSec >= _stateDurationSec)
                     {
+                        _mordecaiShootFatigueTimerSec = config.mordecaiShootFatigueSec;
                         if (_combat.CurrentAmmo > 0 && _combat.CurrentAmmo < _combat.MaxAmmo && mordecaiAnimator != null && mordecaiAnimator.HasAction("reload"))
                         {
                             EnterOneShotState(PlayerActionState.Reload, "reload", config.reloadAnimDurationSec * 0.65f);
@@ -530,8 +542,8 @@ namespace BloodDebt.Gameplay.Player
                 }
             }
 
-            // 4. Secondary Attack: Mordecai 3-round Flintlock
-            if (CurrentForm == PlayerForm.Mordecai && _input.TryConsume(PlayerInputCommand.SecondaryAttack))
+            // 4. Secondary Attack: Mordecai 5-round Flintlock (respects post-shot fatigue)
+            if (CurrentForm == PlayerForm.Mordecai && _mordecaiShootFatigueTimerSec <= 0f && _input.TryConsume(PlayerInputCommand.SecondaryAttack))
             {
                 if (_combat.TrySpendBullet())
                 {
@@ -544,8 +556,9 @@ namespace BloodDebt.Gameplay.Player
                 GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_NO_AMMO"), 1.8f);
             }
 
-            // 5. Primary Attack: Sword 2-hit / Blood Claw 3-hit
-            if (_input.TryConsume(PlayerInputCommand.PrimaryAttack))
+            // 5. Primary Attack: Sword 2-hit (with Mordecai inter-attack fatigue) / Blood Claw 3-hit
+            bool canPrimaryAttack = CurrentForm == PlayerForm.Viego || _mordecaiMeleeFatigueTimerSec <= 0f;
+            if (canPrimaryAttack && _input.TryConsume(PlayerInputCommand.PrimaryAttack))
             {
                 BeginPrimaryAttackFromComboMemory();
                 return;
@@ -714,6 +727,12 @@ namespace BloodDebt.Gameplay.Player
 
             if (_stateElapsedSec >= _stateDurationSec)
             {
+                if (isMordecai)
+                {
+                    _mordecaiMeleeFatigueTimerSec = CurrentState == PlayerActionState.SlashB
+                        ? config.mordecaiSlashBFatigueSec
+                        : config.mordecaiSlashAFatigueSec;
+                }
                 _comboExpireAtUnscaled = Time.unscaledTime + config.comboChainWindowSec;
                 TransitionToIdleOrFall();
             }
@@ -805,6 +824,7 @@ namespace BloodDebt.Gameplay.Player
                     EnterOneShotState(PlayerActionState.Claw3, "claw_3", config.claw3DurationSec);
                     break;
             }
+            CombatFeedbackBus.RaisePlayerAttackStarted(CurrentForm, attackState, transform.position, _motor.FacingDirection);
         }
 
         private void StartMordecaiRoll(bool isFallToRoll)
@@ -839,6 +859,8 @@ namespace BloodDebt.Gameplay.Player
         {
             _motor.ClearHorizontalOverride();
             _motor.SetDodgeLayer(true);
+            _mordecaiMeleeFatigueTimerSec = 0f;
+            _mordecaiShootFatigueTimerSec = 0f;
             _comboStepIndex = 0;
             _comboExpireAtUnscaled = 0f;
             _pendingPostShatterDrainImmunitySec = 0f;
@@ -1066,6 +1088,10 @@ namespace BloodDebt.Gameplay.Player
             if (report.Outcome == DamageOutcome.Killed)
             {
                 AddGold(report.GoldReward);
+                if (report.AmmoReward > 0 && _combat.RefundBullets(report.AmmoReward))
+                {
+                    GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_BULLET_REFUND"), 1.5f);
+                }
                 float nextHp = _debt.NotifyEnemyKilled(
                     CurrentForm == PlayerForm.Viego,
                     report.GrantsMajorKillHeal,
@@ -1095,7 +1121,8 @@ namespace BloodDebt.Gameplay.Player
 
             float floorFrac = _debt.Config != null ? _debt.Config.altarRekindleHpFloorFraction : 0.70f;
             CurrentHp = Mathf.Max(CurrentHp, MaxHp * floorFrac);
-            _combat.RefillAmmoToFull();
+            _mordecaiMeleeFatigueTimerSec = 0f;
+            _mordecaiShootFatigueTimerSec = 0f;
             _motor.ClearHorizontalOverride();
             _motor.SetDodgeLayer(false);
 

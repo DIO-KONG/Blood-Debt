@@ -199,10 +199,10 @@ namespace BloodDebt.Tests.PlayMode
             Assert.GreaterOrEqual(_debt.CurrentStacks, debtBeforePriestKill + 3, "BloodPriest kill must award +3 Blood Debt stacks.");
             Assert.Greater(_player.CurrentHp, viegoHpBeforePriestKill + 12f, "BloodPriest kill must grant 20% Viego Kill Grace heal.");
 
-            // 3. BloodKnight: Super Armor ignores normal stagger, ForceStagger breaks windup, 38 dmg cleave
+            // 3. BloodKnight: Super Armor ignores normal stagger, buffed 400 HP & faster 38 dmg cleave
             BloodKnightAI knight = Object.FindAnyObjectByType<BloodKnightAI>();
             Assert.IsNotNull(knight, "Expected BloodKnightAI in EliteArena");
-            Assert.AreEqual(280f, knight.MaxHp, 0.5f);
+            Assert.AreEqual(400f, knight.MaxHp, 0.5f);
 
             _player.ForceSetStateForTest(10, 95f);
             _motor.ResetMotor(knight.transform.position + new Vector3(-1.9f, 0f, 0f), 1);
@@ -303,8 +303,8 @@ namespace BloodDebt.Tests.PlayMode
 
             Assert.Less(thralls[0].Hp, 80f, "Piercing Silver must hit first enemy in beam.");
             Assert.Less(thralls[1].Hp, 80f, "Piercing Silver must pierce through to second enemy in beam!");
-            Assert.AreEqual(4, _debt.CurrentStacks, "Piercing Silver must grant +2 Blood Debt stacks per enemy hit (2*2=4).");
-            Assert.AreEqual(ammoBeforeShot, _combat.CurrentAmmo, "Piercing Silver Lv.2 hitting >=2 enemies must immediately refund +1 silver bullet.");
+            Assert.AreEqual(7, _debt.CurrentStacks, "Piercing Silver Lv.2 must grant +2/hit plus +3 multi-hit bonus Blood Debt (4+3=7).");
+            Assert.AreEqual(ammoBeforeShot - 1, _combat.CurrentAmmo, "Only Inquisitor kills and Chests replenish ammo; Piercing Silver must spend 1 bullet.");
 
             // --- Part D: Boiling Bloodwave Lv.2 breaks Sentinel shield from afar ---
             _player.RelicInventory.ForceSetLevelForTest(RelicId.BoilingBloodwave, 2);
@@ -358,8 +358,11 @@ namespace BloodDebt.Tests.PlayMode
             Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
             Assert.AreEqual(991188, _session.CurrentRunSeed);
 
-            // Grant gold to carry across themes & clear Act I Altar -> Act II Blood Fortress
+            // Grant gold & spend 2 bullets to verify gold persists AND Altar/Stage transition does NOT refill ammo
             _player.GrantGoldForTest(120);
+            Assert.IsTrue(_combat.TrySpendBullet());
+            Assert.IsTrue(_combat.TrySpendBullet());
+            Assert.AreEqual(3, _combat.CurrentAmmo);
             SacredAltar altar1 = Object.FindAnyObjectByType<SacredAltar>();
             _motor.ResetMotor(altar1.transform.position, 1);
             yield return new WaitForFixedUpdate();
@@ -372,15 +375,16 @@ namespace BloodDebt.Tests.PlayMode
             yield return null;
             yield return new WaitForFixedUpdate();
 
-            // Verify Act II (T02_BloodFortress) streamed in-scene with preserved gold & relics + T02 scaled HP (55 HP thrall / 360 HP knight)
+            // Verify Act II (T02_BloodFortress) streamed in-scene with preserved gold, ammo & relics + T02 scaled HP (520 HP knight)
             Assert.AreEqual(1, _session.CurrentStageIndex);
             Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
             Assert.AreEqual(RunPhase.Playing, _player.CurrentRunPhase);
             Assert.AreEqual(120, _player.Gold, "Gold must persist into Theme 02.");
+            Assert.AreEqual(3, _combat.CurrentAmmo, "Altar & stage transition must NOT replenish silver bullets.");
             Assert.AreEqual(1, _player.RelicInventory.OwnedCount, "Drafted Relic must persist into Theme 02.");
             BloodKnightAI t02Knight = Object.FindAnyObjectByType<BloodKnightAI>();
             Assert.IsNotNull(t02Knight);
-            Assert.AreEqual(360f, t02Knight.MaxHp, 0.5f, "Theme 02 BloodKnight must scale to 360 HP.");
+            Assert.AreEqual(520f, t02Knight.MaxHp, 0.5f, "Theme 02 BloodKnight must scale to 520 HP.");
 
             // Clear Act II Altar -> Act III Alchemical Crypt
             SacredAltar altar2 = Object.FindAnyObjectByType<SacredAltar>();
@@ -399,7 +403,7 @@ namespace BloodDebt.Tests.PlayMode
             Assert.AreEqual(2, _player.RelicInventory.OwnedCount);
             BloodKnightAI t03Knight = Object.FindAnyObjectByType<BloodKnightAI>();
             Assert.IsNotNull(t03Knight);
-            Assert.AreEqual(450f, t03Knight.MaxHp, 0.5f, "Theme 03 BloodKnight must scale to 450 HP.");
+            Assert.AreEqual(650f, t03Knight.MaxHp, 0.5f, "Theme 03 BloodKnight must scale to 650 HP.");
 
             // Clear Act III Altar -> Final Victory & clean [R] restart to Act I
             SacredAltar altar3 = Object.FindAnyObjectByType<SacredAltar>();

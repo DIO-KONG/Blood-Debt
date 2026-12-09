@@ -642,9 +642,9 @@ namespace BloodDebt.Editor
                 E("PROMPT_STAGE_ENTER", BarkSpeaker.None, "踏入雾门 · 进入 {0}（第 {1}/{2} 幕）", "Crossed Mist Gate · {0} ({1}/{2})"),
                 E("PROMPT_VICTORY", BarkSpeaker.None, "圣油重燃 · 终结血债征途！按【R】开启新一轮征战", "Sacred Oil Relit · Blood Debt Settled! Press [R] to Restart"),
                 E("PROMPT_DEFEAT", BarkSpeaker.None, "鲜血流尽或陨落——按【R】重新开始本局", "Exsanguinated — Press [R] to Retry"),
-                E("PROMPT_NO_AMMO", BarkSpeaker.None, "银弹告罄！以短剑【左键 / J】处决敌军可回填 1 枚银弹", "Out of Silver Bullets! Sword [LMB / J] kills refund +1"),
-                E("PROMPT_BULLET_REFUND", BarkSpeaker.None, "短剑处决：已回填 1 枚银弹", "Sword Execution: +1 Silver Bullet"),
-                E("PROMPT_PIERCE_REFUND", BarkSpeaker.None, "贯通银弹连穿 {0} 敌：立即返还 1 枚银弹！", "Piercing Silver x{0}: +1 Bullet Refunded!"),
+                E("PROMPT_NO_AMMO", BarkSpeaker.None, "银弹告罄！击杀教廷火铳手或开启猎人木匣可补充银弹", "Out of Silver Bullets! Kill Inquisitors or open Hunter Chests to replenish"),
+                E("PROMPT_BULLET_REFUND", BarkSpeaker.None, "击杀教廷火铳手：缴获 1 枚银弹", "Inquisitor Slain: Salvaged +1 Silver Bullet"),
+                E("PROMPT_PIERCE_REFUND", BarkSpeaker.None, "贯通银弹连穿 {0} 敌：血债激增 +3 层！", "Piercing Silver x{0}: +3 Bonus Blood Debt!"),
                 E("PROMPT_LAST_STAND", BarkSpeaker.None, "【濒死强行接管】提灯炸裂！血债 +5 · 血气锁底两成！", "[LAST STAND] Lantern Shattered! +5 Blood Debt · 20% Vitality Floor!"),
                 E("PROMPT_SHATTER_AWAKENED", BarkSpeaker.None, "提灯碎裂！{0} 层血债苏醒——全速破门撕碎防线！", "Lantern Shattered! {0} Blood Debt Awakened — Tear Through!"),
                 E("PROMPT_SHATTER_WEAK", BarkSpeaker.None, "【过早破封警告】当前仅 {0} 层血债（未满八层），伤害骤降且急速失血！", "[WARNING] Only {0} Blood Debt (<8) — Weakened Claws & Rapid Bleed!"),
@@ -698,7 +698,7 @@ namespace BloodDebt.Editor
 
             UpdateRelic($"{RelicsConfigDir}/PiercingSilver.asset", "RELIC_LORE_SILVER",
                 "Flintlock fires piercing silver slugs striking all enemies in line, doubling Blood Debt (+2 stacks/hit).",
-                "Piercing shot damage +25%; hitting >=2 targets immediately refunds +1 Silver Bullet.",
+                "Piercing shot damage +35%; hitting >=2 targets grants +3 bonus Blood Debt stacks.",
                 "Shot leaves a 1.5s scorching silver trail; kills detonate 2.5u shrapnel (+3 Blood Debt).");
 
             UpdateRelic($"{RelicsConfigDir}/BoilingBloodwave.asset", "RELIC_LORE_BLOODWAVE",
@@ -1424,11 +1424,11 @@ namespace BloodDebt.Editor
             debtFillRect.anchorMax = new Vector2(0f, 1f);
             TextMeshProUGUI debtTxt = CreateTmpText(debtBg.transform, "DebtValue", "血债 0/20 （满八层苏醒）", 15, Vector2.zero, Vector2.one, new Vector2(8f, 0f), new Vector2(-8f, 0f), TextAlignmentOptions.Center, parchmentColor, cjkFont);
 
-            // Silver Bullet Cartridges + Florin Coin Emblem + Gold + Relics
-            var bulletPips = new UnityEngine.UI.Image[3];
-            for (int i = 0; i < 3; i++)
+            // Silver Bullet Cartridges (5 max) + Florin Coin Emblem + Gold + Relics
+            var bulletPips = new UnityEngine.UI.Image[5];
+            for (int i = 0; i < 5; i++)
             {
-                var pipGo = CreateUiSpriteBox(topLeft.transform, $"BulletPip_{i}", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(22f + i * 32f, 52f), new Vector2(22f, 30f), uiKit.BulletPip, UnityEngine.UI.Image.Type.Simple, new Color(0.92f, 0.95f, 1.0f, 1f));
+                var pipGo = CreateUiSpriteBox(topLeft.transform, $"BulletPip_{i}", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(22f + i * 30f, 52f), new Vector2(22f, 30f), uiKit.BulletPip, UnityEngine.UI.Image.Type.Simple, new Color(0.92f, 0.95f, 1.0f, 1f));
                 var pipImg = pipGo.GetComponent<UnityEngine.UI.Image>();
                 pipImg.preserveAspect = true;
                 bulletPips[i] = pipImg;
@@ -1436,7 +1436,7 @@ namespace BloodDebt.Editor
 
             var coinGo = CreateUiSpriteBox(topLeft.transform, "CoinEmblem", new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-176f, 55f), new Vector2(24f, 24f), uiKit.CoinEmblem, UnityEngine.UI.Image.Type.Simple, Color.white);
             coinGo.GetComponent<UnityEngine.UI.Image>().preserveAspect = true;
-            TextMeshProUGUI goldTxt = CreateTmpText(topLeft.transform, "GoldText", "金币：0", 20, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(150f, 50f), new Vector2(-22f, 82f), TextAlignmentOptions.Right, goldColor, cjkFont);
+            TextMeshProUGUI goldTxt = CreateTmpText(topLeft.transform, "GoldText", "金币：0", 20, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(185f, 50f), new Vector2(-22f, 82f), TextAlignmentOptions.Right, goldColor, cjkFont);
             TextMeshProUGUI relicsTxt = CreateTmpText(topLeft.transform, "RelicsText", "圣物：未解锁（搜寻秘匣或祭坛）", 15, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(20f, 12f), new Vector2(-20f, 44f), TextAlignmentOptions.Left, new Color(0.88f, 0.72f, 0.72f, 1f), cjkFont);
 
             // Top-Right Language Switch & Right-Edge Altar Direction Pulse Arrow

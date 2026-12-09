@@ -31,23 +31,26 @@ MonoBehaviour:
   rollIFrameSec: 0.28
   rollCooldownSec: 0.55
   fallToRollDurationSec: 0.4
-  maxSilverBullets: 3
-  slashADamage: 20
-  slashADurationSec: 0.34
-  slashAActiveStartSec: 0.08
-  slashAActiveEndSec: 0.2
-  slashACancelSec: 0.18
-  slashBDamage: 26
-  slashBDurationSec: 0.38
-  slashBActiveStartSec: 0.08
-  slashBActiveEndSec: 0.22
-  slashBCancelSec: 0.22
+  maxSilverBullets: 5
+  slashADamage: 14
+  slashADurationSec: 0.46
+  slashAActiveStartSec: 0.12
+  slashAActiveEndSec: 0.26
+  slashACancelSec: 0.32
+  slashBDamage: 18
+  slashBDurationSec: 0.52
+  slashBActiveStartSec: 0.13
+  slashBActiveEndSec: 0.28
+  slashBCancelSec: 0.38
+  mordecaiSlashAFatigueSec: 0.24
+  mordecaiSlashBFatigueSec: 0.42
   swordHitboxSize: {x: 1.75, y: 1.45}
   swordHitboxOffset: {x: 1.05, y: 0.95}
-  flintlockDamage: 50
+  flintlockDamage: 36
   flintlockRange: 13.5
-  shootDurationSec: 0.34
-  shootFireAtSec: 0.07
+  shootDurationSec: 0.46
+  shootFireAtSec: 0.1
+  mordecaiShootFatigueSec: 0.45
   flintlockRecoilDistance: 0.4
   flintlockRecoilDurationSec: 0.1
   muzzleFlashDurationSec: 0.06
@@ -60,8 +63,8 @@ MonoBehaviour:
   viegoMaxMoveSpeedCap: 13.2
   viegoFirstJumpHeight: 3.55
   viegoDoubleJumpHeight: 2.55
-  dashDistance: 6.5
-  dashDurationSec: 0.26
+  dashDistance: 3.9
+  dashDurationSec: 0.16
   dashCooldownSec: 0.35
   roarAnimDurationSec: 0.28
   roarCancelAfterSec: 0.12

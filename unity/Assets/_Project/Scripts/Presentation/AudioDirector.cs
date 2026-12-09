@@ -16,7 +16,7 @@ namespace BloodDebt.Presentation
         [SerializeField] private DualFormHFSM player;
         [SerializeField] private MapLightingDirector lightingDirector;
         [SerializeField] private float bgmBaseVolume = 0.52f;
-        [SerializeField] private float sfxBaseVolume = 0.78f;
+        [SerializeField] private float sfxBaseVolume = 0.86f;
 
         private AudioSource _bgmHunterSource;
         private AudioSource _bgmViegoSource;
@@ -36,6 +36,8 @@ namespace BloodDebt.Presentation
         public float ViegoBgmWeight { get; private set; }
         public string LastPlayedSfxName { get; private set; } = string.Empty;
         public int TotalSfxPlayedCount { get; private set; }
+        public int AttackSfxPlayedCount { get; private set; }
+        public int HitFleshSfxPlayedCount { get; private set; }
 
         private void Awake()
         {
@@ -56,6 +58,7 @@ namespace BloodDebt.Presentation
 
         private void OnEnable()
         {
+            _lastPlayTimes.Clear();
             GameEventBus.OnFormChanged += HandleFormChanged;
             GameEventBus.OnHealthChanged += HandleHealthChanged;
             GameEventBus.OnLanternShattered += HandleLanternShattered;
@@ -68,6 +71,8 @@ namespace BloodDebt.Presentation
             CombatFeedbackBus.OnFlintlockFired += HandleFlintlockFired;
             CombatFeedbackBus.OnCombatHit += HandleCombatHit;
             CombatFeedbackBus.OnDoorBreached += HandleDoorBreached;
+            CombatFeedbackBus.OnPlayerAttackStarted += HandlePlayerAttackStarted;
+            CombatFeedbackBus.OnBloodwaveLaunched += HandleBloodwaveLaunched;
             if (lightingDirector != null)
             {
                 lightingDirector.OnLightningFlashed += HandleLightningFlashed;
@@ -88,6 +93,8 @@ namespace BloodDebt.Presentation
             CombatFeedbackBus.OnFlintlockFired -= HandleFlintlockFired;
             CombatFeedbackBus.OnCombatHit -= HandleCombatHit;
             CombatFeedbackBus.OnDoorBreached -= HandleDoorBreached;
+            CombatFeedbackBus.OnPlayerAttackStarted -= HandlePlayerAttackStarted;
+            CombatFeedbackBus.OnBloodwaveLaunched -= HandleBloodwaveLaunched;
             if (lightingDirector != null)
             {
                 lightingDirector.OnLightningFlashed -= HandleLightningFlashed;
@@ -114,7 +121,7 @@ namespace BloodDebt.Presentation
             _heartbeatSource = CreateChildSource("SFX_Heartbeat", true, grpAmb);
             _ambienceSource = CreateChildSource("SFX_Ambience", false, grpAmb);
 
-            _sfxPool = new AudioSource[8];
+            _sfxPool = new AudioSource[12];
             for (int i = 0; i < _sfxPool.Length; i++)
             {
                 _sfxPool[i] = CreateChildSource($"SFX_Combat_{i}", false, grpCombat);
@@ -214,25 +221,61 @@ namespace BloodDebt.Presentation
             }
         }
 
+        private void HandlePlayerAttackStarted(PlayerForm form, PlayerActionState state, Vector2 playerPos, int facingDir)
+        {
+            if (bank == null) return;
+            if (state == PlayerActionState.SlashA || state == PlayerActionState.SlashB)
+            {
+                float pitch = state == PlayerActionState.SlashB
+                    ? UnityEngine.Random.Range(1.02f, 1.10f)
+                    : UnityEngine.Random.Range(0.94f, 1.02f);
+                if (PlaySfxClip(bank.sfxSwordSlash, 0.95f, pitch, minCooldownSec: 0f))
+                {
+                    AttackSfxPlayedCount++;
+                }
+            }
+            else if (state == PlayerActionState.Claw1 || state == PlayerActionState.Claw2 || state == PlayerActionState.Claw3)
+            {
+                float pitch = state == PlayerActionState.Claw3
+                    ? UnityEngine.Random.Range(0.84f, 0.92f)
+                    : (state == PlayerActionState.Claw2
+                        ? UnityEngine.Random.Range(1.02f, 1.12f)
+                        : UnityEngine.Random.Range(0.94f, 1.02f));
+                if (PlaySfxClip(bank.sfxBloodClaw, 1.0f, pitch, minCooldownSec: 0f))
+                {
+                    AttackSfxPlayedCount++;
+                }
+            }
+        }
+
+        private void HandleBloodwaveLaunched(Vector2 origin, int facingDir)
+        {
+            if (bank == null) return;
+            PlaySfxClip(bank.sfxBloodwaveCast, 0.95f, UnityEngine.Random.Range(0.95f, 1.06f), minCooldownSec: 0.05f);
+        }
+
         private void HandleCombatHit(HitContext ctx)
         {
             if (bank == null) return;
             if (ctx.Outcome == DamageOutcome.BlockedClang)
             {
-                PlaySfxClip(bank.sfxShieldClang, 0.85f, UnityEngine.Random.Range(0.94f, 1.08f));
+                PlaySfxClip(bank.sfxShieldClang, 0.88f, UnityEngine.Random.Range(0.94f, 1.08f), minCooldownSec: 0.03f);
             }
             else if (ctx.Outcome == DamageOutcome.Killed)
             {
-                PlaySfxClip(bank.sfxKillBurst, 0.82f, UnityEngine.Random.Range(0.92f, 1.06f));
+                // Layer visceral slash impact WITH kill burst so one-shot kills after a door breach hit as hard as elite hits.
+                if (PlaySfxClip(bank.sfxHitFlesh, 0.84f, UnityEngine.Random.Range(0.93f, 1.07f), minCooldownSec: 0.02f))
+                {
+                    HitFleshSfxPlayedCount++;
+                }
+                PlaySfxClip(bank.sfxKillBurst, 0.84f, UnityEngine.Random.Range(0.92f, 1.06f), minCooldownSec: 0.03f);
             }
             else if (ctx.Outcome == DamageOutcome.Hit)
             {
-                PlaySfxClip(bank.sfxHitFlesh, 0.70f, UnityEngine.Random.Range(0.93f, 1.09f));
-            }
-
-            if (ctx.Kind == AttackKind.RelicBoilingBloodwave)
-            {
-                PlaySfxClip(bank.sfxBloodwaveCast, 0.65f, 1.0f, minCooldownSec: 0.12f);
+                if (PlaySfxClip(bank.sfxHitFlesh, 0.82f, UnityEngine.Random.Range(0.93f, 1.09f), minCooldownSec: 0.02f))
+                {
+                    HitFleshSfxPlayedCount++;
+                }
             }
         }
 
@@ -267,18 +310,17 @@ namespace BloodDebt.Presentation
             if (bank != null) PlaySfxClip(bank.sfxUiClick, 0.65f, UnityEngine.Random.Range(0.98f, 1.04f));
         }
 
-        private void PlaySfxClip(AudioClip clip, float volumeScale, float pitch, float minCooldownSec = 0.045f)
+        private bool PlaySfxClip(AudioClip clip, float volumeScale, float pitch, float minCooldownSec = 0.045f)
         {
-            if (clip == null || _sfxPool == null || _sfxPool.Length == 0) return;
+            if (clip == null || _sfxPool == null || _sfxPool.Length == 0) return false;
             float now = Time.unscaledTime;
-            if (_lastPlayTimes.TryGetValue(clip.name, out float lastAt) && now - lastAt < minCooldownSec)
+            if (minCooldownSec > 0f && _lastPlayTimes.TryGetValue(clip.name, out float lastAt) && now - lastAt < minCooldownSec)
             {
-                return;
+                return false;
             }
             _lastPlayTimes[clip.name] = now;
 
-            AudioSource src = _sfxPool[_sfxCursor];
-            _sfxCursor = (_sfxCursor + 1) % _sfxPool.Length;
+            AudioSource src = AcquireFreeSfxSource();
             if (src != null)
             {
                 src.pitch = pitch;
@@ -286,6 +328,25 @@ namespace BloodDebt.Presentation
             }
             LastPlayedSfxName = clip.name;
             TotalSfxPlayedCount++;
+            return true;
+        }
+
+        private AudioSource AcquireFreeSfxSource()
+        {
+            for (int i = 0; i < _sfxPool.Length; i++)
+            {
+                int idx = (_sfxCursor + i) % _sfxPool.Length;
+                AudioSource candidate = _sfxPool[idx];
+                if (candidate != null && !candidate.isPlaying)
+                {
+                    _sfxCursor = (idx + 1) % _sfxPool.Length;
+                    return candidate;
+                }
+            }
+
+            AudioSource fallback = _sfxPool[_sfxCursor];
+            _sfxCursor = (_sfxCursor + 1) % _sfxPool.Length;
+            return fallback;
         }
 
         private void Update()
@@ -315,15 +376,7 @@ namespace BloodDebt.Presentation
                 if (cur != _lastPlayerState)
                 {
                     _lastPlayerState = cur;
-                    if (cur == PlayerActionState.SlashA || cur == PlayerActionState.SlashB)
-                    {
-                        PlaySfxClip(bank.sfxSwordSlash, 0.76f, UnityEngine.Random.Range(0.96f, 1.08f));
-                    }
-                    else if (cur == PlayerActionState.Claw1 || cur == PlayerActionState.Claw2 || cur == PlayerActionState.Claw3)
-                    {
-                        PlaySfxClip(bank.sfxBloodClaw, 0.78f, UnityEngine.Random.Range(0.95f, 1.12f));
-                    }
-                    else if (cur == PlayerActionState.Reload)
+                    if (cur == PlayerActionState.Reload)
                     {
                         PlaySfxClip(bank.sfxFlintlockCock, 0.65f, 1.05f);
                     }

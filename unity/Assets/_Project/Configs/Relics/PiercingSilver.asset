@@ -19,10 +19,10 @@ MonoBehaviour:
   upgradeCostLv2: 60
   upgradeCostLv3: 110
   descLv1Zh: "\u706B\u94F3\u5347\u7EA7\u4E3A\u8D2F\u7A7F\u76F4\u7EBF\u5168\u4F53\u654C\u519B\u7684\u7A7F\u7532\u94F6\u5F39\uFF0C\u6BCF\u6B21\u547D\u4E2D\u53CC\u500D\u53E0\u52A0\u8840\u503A\uFF08\u6BCF\u4EBA +2 \u5C42\uFF09"
-  descLv2Zh: "\u8D2F\u7A7F\u4F24\u5BB3\u63D0\u5347 25%\uFF1B\u5355\u53D1\u8D2F\u7A7F\u547D\u4E2D\u4E24\u540D\u4EE5\u4E0A\u654C\u519B\u65F6\uFF0C\u7ACB\u5373\u8FD4\u8FD8 1 \u679A\u94F6\u5F39"
+  descLv2Zh: "\u8D2F\u7A7F\u4F24\u5BB3\u63D0\u5347 35%\uFF1B\u5355\u53D1\u8D2F\u7A7F\u547D\u4E2D\u4E24\u540D\u4EE5\u4E0A\u654C\u519B\u65F6\uFF0C\u989D\u5916\u53E0\u52A0 3 \u5C42\u8840\u503A"
   descLv3Zh: "\u5F39\u9053\u6B8B\u7559 1.5 \u79D2\u70BD\u94F6\u707C\u70E7\u706B\u7EBF\uFF1B\u51FB\u6740\u76EE\u6807\u89E6\u53D1 2.5 \u7C73\u94F6\u5C51\u7206\u6563\uFF08\u989D\u5916 +3 \u5C42\u8840\u503A\uFF09"
   descLv1En: Flintlock fires piercing silver slugs striking all enemies in line, doubling Blood Debt (+2 stacks/hit).
-  descLv2En: Piercing shot damage +25%; hitting >=2 targets immediately refunds +1 Silver Bullet.
+  descLv2En: Piercing shot damage +35%; hitting >=2 targets grants +3 bonus Blood Debt stacks.
   descLv3En: Shot leaves a 1.5s scorching silver trail; kills detonate 2.5u shrapnel (+3 Blood Debt).
   loreFootnoteKey: RELIC_LORE_SILVER
   lv1:
@@ -45,7 +45,7 @@ MonoBehaviour:
     radiusOrRange: 0
     baseDamage: 0
     stackDamageScale: 2
-    damageMultiplier: 1.25
+    damageMultiplier: 1.35
     hpThreshold: 0
     shieldPerHitFrac: 0
     shieldCapFrac: 0
@@ -61,7 +61,7 @@ MonoBehaviour:
     radiusOrRange: 0
     baseDamage: 0
     stackDamageScale: 2
-    damageMultiplier: 1.25
+    damageMultiplier: 1.35
     hpThreshold: 0
     shieldPerHitFrac: 0
     shieldCapFrac: 0

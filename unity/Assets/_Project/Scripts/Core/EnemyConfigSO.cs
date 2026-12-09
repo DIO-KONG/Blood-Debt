@@ -25,6 +25,7 @@ namespace BloodDebt.Core
         public float recoilStepSpeed = 3.2f;
         public int bloodDebtReward = 1;
         public int goldReward = 8;
+        public int ammoRewardOnKill = 0;
         public bool isElite;
         public bool isHighArmor;
         public bool grantsMajorKillHeal;

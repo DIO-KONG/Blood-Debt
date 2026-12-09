@@ -29,6 +29,7 @@ MonoBehaviour:
   recoilStepSpeed: 3.2
   bloodDebtReward: 1
   goldReward: 8
+  ammoRewardOnKill: 0
   isElite: 0
   isHighArmor: 0
   grantsMajorKillHeal: 0

@@ -342,7 +342,8 @@ namespace BloodDebt.Gameplay.Enemies
                     TargetIsHighArmor = config != null && config.isHighArmor,
                     GrantsMajorKillHeal = config != null && (config.isElite || config.grantsMajorKillHeal),
                     BloodDebtReward = config != null ? config.bloodDebtReward : 1,
-                    GoldReward = config != null ? config.goldReward : 8
+                    GoldReward = config != null ? config.goldReward : 8,
+                    AmmoReward = config != null ? config.ammoRewardOnKill : 0
                 };
             }
 

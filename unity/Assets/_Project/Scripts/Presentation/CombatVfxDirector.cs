@@ -23,8 +23,6 @@ namespace BloodDebt.Presentation
         [SerializeField] private Sprite[] piercingBeamFrames;
         [SerializeField] private Sprite[] hitSparkFrames;
 
-        private PlayerActionState _lastPlayerAction = PlayerActionState.Idle;
-
         public int TotalVfxSpawned { get; private set; }
 
         private void Awake()
@@ -61,6 +59,7 @@ namespace BloodDebt.Presentation
         {
             CombatFeedbackBus.OnFlintlockFired += HandleFlintlockFired;
             CombatFeedbackBus.OnCombatHit += HandleCombatHit;
+            CombatFeedbackBus.OnPlayerAttackStarted += HandlePlayerAttackStarted;
             GameEventBus.OnLanternShattered += HandleLanternShattered;
         }
 
@@ -68,39 +67,27 @@ namespace BloodDebt.Presentation
         {
             CombatFeedbackBus.OnFlintlockFired -= HandleFlintlockFired;
             CombatFeedbackBus.OnCombatHit -= HandleCombatHit;
+            CombatFeedbackBus.OnPlayerAttackStarted -= HandlePlayerAttackStarted;
             GameEventBus.OnLanternShattered -= HandleLanternShattered;
         }
 
-        private void Update()
+        private void HandlePlayerAttackStarted(PlayerForm form, PlayerActionState cur, Vector2 playerPos, int facing)
         {
-            if (player == null) player = FindAnyObjectByType<DualFormHFSM>();
-            if (player == null) return;
-
-            PlayerActionState cur = player.CurrentState;
-            if (cur != _lastPlayerAction)
+            int dir = facing >= 0 ? 1 : -1;
+            if (cur == PlayerActionState.SlashA || cur == PlayerActionState.SlashB)
             {
-                _lastPlayerAction = cur;
-                int facing = player.transform.localScale.x < 0f ? -1 : 1;
-                if (player.TryGetComponent(out PlayerController2D motor))
-                {
-                    facing = motor.FacingDirection;
-                }
-
-                if (cur == PlayerActionState.SlashA || cur == PlayerActionState.SlashB)
-                {
-                    Vector3 arcPos = player.transform.position + new Vector3(facing * 0.95f, 1.0f, 0f);
-                    float flipY = cur == PlayerActionState.SlashB ? -1f : 1f;
-                    Color slashCol = new Color(0.88f, 0.90f, 0.95f, 0.80f);
-                    SpawnVfx(swordSlashFrames, arcPos, new Vector3(facing * 1.05f, flipY * 1.05f, 1f), 0f, 26f, slashCol, new Color(slashCol.r, slashCol.g, slashCol.b, 0.15f), Vector2.zero, false, 6);
-                }
-                else if (cur == PlayerActionState.Claw1 || cur == PlayerActionState.Claw2 || cur == PlayerActionState.Claw3)
-                {
-                    Vector3 arcPos = player.transform.position + new Vector3(facing * 1.15f, 1.05f, 0f);
-                    float flipY = cur == PlayerActionState.Claw2 ? -1f : 1f;
-                    float sc = cur == PlayerActionState.Claw3 ? 1.25f : 1.05f;
-                    Color clawCol = new Color(0.95f, 0.85f, 0.88f, 0.80f);
-                    SpawnVfx(bloodClawFrames, arcPos, new Vector3(facing * sc, flipY * sc, 1f), 0f, 24f, clawCol, new Color(clawCol.r, clawCol.g, clawCol.b, 0.15f), new Vector2(facing * 0.8f, 0f), false, 7);
-                }
+                Vector3 arcPos = new Vector3(playerPos.x + dir * 0.95f, playerPos.y + 1.0f, 0f);
+                float flipY = cur == PlayerActionState.SlashB ? -1f : 1f;
+                Color slashCol = new Color(0.88f, 0.90f, 0.95f, 0.80f);
+                SpawnVfx(swordSlashFrames, arcPos, new Vector3(dir * 1.05f, flipY * 1.05f, 1f), 0f, 26f, slashCol, new Color(slashCol.r, slashCol.g, slashCol.b, 0.15f), Vector2.zero, false, 6);
+            }
+            else if (cur == PlayerActionState.Claw1 || cur == PlayerActionState.Claw2 || cur == PlayerActionState.Claw3)
+            {
+                Vector3 arcPos = new Vector3(playerPos.x + dir * 1.15f, playerPos.y + 1.05f, 0f);
+                float flipY = cur == PlayerActionState.Claw2 ? -1f : 1f;
+                float sc = cur == PlayerActionState.Claw3 ? 1.25f : 1.05f;
+                Color clawCol = new Color(0.95f, 0.85f, 0.88f, 0.80f);
+                SpawnVfx(bloodClawFrames, arcPos, new Vector3(dir * sc, flipY * sc, 1f), 0f, 24f, clawCol, new Color(clawCol.r, clawCol.g, clawCol.b, 0.15f), new Vector2(dir * 0.8f, 0f), false, 7);
             }
         }
 

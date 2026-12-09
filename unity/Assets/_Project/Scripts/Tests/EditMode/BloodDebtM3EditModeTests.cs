@@ -20,7 +20,7 @@ namespace BloodDebt.Tests.EditMode
                 "Assets/_Project/Configs/Themes/T02_BloodFortress.asset",
                 "Assets/_Project/Configs/Themes/T03_AlchemicalCrypt.asset"
             };
-            float[] expectedKnightHp = { 280f, 360f, 450f };
+            float[] expectedKnightHp = { 400f, 520f, 650f };
             float[] expectedPriestHp = { 75f, 95f, 120f };
             float[] expectedBatHp = { 35f, 50f, 65f };
 
@@ -77,19 +77,29 @@ namespace BloodDebt.Tests.EditMode
             Assert.IsTrue(priestDriver.HasAction("idle"));
             Assert.IsTrue(priestDriver.HasAction("cast"));
 
-            // BloodKnight elite heavy cleave + super armor
+            // BloodKnight elite heavy cleave + super armor + buffed HP & faster attack speed
             GameObject knight = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Enemies/BloodKnight.prefab");
             Assert.IsNotNull(knight);
             BloodKnightAI knightAi = knight.GetComponent<BloodKnightAI>();
             Assert.IsNotNull(knightAi);
             Assert.IsTrue(knightAi.Config.isElite);
             Assert.IsTrue(knightAi.Config.hasSuperArmor);
+            Assert.AreEqual(400f, knightAi.Config.maxHp, 0.01f);
+            Assert.LessOrEqual(knightAi.Config.windupSec, 0.45f, "Buffed BloodKnight must wind up faster.");
+            Assert.LessOrEqual(knightAi.Config.cooldownSec, 0.70f, "Buffed BloodKnight must have shorter attack cooldown.");
             Assert.AreEqual(38f, knightAi.Config.attackDamage, 0.01f);
             ActorAnimatorDriver knightDriver = knight.GetComponent<ActorAnimatorDriver>();
             Assert.IsTrue(knightDriver.HasAction("idle"));
             Assert.IsTrue(knightDriver.HasAction("walk"));
             Assert.IsTrue(knightDriver.HasAction("cleave"));
             Assert.IsTrue(knightDriver.HasAction("death"));
+
+            // Verify ONLY Inquisitor grants ammo on kill
+            EnemyConfigSO inqCfg = AssetDatabase.LoadAssetAtPath<EnemyConfigSO>("Assets/_Project/Configs/Enemies/InquisitorConfig.asset");
+            EnemyConfigSO thrallCfg = AssetDatabase.LoadAssetAtPath<EnemyConfigSO>("Assets/_Project/Configs/Enemies/BloodThrallConfig.asset");
+            Assert.AreEqual(1, inqCfg.ammoRewardOnKill, "Inquisitor must grant +1 ammo on kill.");
+            Assert.AreEqual(0, thrallCfg.ammoRewardOnKill, "BloodThrall must not grant ammo on kill.");
+            Assert.AreEqual(0, knightAi.Config.ammoRewardOnKill, "BloodKnight must not grant ammo on kill.");
         }
 
         [Test]
