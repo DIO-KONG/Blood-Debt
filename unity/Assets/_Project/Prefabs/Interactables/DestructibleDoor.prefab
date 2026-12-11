@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8124150602408430280}
   - component: {fileID: 4086635574518050831}
   - component: {fileID: 3970020371684955807}
-  - component: {fileID: 5731430581092004286}
+  - component: {fileID: 2703473496169100816}
   m_Layer: 15
   m_Name: DestructibleDoor
   m_TagString: Untagged
@@ -140,7 +140,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 2}
   m_EdgeRadius: 0
---- !u!114 &5731430581092004286
+--- !u!114 &2703473496169100816
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

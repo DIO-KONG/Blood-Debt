@@ -68,7 +68,10 @@ namespace BloodDebt.Core
         HazardSpike = 5,
         RelicOverloadShatter = 6,
         RelicBoilingBloodwave = 7,
-        RelicBurningZone = 8
+        RelicBurningZone = 8,
+        HazardExplosion = 9,
+        HazardFlame = 10,
+        HazardAcid = 11
     }
 
     public enum DamageOutcome
@@ -82,7 +85,8 @@ namespace BloodDebt.Core
     public enum InteractableKind
     {
         HunterChest = 0,
-        SacredAltar = 1
+        SacredAltar = 1,
+        LoreTablet = 2
     }
 
     public enum RunPhase

@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 8041832643575415500
+    rid: 8041832700620309258
   m_FalloffIntensity: 0.68
   m_Color: {r: 0.95, g: 0.16, b: 0.24, a: 1}
   m_Intensity: 0.26
@@ -96,7 +96,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 8041832643575415500
+    - rid: 8041832700620309258
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3
@@ -104,7 +104,7 @@ MonoBehaviour:
           rid: -2
         m_Provider2DCache:
           rid: -2
---- !u!1 &5558243482978067925
+--- !u!1 &5996461084660271329
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -112,8 +112,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5902048154908355789}
-  - component: {fileID: 1382939351714957501}
+  - component: {fileID: 843614753403398811}
+  - component: {fileID: 7572500337345693484}
   m_Layer: 0
   m_Name: ContactShadow
   m_TagString: Untagged
@@ -121,13 +121,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5902048154908355789
+--- !u!4 &843614753403398811
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5558243482978067925}
+  m_GameObject: {fileID: 5996461084660271329}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -136,14 +136,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7420555588548150030}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &1382939351714957501
+--- !u!212 &7572500337345693484
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5558243482978067925}
+  m_GameObject: {fileID: 5996461084660271329}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -211,8 +211,8 @@ GameObject:
   - component: {fileID: 5906584331276992672}
   - component: {fileID: 2984251935590651096}
   - component: {fileID: 8067236678832056858}
-  - component: {fileID: 4919595329721428263}
-  - component: {fileID: 1886469055304370541}
+  - component: {fileID: 485873880761435877}
+  - component: {fileID: 7023100235488431909}
   m_Layer: 12
   m_Name: BloodBat
   m_TagString: Untagged
@@ -234,7 +234,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 469080132772995733}
-  - {fileID: 5902048154908355789}
+  - {fileID: 843614753403398811}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &2604026902616370910
@@ -408,7 +408,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: BloodDebt.Gameplay::BloodDebt.Gameplay.Enemies.BloodBatAI
   config: {fileID: 11400000, guid: 5d99eec0722904aaea63171a7780bad6, type: 2}
---- !u!114 &4919595329721428263
+--- !u!114 &485873880761435877
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -420,12 +420,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39041ba6c7d4b45da8ef723ae777c97e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BloodDebt.Gameplay::BloodDebt.Gameplay.Animation.ActorContactShadow
-  shadowRenderer: {fileID: 1382939351714957501}
+  shadowRenderer: {fileID: 7572500337345693484}
   rayOriginOffsetY: 0
   maxGroundDistance: 4.5
   baseScale: {x: 0.85, y: 0.72}
   maxAlpha: 0.58
---- !u!114 &1886469055304370541
+--- !u!114 &7023100235488431909
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -25,6 +25,7 @@ namespace BloodDebt.Core
             public int totalKillsCareer = 0;
             public int[] upgradeLevels = new int[6];
             public bool[] unlockedNewRelics = new bool[3]; // RelicId 3, 4, 5
+            public bool[] discoveredLoreTablets = new bool[3]; // T01, T02, T03 environmental tablets
             public bool trueEndingUnlocked = false;
         }
 
@@ -66,6 +67,36 @@ namespace BloodDebt.Core
         public static int TotalVictories { get { LoadIfNeeded(); return _data.totalVictories; } }
         public static int TotalKillsCareer { get { LoadIfNeeded(); return _data.totalKillsCareer; } }
         public static bool TrueEndingUnlocked { get { LoadIfNeeded(); return _data.trueEndingUnlocked; } }
+        public static int DiscoveredLoreCount
+        {
+            get
+            {
+                LoadIfNeeded();
+                int count = 0;
+                for (int i = 0; i < _data.discoveredLoreTablets.Length; i++)
+                {
+                    if (_data.discoveredLoreTablets[i]) count++;
+                }
+                return count;
+            }
+        }
+
+        public static bool IsLoreTabletDiscovered(int tabletIndex)
+        {
+            LoadIfNeeded();
+            return tabletIndex >= 0 && tabletIndex < _data.discoveredLoreTablets.Length && _data.discoveredLoreTablets[tabletIndex];
+        }
+
+        public static bool MarkLoreTabletDiscovered(int tabletIndex)
+        {
+            LoadIfNeeded();
+            if (tabletIndex < 0 || tabletIndex >= _data.discoveredLoreTablets.Length) return false;
+            if (_data.discoveredLoreTablets[tabletIndex]) return false;
+            _data.discoveredLoreTablets[tabletIndex] = true;
+            Save();
+            OnMetaProfileChanged?.Invoke();
+            return true;
+        }
 
         // Derived Sanctum Modifiers (all 0 / 1.0x at Lv.0 to preserve M2-M6 baseline)
         public static float BonusMaxHp => LanternHpBonuses[GetUpgradeLevel(MetaUpgradeId.LanternCapacity)];
@@ -386,6 +417,16 @@ namespace BloodDebt.Core
                     Array.Copy(d.unlockedNewRelics, fixedRelics, Mathf.Min(d.unlockedNewRelics.Length, 3));
                 }
                 d.unlockedNewRelics = fixedRelics;
+            }
+
+            if (d.discoveredLoreTablets == null || d.discoveredLoreTablets.Length != 3)
+            {
+                var fixedLore = new bool[3];
+                if (d.discoveredLoreTablets != null)
+                {
+                    Array.Copy(d.discoveredLoreTablets, fixedLore, Mathf.Min(d.discoveredLoreTablets.Length, 3));
+                }
+                d.discoveredLoreTablets = fixedLore;
             }
         }
     }

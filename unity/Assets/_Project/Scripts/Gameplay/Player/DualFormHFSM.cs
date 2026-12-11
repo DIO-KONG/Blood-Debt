@@ -461,6 +461,19 @@ namespace BloodDebt.Gameplay.Player
                     }
                     _motor.SetDodgeLayer(true);
                     _motor.SweepForwardDoorBreach(_motor.FacingDirection, dashSpeed);
+                    float hpBeforeHazardDash = CurrentHp;
+                    _combat.ExecuteDashHazardSweep(
+                        (Vector2)transform.position + new Vector2(_motor.FacingDirection * 0.45f, 1.0f),
+                        _debt,
+                        ref hpBeforeHazardDash,
+                        MaxHp,
+                        out int hazardDashGold);
+                    if (!Mathf.Approximately(hpBeforeHazardDash, CurrentHp))
+                    {
+                        CurrentHp = hpBeforeHazardDash;
+                        GameEventBus.RaiseHealthChanged(CurrentHp, MaxHp, _debt.IsDrainFrozen);
+                    }
+                    AddGold(hazardDashGold);
                     if (_relics != null)
                     {
                         int spikesLv = _relics.GetLevel(RelicId.CrimsonPhantomSpikes);
@@ -1105,9 +1118,16 @@ namespace BloodDebt.Gameplay.Player
 
             if (CurrentHp <= 0f)
             {
-                string causeKey = request.Kind == AttackKind.HazardSpike
-                    ? "CAUSE_SPIKES"
-                    : (request.Kind == AttackKind.EnemyProjectile ? "CAUSE_ENEMY_SHOT" : "CAUSE_ENEMY_MELEE");
+                string causeKey;
+                switch (request.Kind)
+                {
+                    case AttackKind.HazardSpike: causeKey = "CAUSE_SPIKES"; break;
+                    case AttackKind.HazardFlame: causeKey = "CAUSE_FLAME"; break;
+                    case AttackKind.HazardAcid: causeKey = "CAUSE_ACID"; break;
+                    case AttackKind.HazardExplosion: causeKey = "CAUSE_EXPLOSION"; break;
+                    case AttackKind.EnemyProjectile: causeKey = "CAUSE_ENEMY_SHOT"; break;
+                    default: causeKey = "CAUSE_ENEMY_MELEE"; break;
+                }
                 DieFromBleedOrDamage(causeKey);
                 return new DamageReport { Outcome = DamageOutcome.Killed, AppliedDamage = request.Amount };
             }

@@ -893,3 +893,116 @@ MonoBehaviour:
     speaker: 0
     zh: "\uFF5C \u3010\u8840\u738B\u51A0\u5195\u8FBE\u6210\u3011\u771F\u7ED3\u5C40\u5DF2\u6C38\u6052\u94ED\u523B\uFF01"
     en: '| [TRUE CROWN] Final Reckoning Cleared!'
+  - key: BOSS_T01_TITLE
+    speaker: 0
+    zh: "\u94C1\u95F8\u5904\u5211\u957F \xB7 \u52A0\u6587"
+    en: GAVIN, WARDEN OF THE PORTCULLIS
+  - key: BOSS_T01_SUBTITLE
+    speaker: 0
+    zh: "\u7B2C\u4E00\u5E55\u5173\u5E95\u9547\u5B88\u8005 \xB7 \u5916\u57CE\u94C1\u95F8\u8840\u9A91\u58EB"
+    en: "Act I Gatekeeper \xB7 Knight of the Rain-Swept Rampart"
+  - key: BOSS_T01_P2_BARK
+    speaker: 0
+    zh: "\u3010\u52A0\u6587 \xB7 \u4E8C\u9636\u6BB5\u3011\u300C\u5439\u54CD\u89D2\u53F7\uFF0C\u653E\u8840\u4EC6\u6495\u788E\u64C5\u95EF\u8005\uFF01\u300D"
+    en: "[Gavin \xB7 Phase II] \"Sound the horn! Release the thralls!\""
+  - key: BOSS_T02_TITLE
+    speaker: 0
+    zh: "\u7329\u7EA2\u53CC\u5B50 \xB7 \u8840\u796D\u53F8\u4E0E\u5815\u843D\u4F8D\u536B"
+    en: TWIN WARDENS OF THE CLOISTER
+  - key: BOSS_T02_SUBTITLE
+    speaker: 0
+    zh: "\u7B2C\u4E8C\u5E55\u5173\u5E95\u9547\u5B88\u8005 \xB7 \u8981\u585E\u5408\u51FB\u53CC\u9996\u9886"
+    en: "Act II Twin Bosses \xB7 Blood Priest & Fallen Vanguard"
+  - key: BOSS_T02_P2_BARK
+    speaker: 0
+    zh: "\u3010\u7329\u7EA2\u53CC\u5B50 \xB7 \u72C2\u66B4\u3011\u300C\u8840\u8A93\u5171\u9E23\u5DF2\u6210\uFF0C\u4EE5\u5723\u676F\u6B8B\u8840\u71C3\u5C3D\u6B64\u5730\uFF01\u300D"
+    en: "[Twin Wardens \xB7 Enraged] \"Blood pact surges\u2014burn them in crimson!\""
+  - key: BOSS_T03_TITLE
+    speaker: 0
+    zh: "\u5EB7\u62C9\u5FB7\xB7\u51AF\xB7\u5FB7\u62C9\u80AF"
+    en: KONRAD VON DRAKEN
+  - key: BOSS_T03_SUBTITLE
+    speaker: 0
+    zh: "\u7B2C\u4E09\u5E55\u7EC8\u5C40\u6B7B\u654C \xB7 \u53DB\u519B\u7EDF\u5E05\uFF08\u74E6\u83B1\u91CC\u4E4C\u65AF\u76DF\u7EA6\u62A4\u9635\uFF09"
+    en: "Act III Arch-Nemesis \xB7 Rebel Commander & Crypt Pact"
+  - key: BOSS_T03_P2_BARK
+    speaker: 0
+    zh: "\u3010\u5EB7\u62C9\u5FB7 \xB7 \u51B3\u6B7B\u3011\u300C\u74E6\u83B1\u91CC\u4E4C\u65AF\u7684\u79D8\u5BC6\uFF0C\u7EDD\u4E0D\u4F1A\u843D\u5165\u4EA1\u7075\u624B\u91CC\uFF01\u300D"
+    en: "[Konrad \xB7 Phase II] \"Valerius's secret shall never reach the dead!\""
+  - key: BOSS_PHASE2_TAG
+    speaker: 0
+    zh: "\u72C2\u66B4\u4E8C\u9636\u6BB5"
+    en: PHASE II
+  - key: BOSS_DEFEATED_FMT
+    speaker: 0
+    zh: "\u3010\u9996\u9886\u8BA8\u4F10\u3011{0} \u5DF2\u4F0F\u8BDB \xB7 \u63A0\u83B7\u8D4F\u91D1 +{1} \u91D1"
+    en: "[BOSS SLAIN] {0} defeated \xB7 Bounty +{1} Gold"
+  - key: PROMPT_LORE_READ
+    speaker: 0
+    zh: "\u6309 [E] \u94ED\u8BFB\u53E4\u65E7\u77F3\u7891"
+    en: Press [E] to Inspect Lore Tablet
+  - key: LORE_MODAL_STAMP
+    speaker: 0
+    zh: "\u2014\u2014 \u5DF2\u6C38\u4E45\u94ED\u523B\u5165\u300A\u8840\u503A\u624B\u672D\u300B / Recorded in Codex \u2014\u2014"
+    en: -- Recorded in Blood Debt Codex --
+  - key: LORE_MODAL_CLOSE
+    speaker: 0
+    zh: "\u5408\u5377\u7EE7\u7EED [E / Esc]"
+    en: 'Close [E / Esc]'
+  - key: LORE_T01_TITLE
+    speaker: 0
+    zh: "\u94C1\u95F8\u6212\u4E25\u8BCF\u4E66 \xB7 \u5916\u57CE\u6B8B\u7891"
+    en: "Portcullis Edict \xB7 Outer Wall Tablet"
+  - key: LORE_T01_BODY
+    speaker: 0
+    zh: "\u201C\u81EA\u4ECA\u591C\u8D77\uFF0C\u5723\u94F6\u6559\u56E2\u4E0E\u5FB7\u62C9\u80AF\u519B\u56E2\u8054\u5408\u5C01\u9501\u5916\u57CE\u4E5D\u9053\u94C1\u95F8\u3002\u51E1\u89C1\u63D0\u9752\u94DC\u706F\u4E4B\u53DB\u5F92\u83AB\u5FB7\u51EF\uFF0C\u683C\u6740\u52FF\u8BBA\uFF1B\u82E5\u5176\u6253\u7834\u63D0\u706F\u5316\u4F5C\u53E4\u738B\u8840\u5F71\uFF0C\u7ACB\u5373\u711A\u6BC1\u706B\u836F\u62D2\u9A6C\u4EE5\u963B\u5176\u52BF\u3002\u201D\n\n\u2014\u2014 \u67A2\u673A\u5927\u4E3B\u6559 \u74E6\u83B1\u91CC\u4E4C\u65AF\xB7\u535A\u5C14\u5409\u4E9A \u624B\u4EE4"
+    en: '"From this dusk onward, the Silver Inquisition and House Draken seal all outer portcullis gates. Slay the lantern-bearer Mordecai on sight; should he shatter his lantern and unleash the Blood Shadow, ignite the blackpowder barricades at all costs."
+
+
+      -- Seal of Archbishop Valerius Borgia'
+  - key: LORE_T02_TITLE
+    speaker: 0
+    zh: "\u4F0A\u82CF\u5C14\u5FB7\u788E\u88C2\u94F6\u7C2A \xB7 \u8981\u585E\u5BC6\u672D"
+    en: "Isolde's Shattered Hairpin \xB7 Fortress Ledger"
+  - key: LORE_T02_BODY
+    speaker: 0
+    zh: "\u201C\u738B\u540E\u4F0A\u82CF\u5C14\u5FB7\xB7\u51AF\xB7\u5361\u65AF\u5766\u56E0\u5E76\u975E\u75C5\u901D\u4E8E\u6DF1\u5BAB\u3002\u5EB7\u62C9\u5FB7\u5728\u8981\u585E\u949F\u697C\u4E4B\u4E0B\u62E6\u622A\u4E86\u5979\u7684\u9A6C\u8F66\uFF0C\u800C\u5723\u6CB9\u796D\u575B\u7684\u7B2C\u4E00\u7F15\u706B\u5149\uFF0C\u6B63\u662F\u7531\u5979\u5FC3\u53E3\u62BD\u51FA\u7684\u7EAF\u94F6\u957F\u9489\u70B9\u71C3\u3002\u201D\n\n\u2014\u2014 \u5931\u540D\u5B88\u591C\u4EBA\u7559\u5728\u706B\u76C6\u7070\u70EC\u4E0B\u7684\u5B57\u6761"
+    en: '"Queen Isolde von Carstein never succumbed to illness. Konrad ambushed her carriage beneath the fortress belfry; the very first flame of the Sacred Altars was kindled with the silver spike torn from her heart."
+
+
+      -- Unsigned note hidden beside the fortress brazier'
+  - key: LORE_T03_TITLE
+    speaker: 0
+    zh: "\u5730\u7A96\u94F6\u68FA\u5BC6\u5951 \xB7 \u70BC\u91D1\u624B\u8BB0"
+    en: "Silver Crypt Pact \xB7 Alchemist's Ledger"
+  - key: LORE_T03_BODY
+    speaker: 0
+    zh: "\u201C\u5723\u6CB9\u63D0\u706F\u4ECE\u4E0D\u662F\u4E3A\u4E86\u62EF\u6551\u730E\u624B\uFF0C\u5B83\u53EA\u662F\u4E00\u5EA7\u5FAE\u7F29\u70BC\u91D1\u7089\uFF1A\u628A\u83AB\u5FB7\u51EF\u996E\u4E0B\u7684\u6BCF\u4E00\u6EF4\u9C9C\u8840\u63D0\u7EAF\u4E3A\u53EF\u88AB\u6536\u5272\u7684\u2018\u8840\u503A\u2019\u3002\u5F53\u5341\u5C42\u8840\u503A\u76C8\u6EE1\uFF0C\u53E4\u738B\u7684\u7075\u9B42\u4E0E\u83AB\u5FB7\u51EF\u7684\u9AB8\u9AA8\u5C06\u5728\u5730\u7A96\u5C3D\u5934\u4E00\u5E76\u5F52\u4F4D\u3002\u201D\n\n\u2014\u2014 \u5927\u4E3B\u6559\u79C1\u5BC6\u624B\u7A3F\u7B2C\u67D2\u9875"
+    en: '"The Bronze Lantern was never forged to save the hunter; it is an alchemical alembic refining spilled gore into harvestable Blood Debt. When ten stacks boil over, both the ancient king''s shade and the hunter''s marrow belong to the Crypt Pact."
+
+
+      -- Archbishop''s Secret Codex, Folio VII'
+  - key: FCT_BOOM
+    speaker: 0
+    zh: "\u7206\u8F70!"
+    en: BOOM!
+  - key: FCT_BURN
+    speaker: 0
+    zh: "\u707C\u70E7"
+    en: BURN
+  - key: FCT_ACID
+    speaker: 0
+    zh: "\u5F3A\u9178\u8680\u9AA8"
+    en: ACID
+  - key: CAUSE_EXPLOSION
+    speaker: 0
+    zh: "\u9ED1\u706B\u836F\u7206\u88C2\u6B89\u7206"
+    en: Blackpowder Blast
+  - key: CAUSE_FLAME
+    speaker: 0
+    zh: "\u8981\u585E\u94C1\u706B\u76C6\u70C8\u7130"
+    en: Fortress Brazier Flame
+  - key: CAUSE_ACID
+    speaker: 0
+    zh: "\u5730\u7A96\u8150\u8680\u5F3A\u9178\u6C60"
+    en: Alchemical Acid Vat

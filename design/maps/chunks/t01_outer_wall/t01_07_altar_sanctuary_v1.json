@@ -74,6 +74,12 @@
       "radius": 6.5,
       "intensity": 1.15,
       "color": "#FFB454"
+    },
+    {
+      "type": "prop",
+      "x": 4,
+      "y": 6,
+      "id": "prop_t01_wall_lantern"
     }
   ]
 }

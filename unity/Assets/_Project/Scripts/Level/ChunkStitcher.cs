@@ -27,6 +27,7 @@ namespace BloodDebt.Level
         public float StageMinX { get; private set; }
         public float StageMaxX { get; private set; } = 196f;
         public ThemeId CurrentThemeId { get; private set; } = ThemeId.T01_OuterWall;
+        public ThemeConfigSO CurrentThemeConfig { get; private set; }
         public int CurrentStageSeed { get; private set; }
         public IReadOnlyList<GameObject> ActiveChunks => _activeChunks;
         public IReadOnlyList<GameObject> SpawnedEnemies => _spawnedEnemies;
@@ -67,6 +68,7 @@ namespace BloodDebt.Level
             }
 
             CurrentThemeId = ThemeId.T01_OuterWall;
+            CurrentThemeConfig = null;
             CurrentStageSeed = RunLaunchConfig.DefaultSeed;
             _buildListBuffer.Clear();
             for (int i = 0; i < theme01ChunkPrefabs.Length; i++)
@@ -92,6 +94,7 @@ namespace BloodDebt.Level
             ResolveParentTransforms();
 
             CurrentThemeId = themeConfig.themeId;
+            CurrentThemeConfig = themeConfig;
             int stageSeed = unchecked(runSeed * 73856093 ^ (((int)themeConfig.themeId + 1) * 19349663));
             CurrentStageSeed = stageSeed;
             var rng = new System.Random(stageSeed);
@@ -238,18 +241,81 @@ namespace BloodDebt.Level
                 altars[a].ConfigureTheme(desc.themeId);
                 altars[a].ResetAltar();
             }
+
+            bool isCombatChunk = desc.slotType != ChunkSlotType.StartPorch && desc.slotType != ChunkSlotType.AltarSanctuary;
+            if (isCombatChunk)
+            {
+                Transform propsRoot = chunkGo.transform.Find("_Props");
+                if (propsRoot != null)
+                {
+                    int brazierIdx = 0;
+                    for (int p = 0; p < propsRoot.childCount; p++)
+                    {
+                        GameObject propGo = propsRoot.GetChild(p).gameObject;
+                        string pname = propGo.name;
+                        if (pname.StartsWith("prop_t01_barrels_barricade", StringComparison.Ordinal))
+                        {
+                            var barrel = propGo.GetComponent<ExplosiveBarrelHazard>();
+                            if (barrel == null) barrel = propGo.AddComponent<ExplosiveBarrelHazard>();
+                            barrel.Configure();
+                        }
+                        else if (pname.StartsWith("prop_t02_brazier", StringComparison.Ordinal))
+                        {
+                            var brazier = propGo.GetComponent<BrazierFlameHazard>();
+                            if (brazier == null) brazier = propGo.AddComponent<BrazierFlameHazard>();
+                            brazier.Configure(brazierIdx * 0.9f);
+                            brazierIdx++;
+                        }
+                        else if (pname.StartsWith("prop_t03_alchemy_stand", StringComparison.Ordinal))
+                        {
+                            var acid = propGo.GetComponent<AlchemyPoolHazard>();
+                            if (acid == null) acid = propGo.AddComponent<AlchemyPoolHazard>();
+                            acid.Configure();
+                        }
+                    }
+                }
+            }
+
+            if (desc.slotType == ChunkSlotType.StartPorch)
+            {
+                Transform tabletTf = chunkGo.transform.Find("LoreTablet_Point");
+                GameObject tabletGo = tabletTf != null ? tabletTf.gameObject : new GameObject("LoreTablet_Point");
+                tabletGo.transform.SetParent(chunkGo.transform, false);
+                tabletGo.transform.localPosition = new Vector3(11.5f, desc.socketFloorY, 0f);
+
+                TilemapRenderer solidTmr = chunkGo.transform.Find("Terrain_Solid")?.GetComponent<TilemapRenderer>();
+                Material litMat = solidTmr != null ? solidTmr.sharedMaterial : null;
+
+                int tabIdx = (int)desc.themeId;
+                string suffix = tabIdx == 0 ? "T01" : (tabIdx == 1 ? "T02" : "T03");
+                var tablet = tabletGo.GetComponent<LoreTabletInteractable>();
+                if (tablet == null) tablet = tabletGo.AddComponent<LoreTabletInteractable>();
+                tablet.Configure(tabIdx, $"LORE_{suffix}_TITLE", $"LORE_{suffix}_BODY", steleSprite: null, litMat);
+            }
+        }
+
+        public GameObject SpawnReinforcementEnemy(string entityId, Vector3 worldPos, ThemeConfigSO themeOverride = null)
+        {
+            ResolveParentTransforms();
+            ThemeConfigSO cfg = themeOverride != null ? themeOverride : (CurrentThemeConfig != null ? CurrentThemeConfig : defaultThemeConfig);
+            return SpawnEnemyFromPointInternal(entityId, worldPos, "boss_summon", _spawnedEnemies.Count, cfg);
         }
 
         private void SpawnEnemyFromPoint(string entityId, Vector3 worldPos, string chunkId, int index, ThemeConfigSO themeConfig)
         {
+            SpawnEnemyFromPointInternal(entityId, worldPos, chunkId, index, themeConfig);
+        }
+
+        private GameObject SpawnEnemyFromPointInternal(string entityId, Vector3 worldPos, string chunkId, int index, ThemeConfigSO themeConfig)
+        {
             if (enemySpawnCatalog == null)
             {
-                return;
+                return null;
             }
 
             if (!enemySpawnCatalog.TryResolve(entityId, out GameObject prefab, out EnemyConfigSO configOverride))
             {
-                return;
+                return null;
             }
 
             GameObject enemyGo = Instantiate(prefab, worldPos, Quaternion.identity, enemiesParent);
@@ -272,6 +338,7 @@ namespace BloodDebt.Level
                 }
             }
             _spawnedEnemies.Add(enemyGo);
+            return enemyGo;
         }
 
         public void ClearStage()

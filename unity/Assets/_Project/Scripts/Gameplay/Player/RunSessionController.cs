@@ -1,4 +1,5 @@
 using BloodDebt.Core;
+using BloodDebt.Gameplay.Enemies;
 using BloodDebt.Gameplay.Input;
 using BloodDebt.Level;
 using UnityEngine;
@@ -29,6 +30,7 @@ namespace BloodDebt.Gameplay.Player
 
         private ThemeId _showcaseTheme = ThemeId.T01_OuterWall;
         private RunStatsTracker _statsTracker;
+        private BossEncounterController _bossController;
         private bool _hasSettledCurrentRun;
 
         private void Awake()
@@ -81,6 +83,7 @@ namespace BloodDebt.Gameplay.Player
             if (parallaxController == null) parallaxController = FindAnyObjectByType<ParallaxController>();
             if (poolManager == null) poolManager = FindAnyObjectByType<PoolManager>();
             if (_statsTracker == null) _statsTracker = FindAnyObjectByType<RunStatsTracker>();
+            if (_bossController == null) _bossController = FindAnyObjectByType<BossEncounterController>();
         }
 
         public void StartOrRestartRun()
@@ -228,6 +231,11 @@ namespace BloodDebt.Gameplay.Player
             else
             {
                 chunkStitcher.BuildStage();
+            }
+
+            if (_bossController != null)
+            {
+                _bossController.ConfigureForStage(themeConfig, chunkStitcher, player);
             }
         }
 

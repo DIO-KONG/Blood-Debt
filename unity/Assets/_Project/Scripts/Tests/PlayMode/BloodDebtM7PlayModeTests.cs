@@ -137,9 +137,10 @@ namespace BloodDebt.Tests.PlayMode
             Assert.GreaterOrEqual(thralls.Length, 2);
             BloodThrallAI primary = thralls[0];
             BloodThrallAI bystander = thralls[1];
-            bystander.transform.position = primary.transform.position + new Vector3(1.5f, 0f, 0f);
+            primary.transform.position = new Vector3(8.5f, 4.0f, 0f);
+            bystander.transform.position = new Vector3(10.0f, 4.0f, 0f);
             float bystanderHpBefore = bystander.Hp;
-            _motor.ResetMotor(primary.transform.position + new Vector3(-2.5f, 0f, 0f), 1);
+            _motor.ResetMotor(new Vector3(6.0f, 4.0f, 0f), 1);
             yield return new WaitForFixedUpdate();
             _input.SimulatePress(PlayerInputCommand.SecondaryAttack);
             yield return new WaitForSeconds(0.25f);

@@ -689,6 +689,7 @@ namespace BloodDebt.Editor
 
             list.AddRange(BloodDebtM6Setup.GetM6LocalizationEntries());
             list.AddRange(BloodDebtM7Setup.GetM7LocalizationEntries());
+            list.AddRange(BloodDebtM8Setup.GetM8LocalizationEntries());
 
             LocalizationTableSO table = AssetDatabase.LoadAssetAtPath<LocalizationTableSO>(LocalizationTableAssetPath);
             if (table == null)
@@ -1341,6 +1342,9 @@ namespace BloodDebt.Editor
             BloodDebtM7Setup.WireGameplayRunM7Ui(
                 uiCanvasGo, hud, uiCanvasGo.GetComponent<AltarDraftPresenter>(), cjkFont,
                 uiKit.Card, uiKit.BtnDark, uiKit.BtnCrimson, uiKit.BulletPip);
+            BloodDebtM8Setup.WireGameplayRunM8Ui(
+                systemsGo, uiCanvasGo, cjkFont,
+                uiKit.Panel, uiKit.BarFrame, uiKit.BarFill, uiKit.BtnCrimson, uiKit.Divider);
             EnsureEventSystem();
 
             EditorUtility.SetDirty(systemsGo);

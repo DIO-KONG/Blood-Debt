@@ -110,6 +110,18 @@
       "radius": 5.5,
       "intensity": 0.95,
       "color": "#FFB454"
+    },
+    {
+      "type": "prop",
+      "x": 4,
+      "y": 6,
+      "id": "prop_t01_wall_lantern"
+    },
+    {
+      "type": "prop",
+      "x": 3,
+      "y": 4,
+      "id": "prop_t01_gallows"
     }
   ]
 }

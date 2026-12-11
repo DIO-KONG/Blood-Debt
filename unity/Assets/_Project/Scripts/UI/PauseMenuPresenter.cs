@@ -44,7 +44,9 @@ namespace BloodDebt.UI
         private RunSessionController _session;
         private DualFormHFSM _player;
         private IntroSequencePresenter _intro;
+        private LoreModalView _loreModal;
         private bool _introWasActivePrevFrame;
+        private bool _loreWasOpenPrevFrame;
         private TMP_FontAsset _clonedFont;
         private TMP_FontAsset _cjkFallback;
 
@@ -171,20 +173,22 @@ namespace BloodDebt.UI
             if (_player == null) _player = FindAnyObjectByType<DualFormHFSM>();
             if (_session == null) _session = FindAnyObjectByType<RunSessionController>();
             if (_intro == null) _intro = FindAnyObjectByType<IntroSequencePresenter>();
+            if (_loreModal == null) _loreModal = FindAnyObjectByType<LoreModalView>();
         }
 
         private void Update()
         {
             ResolveRefs();
             bool introActiveNow = _intro != null && _intro.IsIntroActive;
+            bool loreOpenNow = _loreModal != null && _loreModal.IsOpen;
 
             bool escPressed = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
             bool startPressed = Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame;
 
             if (escPressed || startPressed)
             {
-                // Avoid consuming the same [Esc] keypress that skipped the opening intro curtain
-                if (!introActiveNow && !_introWasActivePrevFrame)
+                // Avoid consuming [Esc] that dismissed the opening intro or Lore Tablet modal
+                if (!introActiveNow && !_introWasActivePrevFrame && !loreOpenNow && !_loreWasOpenPrevFrame)
                 {
                     if (IsPaused)
                     {
@@ -205,6 +209,7 @@ namespace BloodDebt.UI
             }
 
             _introWasActivePrevFrame = introActiveNow;
+            _loreWasOpenPrevFrame = loreOpenNow;
         }
 
         public void PauseGame()

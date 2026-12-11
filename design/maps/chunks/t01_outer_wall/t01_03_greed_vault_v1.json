@@ -106,6 +106,30 @@
       "radius": 5.5,
       "intensity": 1.0,
       "color": "#FFB454"
+    },
+    {
+      "type": "prop",
+      "x": 6,
+      "y": 4,
+      "id": "prop_t01_barrels_barricade"
+    },
+    {
+      "type": "prop",
+      "x": 10,
+      "y": 6,
+      "id": "prop_t01_wall_lantern"
+    },
+    {
+      "type": "prop",
+      "x": 9,
+      "y": 8,
+      "id": "prop_t01_banner"
+    },
+    {
+      "type": "prop",
+      "x": 16,
+      "y": 6,
+      "id": "prop_t01_wall_lantern"
     }
   ]
 }

@@ -45,14 +45,89 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
   "spawns": [
-    { "type": "enemy", "x": 10, "y": 4, "id": "blood_thrall" },
-    { "type": "enemy", "x": 18, "y": 4, "id": "blood_thrall" },
-    { "type": "enemy", "x": 20, "y": 4, "id": "blood_thrall" },
-    { "type": "enemy", "x": 26, "y": 4, "id": "blood_thrall" },
-    { "type": "enemy", "x": 33, "y": 4, "id": "blood_thrall" },
-    { "type": "prop", "x": 3, "y": 6, "id": "prop_t01_wall_lantern" },
-    { "type": "light", "x": 3, "y": 6, "radius": 4.5, "intensity": 1.0, "color": "#FFB454" },
-    { "type": "light", "x": 19, "y": 6, "radius": 4.5, "intensity": 0.85, "color": "#FFB454" },
-    { "type": "light", "x": 29, "y": 6, "radius": 4.5, "intensity": 0.85, "color": "#FFB454" }
+    {
+      "type": "enemy",
+      "x": 10,
+      "y": 4,
+      "id": "blood_thrall"
+    },
+    {
+      "type": "enemy",
+      "x": 18,
+      "y": 4,
+      "id": "blood_thrall"
+    },
+    {
+      "type": "enemy",
+      "x": 20,
+      "y": 4,
+      "id": "blood_thrall"
+    },
+    {
+      "type": "enemy",
+      "x": 26,
+      "y": 4,
+      "id": "blood_thrall"
+    },
+    {
+      "type": "enemy",
+      "x": 33,
+      "y": 4,
+      "id": "blood_thrall"
+    },
+    {
+      "type": "prop",
+      "x": 3,
+      "y": 6,
+      "id": "prop_t01_wall_lantern"
+    },
+    {
+      "type": "light",
+      "x": 3,
+      "y": 6,
+      "radius": 4.5,
+      "intensity": 1.0,
+      "color": "#FFB454"
+    },
+    {
+      "type": "light",
+      "x": 19,
+      "y": 6,
+      "radius": 4.5,
+      "intensity": 0.85,
+      "color": "#FFB454"
+    },
+    {
+      "type": "light",
+      "x": 29,
+      "y": 6,
+      "radius": 4.5,
+      "intensity": 0.85,
+      "color": "#FFB454"
+    },
+    {
+      "type": "prop",
+      "x": 6,
+      "y": 4,
+      "id": "prop_t01_barrels_barricade"
+    },
+    {
+      "type": "prop",
+      "x": 3,
+      "y": 4,
+      "id": "prop_t01_gallows"
+    },
+    {
+      "type": "prop",
+      "x": 10,
+      "y": 6,
+      "id": "prop_t01_wall_lantern"
+    },
+    {
+      "type": "prop",
+      "x": 11,
+      "y": 4,
+      "id": "prop_t01_gallows"
+    }
   ]
 }

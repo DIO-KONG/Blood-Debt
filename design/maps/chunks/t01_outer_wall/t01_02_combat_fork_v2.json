@@ -49,14 +49,87 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
   ],
   "spawns": [
-    { "type": "enemy", "x": 9, "y": 4, "id": "blood_thrall" },
-    { "type": "enemy", "x": 18, "y": 4, "id": "blood_thrall" },
-    { "type": "enemy", "x": 25, "y": 4, "id": "blood_thrall" },
-    { "type": "enemy", "x": 23, "y": 10, "id": "inquisitor" },
-    { "type": "enemy", "x": 22, "y": 13, "id": "blood_bat" },
-    { "type": "chest", "x": 25, "y": 10, "tier": "standard" },
-    { "type": "prop", "x": 11, "y": 4, "id": "prop_t01_gallows" },
-    { "type": "light", "x": 15, "y": 11, "radius": 5.0, "intensity": 0.90, "color": "#FFB454" },
-    { "type": "light", "x": 25, "y": 6, "radius": 4.5, "intensity": 0.80, "color": "#FFB454" }
+    {
+      "type": "enemy",
+      "x": 9,
+      "y": 4,
+      "id": "blood_thrall"
+    },
+    {
+      "type": "enemy",
+      "x": 18,
+      "y": 4,
+      "id": "blood_thrall"
+    },
+    {
+      "type": "enemy",
+      "x": 25,
+      "y": 4,
+      "id": "blood_thrall"
+    },
+    {
+      "type": "enemy",
+      "x": 23,
+      "y": 10,
+      "id": "inquisitor"
+    },
+    {
+      "type": "enemy",
+      "x": 22,
+      "y": 13,
+      "id": "blood_bat"
+    },
+    {
+      "type": "chest",
+      "x": 25,
+      "y": 10,
+      "tier": "standard"
+    },
+    {
+      "type": "prop",
+      "x": 11,
+      "y": 4,
+      "id": "prop_t01_gallows"
+    },
+    {
+      "type": "light",
+      "x": 15,
+      "y": 11,
+      "radius": 5.0,
+      "intensity": 0.9,
+      "color": "#FFB454"
+    },
+    {
+      "type": "light",
+      "x": 25,
+      "y": 6,
+      "radius": 4.5,
+      "intensity": 0.8,
+      "color": "#FFB454"
+    },
+    {
+      "type": "prop",
+      "x": 6,
+      "y": 4,
+      "id": "prop_t01_barrels_barricade"
+    },
+    {
+      "type": "prop",
+      "x": 10,
+      "y": 6,
+      "id": "prop_t01_wall_lantern"
+    },
+    {
+      "type": "prop",
+      "x": 14,
+      "y": 8,
+      "id": "prop_t01_banner"
+    },
+    {
+      "type": "prop",
+      "x": 16,
+      "y": 6,
+      "id": "prop_t01_wall_lantern"
+    }
   ]
 }

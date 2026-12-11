@@ -31,6 +31,7 @@ namespace BloodDebt.Gameplay.Player
         private ContactFilter2D _enemyAndInteractableFilter;
         private ContactFilter2D _enemyOnlyRayFilter;
         private ContactFilter2D _enemyBoxFilter;
+        private ContactFilter2D _interactableRayFilter;
         private PoolManager _pool;
         private float _muzzleLightTimerSec;
         private float _tracerTimerSec;
@@ -48,6 +49,9 @@ namespace BloodDebt.Gameplay.Player
 
             _enemyBoxFilter = new ContactFilter2D { useTriggers = false, useLayerMask = true };
             _enemyBoxFilter.SetLayerMask(1 << BloodDebtConstants.LayerEnemy);
+
+            _interactableRayFilter = new ContactFilter2D { useTriggers = true, useLayerMask = true };
+            _interactableRayFilter.SetLayerMask(1 << BloodDebtConstants.LayerInteractable);
 
             EnsurePoolAndVisuals();
             RefillAmmoToFull();
@@ -171,13 +175,17 @@ namespace BloodDebt.Gameplay.Player
                 Collider2D col = _overlapBuffer[i];
                 if (col == null) continue;
 
-                if (form == PlayerForm.Viego && col.gameObject.layer == BloodDebtConstants.LayerInteractable)
+                if (col.gameObject.layer == BloodDebtConstants.LayerInteractable)
                 {
-                    HunterChest chest = col.GetComponentInParent<HunterChest>();
-                    if (chest != null && chest.State == HunterChestState.Closed)
+                    if (form == PlayerForm.Viego)
                     {
-                        chest.TrySmash();
+                        HunterChest chest = col.GetComponentInParent<HunterChest>();
+                        if (chest != null && chest.State == HunterChestState.Closed)
+                        {
+                            chest.TrySmash();
+                        }
                     }
+                    TryTriggerHazardInteractable(col, form == PlayerForm.Viego, debtSystem, ref playerHp, playerMaxHp, ref goldEarned, ref refundedBullet);
                     continue;
                 }
 
@@ -464,6 +472,20 @@ namespace BloodDebt.Gameplay.Player
                 }
             }
 
+            // Allow flintlock rounds to detonate explosive barrels or shatter alchemy vats along the line of fire (including point-blank at muzzle)
+            bool unusedRefund = false;
+            int pointBlankHazards = Physics2D.OverlapBox(muzzlePos, new Vector2(0.55f, 0.95f), 0f, _interactableRayFilter, _overlapBuffer);
+            for (int i = 0; i < pointBlankHazards; i++)
+            {
+                TryTriggerHazardInteractable(_overlapBuffer[i], isViego: false, debtSystem, ref playerHp, playerMaxHp, ref goldEarned, ref unusedRefund);
+            }
+            float shotDist = Mathf.Max(0.5f, Vector2.Distance(muzzlePos, endPoint) + 0.35f);
+            int hazardHits = Physics2D.BoxCast(muzzlePos, new Vector2(0.32f, 0.85f), 0f, dir, _interactableRayFilter, _rayBuffer, shotDist);
+            for (int i = 0; i < hazardHits; i++)
+            {
+                TryTriggerHazardInteractable(_rayBuffer[i].collider, isViego: false, debtSystem, ref playerHp, playerMaxHp, ref goldEarned, ref unusedRefund);
+            }
+
             if (bulletTracerLine != null)
             {
                 bulletTracerLine.SetPosition(0, muzzlePos);
@@ -616,6 +638,67 @@ namespace BloodDebt.Gameplay.Player
                         BloodDebtReward = rep.Outcome == DamageOutcome.Killed ? Mathf.Max(1, rep.BloodDebtReward) : 0
                     });
                 }
+            }
+        }
+
+        public void ExecuteDashHazardSweep(
+            Vector2 center,
+            BloodDebtSystem debtSystem,
+            ref float playerHp,
+            float playerMaxHp,
+            out int goldEarned)
+        {
+            goldEarned = 0;
+            bool unusedRefund = false;
+            int count = Physics2D.OverlapBox(center, new Vector2(1.55f, 1.85f), 0f, _interactableRayFilter, _overlapBuffer);
+            for (int i = 0; i < count; i++)
+            {
+                TryTriggerHazardInteractable(_overlapBuffer[i], isViego: true, debtSystem, ref playerHp, playerMaxHp, ref goldEarned, ref unusedRefund);
+            }
+        }
+
+        private void TryTriggerHazardInteractable(
+            Collider2D col,
+            bool isViego,
+            BloodDebtSystem debtSystem,
+            ref float playerHp,
+            float playerMaxHp,
+            ref int goldEarned,
+            ref bool refundedBullet)
+        {
+            if (col == null) return;
+
+            HazardBurstResult burst = default;
+            ExplosiveBarrelHazard barrel = col.GetComponentInParent<ExplosiveBarrelHazard>();
+            if (barrel != null && !barrel.IsDetonated)
+            {
+                burst = barrel.TryDetonate();
+            }
+            else
+            {
+                AlchemyPoolHazard alchemy = col.GetComponentInParent<AlchemyPoolHazard>();
+                if (alchemy != null && !alchemy.IsVialSplashed)
+                {
+                    burst = alchemy.TrySplashVial();
+                }
+            }
+
+            if (!burst.Triggered || burst.EnemiesKilled <= 0) return;
+
+            goldEarned += burst.GoldReward;
+            if (burst.AmmoReward > 0 && RefundBullets(burst.AmmoReward))
+            {
+                refundedBullet = true;
+                GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_BULLET_REFUND"), 1.5f);
+            }
+            if (debtSystem != null)
+            {
+                playerHp = debtSystem.NotifyEnemyKilled(
+                    isViego,
+                    burst.GrantsMajorKillHeal,
+                    burst.BloodDebtReward,
+                    playerHp,
+                    playerMaxHp);
             }
         }
 

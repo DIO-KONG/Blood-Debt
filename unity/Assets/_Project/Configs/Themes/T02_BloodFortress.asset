@@ -30,14 +30,17 @@ MonoBehaviour:
     variantPrefabs:
     - {fileID: 5258814510730607299, guid: ac956dcd2374446f4b52a0f8b3f5231c, type: 3}
     - {fileID: 7666256645822162113, guid: 5805f2672ce8d465c91be0e49c5c6c3f, type: 3}
+    - {fileID: 7581816904778641614, guid: b7143a55b023f4d5da2ba10504f0b20d, type: 3}
   - slotType: 2
     variantPrefabs:
     - {fileID: 1120115102904486259, guid: 9cd07e011d34e4864aefffc8c447f331, type: 3}
     - {fileID: 2346681585579625630, guid: b250c8cdbcc2d4d2c8a04527b9cdc5dc, type: 3}
+    - {fileID: 905467128954750003, guid: 223035631ae814032a03b65f040263f4, type: 3}
   - slotType: 3
     variantPrefabs:
     - {fileID: 372952501372162268, guid: ffff19fd96d6c49ee9201899d6cf3642, type: 3}
     - {fileID: 7344093065118398384, guid: b302424d758244a4185ff9ad8045616f, type: 3}
+    - {fileID: 367193952686031572, guid: e1f81b680af384c59be058d4ac5d3dbb, type: 3}
   - slotType: 4
     variantPrefabs:
     - {fileID: 4580713727169226209, guid: 8000ad8bd10ab44a7b15475ac507db85, type: 3}

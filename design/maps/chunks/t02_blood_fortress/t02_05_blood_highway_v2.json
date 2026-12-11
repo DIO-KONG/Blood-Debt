@@ -104,6 +104,30 @@
       "radius": 4.5,
       "intensity": 0.85,
       "color": "#FF9848"
+    },
+    {
+      "type": "prop",
+      "x": 6,
+      "y": 4,
+      "id": "prop_t02_brazier"
+    },
+    {
+      "type": "prop",
+      "x": 4,
+      "y": 8,
+      "id": "prop_t02_tapestry"
+    },
+    {
+      "type": "prop",
+      "x": 3,
+      "y": 4,
+      "id": "prop_t02_weapon_rack"
+    },
+    {
+      "type": "prop",
+      "x": 10,
+      "y": 6,
+      "id": "prop_t02_clockwork_gears"
     }
   ]
 }

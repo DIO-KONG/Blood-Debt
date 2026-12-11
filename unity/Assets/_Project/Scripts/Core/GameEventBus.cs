@@ -31,6 +31,8 @@ namespace BloodDebt.Core
         public static event Action<UnityEngine.Vector2, string, int> OnFloatingStatusRequested;
         public static event Action<bool> OnInputDeviceChanged;
         public static event Action<RunMetaSettlement> OnRunMetaSettled;
+        public static event Action<int, string, string> OnLoreTabletOpened;
+        public static event Action<bool, string, string, float, float, float, bool> OnBossEncounterStateChanged;
 
         public static bool IsLightingComparisonModeActive { get; private set; }
         public static bool IsGamePaused { get; private set; }
@@ -131,6 +133,19 @@ namespace BloodDebt.Core
         public static void RaiseRunMetaSettled(in RunMetaSettlement settlement)
             => OnRunMetaSettled?.Invoke(settlement);
 
+        public static void RaiseLoreTabletOpened(int tabletIndex, string title, string body)
+            => OnLoreTabletOpened?.Invoke(tabletIndex, title, body);
+
+        public static void RaiseBossEncounterStateChanged(
+            bool active,
+            string title,
+            string subtitle,
+            float currentHp,
+            float maxHp,
+            float shieldHp,
+            bool isPhase2)
+            => OnBossEncounterStateChanged?.Invoke(active, title, subtitle, currentHp, maxHp, shieldHp, isPhase2);
+
         public static void ClearAll()
         {
             OnFormChanged = null;
@@ -157,6 +172,8 @@ namespace BloodDebt.Core
             OnFloatingStatusRequested = null;
             OnInputDeviceChanged = null;
             OnRunMetaSettled = null;
+            OnLoreTabletOpened = null;
+            OnBossEncounterStateChanged = null;
             IsLightingComparisonModeActive = false;
             IsGamePaused = false;
             IsUsingGamepad = false;
