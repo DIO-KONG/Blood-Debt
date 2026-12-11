@@ -15,7 +15,7 @@
 | **04** | [`04_Unity_Art_and_Rendering_Pipeline.md`](gdd/04_Unity_Art_and_Rendering_Pipeline.md) | **Unity 6 美术资产与渲染管线** —— 583 帧角色与 81 份地图资产实测台账、URP `PixelPerfectCamera (PPU=64)` 与 `8192` 导入规范、8 层渲染栈、`SpriteAtlas V2` 防缝打包、动态法线/Volume 导演，以及缺失 VFX 与音频的程序化/CC0 补齐管线。 |
 | **05** | [`05_Development_Roadmap.md`](gdd/05_Development_Roadmap.md) | **MVP 开发 Roadmap（M1–M5，已完成）** —— 里程碑驱动实施计划、每一阶段核心交付物与 DoD 验收门禁、风险熔断与降级预案。 |
 | **06** | [`06_Post_MVP_Development_Plan.md`](gdd/06_Post_MVP_Development_Plan.md) | **后 MVP 商业化完整体演进企划（M6–M9）** —— 现状诊断与商业对标 ROI 矩阵、真·Roguelite 局外成长与 6 阶血誓厄兆、三主题关卡重构/机关与具名首领、Google Flow × Nano Banana 3 全屏 `16:9` 淡入淡出过场管线与双语字幕框架，以及高性价比 Quick Wins。 |
-| **07** | [`07_CG_Asset_Requests_and_Prompts.md`](gdd/07_CG_Asset_Requests_and_Prompts.md) | **全屏 `16:9` 叙事插画淡入淡出过场规范与提示词手册** —— AIGC 三景深分层与暗黑哥特背面/正侧面构图技能、`unity/Assets/_Project/Art/CutsceneSlides/` 全 16 张统一 `16:9` `.png`（P0 首批 4 张）、唯一 5 源图防崩 SOP 与全套 Prompt。 |
+| **07** | [`07_CG_Asset_Requests_and_Prompts.md`](gdd/07_CG_Asset_Requests_and_Prompts.md) | **全屏 `16:9` 叙事插画淡入淡出过场规范与提示词手册** —— AIGC 三景深分层与暗黑哥特背面/正侧面构图技能、`unity/Assets/_Project/Art/CutsceneSlides/` 全 18 张统一 `16:9` `.png`（含猎人仇恨起源与待补产清单）、唯一 5 源图防崩 SOP 与全套 Prompt。 |
 
 ---
 

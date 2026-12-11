@@ -126,15 +126,15 @@
 
 ### 3.3 Google Flow × Nano Banana 3 全屏 `16:9` 淡入淡出过场管线与 Unity 双语演出框架
 
-针对“高质量商业感且可控的叙事演出”，本项目已从易出现闪烁的 AI 视频与局促的漫画分格拼页正式升级为 **“全屏 `16:9` 哥特叙事插画淡入淡出序列（1 张主菜单封面 + 5 幕 × 3 张 = 16 张全出血 `.png`）＋ Unity 平滑 Crossfade 运镜与双语字幕叠加”**——角色严格采用**背面 / 侧背面 / 正侧面**剪影构图，结合 **F-M-B 三景深分层** 与 **唯一 5 张核心源图**，彻底消除正面怼脸与画风漂移（完整 16 张需求文件、AIGC 背景构图技能、实测 Hex 色盘与全套 Prompt 已拆分为专册 [`07_CG_Asset_Requests_and_Prompts.md`](07_CG_Asset_Requests_and_Prompts.md)）。
+针对“高质量商业感且可控的叙事演出”，本项目已从易出现闪烁的 AI 视频与局促的漫画分格拼页正式升级为 **“全屏 `16:9` 哥特叙事插画淡入淡出序列（1 张主菜单封面 + 5 张开场含仇恨起源 + 4×3 张幕间与结局 = 共 18 张全出血 `.png`）＋ Unity 平滑 Crossfade 运镜与双语字幕叠加”**——角色严格采用**背面 / 侧背面 / 正侧面**剪影构图，结合 **F-M-B 三景深分层** 与 **唯一 5 张核心源图**，彻底消除正面怼脸与画风漂移（完整 18 张需求文件、AIGC 背景构图技能、实测 Hex 色盘与全套 Prompt 已拆分为专册 [`07_CG_Asset_Requests_and_Prompts.md`](07_CG_Asset_Requests_and_Prompts.md)）。
 
 #### A. 6 幕核心过场章节与既有原画素材映射表
 
 | `CutsceneId` | 播放时机与切换节奏 | 画面构图与机位（严格仅背面 / 正侧面 / 纯景） | 直接喂给 Google Flow 的现有原画路径（唯一 5 张源图） |
 | :--- | :--- | :--- | :--- |
 | **`cg_00_menu_cover`** | **主菜单循环封面** (`16:9` Key Art，可选 3 层 RGBA 视差拆层) | **侧背面**：莫德凯（实体，右手提灯/左手火铳）与半透明佛耶戈（幽影）并立，**共同面向远方暴雨中的古堡**（兼全片 **Master Style Ref**）。 | `design/raw_assets/characters/mordecai/refs/mordecai_ref_turnaround.jpg`<br>`design/raw_assets/characters/viego/refs/viego_ref_turnaround.jpg`<br>`design/raw_assets/environments/t01_outer_wall/env_t01_outer_wall_far.jpg` |
-| **`cg_01_s1..s3`** | **新局开场序幕** (3 张全屏 `16:9` 淡入叠化，~`9.2s`) | `s1`：纯景，暴雨夜死锁的外城铁闸；`s2`：纯背面 `1:6` 比例，雨夜城外提灯孤影；`s3`：严格正侧面朝右，拱下持灯猎人与肩后半透明佛耶戈低语共生。 | `mordecai_ref_turnaround.jpg`<br>`viego_ref_turnaround.jpg`<br>`env_t01_outer_wall_far.jpg` |
-| **`cg_02_s1..s3`** | **进入 Theme 02 转场** (3 张全屏 `16:9` 淡入叠化，~`9.2s`) | `s1`：纯建筑纵深景，冷紫高窗与雾中巨型钟楼滚轮大回廊；`s2`：前景湿石银发簪＋长廊尽头王后纯背面虚影；`s3`：侧背面，石柱旁遥望钟楼的佛耶戈。 | `viego_ref_turnaround.jpg`<br>`env_t02_blood_fortress_far.jpg` |
+| **`cg_01_s1/s1b/s1c/s2/s3`** | **新局开场序幕** (5 张全屏 `16:9` 淡入叠化，~`15.0s`) | `s1`：暴雨死锁外城铁闸；`s1b`：大主教高墙冷炬锁闸、城外袍泽难民遭夜袭屠杀（仇恨来源）；`s1c`：莫德凯尸堆爬出焚烧教廷誓书；`s2`：纯背面雨夜提灯孤影（`INTRO_01`）；`s3`：极暗单灯面对面正侧面，不笑猎人 vs 险恶冷笑吸血鬼（`INTRO_02`）。 | `mordecai_ref_turnaround.jpg`<br>`viego_ref_turnaround.jpg`<br>`env_t01_outer_wall_far.jpg` |
+| **`cg_02_s1..s3`** | **进入 Theme 02 转场** (3 张全屏 `16:9` 淡入叠化，~`9.2s`) | `s1`：纯建筑纵深景，冷紫高窗与雾中巨型钟楼滚轮大回廊；`s2`：大远景王后刺喉惨死＋两侧两排隐约叛军侍卫＋画外首领拉长黑影与血迹离场；`s3`：侧背面，石柱旁遥望钟楼的佛耶戈。 | `viego_ref_turnaround.jpg`<br>`env_t02_blood_fortress_far.jpg` |
 | **`cg_03_s1..s3`** | **进入 Theme 03 转场** (3 张全屏 `16:9` 淡入叠化，~`9.2s`) | `s1`：纯地下纵深景，螺旋石阶坠入铜绿石拱与淡绿雾地窖；`s2`：破封古王石棺、断银链与歪斜石碑静物；`s3`：纯背面，拱门框景中提灯照向幽绿深处的猎人。 | `mordecai_ref_turnaround.jpg`<br>`env_t03_alchemical_crypt_far.jpg` |
 | **`cg_04_s1..s3`** | **常规通关结局 (`Oath 0–IV`)** (3 张全屏 `16:9` 淡入叠化，~`9.2s`) | `s1`：纯战后残垣，地窖断剑碎盾与血洼；`s2`：严格正侧面，石阶独坐垂首的莫德凯＋泛红心焰提灯；`s3`：纯背面（呼应 `CG 00`），破拱外暴雨中双人共生背影。 | `mordecai_ref_turnaround.jpg`<br>`viego_ref_turnaround.jpg`<br>`env_t03_alchemical_crypt_far.jpg` |
 | **`cg_05_s1..s3`** | **Oath V 真结局** (3 张全屏 `16:9` 淡入叠化，~`9.2s`) | `s1`：纯破晓大远景，古堡乌云散尽冷金晨光斜落；`s2`：严格正侧面，晨光中垂首化尘的佛耶戈与前景银发簪；`s3`：纯背面（呼应 `CG 00`），提灯熄灭冒细烟、莫德凯独步黎明。 | `viego_ref_turnaround.jpg`<br>`mordecai_ref_turnaround.jpg`<br>`env_t01_outer_wall_far.jpg` |
@@ -184,10 +184,10 @@ flowchart LR
 | **M6** | **商业基础 QoL 与战斗可读性抛光** | `SettingsService`、`PauseMenuPresenter`（含音量/分辨率/亮度调节）、`SceneTransitionFader`、`DiegeticTutorialController`、`RunStatsTracker` 结算账簿、敌血条/前摇闪光/对象池跳字/连杀UI、手柄焦点导航 | ① 无鼠标纯键盘/手柄可从主菜单完整通关到结算并重启；② 亮度/音量调节跨场景保留；③ 首局 60s 内自然完成开火、攒 8 债、摔灯与破门教学；④ EditMode + PlayMode 全绿、Console 0 Error。 |
 | **M7** | **真·Roguelite 留存与难度阶梯** | `MetaSaveService` 原子持久化、局终「残血精华」结算、主菜单「血誓祭台（6 项 3 级可洗点）」、6 阶难度「血誓厄兆 `0–V`」选择器与倍率生效、新增 3 枚质变圣物 + 祭坛重抽 | ① 死亡后再开局可消耗精华解锁强化且属性实测生效；② 连续解锁 `Oath I -> V`；③ 单局圣物构筑不再 3/3 雷同；④ 存档损坏自动安全降级且多轮压测无内存泄漏。 |
 | **M8** | **三主题关卡重构与具名首领战** | 33+ Chunk 全面重构（每房 4–7 Props + `t02/t03` 大拱窗镂空透视差 + 每槽 3 变体）、3 个主题专属机关（爆桶/喷火钟锤/炼金毒池与脆瓶）、残碑遗物、3 主题具名首领战（含 Boss 血条与二阶段） | ① `tools/validate_map_chunks.py` 全绿；② 肉眼可一眼区分三主题架构与远景；③ 3 个首领二阶段AI稳定无卡墙；④ 新版 `Oath 0–V` 平衡性 PlayMode 回归通过。 |
-| **M9** | **16:9 淡入淡出插画过场与商业打包** | `CutscenePlayerController`（双层全屏 `16:9` 平滑 Crossfade + 微推进 + Ken Burns + 可选 `.mp4` 兼容）、接入 16 张 Google Flow × Nano Banana 3 全屏 `.png`（含 `Oath V` 真结局）、`CodexPresenter` 图鉴、记忆回廊 Gallery、最终双平台压测与 Release 封包 | ① 插画淡入淡出、极缓运镜与 BGM/双语字幕严丝合缝，切换中/英字幕实时生效且无 TMP 缺字；② 未放入插画 PNG 时自动退回设定原画运镜不报错；③ 真结局 `Oath V` 通关链路完整；④ macOS `.app` 与 Windows `.exe` 双端冒烟通过。 |
+| **M9** | **16:9 淡入淡出插画过场与商业打包** | `CutscenePlayerController`（双层全屏 `16:9` 平滑 Crossfade + 微推进 + Ken Burns + 可选 `.mp4` 兼容）、接入 18 张 Google Flow × Nano Banana 3 全屏 `.png`（含猎人仇恨起源与 `Oath V` 真结局）、`CodexPresenter` 图鉴、记忆回廊 Gallery、最终双平台压测与 Release 封包 | ① 插画淡入淡出、极缓运镜与 BGM/双语字幕严丝合缝，切换中/英字幕实时生效且无 TMP 缺字；② 未放入插画 PNG 时自动退回设定原画运镜不报错；③ 真结局 `Oath V` 通关链路完整；④ macOS `.app` 与 Windows `.exe` 双端冒烟通过。 |
 
 ---
 
-### 建议下一步执行策略（当前进度：M6–M9 代码框架已完成，待插画资源接入）
-1. **美术资产先行 P0 小步验证**：请按 [`07_CG_Asset_Requests_and_Prompts.md`](07_CG_Asset_Requests_and_Prompts.md) 在 Google Flow × Nano Banana 3 中先生成 **P0 首批 4 张（`cg_00_menu_cover.png` ＋ 开场 `cg_01_s1..s3.png`）** 并放入 `unity/Assets/_Project/Art/CutsceneSlides/`。
-2. **无缝合入与商业打包**：P0 验收构图与节奏无误后，再补齐 P1/P2 共 12 张全屏插画；我这边将立即把 `CutscenePlayerController` 升级为双层 `16:9` 淡入淡出序列播放器并完成最终双端（macOS / Windows）商业出包。
+### 建议下一步执行策略（当前进度：M6–M9 代码框架已完成，待 18 张插画放入）
+1. **补齐最后 4 张后全套投放**：按 [`07_CG_Asset_Requests_and_Prompts.md`](07_CG_Asset_Requests_and_Prompts.md) 补产 `cg_01_s1b.png`、`cg_01_s1c.png` 并重产修订版 `cg_01_s3.png`、`cg_02_s2.png`，连同已产出的 14 张（共 18 张 `.png`）放入 `unity/Assets/_Project/Art/CutsceneSlides/`。
+2. **无缝合入与商业打包**：资源就位后，我这边将立即把 `CutscenePlayerController` 升级为双层 `16:9` 淡入淡出序列播放器，接入新台词并完成最终双端（macOS / Windows）商业出包。

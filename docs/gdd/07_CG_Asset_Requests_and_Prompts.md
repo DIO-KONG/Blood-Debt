@@ -2,7 +2,7 @@
 
 > **文档定位**：本手册彻底淘汰了易崩坏的 AI 视频与局促的漫画分格拼页，正式确立 **M9 全屏 `16:9` 暗黑哥特叙事插画 · 淡入淡出序列演出（Fade-In / Crossfade Slideshow）** 方案——对标 *Elden Ring* 开场静画、*Darkest Dungeon* 序幕画卷与 *Blasphemous* 祭坛叙事演出。  
 > **四大铁律**：
-> 1. **100% 统一 `16:9` 全屏画幅**：全部 16 张图片均为完整 `16:9` 宽银幕构图，导出无框 `.png` 至 `unity/Assets/_Project/Art/CutsceneSlides/`，Unity 以平滑淡入/交叉叠化（Crossfade）+ 极轻微推进运镜播放，不缩进任何窄格。
+> 1. **100% 统一 `16:9` 全屏画幅**：全部 18 张图片均为完整 `16:9` 宽银幕构图，导出无框 `.png` 至 `unity/Assets/_Project/Art/CutsceneSlides/`，Unity 以平滑淡入/交叉叠化（Crossfade）+ 极轻微推进运镜播放，不缩进任何窄格。
 > 2. **严禁正面怼脸，角色只准“背面 / 侧背面 / 严格正侧面”**：用大远景背影与剪影侧面拉出古堡的压迫感与史诗感，完美呼应《血债》横版 2D 动作剪影美学。
 > 3. **背景与人物 100% 同源锁死**：背景只喂三幕全景 `_far.jpg`，人物只喂双主角设定三视图 `*_ref_turnaround.jpg`（且严格纠正为手绘原画实测左右手握持：莫德凯**右手提灯、左手火铳、左胯短剑**；佛耶戈**暗炭内衬外披撕裂象牙白长袍**）。
 > 4. **AIGC 游戏背景三景深构图**：严格执行 `前景黑暗建筑框景 (Foreground) → 中景主角/叙事焦点 (Midground) → 远景宏伟古堡/地标与空气透视雾化 (Background)`，底部保留 ~15% 暗影区间给 Unity 实时渲染可切换的双语字幕。
@@ -29,7 +29,7 @@
 
 ## 2. 暗黑哥特游戏设定图构图法则 & AIGC 游戏背景生成核心技能
 
-总结自 *Elden Ring*、*Bloodborne*、*Blasphemous*、*Darkest Dungeon* 与 *Salt and Sanctuary* 的设定图构图方法，并结合实测有效的 **AIGC 空间分层提示工程技能**，全套 16 张 Prompt 均已内置以下 5 项技法：
+总结自 *Elden Ring*、*Bloodborne*、*Blasphemous*、*Darkest Dungeon* 与 *Salt and Sanctuary* 的设定图构图方法，并结合实测有效的 **AIGC 空间分层提示工程技能**，全套 18 张 Prompt 均已内置以下 5 项技法：
 
 1. **技能 1：三景深分层提示法（Explicit F-M-B Depth Staging）**
    - AIGC 默认容易把前景背景糊成一张“平面贴图”。必须在 Prompt 中拆开声明 **`Foreground（近景黑暗遮挡/门框/碎石/铁链）` $\rightarrow$ `Midground（中景主角剪影与叙事主体）` $\rightarrow$ `Background（远景古堡尖塔/巨型钟楼滚轮/炼金穹顶与大气雾化）`**，并配合广角镜头与景深词（`wide-angle architectural lens, strong spatial depth`），瞬间拉出电影空间纵深。
@@ -37,7 +37,7 @@
    - 借鉴 *Bloodborne* 与 *Elden Ring* 的“巨物压迫感”：切忌半身大头贴。将人物缩小占画面高度 `1/6` 至 `1/3`，置身于巨大的拱门、十余米高的黑铁闸门或高耸石柱廊道之中，瞬间传递孤独、肃杀与宿命感。
 3. **技能 3：严格禁止正面怼脸——仅用“背面 / 侧背面 / 严格正侧面”**
    - **纯背面 / 三quarter 侧背面（Back / Rear-Side View）**：用于主封面 `CG 00`、望向铁闸 `cg_01_s2`、踏入深窖 `cg_03_s3`、永夜背影 `cg_04_s3`、独步黎明 `cg_05_s3`，将玩家视点无缝代入莫德凯的背影。
-   - **严格正侧面（Strict 2D Side Profile）**：用于并肩低语 `cg_01_s3`、钟楼凝望 `cg_02_s3`、独坐残垣 `cg_04_s2`、晨光消散 `cg_05_s2`，与本作横版 2D 动作剪影和《暗黑地牢》《渎神》硬朗侧面剪影一脉相承。
+   - **严格正侧面（Strict 2D Side Profile）**：用于面对面孤光对峙 `cg_01_s3`、钟楼凝望 `cg_02_s3`、独坐残垣 `cg_04_s2`、晨光消散 `cg_05_s2`，与本作横版 2D 动作剪影和《暗黑地牢》《渎神》硬朗侧面剪影一脉相承。
 4. **技能 4：建筑自然画框（Architectural Peephole Framing）& 三阶明度分离**
    - 用前景黑暗石拱门、粗大石柱、悬吊铁链或枯树枝在画面左右两侧及底部构成 `#0B0E14` 纯黑“画框”；**底部 ~15% 刻意保持低对比暗景**，保证 Unity 底部双语字幕栏清晰不打架；远景用冷色调空气透视（`atmospheric aerial haze`）主动降对比，让中景主角提灯暖光（`#F2A93B`）或猩红幽影（`#C81E32`）一眼跳脱。
 5. **技能 5：与项目现有美术 100% 同源的笔触锁死**
@@ -45,20 +45,25 @@
 
 ---
 
-## 3. 全 16 张统一 `16:9` 交付文件清单与 P0→P2 分批策略
+## 3. 全 18 张统一 `16:9` 交付文件清单与待补产清单
 
 - **唯一投放目录**：`/Users/wenhao/Workspace/ECE3200/Blood Debt/unity/Assets/_Project/Art/CutsceneSlides/`
-- **统一规格**：全部 **16 张均为 `16:9` 横屏无损 `.png`**（推荐 Google Flow `2K` 档：`2048×1152` 或 `1920×1080`；全出血无黑框、无白边、无任何文字/对话气泡/水印）。
-- **P0→P2 分批验收**：先出 **P0 首批 4 张**（主封面 + 开场 3 张）放入目录即可在 Unity 实机验收淡入淡出节奏！
+- **统一规格**：全部 **18 张均为 `16:9` 横屏无损 `.png`**（推荐 Google Flow `2K` 档：`2048×1152` 或 `1920×1080`；全出血无黑框、无白边、无任何文字/对话气泡/水印）。
+
+> **📌 当前待生成 / 修订清单（仅剩 4 张，已出图的 14 张文件名与内容均保留不变，无需重绘！）**
+> 1. **新增猎人仇恨起源（2 张）**：[`cg_01_s1b.png`](#2-cg_01_s1bpng纯远景惨案--外城高墙死锁与雨夜屠杀)（大主教死锁铁闸、城外袍泽难民遭血族夜袭屠戮）＋ [`cg_01_s1c.png`](#3-cg_01_s1cpng纯背面-15-比例--尸堆爬出与焚烧教廷誓言)（莫德凯从尸堆爬出、焚毁教廷誓言誓书望向古堡）
+> 2. **修订分镜（2 张）**：[`cg_01_s3.png`](#5-cg_01_s3png面对面正侧面--提灯孤光半明半暗对峙)（缩小化面对面正侧面、极暗近黑背景、唯一提灯光源仅照亮半边身躯、猎人不笑 vs 吸血鬼险恶冷笑）＋ [`cg_02_s2.png`](#2-cg_02_s2png大远景惨死回廊--王后刺喉两排叛军侍卫与画外凶手投射长影)（大远景小人、王后刺喉而死、两侧柱廊两排隐约叛军侍卫、不画凶手康拉德本体而以拉长带角黑影＋血迹离场暗示）
 
 | 优先级 | `CutsceneId` | 精确输出文件名（`Art/CutsceneSlides/`） | 统一画幅 | 机位角度与空间景别 | 淡入淡出时间轴与双语字幕 |
 | :---: | :--- | :--- | :---: | :--- | :--- |
 | **P0** | `MenuLoop` | `cg_00_menu_cover.png` *(可选拆层 `cg_00_layer_bg/mid/fg.png`)* | `16:9` | **侧背面**（`1:5` 中远景）：莫德凯实像＋半透明佛耶戈并立面向远方古堡 | 主菜单静景/呼吸/2.5D 视差（兼全片风格锚） |
-| **P0** | `Opening` | `cg_01_s1.png` | `16:9` | **纯环境远景**：暴雨夜死锁的外城铁闸与遗落盾灯 | `0.0s–2.6s` 淡入（雨声与冷风 SFX） |
-| **P0** | `Opening` | `cg_01_s2.png` | `16:9` | **纯背面**（`1:6` 远景压迫）：城墙外雨中提灯静立的猎人背影 | `2.6s–5.6s` 叠化，`INTRO_01` *「所有人，都得死。」* |
-| **P0** | `Opening` | `cg_01_s3.png` | `16:9` | **严格正侧面（朝右）**：石拱下持灯凝望的莫德凯＋肩后半透明佛耶戈 | `5.6s–9.2s` 叠化，`INTRO_02` *「多美妙的恨意……」* |
+| **P0** | `Opening` | `cg_01_s1.png` | `16:9` | **纯环境远景**：暴雨夜死锁的外城铁闸与遗落盾灯 | `0.0s–2.4s` 淡入（雨声与冷风 SFX） |
+| **🆕** | `Opening` | `cg_01_s1b.png` | `16:9` | **大远景屠杀闪回**：高墙冷炬下死锁铁闸，墙外袍泽难民被暗红血影吞没 | `2.4s–5.6s` 叠化，`INTRO_ORIGIN_01` *“暴雨之夜，大主教死锁铁闸——城外袍泽与难民，无一生还。”* |
+| **🆕** | `Opening` | `cg_01_s1c.png` | `16:9` | **纯背面 `1:5` 仇恨觉醒**：莫德凯从尸堆爬出，焚烧教廷誓书望向古堡 | `5.6s–8.8s` 叠化，`INTRO_ORIGIN_02` *“我从尸堆里爬了出来，把教廷的誓言烧成了灰。”* |
+| **P0** | `Opening` | `cg_01_s2.png` | `16:9` | **纯背面**（`1:6` 远景压迫）：城墙外雨中提灯静立的猎人背影 | `8.8s–11.6s` 叠化，`INTRO_01` *「所有人，都得死。」* |
+| **✏️** | `Opening` | `cg_01_s3.png` | `16:9` | **面对面正侧面（缩小＋极暗单灯半身照亮）**：不笑的莫德凯 vs 险恶冷笑的佛耶戈 | `11.6s–15.0s` 叠化，`INTRO_02` *「多美妙的恨意……」* |
 | **P1** | `Act2Fortress` | `cg_02_s1.png` | `16:9` | **纯建筑纵深全景**：高拱石柱走廊、冷紫窄窗、破旗与雾中巨型钟楼木铁滚轮 | `0.0s–2.6s` 淡入（沉重钟声余韵 SFX） |
-| **P1** | `Act2Fortress` | `cg_02_s2.png` | `16:9` | **前景静物＋远景纯背面剪影**：湿石银发簪＋长廊尽头王后白衣虚影 | `2.6s–5.8s` 叠化，`CG_02_LINE1` *“百年前的钟楼回廊仍在淌血……”* |
+| **✏️** | `Act2Fortress` | `cg_02_s2.png` | `16:9` | **大远景刺喉死局＋隐喻投射**：两排隐约叛军侍卫、刺喉倒地的王后＋画外凶手拉长黑影与血迹 | `2.6s–5.8s` 叠化，`CG_02_LINE1` *“百年前的钟楼回廊仍在淌血……”* |
 | **P1** | `Act2Fortress` | `cg_02_s3.png` | `16:9` | **正侧面微偏背（朝右）**：手扶石柱望向钟楼高窗的佛耶戈剪影 | `5.8s–9.2s` 叠化，`CG_02_LINE2` *「那就拆了他的钟楼……」* |
 | **P1** | `Act3Crypt` | `cg_03_s1.png` | `16:9` | **纯地下建筑纵深景**：玄武石阶坠入铜绿石拱地窖、铜管、铁笼与低层绿雾 | `0.0s–2.6s` 淡入（地窖滴水与铁链声 SFX） |
 | **P1** | `Act3Crypt` | `cg_03_s2.png` | `16:9` | **纯环境静物中远景**：破封古王石棺、断银链与歪斜石碑 | `2.6s–5.8s` 叠化，`CG_03_LINE1` *“螺旋石阶尽头是瓦莱里乌斯的圣银封棺……”* |
@@ -85,7 +90,7 @@
 
 ### Step 1：固定风格锚定与参考槽排布
 1. 先生成并挑选出墨线最锐利、最符合**双人侧背面望向古堡**构图的 **`cg_00_menu_cover.png`**。
-2. 生成其余 15 张时，**参考槽 #1 永远放入 `cg_00_menu_cover.png`**，槽 #2 放对应环境 `_far.jpg`，槽 #3–4 放人物三视图（纯景图可不放人物），最后顺带挂入同幕前一张成图（`s1 -> s2 -> s3`）。
+2. 生成其余 17 张时，**参考槽 #1 永远放入 `cg_00_menu_cover.png`**，槽 #2 放对应环境 `_far.jpg`，槽 #3–4 放人物三视图（纯景图可不放人物），最后顺带挂入同幕前一张成图（`s1 -> s2 -> s3`）。
 
 ### Step 2：经原画实测核对的精确角色锁词（Trait-Locking Tokens）
 > **严格对齐 `mordecai_ref_turnaround.jpg` 与 `viego_ref_turnaround.jpg` 真实外观，尤其注意左右手道具位置一致：**
@@ -103,7 +108,7 @@ No front-facing portrait staring at camera, no three-quarter front face, no text
 
 ---
 
-## 5. 全 6 幕 × 16 张全屏 `16:9` 逐张喂图清单、字幕时间轴与可复制 Prompt
+## 5. 全 6 幕 × 18 张全屏 `16:9` 逐张喂图清单、字幕时间轴与可复制 Prompt
 
 ---
 
@@ -123,12 +128,14 @@ Style: bold hand-inked outlines, muted ink-wash chiaroscuro, heavy black shadows
 
 ---
 
-### 【P0 优先】CG 01 · 开场序幕 · 锁闸夜雨与宿敌共生（`cg_01_s1` / `s2` / `s3`）
+### 【P0 / 补产优先】CG 01 · 开场序幕 · 锁闸屠杀、焚誓仇恨与宿敌共生（`cg_01_s1 / s1b / s1c / s2 / s3`，共 5 张）
 
 - **全屏淡入淡出字幕轴**：
-  - `0.0s – 2.6s`（`cg_01_s1.png` 淡入，无对白，暴雨狂风 SFX）
-  - `2.6s – 5.6s`（`cg_01_s2.png` 交叉叠化，`INTRO_01` 骨白字）：`「所有人，都得死。」` / *"Every last one of them dies tonight."*
-  - `5.6s – 9.2s`（`cg_01_s3.png` 交叉叠化，`INTRO_02` 猩红字）：`「多美妙的恨意……带我走进那座回廊吧，猎人，我的王后伊苏尔德还等在血泊里。」` / *"What exquisite hatred... Carry me into those halls, hunter. My queen, Isolde, still waits in the blood."*
+  - `0.0s – 2.4s`（`cg_01_s1.png` 淡入，无对白，暴雨狂风 SFX）
+  - `2.4s – 5.6s`（`cg_01_s1b.png` 叠化，`INTRO_ORIGIN_01` 鎏金旁白）：`“暴雨之夜，大主教死锁铁闸——城外袍泽与难民，无一生还。”` / *"That storm-drenched night, the Archbishop barred the gate—not a soul outside survived."*
+  - `5.6s – 8.8s`（`cg_01_s1c.png` 叠化，`INTRO_ORIGIN_02` 莫德凯骨白）：`“我从尸堆里爬了出来，把教廷的誓言烧成了灰。”` / *"I crawled out of the mud and burned my knight's oath to ash."*
+  - `8.8s – 11.6s`（`cg_01_s2.png` 叠化，`INTRO_01` 莫德凯骨白）：`「所有人，都得死。」` / *"Every last one of them dies tonight."*
+  - `11.6s – 15.0s`（`cg_01_s3.png` 叠化，`INTRO_02` 佛耶戈猩红）：`「多美妙的恨意……带我走进那座回廊吧，猎人，我的王后伊苏尔德还等在血泊里。」` / *"What exquisite hatred... Carry me into those halls, hunter. My queen, Isolde, still waits in the blood."*
 
 #### 1) `cg_01_s1.png`（纯景远景 · 暴雨夜紧锁的外城铁闸）
 - **参考槽**：定稿 `cg_00_menu_cover.png` + `env_t01_outer_wall_far.jpg`
@@ -141,7 +148,29 @@ Background: looming silhouettes of inner Carstein castle towers rising behind da
 Style: bold hand-inked linework, deep chiaroscuro ink shadows, moody desaturated indigo-slate rain haze, zero text, zero borders.
 ```
 
-#### 2) `cg_01_s2.png`（纯背面 `1:6` 比例 · 雨夜提灯孤影）
+#### 2) `cg_01_s1b.png`（🆕 大远景惨案 · 外城高墙死锁与雨夜屠杀）
+- **参考槽**：定稿 `cg_00_menu_cover.png` + `env_t01_outer_wall_far.jpg` + 已生成 `cg_01_s1.png`
+- **可直接复制的 Google Flow Prompt**：
+```text
+Wide-angle tragic dark fantasy cutscene painting, strictly 16:9 widescreen, full-bleed borderless, matching the exact hand-inked gothic comic style of reference 1 and the T01 outer wall reference. Micro-macro monumental scale (all human figures very small ~1:9 scene height, NO close-up front faces):
+Foreground: dark #0B0E14 jagged boulders and twisted dead trees framing the bottom 15% and lower corners in deep rain shadow, scattered broken wooden wagon wheels and fallen muddy cloaks in puddles.
+Midground: outside a colossal locked iron fortress gate in the pouring #2A3548 midnight storm, tiny silhouetted border knights and fleeing hooded refugees are trapped in the mud as predatory shadowy vampire silhouettes with dim #C81E32 glowing red eyes sweep out of the storm mist to slaughter them—restrained grim chiaroscuro silhouette violence seen from afar rather than messy close-up gore.
+Background: high atop the towering inaccessible outer battlements, faint dim #F2A93B torchlight silhouettes of a robed Church bishop and silent iron-helmed fortress guards watching coldly from behind sealed crenellations without lowering the drawbridge, Carstein towers looming under #DCE6F2 distant storm lightning.
+Style: crisp hand-inked European comic linework, overwhelming architectural dread and betrayal, zero front-facing portraits, zero text, zero borders.
+```
+
+#### 3) `cg_01_s1c.png`（🆕 纯背面 `1:5` 比例 · 尸堆爬出与焚烧教廷誓言）
+- **参考槽**：定稿 `cg_00_menu_cover.png` + `env_t01_outer_wall_far.jpg` + `mordecai_ref_turnaround.jpg` + 已生成 `cg_01_s1b.png`
+- **可直接复制的 Google Flow Prompt**：
+```text
+Wide-angle dark fantasy narrative illustration, strictly 16:9 widescreen, full-bleed borderless, matching reference 1 and the Mordecai turnaround sheet. Pure BACK VIEW composition (Mordecai seen strictly from behind facing toward the distant fortress, ZERO face visible):
+Foreground: dark #0B0E14 rain-churned battlefield mud across the bottom 15% strewn with battered border-guard iron helmets, splintered spears, and torn wet garrison banners; beside Mordecai's left knee in the wet mud lies a crumpled white Church knight-oath parchment half-consumed by small dying #F2A93B orange-amber flames and wisps of black smoke.
+Midground (left-of-center, scale ~1:5): seen strictly from behind rising slowly on one knee from among fallen comrades in the mud, battered Mordecai (mud-splattered dark brown leather trench coat with shoulder capelet, wide-brimmed dark buckled hat tilted low, steel sword scabbard at his left hip, no lantern lit yet) clenches his gloved fist and stares unyieldingly forward toward the sealed castle.
+Background: across the rain-choked dead valley in cold #2A3548 / #526074 storm fog rises the dark unyielding silhouette of Castle Carstein's outer battlements.
+Style: raw hand-inked dark comic linework, heavy chiaroscuro silence, tragic grim determination, zero front-facing views, zero text, zero borders.
+```
+
+#### 4) `cg_01_s2.png`（纯背面 `1:6` 比例 · 雨夜提灯孤影）
 - **参考槽**：定稿 `cg_00_menu_cover.png` + `env_t01_outer_wall_far.jpg` + `mordecai_ref_turnaround.jpg` + 已生成 `cg_01_s1.png`
 - **可直接复制的 Google Flow Prompt**：
 ```text
@@ -152,15 +181,16 @@ Background: massive towering outer stone walls and closed iron gate rising hugel
 Style: hand-inked gothic comic aesthetic, stark chiaroscuro contrast, zero front-facing views, zero text, zero borders.
 ```
 
-#### 3) `cg_01_s3.png`（严格正侧面朝右 · 拱下并立的低语契约）
-- **参考槽**：定稿 `cg_00_menu_cover.png` + `env_t01_outer_wall_far.jpg` + `mordecai_ref_turnaround.jpg` + `viego_ref_turnaround.jpg` + 已生成 `cg_01_s2.png`
+#### 5) `cg_01_s3.png`（✏️ 面对面正侧面 · 提灯孤光半明半暗对峙）
+- **参考槽**：定稿 `cg_00_menu_cover.png` + `mordecai_ref_turnaround.jpg` + `viego_ref_turnaround.jpg` + `env_t01_outer_wall_far.jpg`
 - **可直接复制的 Google Flow Prompt**：
 ```text
-Dark fantasy game cutscene painting, strictly 16:9 widescreen, full-bleed borderless, matching reference 1 and both turnaround sheets. Strict 2D side-profile composition with both figures facing strictly toward the RIGHT (profile view only, ZERO camera-facing turns):
-Foreground: dark #0B0E14 gothic stone archway frame on the left edge and deep shadow along the bottom 15%.
-Midground: framed beneath the wet stone arch in crisp side profile facing right, Mordecai (wide-brimmed dark buckled hat, dark brown leather greatcoat, iron gorget) stands poised holding up his warm #F2A93B amber iron lantern forward in his RIGHT hand, illuminating rain drops in profile. Looming immediately behind his shoulder in matching strict side profile facing right rises the tall translucent spectral form of Viego (jagged 5-point dark-iron crown, billowing silver-white hair, open tattered bloodstained ivory coat with dark charcoal lapel, glowing #C81E32 crimson chest wound, snapped silver chains) leaning subtly forward into #C81E32 crimson mist wisps.
-Background: dark rain-swept inner courtyard receding toward shadowy #2A3548 castle battlements on the right.
-Style: crisp hand-inked dark European comic lines, high chiaroscuro contrast, muted painterly washes, zero text, zero borders.
+Ultra-high-contrast chiaroscuro dark fantasy cutscene illustration, strictly 16:9 widescreen, full-bleed borderless, matching the hand-inked comic linework of reference 1 and both turnaround sheets. Shrunken small-scale FACE-TO-FACE strict 2D side-profile confrontation centered in vast oppressive pitch darkness (characters occupy only ~1/4 of frame height, strict 90-degree side profiles facing EACH OTHER, ZERO front-facing camera stares):
+Background: 90% of the entire canvas is near-total #0B0E14 pitch-black darkness with barely discernible, ultra-low-visibility silhouettes of distant dark stone pillars and cold rain almost completely swallowed by black void—NO moonlight, NO sky glow, NO ambient fill light.
+Sole Light Source & Midground: suspended between the two small facing figures in dead center is the ONLY light source in the entire scene—Mordecai's iron oil lantern burning warm #F2A93B amber-gold, held forward by his outstretched right hand. Only the inner lantern-facing front-edge half of each figure is carved out by stark #F2A93B and #E8DFCE rim light, while the outer rear halves of both characters dissolve completely seamless into pure #0B0E14 pitch black:
+On the left facing right in strict side profile, the hunter Mordecai wears a deadpan, unsmiling, stone-cold grim expression beneath the shadow of his wide-brimmed buckled hat, flat clenched mouth, weathered brown coat half-lit.
+On the right facing left in strict side profile, the spectral vampire king Viego (jagged 5-point dark-iron crown, waist-length silver hair fading into darkness behind him, torn ivory coat collar and subtle #C81E32 crimson chest wound glimmer on his lit half) wears a chilling, sinister, wicked cruel grin with narrowed faintly glowing #C81E32 eyes, mocking the hunter across the flame.
+Style: extreme Mike Mignola / Darkest Dungeon tenebrism, only lit halves visible against pitch blackness, zero text, zero borders.
 ```
 
 ---
@@ -183,15 +213,15 @@ Background: tall narrow gothic lancet stained-glass windows casting faint cold d
 Style: crisp hand-inked architectural lines, heavy chiaroscuro shadows, atmospheric perspective separation, zero text, zero borders.
 ```
 
-#### 2) `cg_02_s2.png`（前景静物＋远景纯背面剪影 · 银发簪与王后残影）
+#### 2) `cg_02_s2.png`（✏️ 大远景惨死回廊 · 王后刺喉、两排叛军侍卫与画外凶手投射长影）
 - **参考槽**：定稿 `cg_00_menu_cover.png` + `env_t02_blood_fortress_far.jpg` + 已生成 `cg_02_s1.png`
 - **可直接复制的 Google Flow Prompt**：
 ```text
-Cinematic dark gothic narrative still frame, strictly 16:9 widescreen, full-bleed borderless, matching reference 1 and the T02 cloister setting. Deep single-point perspective down the empty bloodstained stone corridor:
-Foreground: dark shadowed flagstones along the bottom 15% where a single delicate tarnished silver hairpin (#E8DFCE highlight) rests motionless beside faint dried #C81E32 crimson stains on wet carved stone, dark pillars framing both sides in #0B0E14 ink.
-Midground: long empty receding stone floor misted in smoky #3D2F3A dust haze and hanging iron chains.
-Background: far down the corridor beneath a pale violet-grey (#64586E) lancet window beam stands the tiny, distant, translucent silhouette of fallen Queen Isolde in torn pale ivory silk, seen strictly from BEHIND (pure back view facing away), fading gently into mist.
-Style: hand-inked European graphic novel painting, poignant somber stillness, strong chiaroscuro depth, zero front faces, zero text, zero borders.
+Wide-angle distant gothic cathedral-cloister crime scene painting, strictly 16:9 widescreen, full-bleed borderless, matching reference 1 and the T02 blood fortress reference. Vast LONG SHOT architectural scale (all human figures tiny ~1:9–1:10 scene height, NO close-ups, killer NOT physically shown inside the frame):
+Foreground: towering #0B0E14 dark stone pillars and shadowed arch edges framing the left, right, and bottom 15% of the hall. Stretching ominously from just off-frame in the lower-right foreground corner across the moonlit flagstones toward the center lies ONLY the long, sharp, towering #0B0E14 cast shadow of a cloaked, horned-helmed killer holding a slender dagger/rapier (the killer's body remains unseen outside the frame), paired with a thin retreating trail of dark #C81E32 blood drops leading away from the victim toward that shadowy corner.
+Midground (distant center floor): dwarfed by the colossal corridor, the small fragile body of Queen Isolde in a torn pale ivory-white silk gown lies crumpled motionless on the cold wet flagstones—killed by a fatal throat-stab wound with a stark vivid #C81E32 crimson pool blooming outward from her neck across her pale collar and stones, and one delicate fallen silver hairpin glinting inches beside her outstretched hand. Flanking both left and right sides along the tall stone colonnades stand TWO DIM, SYMMETRICAL ROWS of motionless dark-armored rebel vampire guards half-swallowed in smoky #3D2F3A shadow mist, upright silhouettes holding vertical halberds/spears in chilling complicit silence.
+Background: soaring gothic arcade vaults, tattered #5E242E burgundy banners, and tall narrow lancet stained-glass windows pouring cold #64586E violet moonlight down onto the murder floor.
+Style: bold hand-inked European graphic novel art, devastating silent betrayal conveyed through distance, flanking guard rows, and off-frame killer shadow, zero text, zero borders.
 ```
 
 #### 3) `cg_02_s3.png`（正侧面微偏背朝右 · 石柱旁遥望钟楼的古王）
@@ -335,11 +365,10 @@ Style: iconic hand-inked graphic novel finale, pure solitude and stillness, heav
 
 ## 6. 交付与 Unity 端全屏 `16:9` 淡入淡出序列接入路线
 
-1. **分批生成与投放**：
-   - 先用第 5 节 Prompt 在 Google Flow × Nano Banana 3 生成 **P0 首批 4 张（`cg_00_menu_cover.png` + `cg_01_s1..s3.png`）**；
-   - 按精确文件名放入：
+1. **补齐剩余 4 张后完整投放**：
+   - 将 **14 张已生成图片 + 本次新增/修订 4 张（`cg_01_s1b.png`、`cg_01_s1c.png`、`cg_01_s3.png`、`cg_02_s2.png`）共 18 张**按精确文件名放入：
      `/Users/wenhao/Workspace/ECE3200/Blood Debt/unity/Assets/_Project/Art/CutsceneSlides/`
-2. **对话通知我验货接入**：告诉我“**P0 插画已放入**”（或全部 16 张已就位）。我将立即为你完成以下 Unity 端无缝升级：
+2. **对话通知我验货接入**：告诉我“**全部 18 张插画已放入**”（或先放入已产出批次）。我将立即为你完成以下 Unity 端无缝升级：
    - 扩展 `CutsceneScriptSO` 增加 `CutsceneSlideEntry[] slides`（每张 `16:9` Sprite、驻留时长、淡入/交叉叠化时长、极轻微运镜方向与 SFX 节点），保留 `fallbackArtwork` 与可选 `VideoClip` 向下兼容；
    - 升级 `CutscenePlayerController` 为 **双层全屏 `16:9` 淡入淡出叙事播放器**（平滑 Crossfade / 黑场淡入淡出、极缓微动推进、底部柔暗遮罩、点击/`Space` 切换下一张与长按跳过 + 实时中/英双语字幕）；
    - 升级 `MenuBackdropVideoController` 原生显示 `cg_00_menu_cover.png`（若你同时导出了 `cg_00_layer_bg/mid/fg.png` 则自动激活 2.5D 视差呼吸模式）；
