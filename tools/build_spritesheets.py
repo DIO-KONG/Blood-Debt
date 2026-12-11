@@ -155,6 +155,34 @@ ENTITY_SPECS = {
         "canonical_mixamo_ref": None,
         "canonical_standing_clip": "blood_priest_anim_idle",
     },
+    "boss_valerius": {
+        "display_name": "大主教 · 瓦莱里乌斯 (Valerius)",
+        "target_height_px": 96,
+        "cell_w_px": 208,
+        "cell_h_px": 160,
+        "pivot_x_px": 104,
+        "pivot_y_px": 18,
+        "palette_size": 20,
+        "accent_kind": "silver",
+        "ppu_pixel": 32,
+        "ppu_hd": 96,
+        "canonical_mixamo_ref": "inquisitor_mixamo_walk_ref",
+        "canonical_standing_clip": "boss_valerius_anim_idle",
+    },
+    "boss_konrad": {
+        "display_name": "叛主 · 康拉德 (Konrad)",
+        "target_height_px": 96,
+        "cell_w_px": 224,
+        "cell_h_px": 168,
+        "pivot_x_px": 112,
+        "pivot_y_px": 18,
+        "palette_size": 20,
+        "accent_kind": "crimson",
+        "ppu_pixel": 32,
+        "ppu_hd": 96,
+        "canonical_mixamo_ref": "silver_sentinel_mixamo_walk_ref",
+        "canonical_standing_clip": "boss_konrad_anim_idle",
+    },
 }
 
 
@@ -268,6 +296,19 @@ def build_default_manifest() -> dict:
         # --- 8. BLOOD PRIEST (2) ---
         clip("blood_priest", "idle", "ingredients_grounded", None, "stationary_grounded", None, 5, True, "strip_detached_smoke", tempo_mult=1.5),
         clip("blood_priest", "cast", "bypass", None, "bypass", "cast_flare_suppress", 10, False, "suppress_additive_flare", tempo_mult=2.2),
+
+        # --- 9. BOSS VALERIUS (4) ---
+        clip("boss_valerius", "idle", "ingredients_grounded", None, "stationary_grounded", None, 5, True, "clean_body"),
+        clip("boss_valerius", "walk", "mixamo", "inquisitor_mixamo_walk_ref", "fbx_locked", None, 6, True, "clean_body"),
+        clip("boss_valerius", "cast", "ingredients_grounded", None, "stationary_grounded", None, 6, False, "clean_body", tempo_mult=1.8),
+        clip("boss_valerius", "death", "mixamo", "inquisitor_mixamo_death_ref", "fbx_death_collapse", None, 6, False, "clean_body", tempo_mult=1.6),
+
+        # --- 10. BOSS KONRAD (5) ---
+        clip("boss_konrad", "idle", "ingredients_grounded", None, "stationary_grounded", None, 5, True, "clean_body"),
+        clip("boss_konrad", "walk", "mixamo", "silver_sentinel_mixamo_walk_ref", "fbx_locked", None, 6, True, "clean_body"),
+        clip("boss_konrad", "slash", "mixamo", "mordecai_mixamo_slash_a_ref", "fbx_locked", None, 6, False, "clean_body", tempo_mult=1.3),
+        clip("boss_konrad", "lunge", "mixamo", "viego_mixamo_claw_pounce_ref", "fbx_pounce_damped_z", None, 7, False, "keep_attached_crimson", tempo_mult=1.8),
+        clip("boss_konrad", "death", "mixamo", "viego_mixamo_death_ref", "fbx_death_collapse", None, 6, False, "clean_body", tempo_mult=1.6),
     ]
 
     return {

@@ -33,6 +33,7 @@ namespace BloodDebt.Core
         public string displayNameZh;
         public string displayNameEn;
         public Color accentColor = new Color(0.95f, 0.25f, 0.30f, 1f);
+        public Sprite icon;
         public int upgradeCostLv2 = 60;
         public int upgradeCostLv3 = 110;
 

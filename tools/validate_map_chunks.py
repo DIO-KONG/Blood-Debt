@@ -39,6 +39,8 @@ KILLABLE_ENEMIES = {
     "blood_bat",
     "blood_priest",
     "blood_knight",
+    "boss_valerius",
+    "boss_konrad",
 }
 VALID_SPAWN_TYPES = {"player_start", "enemy", "chest", "altar", "exit_portal", "prop", "light"}
 
@@ -373,7 +375,7 @@ def validate_chunk(chunk_path: Path, props_by_theme: Dict[str, Dict[str, dict]])
             if eid not in KILLABLE_ENEMIES:
                 errors.append(f"{cid}: unknown enemy id '{eid}'")
             enemy_xs.append(sx)
-            if eid == "blood_knight":
+            if eid in ("blood_knight", "boss_valerius", "boss_konrad"):
                 knight_pos = (sx, sy)
             if eid != "blood_bat":
                 if sy - 1 < 0 or not is_standable(grid_at(terrain, sx, sy - 1, h)):
@@ -397,7 +399,7 @@ def validate_chunk(chunk_path: Path, props_by_theme: Dict[str, Dict[str, dict]])
         errors.append(f"{cid}: AltarSanctuary missing altar or exit_portal")
     if slot_type == "EliteArena":
         if knight_pos is None:
-            errors.append(f"{cid}: EliteArena missing blood_knight")
+            errors.append(f"{cid}: EliteArena missing Act Boss (blood_knight / boss_valerius / boss_konrad)")
         else:
             kx, ky = knight_pos
             # Require >= 8 cells vertical clearance across arena bay (kx-4 .. kx+4)

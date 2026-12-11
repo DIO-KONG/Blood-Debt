@@ -16,6 +16,7 @@ MonoBehaviour:
   displayNameZh: "\u5723\u6CB9\u5E87\u62A4"
   displayNameEn: Consecrated Oil Aegis
   accentColor: {r: 0.98, g: 0.8, b: 0.34, a: 1}
+  icon: {fileID: 21300000, guid: fee507b60a66a45a2b77d1a27b3ec443, type: 3}
   upgradeCostLv2: 60
   upgradeCostLv3: 110
   descLv1Zh: "\u6301\u706F\u671F\u95F4\u6BCF\u9694 18 \u79D2\u51DD\u7ED3 18 \u70B9\u5723\u6CB9\u62A4\u76FE\uFF08\u4E0A\u9650 45% \u751F\u547D\uFF09\u3002"

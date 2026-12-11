@@ -6,6 +6,7 @@ using BloodDebt.UI;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
@@ -90,7 +91,6 @@ namespace BloodDebt.Tests.EditMode
             for (int idx = 0; idx < itemsProp.arraySize; idx++)
             {
                 SerializedProperty elem = itemsProp.GetArrayElementAtIndex(idx);
-                int cat = elem.FindPropertyRelative("categoryIndex").intValue;
                 string titleKey = elem.FindPropertyRelative("titleKey").stringValue;
                 string subKey = elem.FindPropertyRelative("subtitleKey").stringValue;
                 string bodyKey = elem.FindPropertyRelative("bodyKey").stringValue;
@@ -99,18 +99,33 @@ namespace BloodDebt.Tests.EditMode
                 Assert.IsTrue(table.TryGetEntry(titleKey, out _), $"Codex item {idx} missing titleKey '{titleKey}' in LocalizationTable.");
                 Assert.IsTrue(table.TryGetEntry(subKey, out _), $"Codex item {idx} missing subtitleKey '{subKey}' in LocalizationTable.");
                 Assert.IsTrue(table.TryGetEntry(bodyKey, out _), $"Codex item {idx} missing bodyKey '{bodyKey}' in LocalizationTable.");
-                Assert.IsNotNull(artSp, $"Codex item {idx} ({titleKey}) must have non-null artwork (transparent_placeholder if unillustrated).");
-
-                bool expectPlaceholder = cat == 2 || titleKey == "CX_CHAR_ISOLDE_T" || titleKey == "CX_CHAR_VALERIUS_T" || titleKey == "CX_CHAR_KONRAD_T";
-                if (expectPlaceholder)
-                {
-                    Assert.AreEqual("transparent_placeholder", artSp.name, $"Codex item {idx} ({titleKey}) must use transparent_placeholder.");
-                }
-                else
-                {
-                    Assert.AreNotEqual("transparent_placeholder", artSp.name, $"Codex item {idx} ({titleKey}) should use dedicated reference art.");
-                }
+                Assert.IsNotNull(artSp, $"Codex item {idx} ({titleKey}) must have non-null artwork.");
+                Assert.AreNotEqual("transparent_placeholder", artSp.name, $"Codex item {idx} ({titleKey}) must use dedicated art (zero placeholders remaining).");
             }
+
+            // Validate all 6 RelicConfigSO assets have dedicated icon sprites
+            string[] relicPaths =
+            {
+                "Assets/_Project/Configs/Relics/OverloadShatter.asset",
+                "Assets/_Project/Configs/Relics/PiercingSilver.asset",
+                "Assets/_Project/Configs/Relics/BoilingBloodwave.asset",
+                "Assets/_Project/Configs/Relics/BlackpowderShrapnel.asset",
+                "Assets/_Project/Configs/Relics/CrimsonPhantomSpikes.asset",
+                "Assets/_Project/Configs/Relics/ConsecratedOilAegis.asset"
+            };
+            foreach (string rp in relicPaths)
+            {
+                RelicConfigSO rCfg = AssetDatabase.LoadAssetAtPath<RelicConfigSO>(rp);
+                Assert.IsNotNull(rCfg, $"Missing RelicConfigSO: {rp}");
+                Assert.IsNotNull(rCfg.icon, $"RelicConfigSO '{rCfg.name}' missing icon sprite.");
+            }
+
+            // Validate PlayerSettings app_icon
+            Texture2D[] unknownIcons = PlayerSettings.GetIcons(NamedBuildTarget.Unknown, IconKind.Any);
+            Assert.IsNotNull(unknownIcons);
+            Assert.Greater(unknownIcons.Length, 0);
+            Assert.IsNotNull(unknownIcons[0], "PlayerSettings Unknown/Any icon must be assigned.");
+            Assert.AreEqual("app_icon", unknownIcons[0].name);
 
             EditorSceneManager.OpenScene("Assets/_Project/Scenes/Gameplay_Run.unity", OpenSceneMode.Single);
             Assert.IsNotNull(Object.FindAnyObjectByType<CutscenePlayerController>(FindObjectsInactive.Include));

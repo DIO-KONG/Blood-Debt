@@ -149,6 +149,10 @@ namespace BloodDebt.Tests.PlayMode
 
             LoreTabletInteractable tablet = Object.FindAnyObjectByType<LoreTabletInteractable>();
             Assert.IsNotNull(tablet, "StartPorch must spawn LoreTabletInteractable.");
+            SpriteRenderer tabletSr = tablet.GetComponent<SpriteRenderer>();
+            Assert.IsNotNull(tabletSr);
+            Assert.IsNotNull(tabletSr.sprite);
+            Assert.AreEqual("prop_lore_tablet", tabletSr.sprite.name, "LoreTablet must use prop_lore_tablet artwork instead of procedural fallback.");
             Assert.AreEqual(0, tablet.TabletIndex);
             Assert.IsFalse(MetaSaveService.IsLoreTabletDiscovered(0));
             Assert.IsFalse(_loreModal.IsOpen);
@@ -218,19 +222,37 @@ namespace BloodDebt.Tests.PlayMode
             Assert.IsTrue(_boss.IsBossDefeated, "Slaying all tracked Boss actors must mark Boss defeated.");
             Assert.GreaterOrEqual(_player.Gold, goldBeforeKill + 50, "Defeating Act Boss must grant +50 Gold bounty.");
 
-            // Cycle to Act II (T01 Outer Wall) -> Portcullis Warden tracks 1 Boss actor (BloodKnight)
+            // Cycle to Act II (T01 Outer Wall) -> Archbishop Valerius tracks 1 ValeriusBossAI & triggers Phase II under 55% HP
             _session.DebugCycleToNextThemeStage();
             yield return null;
             Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
             Assert.IsTrue(_boss.IsConfigured);
-            Assert.AreEqual(1, _boss.TrackedBossCount, "Act II Portcullis Warden must track BloodKnight.");
+            Assert.AreEqual(1, _boss.TrackedBossCount, "Act II Outer Wall must track Archbishop Valerius.");
+            ValeriusBossAI valerius = Object.FindAnyObjectByType<ValeriusBossAI>();
+            Assert.IsNotNull(valerius, "Act II EliteArena must spawn ValeriusBossAI.");
 
-            // Cycle to Act III (T02 Blood Fortress) -> Final Duo tracks 2 Boss actors (Konrad & Valerius)
+            _motor.ResetMotor(valerius.transform.position + new Vector3(-3.0f, 0f, 0f), 1);
+            yield return null;
+            Assert.IsTrue(_boss.IsEncounterActive, "Approaching Valerius must activate Boss HUD.");
+            valerius.ReceiveDamage(new DamageRequest
+            {
+                Amount = valerius.MaxHp * 0.50f,
+                HitPoint = valerius.transform.position,
+                HitDirection = Vector2.right,
+                Kind = AttackKind.MordecaiFlintlock,
+                CanBreakFrontShield = true
+            });
+            yield return null;
+            Assert.IsTrue(_boss.IsPhase2Triggered, "Dropping Valerius below 55% HP must trigger Phase II.");
+
+            // Cycle to Act III (T02 Blood Fortress) -> Final Nemesis tracks 1 KonradBossAI
             _session.DebugCycleToNextThemeStage();
             yield return null;
             Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
             Assert.IsTrue(_boss.IsConfigured);
-            Assert.AreEqual(2, _boss.TrackedBossCount, "Act III Fortress Duo must track both BloodKnight and BloodPriest.");
+            Assert.AreEqual(1, _boss.TrackedBossCount, "Act III Crimson Fortress must track Lord Konrad.");
+            KonradBossAI konrad = Object.FindAnyObjectByType<KonradBossAI>();
+            Assert.IsNotNull(konrad, "Act III EliteArena must spawn KonradBossAI.");
         }
 
         [UnityTest]

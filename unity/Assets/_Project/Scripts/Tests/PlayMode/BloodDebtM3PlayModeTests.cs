@@ -201,10 +201,12 @@ namespace BloodDebt.Tests.PlayMode
             Assert.GreaterOrEqual(_debt.CurrentStacks, debtBeforePriestKill + 3, "BloodPriest kill must award +3 Blood Debt stacks.");
             Assert.Greater(_player.CurrentHp, viegoHpBeforePriestKill + 12f, "BloodPriest kill must grant 20% Viego Kill Grace heal.");
 
-            // 3. BloodKnight: Super Armor ignores normal stagger, heavy cleave
+            // 3. BloodKnight: Super Armor ignores normal stagger, heavy cleave (Act I Crypt Boss)
+            _session.StartNewRun(20260320, RunGameMode.SingleStageShowcase, ThemeId.T03_AlchemicalCrypt);
+            yield return new WaitForFixedUpdate();
             BloodKnightAI knight = Object.FindAnyObjectByType<BloodKnightAI>();
             Assert.IsNotNull(knight, "Expected BloodKnightAI in EliteArena");
-            Assert.AreEqual(440f, knight.MaxHp, 0.5f);
+            Assert.AreEqual(340f, knight.MaxHp, 0.5f);
 
             _player.ForceSetStateForTest(10, 95f);
             _motor.ResetMotor(knight.transform.position + new Vector3(-1.9f, 0f, 0f), 1);
@@ -265,13 +267,13 @@ namespace BloodDebt.Tests.PlayMode
 
             // --- Part B: Overload Shatter Lv.3 shockwave + blood shield + 3.0s drain immunity + burning zone ---
             _player.RelicInventory.ForceSetLevelForTest(RelicId.OverloadShatter, 3);
-            BloodKnightAI knight = Object.FindAnyObjectByType<BloodKnightAI>();
-            Assert.IsNotNull(knight);
-            float knightHpBefore = knight.Hp;
+            ValeriusBossAI valeriusBoss = Object.FindAnyObjectByType<ValeriusBossAI>();
+            Assert.IsNotNull(valeriusBoss);
+            float bossHpBefore = valeriusBoss.Hp;
 
-            // Place player beside BloodKnight (who guards Arena alongside two BloodThralls)
+            // Place player beside ValeriusBossAI (who guards T01 EliteArena)
             _player.ForceSetStateForTest(8, 80f);
-            _motor.ResetMotor(knight.transform.position + new Vector3(-2.5f, 0f, 0f), 1);
+            _motor.ResetMotor(valeriusBoss.transform.position + new Vector3(-2.5f, 0f, 0f), 1);
             yield return new WaitForFixedUpdate();
 
             _input.SimulatePress(PlayerInputCommand.ShatterLantern);
@@ -279,7 +281,7 @@ namespace BloodDebt.Tests.PlayMode
             Assert.AreEqual(PlayerForm.Viego, _player.CurrentForm);
             Assert.Greater(_player.CurrentShieldHp, 0f, "Overload Shatter hitting enemies must grant Blood Shield.");
             Assert.IsTrue(_debt.IsDrainFrozen, "Overload Shatter Lv.3 must grant 3.0s post-shatter drain immunity.");
-            Assert.Less(knight.Hp, knightHpBefore, "Overload Shatter must impact elites in radius.");
+            Assert.Less(valeriusBoss.Hp, bossHpBefore, "Overload Shatter must impact elites in radius.");
 
             // --- Part C: Piercing Silver Lv.2 (>=2 targets pierced refunds +1 bullet & +2 Blood Debt per enemy) ---
             _session.StartNewRun(20260320, RunGameMode.SingleStageShowcase, ThemeId.T01_OuterWall);
@@ -385,9 +387,9 @@ namespace BloodDebt.Tests.PlayMode
             Assert.AreEqual(120, _player.Gold, "Gold must persist into Act II.");
             Assert.AreEqual(3, _combat.CurrentAmmo, "Altar & stage transition must NOT replenish silver bullets.");
             Assert.AreEqual(1, _player.RelicInventory.OwnedCount, "Drafted Relic must persist into Act II.");
-            BloodKnightAI act2Knight = Object.FindAnyObjectByType<BloodKnightAI>();
-            Assert.IsNotNull(act2Knight);
-            Assert.AreEqual(440f, act2Knight.MaxHp, 0.5f, "Act II OuterWall BloodKnight must scale to 440 HP.");
+            ValeriusBossAI act2Boss = Object.FindAnyObjectByType<ValeriusBossAI>();
+            Assert.IsNotNull(act2Boss);
+            Assert.AreEqual(430f, act2Boss.MaxHp, 0.5f, "Act II OuterWall Valerius must have 430 HP.");
 
             // Clear Act II Altar -> Act III Blood Fortress
             SacredAltar altar2 = Object.FindAnyObjectByType<SacredAltar>();
@@ -404,9 +406,9 @@ namespace BloodDebt.Tests.PlayMode
             Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
             Assert.AreEqual(RunPhase.Playing, _player.CurrentRunPhase);
             Assert.AreEqual(2, _player.RelicInventory.OwnedCount);
-            BloodKnightAI act3Knight = Object.FindAnyObjectByType<BloodKnightAI>();
-            Assert.IsNotNull(act3Knight);
-            Assert.AreEqual(550f, act3Knight.MaxHp, 0.5f, "Act III BloodFortress BloodKnight must scale to 550 HP.");
+            KonradBossAI act3Boss = Object.FindAnyObjectByType<KonradBossAI>();
+            Assert.IsNotNull(act3Boss);
+            Assert.AreEqual(560f, act3Boss.MaxHp, 0.5f, "Act III BloodFortress Konrad must have 560 HP.");
 
             // Clear Act III Altar -> Final Victory & clean [R] restart to Act I (Crypt)
             SacredAltar altar3 = Object.FindAnyObjectByType<SacredAltar>();

@@ -16,6 +16,7 @@ MonoBehaviour:
   displayNameZh: "\u6CB8\u8840\u6CE2\u7EB9"
   displayNameEn: Boiling Bloodwave
   accentColor: {r: 0.95, g: 0.16, b: 0.3, a: 1}
+  icon: {fileID: 21300000, guid: dc5e98304d67549d6a1315d88de2b0ae, type: 3}
   upgradeCostLv2: 60
   upgradeCostLv3: 110
   descLv1Zh: "\u4F5B\u8036\u6208\u751F\u547D\u4F4E\u4E8E 50% \u65F6\uFF0C\u8840\u722A\u6325\u51FA 7.5 \u7C73\u7329\u7EA2\u5251\u6C14\uFF0865% \u4F24\u5BB3\uFF0C\u547D\u4E2D\u7CBE\u82F1\u89E6\u53D1 0.3 \u79D2\u6B62\u8840\uFF09"

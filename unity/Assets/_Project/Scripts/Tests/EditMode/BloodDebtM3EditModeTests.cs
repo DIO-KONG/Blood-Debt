@@ -49,6 +49,10 @@ namespace BloodDebt.Tests.EditMode
                 Assert.AreEqual(expectedPriestHp[t], priestHp, 0.01f);
                 Assert.IsTrue(theme.TryGetEnemyMaxHp("blood_bat", out float batHp));
                 Assert.AreEqual(expectedBatHp[t], batHp, 0.01f);
+                Assert.IsTrue(theme.TryGetEnemyMaxHp("boss_valerius", out float valeriusHp));
+                Assert.AreEqual(430f, valeriusHp, 0.01f);
+                Assert.IsTrue(theme.TryGetEnemyMaxHp("boss_konrad", out float konradHp));
+                Assert.AreEqual(560f, konradHp, 0.01f);
             }
         }
 
@@ -93,6 +97,33 @@ namespace BloodDebt.Tests.EditMode
             Assert.IsTrue(knightDriver.HasAction("walk"));
             Assert.IsTrue(knightDriver.HasAction("cleave"));
             Assert.IsTrue(knightDriver.HasAction("death"));
+
+            // BossValerius dedicated Boss prefab & clips
+            GameObject valerius = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Enemies/BossValerius.prefab");
+            Assert.IsNotNull(valerius, "Missing BossValerius prefab.");
+            ValeriusBossAI valeriusAi = valerius.GetComponent<ValeriusBossAI>();
+            Assert.IsNotNull(valeriusAi);
+            Assert.IsTrue(valeriusAi.Config.isElite);
+            Assert.IsTrue(valeriusAi.Config.hasSuperArmor);
+            ActorAnimatorDriver valeriusDriver = valerius.GetComponent<ActorAnimatorDriver>();
+            Assert.IsTrue(valeriusDriver.HasAction("idle"));
+            Assert.IsTrue(valeriusDriver.HasAction("walk"));
+            Assert.IsTrue(valeriusDriver.HasAction("cast"));
+            Assert.IsTrue(valeriusDriver.HasAction("death"));
+
+            // BossKonrad dedicated Boss prefab & clips
+            GameObject konrad = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Enemies/BossKonrad.prefab");
+            Assert.IsNotNull(konrad, "Missing BossKonrad prefab.");
+            KonradBossAI konradAi = konrad.GetComponent<KonradBossAI>();
+            Assert.IsNotNull(konradAi);
+            Assert.IsTrue(konradAi.Config.isElite);
+            Assert.IsTrue(konradAi.Config.hasSuperArmor);
+            ActorAnimatorDriver konradDriver = konrad.GetComponent<ActorAnimatorDriver>();
+            Assert.IsTrue(konradDriver.HasAction("idle"));
+            Assert.IsTrue(konradDriver.HasAction("walk"));
+            Assert.IsTrue(konradDriver.HasAction("slash"));
+            Assert.IsTrue(konradDriver.HasAction("lunge"));
+            Assert.IsTrue(konradDriver.HasAction("death"));
 
             // Verify ONLY Inquisitor grants ammo on kill
             EnemyConfigSO inqCfg = AssetDatabase.LoadAssetAtPath<EnemyConfigSO>("Assets/_Project/Configs/Enemies/InquisitorConfig.asset");

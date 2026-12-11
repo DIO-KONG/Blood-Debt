@@ -158,7 +158,75 @@ namespace BloodDebt.Editor
             GameObject knightPrefab = BuildSimpleEnemyPrefab<BloodKnightAI>(
                 "BloodKnight", "blood_knight", "blood_knight_anim_idle_00", knightCfg, litMat, zeroFriction, new Vector3(0f, 1.95f, 0f));
 
-            // 4. Update EnemySpawnCatalog with all 6 real enemy prefabs & configs
+            EnemyConfigSO valeriusCfg = CreateOrUpdateAsset<EnemyConfigSO>($"{EnemiesConfigDir}/BossValeriusConfig.asset", so =>
+            {
+                so.entityId = "boss_valerius";
+                so.displayName = "大主教 · 瓦莱里乌斯";
+                so.maxHp = 430f;
+                so.moveSpeed = 2.6f;
+                so.patrolSpeed = 1.3f;
+                so.patrolRadius = 3.5f;
+                so.aggroRange = 14.5f;
+                so.attackRange = 12.0f;
+                so.projectileSpeed = 13.5f;
+                so.windupSec = 0.65f;
+                so.activeSec = 0.24f;
+                so.recoverySec = 0.42f;
+                so.cooldownSec = 1.25f;
+                so.attackDamage = 28f;
+                so.bloodDebtReward = 5;
+                so.goldReward = 50;
+                so.ammoRewardOnKill = 2;
+                so.isElite = true;
+                so.isHighArmor = false;
+                so.grantsMajorKillHeal = true;
+                so.hasFrontShield = false;
+                so.hasSuperArmor = true;
+                so.colliderSize = new Vector2(1.05f, 2.70f);
+                so.colliderOffset = new Vector2(0f, 1.35f);
+            });
+
+            EnemyConfigSO konradCfg = CreateOrUpdateAsset<EnemyConfigSO>($"{EnemiesConfigDir}/BossKonradConfig.asset", so =>
+            {
+                so.entityId = "boss_konrad";
+                so.displayName = "叛主 · 康拉德";
+                so.maxHp = 560f;
+                so.moveSpeed = 5.4f;
+                so.patrolSpeed = 2.0f;
+                so.patrolRadius = 4.2f;
+                so.aggroRange = 15.0f;
+                so.attackRange = 2.75f;
+                so.projectileSpeed = 14.5f;
+                so.windupSec = 0.36f;
+                so.activeSec = 0.18f;
+                so.recoverySec = 0.28f;
+                so.cooldownSec = 0.72f;
+                so.attackDamage = 32f;
+                so.bloodDebtReward = 6;
+                so.goldReward = 65;
+                so.ammoRewardOnKill = 0;
+                so.isElite = true;
+                so.isHighArmor = true;
+                so.grantsMajorKillHeal = true;
+                so.hasFrontShield = false;
+                so.hasSuperArmor = true;
+                so.colliderSize = new Vector2(1.00f, 2.55f);
+                so.colliderOffset = new Vector2(0f, 1.28f);
+            });
+
+            GameObject inqBoltGo = AssetDatabase.LoadAssetAtPath<GameObject>($"{EnemiesPrefabDir}/InquisitorBolt.prefab");
+            EnemyProjectile inqBolt = inqBoltGo != null ? inqBoltGo.GetComponent<EnemyProjectile>() : null;
+            EnemyProjectile konradWave = BuildKonradWaveBoltPrefab(unlitMat);
+
+            GameObject valeriusPrefab = BuildSimpleEnemyPrefab<ValeriusBossAI>(
+                "BossValerius", "boss_valerius", "boss_valerius_anim_idle_00", valeriusCfg, litMat, zeroFriction, new Vector3(0.18f, 2.25f, 0f));
+            WireBossProjectilePrefab<ValeriusBossAI>(valeriusPrefab, ai => ai.SetProjectilePrefab(inqBolt));
+
+            GameObject konradPrefab = BuildSimpleEnemyPrefab<KonradBossAI>(
+                "BossKonrad", "boss_konrad", "boss_konrad_anim_idle_00", konradCfg, litMat, zeroFriction, new Vector3(0.20f, 2.05f, 0f));
+            WireBossProjectilePrefab<KonradBossAI>(konradPrefab, ai => ai.SetWavePrefab(konradWave));
+
+            // 4. Update EnemySpawnCatalog with all 6 real enemy prefabs + 2 Act Bosses
             EnemyConfigSO thrallCfg = AssetDatabase.LoadAssetAtPath<EnemyConfigSO>($"{EnemiesConfigDir}/BloodThrallConfig.asset");
             EnemyConfigSO inquisitorCfg = AssetDatabase.LoadAssetAtPath<EnemyConfigSO>($"{EnemiesConfigDir}/InquisitorConfig.asset");
             EnemyConfigSO sentinelCfg = AssetDatabase.LoadAssetAtPath<EnemyConfigSO>($"{EnemiesConfigDir}/SilverSentinelConfig.asset");
@@ -174,7 +242,9 @@ namespace BloodDebt.Editor
                 new EnemySpawnCatalogEntry { entityId = "silver_sentinel", prefab = sentinelPrefab, configOverride = sentinelCfg },
                 new EnemySpawnCatalogEntry { entityId = "blood_bat", prefab = batPrefab, configOverride = batCfg },
                 new EnemySpawnCatalogEntry { entityId = "blood_priest", prefab = priestPrefab, configOverride = priestCfg },
-                new EnemySpawnCatalogEntry { entityId = "blood_knight", prefab = knightPrefab, configOverride = knightCfg }
+                new EnemySpawnCatalogEntry { entityId = "blood_knight", prefab = knightPrefab, configOverride = knightCfg },
+                new EnemySpawnCatalogEntry { entityId = "boss_valerius", prefab = valeriusPrefab, configOverride = valeriusCfg },
+                new EnemySpawnCatalogEntry { entityId = "boss_konrad", prefab = konradPrefab, configOverride = konradCfg }
             };
 
             EnemySpawnCatalogSO mainCatalog = CreateOrUpdateAsset<EnemySpawnCatalogSO>($"{ConfigsDir}/EnemySpawnCatalog.asset", so =>
@@ -245,7 +315,101 @@ namespace BloodDebt.Editor
             AssetDatabase.Refresh();
             EditorSceneManager.OpenScene(GameplayScenePath, OpenSceneMode.Single);
 
-            return $"M3 Roguelike Loop Built | {mapReport} | Enemies=6 Themes=3 Relics=3 Scenes=3";
+            return $"M3 Roguelike Loop Built | {mapReport} | Enemies=6 Bosses=2+1 Themes=3 Relics=3 Scenes=3";
+        }
+
+        private static EnemyProjectile BuildKonradWaveBoltPrefab(Material unlitMat)
+        {
+            string path = $"{EnemiesPrefabDir}/KonradWaveBolt.prefab";
+            var tex = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+            tex.SetPixel(0, 0, Color.white);
+            tex.Apply(false, true);
+            Sprite pixelSp = Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1f);
+
+            // Use existing InquisitorBolt sprite if available so prefab has a persisted asset sprite!
+            GameObject existingInqBolt = AssetDatabase.LoadAssetAtPath<GameObject>($"{EnemiesPrefabDir}/InquisitorBolt.prefab");
+            SpriteRenderer existingBoltSr = existingInqBolt != null ? existingInqBolt.GetComponent<SpriteRenderer>() : null;
+            Sprite boltSprite = existingBoltSr != null ? existingBoltSr.sprite : null;
+            if (boltSprite == null) boltSprite = pixelSp;
+
+            var go = new GameObject("KonradWaveBolt");
+            try
+            {
+                go.layer = BloodDebtConstants.LayerEnemyHitbox;
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = boltSprite;
+                sr.sharedMaterial = unlitMat;
+                sr.color = new Color(0.96f, 0.16f, 0.28f, 1f);
+                sr.sortingLayerName = "Fg_Weather_VFX";
+                sr.sortingOrder = 5;
+                go.transform.localScale = new Vector3(0.58f, 0.16f, 1f);
+
+                var box = go.AddComponent<BoxCollider2D>();
+                box.isTrigger = true;
+                box.size = new Vector2(1.0f, 1.0f);
+
+                go.AddComponent<EnemyProjectile>();
+                GameObject saved = PrefabUtility.SaveAsPrefabAsset(go, path);
+                return saved.GetComponent<EnemyProjectile>();
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        private static void WireBossProjectilePrefab<T>(GameObject bossPrefab, Action<T> assign) where T : EnemyBase
+        {
+            if (bossPrefab == null || assign == null) return;
+            string pPath = AssetDatabase.GetAssetPath(bossPrefab);
+            GameObject contents = PrefabUtility.LoadPrefabContents(pPath);
+            try
+            {
+                T comp = contents.GetComponent<T>();
+                if (comp != null)
+                {
+                    assign(comp);
+                }
+                PrefabUtility.SaveAsPrefabAsset(contents, pPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(contents);
+            }
+        }
+
+        private static Sprite ImportLoreTabletSprite()
+        {
+            const string assetPath = "Assets/_Project/Art/Props/prop_lore_tablet.png";
+            TextureImporter imp = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            if (imp == null)
+            {
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceSynchronousImport);
+                imp = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            }
+            if (imp != null)
+            {
+                imp.textureType = TextureImporterType.Sprite;
+                imp.spriteImportMode = SpriteImportMode.Single;
+                imp.spritePixelsPerUnit = BloodDebtConstants.PixelsPerUnit;
+                imp.filterMode = FilterMode.Bilinear;
+                imp.mipmapEnabled = false;
+                imp.textureCompression = TextureImporterCompression.Uncompressed;
+                imp.npotScale = TextureImporterNPOTScale.None;
+                imp.alphaIsTransparency = true;
+                imp.maxTextureSize = 512;
+
+                var settings = new TextureImporterSettings();
+                imp.ReadTextureSettings(settings);
+                settings.spriteMeshType = SpriteMeshType.FullRect;
+                settings.spriteAlignment = (int)SpriteAlignment.BottomCenter;
+                settings.spritePivot = new Vector2(0.5f, 0.0f);
+                imp.SetTextureSettings(settings);
+
+                EditorUtility.SetDirty(imp);
+                imp.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
         }
 
         private static RelicConfigSO[] BuildAllRelicConfigs()
@@ -559,7 +723,9 @@ namespace BloodDebt.Editor
                     new ThemeEnemyHpEntry { entityId = "silver_sentinel", maxHp = sentHp },
                     new ThemeEnemyHpEntry { entityId = "blood_bat", maxHp = batHp },
                     new ThemeEnemyHpEntry { entityId = "blood_priest", maxHp = priestHp },
-                    new ThemeEnemyHpEntry { entityId = "blood_knight", maxHp = knightHp }
+                    new ThemeEnemyHpEntry { entityId = "blood_knight", maxHp = knightHp },
+                    new ThemeEnemyHpEntry { entityId = "boss_valerius", maxHp = 430f },
+                    new ThemeEnemyHpEntry { entityId = "boss_konrad", maxHp = 560f }
                 };
             });
         }
@@ -654,7 +820,7 @@ namespace BloodDebt.Editor
                 throw new Exception("Gameplay_Run missing expected M2 hierarchy. Run BloodDebtM2Setup first.");
             }
 
-            // Configure ChunkStitcher with full 6-enemy catalog and T01 default
+            // Configure ChunkStitcher with full 8-enemy catalog, lore tablet prop sprite, and T03 Act I default
             var stitcher = systemsGo.GetComponent<ChunkStitcher>();
             if (stitcher == null) stitcher = systemsGo.AddComponent<ChunkStitcher>();
             stitcher.Configure(
@@ -663,6 +829,7 @@ namespace BloodDebt.Editor
                 activeChunks.transform,
                 actorsRoot.transform,
                 themes[0]);
+            stitcher.SetLoreTabletSprite(ImportLoreTabletSprite());
 
             var parallax = parallaxRig != null ? parallaxRig.GetComponent<ParallaxController>() : null;
             var pool = systemsGo.GetComponent<PoolManager>();

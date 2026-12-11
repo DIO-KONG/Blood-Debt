@@ -115,7 +115,7 @@ namespace BloodDebt.Editor
 
         public static void AttachEnemyOverheadBars(string enemiesPrefabDir)
         {
-            string[] enemyNames = { "BloodThrall", "Inquisitor", "SilverSentinel", "BloodBat", "BloodPriest", "BloodKnight" };
+            string[] enemyNames = { "BloodThrall", "Inquisitor", "SilverSentinel", "BloodBat", "BloodPriest", "BloodKnight", "BossValerius", "BossKonrad" };
             for (int i = 0; i < enemyNames.Length; i++)
             {
                 string ePath = $"{enemiesPrefabDir}/{enemyNames[i]}.prefab";

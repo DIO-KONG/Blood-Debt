@@ -39,16 +39,19 @@ namespace BloodDebt.UI
 
         [Header("Step 1: 2-Choose-1 Draft")]
         [SerializeField] private UnityEngine.UI.Button draftButton0;
+        [SerializeField] private UnityEngine.UI.Image draftIcon0;
         [SerializeField] private TextMeshProUGUI draftTitle0;
         [SerializeField] private TextMeshProUGUI draftDesc0;
         [SerializeField] private TextMeshProUGUI draftFootnote0;
         [SerializeField] private UnityEngine.UI.Button draftButton1;
+        [SerializeField] private UnityEngine.UI.Image draftIcon1;
         [SerializeField] private TextMeshProUGUI draftTitle1;
         [SerializeField] private TextMeshProUGUI draftDesc1;
         [SerializeField] private TextMeshProUGUI draftFootnote1;
 
         [Header("Step 2: Gold Forge")]
         [SerializeField] private UnityEngine.UI.Button[] forgeRelicButtons;
+        [SerializeField] private UnityEngine.UI.Image[] forgeRelicIcons;
         [SerializeField] private TextMeshProUGUI[] forgeRelicLabels;
         [SerializeField] private TextMeshProUGUI[] forgeRelicCostTexts;
         [SerializeField] private UnityEngine.UI.Button healFullButton;
@@ -172,6 +175,16 @@ namespace BloodDebt.UI
             if (allForgeLabels != null) forgeRelicLabels = allForgeLabels;
             if (allForgeCosts != null) forgeRelicCostTexts = allForgeCosts;
             BindButtonCallbacks();
+        }
+
+        public void WireRelicIcons(
+            UnityEngine.UI.Image dIcon0,
+            UnityEngine.UI.Image dIcon1,
+            UnityEngine.UI.Image[] fIcons)
+        {
+            draftIcon0 = dIcon0;
+            draftIcon1 = dIcon1;
+            forgeRelicIcons = fIcons;
         }
 
         private void BindButtonCallbacks()
@@ -487,8 +500,8 @@ namespace BloodDebt.UI
 
             if (isDraft)
             {
-                RenderDraftOption(0, draftTitle0, draftDesc0, draftFootnote0, lang);
-                RenderDraftOption(1, draftTitle1, draftDesc1, draftFootnote1, lang);
+                RenderDraftOption(0, draftIcon0, draftTitle0, draftDesc0, draftFootnote0, lang);
+                RenderDraftOption(1, draftIcon1, draftTitle1, draftDesc1, draftFootnote1, lang);
                 if (rerollButton != null)
                 {
                     bool canShowReroll = MetaSaveService.AltarRerollCount > 0;
@@ -521,6 +534,14 @@ namespace BloodDebt.UI
                     RelicConfigSO cfg = inv != null ? inv.GetConfig(id) : null;
                     string rName = cfg != null ? cfg.GetDisplayName(lang) : id.ToString();
                     int cost = inv != null ? inv.GetUpgradeCost(id) : 0;
+
+                    if (forgeRelicIcons != null && i < forgeRelicIcons.Length && forgeRelicIcons[i] != null)
+                    {
+                        Sprite sp = cfg != null ? cfg.icon : null;
+                        forgeRelicIcons[i].sprite = sp;
+                        forgeRelicIcons[i].enabled = sp != null;
+                        forgeRelicIcons[i].color = lv > 0 ? Color.white : new Color(0.55f, 0.55f, 0.55f, 0.65f);
+                    }
 
                     if (forgeRelicLabels[i] != null)
                     {
@@ -564,12 +585,20 @@ namespace BloodDebt.UI
             }
         }
 
-        private void RenderDraftOption(int idx, TextMeshProUGUI titleTxt, TextMeshProUGUI descTxt, TextMeshProUGUI footnoteTxt, GameLanguage lang)
+        private void RenderDraftOption(int idx, UnityEngine.UI.Image iconImg, TextMeshProUGUI titleTxt, TextMeshProUGUI descTxt, TextMeshProUGUI footnoteTxt, GameLanguage lang)
         {
             PlayerRelicInventory inv = _player != null ? _player.RelicInventory : null;
             AltarDraftOptionKind kind = _optionKinds[idx];
             RelicId id = _optionRelics[idx];
             RelicConfigSO cfg = inv != null ? inv.GetConfig(id) : null;
+
+            if (iconImg != null)
+            {
+                Sprite sp = (kind != AltarDraftOptionKind.BonusGold && cfg != null) ? cfg.icon : null;
+                iconImg.sprite = sp;
+                iconImg.enabled = sp != null;
+                iconImg.color = Color.white;
+            }
 
             if (kind == AltarDraftOptionKind.UnlockRelic)
             {

@@ -75,10 +75,11 @@ namespace BloodDebt.Editor
             EnsureFolder(LocConfigDir);
             EnsureFolder(VfxPrefabDir);
 
-            // 1. Refresh & Import generated procedural VFX, Gothic UI Kit + CC0 Audio clips
+            // 1. Refresh & Import generated procedural VFX, Gothic UI Kit + CC0 Audio clips + App Icon
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             Dictionary<string, Sprite[]> vfxSprites = ImportAllVfxSheets();
             UiSpriteKit uiKit = ImportAllUiSprites();
+            ConfigureAppIcon();
             ConfigureAllAudioClips();
 
             // 2. Materials & Dark Gothic Horror VolumeProfile
@@ -1064,8 +1065,8 @@ namespace BloodDebt.Editor
                 PrefabUtility.UnloadPrefabContents(pRoot);
             }
 
-            // 2. All 6 Enemy Prefabs
-            string[] enemyNames = { "BloodThrall", "Inquisitor", "SilverSentinel", "BloodBat", "BloodPriest", "BloodKnight" };
+            // 2. All 6 Enemy Prefabs + 2 Dedicated Boss Prefabs
+            string[] enemyNames = { "BloodThrall", "Inquisitor", "SilverSentinel", "BloodBat", "BloodPriest", "BloodKnight", "BossValerius", "BossKonrad" };
             for (int i = 0; i < enemyNames.Length; i++)
             {
                 string ePath = $"{EnemiesPrefabDir}/{enemyNames[i]}.prefab";
@@ -1077,7 +1078,9 @@ namespace BloodDebt.Editor
 
                     Vector2 shadowScale = enemyNames[i] == "BloodKnight"
                         ? new Vector2(1.60f, 1.15f)
-                        : (enemyNames[i] == "BloodBat" ? new Vector2(0.85f, 0.72f) : new Vector2(1.00f, 0.85f));
+                        : ((enemyNames[i] == "BossValerius" || enemyNames[i] == "BossKonrad")
+                            ? new Vector2(1.45f, 1.05f)
+                            : (enemyNames[i] == "BloodBat" ? new Vector2(0.85f, 0.72f) : new Vector2(1.00f, 0.85f)));
                     float rayOff = enemyNames[i] == "BloodBat" ? 0.0f : 0.25f;
                     AttachContactShadow(eRoot, shadowSprite, shadowScale, rayOff);
                     PrefabUtility.SaveAsPrefabAsset(eRoot, ePath);
@@ -1548,14 +1551,16 @@ namespace BloodDebt.Editor
             draftStep.GetComponent<RectTransform>().offsetMax = new Vector2(-28f, -164f);
 
             UnityEngine.UI.Button dBtn0 = CreateGothicButton(draftStep.transform, "DraftCard0", "", 20, new Vector2(0.26f, 0.52f), new Vector2(548f, 470f), uiKit.Card, parchmentColor, cjkFont, out _);
-            TextMeshProUGUI dTitle0 = CreateTmpText(dBtn0.transform, "Title", "圣物赐福", 25, new Vector2(0f, 0.76f), new Vector2(1f, 0.95f), new Vector2(26f, 0f), new Vector2(-26f, 0f), TextAlignmentOptions.Center, goldColor, cjkFont);
-            TextMeshProUGUI dDesc0 = CreateTmpText(dBtn0.transform, "Desc", "", 20, new Vector2(0f, 0.32f), new Vector2(1f, 0.74f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.TopLeft, parchmentColor, cjkFont);
-            TextMeshProUGUI dFoot0 = CreateTmpText(dBtn0.transform, "Footnote", "", 17, new Vector2(0f, 0.06f), new Vector2(1f, 0.30f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.BottomLeft, new Color(0.82f, 0.64f, 0.58f, 0.95f), cjkFont);
+            TextMeshProUGUI dTitle0 = CreateTmpText(dBtn0.transform, "Title", "圣物赐福", 25, new Vector2(0f, 0.80f), new Vector2(1f, 0.95f), new Vector2(26f, 0f), new Vector2(-26f, 0f), TextAlignmentOptions.Center, goldColor, cjkFont);
+            CreateDraftRelicIcon(dBtn0.transform);
+            TextMeshProUGUI dDesc0 = CreateTmpText(dBtn0.transform, "Desc", "", 19, new Vector2(0f, 0.26f), new Vector2(1f, 0.54f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.TopLeft, parchmentColor, cjkFont);
+            TextMeshProUGUI dFoot0 = CreateTmpText(dBtn0.transform, "Footnote", "", 16, new Vector2(0f, 0.05f), new Vector2(1f, 0.24f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.BottomLeft, new Color(0.82f, 0.64f, 0.58f, 0.95f), cjkFont);
 
             UnityEngine.UI.Button dBtn1 = CreateGothicButton(draftStep.transform, "DraftCard1", "", 20, new Vector2(0.74f, 0.52f), new Vector2(548f, 470f), uiKit.Card, parchmentColor, cjkFont, out _);
-            TextMeshProUGUI dTitle1 = CreateTmpText(dBtn1.transform, "Title", "圣物赐福", 25, new Vector2(0f, 0.76f), new Vector2(1f, 0.95f), new Vector2(26f, 0f), new Vector2(-26f, 0f), TextAlignmentOptions.Center, goldColor, cjkFont);
-            TextMeshProUGUI dDesc1 = CreateTmpText(dBtn1.transform, "Desc", "", 20, new Vector2(0f, 0.32f), new Vector2(1f, 0.74f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.TopLeft, parchmentColor, cjkFont);
-            TextMeshProUGUI dFoot1 = CreateTmpText(dBtn1.transform, "Footnote", "", 17, new Vector2(0f, 0.06f), new Vector2(1f, 0.30f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.BottomLeft, new Color(0.82f, 0.64f, 0.58f, 0.95f), cjkFont);
+            TextMeshProUGUI dTitle1 = CreateTmpText(dBtn1.transform, "Title", "圣物赐福", 25, new Vector2(0f, 0.80f), new Vector2(1f, 0.95f), new Vector2(26f, 0f), new Vector2(-26f, 0f), TextAlignmentOptions.Center, goldColor, cjkFont);
+            CreateDraftRelicIcon(dBtn1.transform);
+            TextMeshProUGUI dDesc1 = CreateTmpText(dBtn1.transform, "Desc", "", 19, new Vector2(0f, 0.26f), new Vector2(1f, 0.54f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.TopLeft, parchmentColor, cjkFont);
+            TextMeshProUGUI dFoot1 = CreateTmpText(dBtn1.transform, "Footnote", "", 16, new Vector2(0f, 0.05f), new Vector2(1f, 0.24f), new Vector2(28f, 0f), new Vector2(-28f, 0f), TextAlignmentOptions.BottomLeft, new Color(0.82f, 0.64f, 0.58f, 0.95f), cjkFont);
 
             var forgeStep = CreateUiPanel(altarRoot.transform, "ForgeStepContainer", new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f));
             forgeStep.GetComponent<RectTransform>().offsetMin = new Vector2(28f, 28f);
@@ -1609,6 +1614,62 @@ namespace BloodDebt.Editor
 
             var barkPresenter = GetOrAddComponent<MicroBarkPresenter>(canvasGo);
             barkPresenter.WireReferences(barkPanel, barkGroup, barkSpeaker, barkBody, introPresenter);
+        }
+
+        private static void ConfigureAppIcon()
+        {
+            const string iconAssetPath = UiArtDir + "/app_icon.png";
+            TextureImporter imp = AssetImporter.GetAtPath(iconAssetPath) as TextureImporter;
+            if (imp == null)
+            {
+                AssetDatabase.ImportAsset(iconAssetPath, ImportAssetOptions.ForceSynchronousImport);
+                imp = AssetImporter.GetAtPath(iconAssetPath) as TextureImporter;
+            }
+            if (imp != null)
+            {
+                bool dirty = false;
+                if (imp.textureType != TextureImporterType.Default) { imp.textureType = TextureImporterType.Default; dirty = true; }
+                if (!imp.isReadable) { imp.isReadable = true; dirty = true; }
+                if (imp.mipmapEnabled) { imp.mipmapEnabled = false; dirty = true; }
+                if (imp.textureCompression != TextureImporterCompression.Uncompressed) { imp.textureCompression = TextureImporterCompression.Uncompressed; dirty = true; }
+                if (!imp.alphaIsTransparency) { imp.alphaIsTransparency = true; dirty = true; }
+                if (imp.maxTextureSize != 1024) { imp.maxTextureSize = 1024; dirty = true; }
+                if (dirty)
+                {
+                    EditorUtility.SetDirty(imp);
+                    imp.SaveAndReimport();
+                }
+            }
+
+            Texture2D iconTex = AssetDatabase.LoadAssetAtPath<Texture2D>(iconAssetPath);
+            if (iconTex != null)
+            {
+                PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] { iconTex }, IconKind.Any);
+                int[] standaloneSizes = PlayerSettings.GetIconSizes(UnityEditor.Build.NamedBuildTarget.Standalone, IconKind.Application);
+                if (standaloneSizes != null && standaloneSizes.Length > 0)
+                {
+                    var standaloneIcons = new Texture2D[standaloneSizes.Length];
+                    for (int i = 0; i < standaloneIcons.Length; i++) standaloneIcons[i] = iconTex;
+                    PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Standalone, standaloneIcons, IconKind.Application);
+                }
+            }
+        }
+
+        private static UnityEngine.UI.Image CreateDraftRelicIcon(Transform cardTransform)
+        {
+            var go = new GameObject("RelicIcon");
+            go.transform.SetParent(cardTransform, false);
+            var rt = go.AddComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.67f);
+            rt.anchorMax = new Vector2(0.5f, 0.67f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = Vector2.zero;
+            rt.sizeDelta = new Vector2(104f, 104f);
+            var img = go.AddComponent<UnityEngine.UI.Image>();
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            img.color = Color.white;
+            return img;
         }
 
         private static GameObject CreateUiPanel(

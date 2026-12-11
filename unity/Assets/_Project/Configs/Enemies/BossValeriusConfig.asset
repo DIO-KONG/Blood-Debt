@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5edce0c44760d413e8adb30cfc6ba85e, type: 3}
+  m_Name: BossValeriusConfig
+  m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.EnemyConfigSO
+  entityId: boss_valerius
+  displayName: "\u5927\u4E3B\u6559 \xB7 \u74E6\u83B1\u91CC\u4E4C\u65AF"
+  maxHp: 430
+  moveSpeed: 2.6
+  patrolSpeed: 1.3
+  patrolRadius: 3.5
+  aggroRange: 14.5
+  attackRange: 12
+  windupSec: 0.65
+  activeSec: 0.24
+  recoverySec: 0.42
+  cooldownSec: 1.25
+  attackDamage: 28
+  projectileSpeed: 13.5
+  recoilStepSpeed: 3.2
+  bloodDebtReward: 5
+  goldReward: 50
+  ammoRewardOnKill: 2
+  isElite: 1
+  isHighArmor: 0
+  grantsMajorKillHeal: 1
+  hasFrontShield: 0
+  hasSuperArmor: 1
+  colliderSize: {x: 1.05, y: 2.7}
+  colliderOffset: {x: 0, y: 1.35}

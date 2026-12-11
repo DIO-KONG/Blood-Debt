@@ -8,8 +8,8 @@ namespace BloodDebt.Gameplay.Enemies
 {
     /// <summary>
     /// Tracks the named Act Boss encounter inside the EliteArena chunk of each Act:
-    /// Act I Crypt (Gavin, Warden of the Crypt), Act II Outer Wall (Warden of the Outer Portcullis),
-    /// Act III Crimson Fortress (Konrad von Draken &amp; Archbishop Valerius). Drives top Boss HUD, Phase 2 summons/enrage, and gold bounty.
+    /// Act I Crypt (Gavin, blood_knight), Act II Outer Wall (Archbishop Valerius, boss_valerius),
+    /// Act III Crimson Fortress (Lord Konrad von Draken, boss_konrad). Drives top Boss HUD, Phase 2 summons/enrage, and gold bounty.
     /// </summary>
     public class BossEncounterController : MonoBehaviour
     {
@@ -129,12 +129,13 @@ namespace BloodDebt.Gameplay.Enemies
                 if (enemy == null || enemy.Config == null) continue;
 
                 string eid = enemy.Config.entityId;
-                bool isBossMember = eid == "blood_knight" || (_themeId == ThemeId.T02_BloodFortress && eid == "blood_priest");
+                bool isBossMember =
+                    (_themeId == ThemeId.T03_AlchemicalCrypt && eid == "blood_knight") ||
+                    (_themeId == ThemeId.T01_OuterWall && eid == "boss_valerius") ||
+                    (_themeId == ThemeId.T02_BloodFortress && eid == "boss_konrad");
                 if (!isBossMember) continue;
 
-                float scaleFactor = eid == "blood_knight"
-                    ? (_themeId == ThemeId.T02_BloodFortress ? 1.20f : 1.14f)
-                    : 1.12f;
+                float scaleFactor = eid == "blood_knight" ? 1.14f : 1.0f;
                 Vector3 sc = eGo.transform.localScale;
                 float sign = sc.x < 0f ? -1f : 1f;
                 eGo.transform.localScale = new Vector3(sign * scaleFactor, scaleFactor, 1f);
@@ -242,9 +243,8 @@ namespace BloodDebt.Gameplay.Enemies
                 }
                 else if (_themeId == ThemeId.T01_OuterWall)
                 {
-                    _stitcher.SpawnReinforcementEnemy("blood_thrall", new Vector3(_arenaMinX + 6.0f, _arenaFloorY, 0f), _themeConfig);
-                    _stitcher.SpawnReinforcementEnemy("blood_bat", new Vector3(_arenaCenterX - 3.5f, _arenaFloorY + 4.5f, 0f), _themeConfig);
-                    _stitcher.SpawnReinforcementEnemy("blood_bat", new Vector3(_arenaCenterX + 3.5f, _arenaFloorY + 4.5f, 0f), _themeConfig);
+                    _stitcher.SpawnReinforcementEnemy("silver_sentinel", new Vector3(_arenaMinX + 5.5f, _arenaFloorY, 0f), _themeConfig);
+                    _stitcher.SpawnReinforcementEnemy("inquisitor", new Vector3(_arenaMaxX - 5.5f, _arenaFloorY, 0f), _themeConfig);
                 }
                 else if (_themeId == ThemeId.T02_BloodFortress)
                 {

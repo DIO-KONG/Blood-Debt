@@ -37,9 +37,9 @@ namespace BloodDebt.Level
             _sr.sortingLayerName = "Bg_Props_And_AO";
             _sr.sortingOrder = 1;
             _sr.color = MetaSaveService.IsLoreTabletDiscovered(tabletIndex)
-                ? new Color(0.75f, 0.70f, 0.58f, 1f)
-                : new Color(1.0f, 0.88f, 0.58f, 1f);
-            transform.localScale = steleSprite != null ? new Vector3(0.46f, 0.46f, 1f) : Vector3.one;
+                ? new Color(0.78f, 0.75f, 0.70f, 1f)
+                : Color.white;
+            transform.localScale = Vector3.one;
 
             _box = GetComponent<BoxCollider2D>();
             if (_box == null) _box = gameObject.AddComponent<BoxCollider2D>();
@@ -77,7 +77,7 @@ namespace BloodDebt.Level
             MetaSaveService.MarkLoreTabletDiscovered(tabletIndex);
             if (_sr != null)
             {
-                _sr.color = new Color(0.75f, 0.70f, 0.58f, 1f);
+                _sr.color = new Color(0.78f, 0.75f, 0.70f, 1f);
             }
             if (_glintLight != null)
             {

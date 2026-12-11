@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 8041832702454006689
+    rid: 8041832707570270477
   m_FalloffIntensity: 0.68
   m_Color: {r: 0.95, g: 0.16, b: 0.24, a: 1}
   m_Intensity: 0.26
@@ -96,7 +96,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 8041832702454006689
+    - rid: 8041832707570270477
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3
@@ -119,8 +119,8 @@ GameObject:
   - component: {fileID: 8931216588561356300}
   - component: {fileID: 795467677230851084}
   - component: {fileID: 2364020422047016175}
-  - component: {fileID: 4863550558929097733}
-  - component: {fileID: 3620653562771197543}
+  - component: {fileID: 2552003351567123267}
+  - component: {fileID: 2805619776699821268}
   m_Layer: 12
   m_Name: BloodPriest
   m_TagString: Untagged
@@ -142,7 +142,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1105693850877967722}
-  - {fileID: 1557237959685569062}
+  - {fileID: 172072858650362254}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &6364508684965663045
@@ -320,7 +320,7 @@ MonoBehaviour:
   shieldFraction: 0.28
   allySpeedMultiplier: 1.25
   buffDurationSec: 5
---- !u!114 &4863550558929097733
+--- !u!114 &2552003351567123267
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -332,12 +332,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39041ba6c7d4b45da8ef723ae777c97e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BloodDebt.Gameplay::BloodDebt.Gameplay.Animation.ActorContactShadow
-  shadowRenderer: {fileID: 3344502837817875519}
+  shadowRenderer: {fileID: 1760938603471958483}
   rayOriginOffsetY: 0.25
   maxGroundDistance: 4.5
   baseScale: {x: 1, y: 0.85}
   maxAlpha: 0.58
---- !u!114 &3620653562771197543
+--- !u!114 &2805619776699821268
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -349,7 +349,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e942863a572a74a43ae2eb2ee08e6e08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BloodDebt.Presentation::BloodDebt.Presentation.EnemyWorldStatusBar
---- !u!1 &7311119605709938617
+--- !u!1 &6905426361531417299
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -357,8 +357,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1557237959685569062}
-  - component: {fileID: 3344502837817875519}
+  - component: {fileID: 172072858650362254}
+  - component: {fileID: 1760938603471958483}
   m_Layer: 0
   m_Name: ContactShadow
   m_TagString: Untagged
@@ -366,13 +366,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1557237959685569062
+--- !u!4 &172072858650362254
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7311119605709938617}
+  m_GameObject: {fileID: 6905426361531417299}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -381,14 +381,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3737924421288821557}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &3344502837817875519
+--- !u!212 &1760938603471958483
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7311119605709938617}
+  m_GameObject: {fileID: 6905426361531417299}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0

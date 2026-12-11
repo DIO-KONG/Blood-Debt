@@ -24,13 +24,13 @@ namespace BloodDebt.Editor
                 L("BOSS_T03_SUBTITLE", "第一幕关底镇守者 · 古王陵血骑士", "Act I Gatekeeper · Knight of the Sealed Tomb"),
                 L("BOSS_T03_P2_BARK", "【加文 · 二阶段】「吹响角号，放血仆撕碎擅闯者！」", "[Gavin · Phase II] \"Sound the horn! Release the thralls!\""),
 
-                L("BOSS_T01_TITLE", "外城铁闸守将 · 戒严卫长", "WARDEN OF THE OUTER PORTCULLIS"),
-                L("BOSS_T01_SUBTITLE", "第二幕关底镇守者 · 外城铁闸卫队统领", "Act II Gatekeeper · Outer Portcullis Commander"),
-                L("BOSS_T01_P2_BARK", "【铁闸卫长 · 死守】「死锁城门，放血蝠撕碎擅闯者！」", "[Portcullis Warden · Phase II] \"Seal the gate! Unleash the blood bats!\""),
+                L("BOSS_T01_TITLE", "大主教 · 瓦莱里乌斯·博尔吉亚", "ARCHBISHOP VALERIUS BORGIA"),
+                L("BOSS_T01_SUBTITLE", "第二幕关底镇守者 · 教廷最高枢机与外城锁门者", "Act II Gatekeeper · Supreme Prelate of the Silver Pact"),
+                L("BOSS_T01_P2_BARK", "【瓦莱里乌斯 · 圣怒】「以圣银之名净化此夜，铁闸卫队与弩手听令出击！」", "[Valerius · Phase II] \"Purify this night in Silver! Sentinels and Inquisitors, hold the gate!\""),
 
-                L("BOSS_T02_TITLE", "康拉德与大主教 · 血堡双煞", "KONRAD & ARCHBISHOP VALERIUS"),
-                L("BOSS_T02_SUBTITLE", "第三幕终局死敌 · 叛主统帅与圣银大主教", "Act III Final Nemeses · Usurper Lord & Supreme Prelate"),
-                L("BOSS_T02_P2_BARK", "【康拉德 · 决死】「血誓共鸣已成，在这座钟楼下埋葬卡斯坦因的余孽！」", "[Konrad · Phase II] \"Bury the last shade of Carstein beneath this belfry!\""),
+                L("BOSS_T02_TITLE", "叛主 · 康拉德·冯·德拉肯", "LORD KONRAD VON DRAKEN"),
+                L("BOSS_T02_SUBTITLE", "第三幕终局死敌 · 弑后篡位之血翼剑士统帅", "Act III Final Nemesis · Usurper Crimson Swordlord"),
+                L("BOSS_T02_P2_BARK", "【康拉德 · 血翼狂暴】「血誓已沸！在这座钟楼的血泊里彻底葬送卡斯坦因！」", "[Konrad · Phase II] \"Blood calls to blood! Bury the last shade of Carstein beneath this belfry!\""),
 
                 L("BOSS_PHASE2_TAG", "狂暴二阶段", "PHASE II"),
                 L("BOSS_DEFEATED_FMT", "【首领讨伐】{0} 已伏诛 · 掠获赏金 +{1} 金", "[BOSS SLAIN] {0} defeated · Bounty +{1} Gold"),

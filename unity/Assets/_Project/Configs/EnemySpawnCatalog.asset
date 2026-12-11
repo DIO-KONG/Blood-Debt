@@ -31,3 +31,9 @@ MonoBehaviour:
   - entityId: blood_knight
     prefab: {fileID: 4109907676067149927, guid: 112cb44abfb954019b5b4a952e5cc7aa, type: 3}
     configOverride: {fileID: 11400000, guid: db5baec1e46d248918bcaad3ddce0af5, type: 2}
+  - entityId: boss_valerius
+    prefab: {fileID: 4179982284210162791, guid: a8715168f99f34b8bb1797746fb13a77, type: 3}
+    configOverride: {fileID: 11400000, guid: 2ac6c6f456d07460aa94e2429fa63478, type: 2}
+  - entityId: boss_konrad
+    prefab: {fileID: 2882952838523990027, guid: 97c38935331e942c7a534051f36b9c1e, type: 3}
+    configOverride: {fileID: 11400000, guid: 9cc2fabc589944ba687707031f3304cc, type: 2}

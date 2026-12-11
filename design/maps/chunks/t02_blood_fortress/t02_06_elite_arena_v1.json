@@ -81,7 +81,7 @@
       "type": "enemy",
       "x": 15,
       "y": 4,
-      "id": "blood_knight"
+      "id": "boss_konrad"
     },
     {
       "type": "enemy",

@@ -16,6 +16,7 @@ MonoBehaviour:
   displayNameZh: "\u8D2F\u901A\u94F6\u5F39"
   displayNameEn: Piercing Silver
   accentColor: {r: 0.84, g: 0.94, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: df99d4decf4884e4192e07f2844a35e9, type: 3}
   upgradeCostLv2: 60
   upgradeCostLv3: 110
   descLv1Zh: "\u706B\u94F3\u5347\u7EA7\u4E3A\u8D2F\u7A7F\u76F4\u7EBF\u5168\u4F53\u654C\u519B\u7684\u7A7F\u7532\u94F6\u5F39\uFF0C\u6BCF\u6B21\u547D\u4E2D\u53CC\u500D\u53E0\u52A0\u8840\u503A\uFF08\u6BCF\u4EBA +2 \u5C42\uFF09"

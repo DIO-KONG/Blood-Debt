@@ -15,6 +15,7 @@ namespace BloodDebt.Level
         [SerializeField] private ThemeConfigSO defaultThemeConfig;
         [SerializeField] private GameObject[] theme01ChunkPrefabs;
         [SerializeField] private EnemySpawnCatalogSO enemySpawnCatalog;
+        [SerializeField] private Sprite loreTabletSprite;
         [SerializeField] private Transform chunksParent;
         [SerializeField] private Transform enemiesParent;
 
@@ -48,6 +49,11 @@ namespace BloodDebt.Level
             {
                 defaultThemeConfig = defaultTheme;
             }
+        }
+
+        public void SetLoreTabletSprite(Sprite sprite)
+        {
+            loreTabletSprite = sprite;
         }
 
         public void BuildStage()
@@ -278,7 +284,7 @@ namespace BloodDebt.Level
                 string suffix = tabIdx == 0 ? "T01" : (tabIdx == 1 ? "T02" : "T03");
                 var tablet = tabletGo.GetComponent<LoreTabletInteractable>();
                 if (tablet == null) tablet = tabletGo.AddComponent<LoreTabletInteractable>();
-                tablet.Configure(tabIdx, $"LORE_{suffix}_TITLE", $"LORE_{suffix}_BODY", steleSprite: null, litMat);
+                tablet.Configure(tabIdx, $"LORE_{suffix}_TITLE", $"LORE_{suffix}_BODY", steleSprite: loreTabletSprite, litMat);
             }
         }
 

@@ -86,11 +86,65 @@ namespace BloodDebt.Editor
             return new LocalizationEntry { key = key, speaker = BarkSpeaker.None, zh = zh, en = en };
         }
 
+        public static Sprite[] ImportRelicIcons()
+        {
+            string[] relicFiles =
+            {
+                "Assets/_Project/Art/Relics/relic_overload_shatter.png",
+                "Assets/_Project/Art/Relics/relic_piercing_silver.png",
+                "Assets/_Project/Art/Relics/relic_boiling_bloodwave.png",
+                "Assets/_Project/Art/Relics/relic_blackpowder_shrapnel.png",
+                "Assets/_Project/Art/Relics/relic_crimson_spikes.png",
+                "Assets/_Project/Art/Relics/relic_consecrated_aegis.png"
+            };
+
+            var result = new Sprite[relicFiles.Length];
+            for (int i = 0; i < relicFiles.Length; i++)
+            {
+                string path = relicFiles[i];
+                TextureImporter imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (imp == null)
+                {
+                    AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                    imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                }
+                if (imp != null)
+                {
+                    bool dirty = false;
+                    if (imp.textureType != TextureImporterType.Sprite) { imp.textureType = TextureImporterType.Sprite; dirty = true; }
+                    if (imp.spriteImportMode != SpriteImportMode.Single) { imp.spriteImportMode = SpriteImportMode.Single; dirty = true; }
+                    if (imp.filterMode != FilterMode.Bilinear) { imp.filterMode = FilterMode.Bilinear; dirty = true; }
+                    if (imp.mipmapEnabled) { imp.mipmapEnabled = false; dirty = true; }
+                    if (imp.textureCompression != TextureImporterCompression.Uncompressed) { imp.textureCompression = TextureImporterCompression.Uncompressed; dirty = true; }
+                    if (!imp.alphaIsTransparency) { imp.alphaIsTransparency = true; dirty = true; }
+                    if (imp.maxTextureSize != 512) { imp.maxTextureSize = 512; dirty = true; }
+                    if (dirty)
+                    {
+                        EditorUtility.SetDirty(imp);
+                        imp.SaveAndReimport();
+                    }
+                }
+                result[i] = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            }
+            return result;
+        }
+
         public static void BuildAndWireSixRelicConfigs(string relicsConfigDir, string playerPrefabPath)
         {
+            Sprite[] relicIcons = ImportRelicIcons();
+
             RelicConfigSO r0 = AssetDatabase.LoadAssetAtPath<RelicConfigSO>($"{relicsConfigDir}/OverloadShatter.asset");
             RelicConfigSO r1 = AssetDatabase.LoadAssetAtPath<RelicConfigSO>($"{relicsConfigDir}/PiercingSilver.asset");
             RelicConfigSO r2 = AssetDatabase.LoadAssetAtPath<RelicConfigSO>($"{relicsConfigDir}/BoilingBloodwave.asset");
+            RelicConfigSO[] starterRelics = { r0, r1, r2 };
+            for (int i = 0; i < starterRelics.Length; i++)
+            {
+                if (starterRelics[i] != null && relicIcons[i] != null)
+                {
+                    starterRelics[i].icon = relicIcons[i];
+                    EditorUtility.SetDirty(starterRelics[i]);
+                }
+            }
 
             RelicConfigSO r3 = CreateOrUpdateRelic($"{relicsConfigDir}/BlackpowderShrapnel.asset", so =>
             {
@@ -98,6 +152,7 @@ namespace BloodDebt.Editor
                 so.displayNameZh = "黑火药爆裂弹";
                 so.displayNameEn = "Blackpowder Shrapnel";
                 so.accentColor = new Color(1.0f, 0.56f, 0.20f, 1f);
+                so.icon = relicIcons[3];
                 so.upgradeCostLv2 = 60;
                 so.upgradeCostLv3 = 110;
                 so.loreFootnoteKey = "RELIC_LORE_SHRAPNEL";
@@ -118,6 +173,7 @@ namespace BloodDebt.Editor
                 so.displayNameZh = "血影残刺";
                 so.displayNameEn = "Crimson Phantom Spikes";
                 so.accentColor = new Color(0.92f, 0.14f, 0.28f, 1f);
+                so.icon = relicIcons[4];
                 so.upgradeCostLv2 = 60;
                 so.upgradeCostLv3 = 110;
                 so.loreFootnoteKey = "RELIC_LORE_SPIKES";
@@ -138,6 +194,7 @@ namespace BloodDebt.Editor
                 so.displayNameZh = "圣油庇护";
                 so.displayNameEn = "Consecrated Oil Aegis";
                 so.accentColor = new Color(0.98f, 0.80f, 0.34f, 1f);
+                so.icon = relicIcons[5];
                 so.upgradeCostLv2 = 60;
                 so.upgradeCostLv3 = 110;
                 so.loreFootnoteKey = "RELIC_LORE_AEGIS";
@@ -364,6 +421,7 @@ namespace BloodDebt.Editor
                 {
                     var rowObjs = new GameObject[6];
                     var allBtns = new Button[6];
+                    var allIcons = new Image[6];
                     var allLabels = new TextMeshProUGUI[6];
                     var allCosts = new TextMeshProUGUI[6];
 
@@ -385,14 +443,17 @@ namespace BloodDebt.Editor
                             rt.anchoredPosition = Vector2.zero;
                             rt.sizeDelta = new Vector2(582f, 118f);
 
-                            allLabels[i] = existingRow.Find("RelicInfo")?.GetComponent<TextMeshProUGUI>();
+                            allIcons[i] = EnsureForgeRowIcon(rowGo.transform);
+
+                            Transform infoTf = existingRow.Find("RelicInfo");
+                            allLabels[i] = infoTf != null ? infoTf.GetComponent<TextMeshProUGUI>() : null;
                             if (allLabels[i] != null)
                             {
-                                allLabels[i].fontSize = 16f;
+                                allLabels[i].fontSize = 15f;
                                 var lRt = allLabels[i].GetComponent<RectTransform>();
                                 lRt.anchorMin = new Vector2(0f, 0f);
                                 lRt.anchorMax = new Vector2(0.67f, 1f);
-                                lRt.offsetMin = new Vector2(16f, 8f);
+                                lRt.offsetMin = new Vector2(86f, 8f);
                                 lRt.offsetMax = new Vector2(-6f, -8f);
                             }
 
@@ -404,14 +465,16 @@ namespace BloodDebt.Editor
                                 bRt.anchorMin = new Vector2(0.835f, 0.5f);
                                 bRt.anchorMax = new Vector2(0.835f, 0.5f);
                                 bRt.sizeDelta = new Vector2(166f, 62f);
-                                allCosts[i] = uBtnTf.Find("Label")?.GetComponent<TextMeshProUGUI>();
+                                Transform lblTf = uBtnTf.Find("Label");
+                                allCosts[i] = lblTf != null ? lblTf.GetComponent<TextMeshProUGUI>() : null;
                                 if (allCosts[i] != null) allCosts[i].fontSize = 15f;
                             }
                         }
                         else
                         {
                             rowGo = CreateSpriteBox(forgeTf, $"ForgeRow_{i}", new Vector2(ax, ay), new Vector2(ax, ay), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(582f, 118f), cardSprite, Image.Type.Sliced, Color.white);
-                            allLabels[i] = CreateTmpText(rowGo.transform, "RelicInfo", "圣物", 16, new Vector2(0f, 0f), new Vector2(0.67f, 1f), new Vector2(16f, 8f), new Vector2(-6f, -8f), TextAlignmentOptions.Left, parchment, cjkFont);
+                            allIcons[i] = EnsureForgeRowIcon(rowGo.transform);
+                            allLabels[i] = CreateTmpText(rowGo.transform, "RelicInfo", "圣物", 15, new Vector2(0f, 0f), new Vector2(0.67f, 1f), new Vector2(86f, 8f), new Vector2(-6f, -8f), TextAlignmentOptions.Left, parchment, cjkFont);
                             allBtns[i] = CreateButton(rowGo.transform, "UpgradeBtn", "锻造", 15, new Vector2(0.835f, 0.5f), new Vector2(166f, 62f), btnCrimsonSprite, parchment, cjkFont, out allCosts[i]);
                             rowGo.SetActive(false);
                         }
@@ -419,8 +482,35 @@ namespace BloodDebt.Editor
                     }
 
                     altarPresenter.WireM7Altar(rerollBtn, rerollLbl, rowObjs, allBtns, allLabels, allCosts);
+
+                    Transform dIconTf0 = draftTf != null ? draftTf.Find("DraftCard0/RelicIcon") : null;
+                    Transform dIconTf1 = draftTf != null ? draftTf.Find("DraftCard1/RelicIcon") : null;
+                    Image dIcon0 = dIconTf0 != null ? dIconTf0.GetComponent<Image>() : null;
+                    Image dIcon1 = dIconTf1 != null ? dIconTf1.GetComponent<Image>() : null;
+                    altarPresenter.WireRelicIcons(dIcon0, dIcon1, allIcons);
                 }
             }
+        }
+
+        private static Image EnsureForgeRowIcon(Transform rowTransform)
+        {
+            Transform existing = rowTransform.Find("RelicIcon");
+            GameObject iconGo = existing != null ? existing.gameObject : new GameObject("RelicIcon");
+            iconGo.transform.SetParent(rowTransform, false);
+            var rt = iconGo.GetComponent<RectTransform>();
+            if (rt == null) rt = iconGo.AddComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.075f, 0.5f);
+            rt.anchorMax = new Vector2(0.075f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = Vector2.zero;
+            rt.sizeDelta = new Vector2(68f, 68f);
+
+            var img = iconGo.GetComponent<Image>();
+            if (img == null) img = iconGo.AddComponent<Image>();
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            img.color = Color.white;
+            return img;
         }
 
         private static GameObject CreateSolidPanel(
