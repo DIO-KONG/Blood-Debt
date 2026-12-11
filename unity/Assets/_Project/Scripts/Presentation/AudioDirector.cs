@@ -34,6 +34,8 @@ namespace BloodDebt.Presentation
 
         public float HunterBgmWeight { get; private set; } = 1f;
         public float ViegoBgmWeight { get; private set; }
+        public float EffectiveBgmVolume => bgmBaseVolume * SettingsService.MasterVolume * SettingsService.BgmVolume;
+        public float EffectiveSfxVolume => sfxBaseVolume * SettingsService.MasterVolume * SettingsService.SfxVolume;
         public string LastPlayedSfxName { get; private set; } = string.Empty;
         public int TotalSfxPlayedCount { get; private set; }
         public int AttackSfxPlayedCount { get; private set; }
@@ -41,6 +43,7 @@ namespace BloodDebt.Presentation
 
         private void Awake()
         {
+            SettingsService.LoadIfNeeded();
             if (player == null) player = FindAnyObjectByType<DualFormHFSM>();
             if (lightingDirector == null) lightingDirector = FindAnyObjectByType<MapLightingDirector>();
             BuildAudioSources();
@@ -289,7 +292,7 @@ namespace BloodDebt.Presentation
             if (bank != null && bank.sfxThunderDistant != null && _ambienceSource != null)
             {
                 _ambienceSource.pitch = UnityEngine.Random.Range(0.92f, 1.05f);
-                _ambienceSource.PlayOneShot(bank.sfxThunderDistant, 0.65f);
+                _ambienceSource.PlayOneShot(bank.sfxThunderDistant, Mathf.Clamp01(0.65f * SettingsService.MasterVolume * SettingsService.SfxVolume));
                 LastPlayedSfxName = bank.sfxThunderDistant.name;
                 TotalSfxPlayedCount++;
             }
@@ -324,7 +327,8 @@ namespace BloodDebt.Presentation
             if (src != null)
             {
                 src.pitch = pitch;
-                src.PlayOneShot(clip, Mathf.Clamp01(volumeScale * sfxBaseVolume));
+                float vol = Mathf.Clamp01(volumeScale * sfxBaseVolume * SettingsService.MasterVolume * SettingsService.SfxVolume);
+                src.PlayOneShot(clip, vol);
             }
             LastPlayedSfxName = clip.name;
             TotalSfxPlayedCount++;
@@ -356,16 +360,18 @@ namespace BloodDebt.Presentation
             _crossfadeBlend = Mathf.MoveTowards(_crossfadeBlend, targetBlend, Time.unscaledDeltaTime * fadeSpeed);
 
             float ducking = LocalTimeScaleService.IsDilationActive ? 0.45f : (_runPhase == RunPhase.AltarSanctuary ? 0.55f : 1.0f);
+            if (GameEventBus.IsGamePaused) ducking *= 0.35f;
+            float bgmScaled = bgmBaseVolume * SettingsService.MasterVolume * SettingsService.BgmVolume * ducking;
             HunterBgmWeight = 1f - _crossfadeBlend;
             ViegoBgmWeight = _crossfadeBlend;
 
-            if (_bgmHunterSource != null) _bgmHunterSource.volume = HunterBgmWeight * bgmBaseVolume * ducking;
-            if (_bgmViegoSource != null) _bgmViegoSource.volume = ViegoBgmWeight * bgmBaseVolume * ducking;
+            if (_bgmHunterSource != null) _bgmHunterSource.volume = HunterBgmWeight * bgmScaled;
+            if (_bgmViegoSource != null) _bgmViegoSource.volume = ViegoBgmWeight * bgmScaled;
 
             if (_heartbeatSource != null)
             {
-                float targetHb = (_runPhase == RunPhase.Playing && _hpFraction < 0.35f)
-                    ? Mathf.Lerp(0.18f, 0.72f, 1f - (_hpFraction / 0.35f))
+                float targetHb = (_runPhase == RunPhase.Playing && _hpFraction < 0.35f && !GameEventBus.IsGamePaused)
+                    ? Mathf.Lerp(0.18f, 0.72f, 1f - (_hpFraction / 0.35f)) * SettingsService.MasterVolume * SettingsService.SfxVolume
                     : 0f;
                 _heartbeatSource.volume = Mathf.MoveTowards(_heartbeatSource.volume, targetHb, Time.unscaledDeltaTime * 2.5f);
             }

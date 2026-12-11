@@ -686,6 +686,8 @@ namespace BloodDebt.Editor
                 E("DEMO_PROMPT_F5", BarkSpeaker.None, "【演示】全部三枚圣物已升至 {0} 阶 · 另赠 200 金币", "[Demo] All 3 Relics upgraded to Lv.{0} · +200 Gold")
             };
 
+            list.AddRange(BloodDebtM6Setup.GetM6LocalizationEntries());
+
             LocalizationTableSO table = AssetDatabase.LoadAssetAtPath<LocalizationTableSO>(LocalizationTableAssetPath);
             if (table == null)
             {
@@ -1080,7 +1082,10 @@ namespace BloodDebt.Editor
                 }
             }
 
-            // 3. DestructibleDoor
+            // 3. Attach M6 EnemyWorldStatusBar onto all 6 enemy prefabs
+            BloodDebtM6Setup.AttachEnemyOverheadBars(EnemiesPrefabDir);
+
+            // 4. DestructibleDoor
             string doorPath = $"{InteractablesDir}/DestructibleDoor.prefab";
             GameObject dRoot = PrefabUtility.LoadPrefabContents(doorPath);
             try
@@ -1227,6 +1232,10 @@ namespace BloodDebt.Editor
                 titleTxt, fullLbl, showcaseLbl, themeLbls, seedLbl, seedPlaceholder, randLbl, startLbl, quitLbl,
                 langBtn, langLbl, subtitleTxt, uiKit.BtnCrimson, uiKit.BtnDark);
 
+            BloodDebtM6Setup.WireMainMenuM6Ui(
+                canvasGo, presenter, cjkFont,
+                uiKit.Panel, uiKit.BtnDark, uiKit.BtnCrimson, uiKit.BarFrame, uiKit.BarFill, uiKit.Divider);
+
             EnsureEventSystem();
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, $"{ScenesDir}/MainMenu.unity");
@@ -1319,6 +1328,10 @@ namespace BloodDebt.Editor
                 UnityEngine.Object.DestroyImmediate(uiCanvasGo.transform.GetChild(i).gameObject);
             }
             BuildM4OverlayUI(uiCanvasGo, cjkFont, uiKit);
+            HudPresenter hud = uiCanvasGo.GetComponent<HudPresenter>();
+            BloodDebtM6Setup.WireGameplayRunM6Ui(
+                systemsGo, uiCanvasGo, hud, cjkFont,
+                uiKit.Panel, uiKit.Card, uiKit.BtnDark, uiKit.BtnCrimson, uiKit.BarFrame, uiKit.BarFill, uiKit.Divider);
             EnsureEventSystem();
 
             EditorUtility.SetDirty(systemsGo);

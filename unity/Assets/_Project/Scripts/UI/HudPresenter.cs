@@ -3,6 +3,7 @@ using BloodDebt.Gameplay.Player;
 using BloodDebt.Level;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 namespace BloodDebt.UI
@@ -40,6 +41,11 @@ namespace BloodDebt.UI
         [SerializeField] private UnityEngine.UI.Button languageToggleButton;
         [SerializeField] private TextMeshProUGUI languageToggleLabel;
 
+        [Header("M6 Ledger & Kill Streak")]
+        [SerializeField] private GameObject killStreakContainer;
+        [SerializeField] private TextMeshProUGUI killStreakText;
+        [SerializeField] private TextMeshProUGUI endLedgerStatsText;
+
         private float _targetHpFrac = 1f;
         private float _displayHpFrac = 1f;
         private float _promptTimerSec;
@@ -62,7 +68,10 @@ namespace BloodDebt.UI
         private TMP_FontAsset _runtimeCjkFallback;
         private DualFormHFSM _player;
         private RunSessionController _session;
+        private RunStatsTracker _statsTracker;
         private SacredAltar _activeAltar;
+        private int _currentKillStreak;
+        private float _streakPunchTimerSec;
 
         private static readonly Color MordecaiHpColor = new Color(0.84f, 0.24f, 0.26f, 1f);
         private static readonly Color ViegoHpColor = new Color(0.96f, 0.14f, 0.24f, 1f);
@@ -90,6 +99,7 @@ namespace BloodDebt.UI
             GameEventBus.OnThemeStageStarted += HandleThemeStageStarted;
             GameEventBus.OnPromptChanged += HandlePromptChanged;
             GameEventBus.OnRunPhaseChanged += HandleRunPhaseChanged;
+            GameEventBus.OnKillStreakChanged += HandleKillStreakChanged;
             LocalizationService.OnLanguageChanged += HandleLanguageChanged;
             RefreshAllLocalizedLabels();
         }
@@ -111,6 +121,7 @@ namespace BloodDebt.UI
             GameEventBus.OnThemeStageStarted -= HandleThemeStageStarted;
             GameEventBus.OnPromptChanged -= HandlePromptChanged;
             GameEventBus.OnRunPhaseChanged -= HandleRunPhaseChanged;
+            GameEventBus.OnKillStreakChanged -= HandleKillStreakChanged;
             LocalizationService.OnLanguageChanged -= HandleLanguageChanged;
         }
 
@@ -176,6 +187,14 @@ namespace BloodDebt.UI
             RefreshAllLocalizedLabels();
         }
 
+        public void WireM6LedgerAndStreak(GameObject streakBox, TextMeshProUGUI streakTxt, TextMeshProUGUI ledgerStatsTxt)
+        {
+            killStreakContainer = streakBox;
+            killStreakText = streakTxt;
+            endLedgerStatsText = ledgerStatsTxt;
+            if (killStreakContainer != null) killStreakContainer.SetActive(false);
+        }
+
         private void BindButtons()
         {
             if (endRestartButton != null)
@@ -194,7 +213,7 @@ namespace BloodDebt.UI
                 endMainMenuButton.onClick.AddListener(() =>
                 {
                     GameEventBus.RaiseUiClickTriggered();
-                    SceneManager.LoadScene("MainMenu");
+                    SceneTransitionFader.LoadSceneWithFade("MainMenu", 0.20f, 0.25f);
                 });
             }
             if (languageToggleButton != null)
@@ -203,7 +222,10 @@ namespace BloodDebt.UI
                 languageToggleButton.onClick.AddListener(() =>
                 {
                     GameEventBus.RaiseUiClickTriggered();
-                    LocalizationService.ToggleLanguage();
+                    GameLanguage next = LocalizationService.CurrentLanguage == GameLanguage.ZhHans
+                        ? GameLanguage.En
+                        : GameLanguage.ZhHans;
+                    SettingsService.SetLanguage(next, save: true);
                 });
             }
         }
@@ -222,6 +244,7 @@ namespace BloodDebt.UI
             RefreshStageSeedText();
             HandleRelicsChanged();
             RefreshEndBannerText();
+            RefreshKillStreakLabel();
             if (languageToggleLabel != null)
             {
                 languageToggleLabel.text = LocalizationService.Get("HUD_LANG_BTN");
@@ -422,6 +445,32 @@ namespace BloodDebt.UI
 
             endBannerPanel.SetActive(true);
             RefreshEndBannerText();
+            if (EventSystem.current != null && endRestartButton != null)
+            {
+                EventSystem.current.SetSelectedGameObject(endRestartButton.gameObject);
+            }
+        }
+
+        private void HandleKillStreakChanged(int streak, float remainingNorm)
+        {
+            bool increased = streak > _currentKillStreak && streak >= 2;
+            _currentKillStreak = streak;
+            if (increased)
+            {
+                _streakPunchTimerSec = 0.18f;
+            }
+            RefreshKillStreakLabel();
+        }
+
+        private void RefreshKillStreakLabel()
+        {
+            if (killStreakContainer == null) return;
+            bool show = _currentKillStreak >= 2 && _currentRunPhase == RunPhase.Playing;
+            killStreakContainer.SetActive(show);
+            if (show && killStreakText != null)
+            {
+                killStreakText.text = LocalizationService.Format("HUD_STREAK_FMT", _currentKillStreak);
+            }
         }
 
         private void RefreshEndBannerText()
@@ -444,6 +493,30 @@ namespace BloodDebt.UI
                 endBannerSubText.text = _currentRunPhase == RunPhase.Victory
                     ? LocalizationService.Format("HUD_VICTORY_SUB", seed)
                     : LocalizationService.Format("HUD_DEFEAT_SUB", seed);
+            }
+            if (endLedgerStatsText != null)
+            {
+                if (_statsTracker == null) _statsTracker = Object.FindAnyObjectByType<RunStatsTracker>();
+                RunStatsSnapshot s = _statsTracker != null ? _statsTracker.GetSnapshot() : default;
+                int totalSec = Mathf.Max(0, Mathf.FloorToInt(s.ElapsedSec));
+                string timeStr = $"{totalSec / 60:00}:{totalSec % 60:00}";
+                string causeLine = string.Empty;
+                if (_currentRunPhase == RunPhase.Defeat)
+                {
+                    string causeKey = string.IsNullOrEmpty(s.KilledBySourceKey) ? "CAUSE_ENEMY_MELEE" : s.KilledBySourceKey;
+                    causeLine = "\n" + LocalizationService.Format("LEDGER_CAUSE_FMT", LocalizationService.Get(causeKey));
+                }
+                endLedgerStatsText.text = LocalizationService.Format(
+                    "LEDGER_BODY_FMT",
+                    timeStr,
+                    s.TotalKills,
+                    s.EliteKills,
+                    s.BestKillStreak,
+                    s.HighestBloodDebt,
+                    s.DoorsBreached,
+                    s.ChestsOpened,
+                    s.ChestsSmashed,
+                    s.TotalGoldEarned) + causeLine;
             }
         }
 
@@ -497,6 +570,17 @@ namespace BloodDebt.UI
             }
 
             UpdateAltarPulseIndicator();
+
+            if (_streakPunchTimerSec > 0f && killStreakContainer != null)
+            {
+                _streakPunchTimerSec = Mathf.Max(0f, _streakPunchTimerSec - Time.unscaledDeltaTime);
+                float punch = 1f + 0.25f * (_streakPunchTimerSec / 0.18f);
+                killStreakContainer.transform.localScale = new Vector3(punch, punch, 1f);
+            }
+            else if (killStreakContainer != null)
+            {
+                killStreakContainer.transform.localScale = Vector3.one;
+            }
 
             if (_promptTimerSec > 0f)
             {

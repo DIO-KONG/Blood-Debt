@@ -242,6 +242,17 @@ namespace BloodDebt.Gameplay.Input
 
         private void Update()
         {
+            if (!_hasSimulatedOverride && GameEventBus.IsGamePaused)
+            {
+                MoveAxis = Vector2.zero;
+                JumpHeld = false;
+                _prevJumpHeld = false;
+                FlushAllBuffers();
+                return;
+            }
+
+            DetectActiveInputDevice();
+
             if (_hasSimulatedOverride)
             {
                 MoveAxis = _simMoveAxis;
@@ -303,6 +314,35 @@ namespace BloodDebt.Gameplay.Input
             string n = control.name;
             return string.Equals(n, "w", System.StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(n, "upArrow", System.StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static void DetectActiveInputDevice()
+        {
+            Keyboard kb = Keyboard.current;
+            Mouse mouse = Mouse.current;
+            if ((kb != null && kb.anyKey.wasPressedThisFrame) ||
+                (mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame)))
+            {
+                GameEventBus.SetUsingGamepad(false);
+                return;
+            }
+
+            Gamepad pad = Gamepad.current;
+            if (pad != null)
+            {
+                if (pad.buttonSouth.wasPressedThisFrame ||
+                    pad.buttonWest.wasPressedThisFrame ||
+                    pad.buttonEast.wasPressedThisFrame ||
+                    pad.buttonNorth.wasPressedThisFrame ||
+                    pad.leftShoulder.wasPressedThisFrame ||
+                    pad.rightShoulder.wasPressedThisFrame ||
+                    pad.startButton.wasPressedThisFrame ||
+                    pad.leftStick.ReadValue().sqrMagnitude > 0.12f ||
+                    pad.dpad.ReadValue().sqrMagnitude > 0.12f)
+                {
+                    GameEventBus.SetUsingGamepad(true);
+                }
+            }
         }
 
         /// <summary>

@@ -212,6 +212,7 @@ GameObject:
   - component: {fileID: 8461305411414571162}
   - component: {fileID: 8943428998550266247}
   - component: {fileID: 2746235246963316289}
+  - component: {fileID: 1948435694319557635}
   m_Layer: 12
   m_Name: Inquisitor
   m_TagString: Untagged
@@ -427,6 +428,18 @@ MonoBehaviour:
   maxGroundDistance: 4.5
   baseScale: {x: 1, y: 0.85}
   maxAlpha: 0.58
+--- !u!114 &1948435694319557635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7411623327042555140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e942863a572a74a43ae2eb2ee08e6e08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BloodDebt.Presentation::BloodDebt.Presentation.EnemyWorldStatusBar
 --- !u!1 &7789840563077590755
 GameObject:
   m_ObjectHideFlags: 0

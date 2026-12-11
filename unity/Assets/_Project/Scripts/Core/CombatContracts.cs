@@ -126,6 +126,25 @@ namespace BloodDebt.Core
         public bool ShieldBroken;
         public float HitstopSec;
         public float ImpulseForce;
+        public float AppliedDamage;
+        public int BloodDebtReward;
+        public string SourceOrTargetId;
+    }
+
+    public struct RunStatsSnapshot
+    {
+        public float ElapsedSec;
+        public int TotalKills;
+        public int EliteKills;
+        public int HighestBloodDebt;
+        public int CurrentKillStreak;
+        public int BestKillStreak;
+        public int DoorsBreached;
+        public int ChestsOpened;
+        public int ChestsSmashed;
+        public int TotalGoldEarned;
+        public int StagesCleared;
+        public string KilledBySourceKey;
     }
 
     public struct DoorBreachContext

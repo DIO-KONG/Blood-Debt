@@ -13,6 +13,7 @@ namespace BloodDebt.Core
         public static event Action<Vector2, Vector2> OnFlintlockFired;
         public static event Action<PlayerForm, PlayerActionState, Vector2, int> OnPlayerAttackStarted;
         public static event Action<Vector2, int> OnBloodwaveLaunched;
+        public static event Action<Vector2, float> OnEnemyTelegraphStarted;
 
         public static void RaiseCombatHit(in HitContext ctx)
             => OnCombatHit?.Invoke(ctx);
@@ -29,6 +30,9 @@ namespace BloodDebt.Core
         public static void RaiseBloodwaveLaunched(Vector2 origin, int facingDir)
             => OnBloodwaveLaunched?.Invoke(origin, facingDir);
 
+        public static void RaiseEnemyTelegraphStarted(Vector2 worldPos, float durationSec)
+            => OnEnemyTelegraphStarted?.Invoke(worldPos, durationSec);
+
         public static void ClearAll()
         {
             OnCombatHit = null;
@@ -36,6 +40,7 @@ namespace BloodDebt.Core
             OnFlintlockFired = null;
             OnPlayerAttackStarted = null;
             OnBloodwaveLaunched = null;
+            OnEnemyTelegraphStarted = null;
         }
     }
 }

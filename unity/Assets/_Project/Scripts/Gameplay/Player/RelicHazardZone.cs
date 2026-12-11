@@ -161,9 +161,26 @@ namespace BloodDebt.Gameplay.Player
                     KnockbackSpeed = 0f
                 });
 
-                if (_owner != null && (report.Outcome == DamageOutcome.Hit || report.Outcome == DamageOutcome.Killed))
+                if (report.Outcome == DamageOutcome.Hit || report.Outcome == DamageOutcome.Killed)
                 {
-                    _owner.ReportRelicHitOrKill(report, -1f, addBloodDebtStacks: true);
+                    if (_owner != null)
+                    {
+                        _owner.ReportRelicHitOrKill(report, -1f, addBloodDebtStacks: true);
+                    }
+
+                    CombatFeedbackBus.RaiseCombatHit(new HitContext
+                    {
+                        Point = col.ClosestPoint(transform.position),
+                        Direction = Vector2.up,
+                        Kind = _attackKind,
+                        Outcome = report.Outcome,
+                        IsElite = report.TargetIsElite,
+                        ShieldBroken = report.ShieldWasBroken,
+                        HitstopSec = 0f,
+                        ImpulseForce = 0f,
+                        AppliedDamage = report.AppliedDamage,
+                        BloodDebtReward = report.Outcome == DamageOutcome.Killed ? Mathf.Max(1, report.BloodDebtReward) : 0
+                    });
                 }
             }
         }

@@ -225,7 +225,9 @@ namespace BloodDebt.Gameplay.Player
                         IsElite = report.TargetIsElite,
                         ShieldBroken = report.ShieldWasBroken,
                         HitstopSec = 0.02f,
-                        ImpulseForce = 0.24f
+                        ImpulseForce = 0.24f,
+                        AppliedDamage = report.AppliedDamage,
+                        BloodDebtReward = report.Outcome == DamageOutcome.Killed ? Mathf.Max(1, report.BloodDebtReward) : 0
                     });
                 }
             }

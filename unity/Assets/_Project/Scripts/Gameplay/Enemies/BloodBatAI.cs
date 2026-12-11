@@ -55,6 +55,7 @@ namespace BloodDebt.Gameplay.Enemies
                             _stateTimerSec = 0f;
                             _didDiveHit = false;
                             AnimDriver.PlayLoop("hover", 1.35f);
+                            BeginAttackTelegraph(config.windupSec);
                             TriggerFlash(new Color(1f, 0.35f, 0.40f, 1f), 0.14f);
                             Rb.linearVelocity = new Vector2(0f, 1.6f * worldScale);
                             break;

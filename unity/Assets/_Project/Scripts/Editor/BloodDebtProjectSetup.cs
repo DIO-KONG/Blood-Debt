@@ -464,7 +464,7 @@ namespace BloodDebt.Editor
                 foreach (var obj in paletteObjs)
                 {
                     if (obj is GridPalette) hasGridPalette = true;
-                    if (obj is GameObject go) paletteGrid = go.GetComponent<Grid>();
+                    if (obj is Grid g) paletteGrid = g;
                 }
                 if (!hasGridPalette || paletteGrid == null || paletteGrid.cellLayout != GridLayout.CellLayout.Rectangle || paletteGrid.cellSize != new Vector3(1f, 1f, 0f))
                 {

@@ -529,3 +529,171 @@ MonoBehaviour:
     speaker: 0
     zh: "\u3010\u6F14\u793A\u3011\u5168\u90E8\u4E09\u679A\u5723\u7269\u5DF2\u5347\u81F3 {0} \u9636 \xB7 \u53E6\u8D60 200 \u91D1\u5E01"
     en: "[Demo] All 3 Relics upgraded to Lv.{0} \xB7 +200 Gold"
+  - key: MENU_SETTINGS_BTN
+    speaker: 0
+    zh: "\u7CFB\u7EDF\u8BBE\u7F6E"
+    en: Settings
+  - key: SET_TITLE
+    speaker: 0
+    zh: "\u7CFB \u7EDF \u8BBE \u7F6E"
+    en: SETTINGS
+  - key: SET_MASTER_VOL
+    speaker: 0
+    zh: "\u4E3B\u97F3\u91CF"
+    en: Master Volume
+  - key: SET_BGM_VOL
+    speaker: 0
+    zh: "\u80CC\u666F\u97F3\u4E50"
+    en: Music Volume
+  - key: SET_SFX_VOL
+    speaker: 0
+    zh: "\u6218\u6597\u97F3\u6548"
+    en: SFX Volume
+  - key: SET_BRIGHTNESS
+    speaker: 0
+    zh: "\u753B\u9762\u4EAE\u5EA6"
+    en: Brightness
+  - key: SET_DISP_FULLSCREEN
+    speaker: 0
+    zh: "\u663E\u793A\u6A21\u5F0F\uFF1A\u65E0\u8FB9\u6846\u5168\u5C4F"
+    en: 'Display: Borderless Fullscreen'
+  - key: SET_DISP_WINDOWED_FMT
+    speaker: 0
+    zh: "\u663E\u793A\u6A21\u5F0F\uFF1A\u7A97\u53E3 {0}\xD7{1}"
+    en: "Display: Windowed {0}\xD7{1}"
+  - key: SET_SHAKE_ON
+    speaker: 0
+    zh: "\u6253\u51FB\u9707\u5C4F\uFF1A\u5F00\u542F"
+    en: 'Screen Shake: ON'
+  - key: SET_SHAKE_OFF
+    speaker: 0
+    zh: "\u6253\u51FB\u9707\u5C4F\uFF1A\u5173\u95ED"
+    en: 'Screen Shake: OFF'
+  - key: SET_TUTORIAL_REPLAY
+    speaker: 0
+    zh: "\u65B0\u624B\u5F15\u5BFC\uFF1A\u70B9\u51FB\u91CD\u65B0\u5F00\u542F"
+    en: 'Tutorial: Click to Re-Enable'
+  - key: SET_TUTORIAL_ARMED
+    speaker: 0
+    zh: "\u65B0\u624B\u5F15\u5BFC\uFF1A\u5DF2\u5C31\u7EEA\uFF08\u9996\u5C40\u89E6\u53D1\uFF09"
+    en: 'Tutorial: Armed for Next Run'
+  - key: SET_RESET
+    speaker: 0
+    zh: "\u6062\u590D\u9ED8\u8BA4"
+    en: Reset Defaults
+  - key: SET_BACK
+    speaker: 0
+    zh: "\u8FD4\u56DE"
+    en: Back
+  - key: PAUSE_TITLE
+    speaker: 0
+    zh: "\u591C \u5E55 \u6682 \u6B47"
+    en: PAUSED
+  - key: PAUSE_RESUME
+    speaker: 0
+    zh: "\u7EE7\u7EED\u8BA8\u503A"
+    en: Resume
+  - key: PAUSE_RESTART
+    speaker: 0
+    zh: "\u91CD\u94F8\u672C\u5C40"
+    en: Restart Run
+  - key: PAUSE_SETTINGS
+    speaker: 0
+    zh: "\u7CFB\u7EDF\u8BBE\u7F6E"
+    en: Settings
+  - key: PAUSE_CONTROLS
+    speaker: 0
+    zh: "\u64CD\u4F5C\u6307\u5357"
+    en: Controls
+  - key: PAUSE_MAINMENU
+    speaker: 0
+    zh: "\u8FD4\u56DE\u4E3B\u83DC\u5355"
+    en: Main Menu
+  - key: CTRL_TITLE
+    speaker: 0
+    zh: "\u5951 \u7EA6 \u4E0E \u64CD \u4F5C \u6307 \u5357"
+    en: CONTROLS & PACT GUIDE
+  - key: CTRL_BODY
+    speaker: 0
+    zh: "\u3010A / D\u3011\u6216\u3010\u65B9\u5411\u952E\u3011\u79FB\u52A8    \uFF5C    \u3010W / \u7A7A\u683C\u3011\u8DF3\u8DC3\uFF08\u72C2\u66B4\u6001\u4E8C\u6BB5\u8DF3\uFF09    \uFF5C    \u3010S + \u7A7A\u683C\u3011\u7A7F\u900F\u843D\u53F0\n\u3010\u9F20\u6807\u5DE6\u952E / J\u3011\u8FD1\u6218\u8FDE\u65A9\uFF08\u83AB\u5FB7\u51EF\u4E24\u6BB5\u77ED\u5251 \xB7 \u4F5B\u8036\u6208\u4E09\u6BB5\u8840\u722A\uFF0C8\u5C42\u8840\u503A\u53EF\u6B63\u9762\u6495\u788E\u91CD\u76FE\uFF09\n\u3010\u9F20\u6807\u53F3\u952E / K\u3011\u5723\u94F6\u706B\u94F3\uFF085\u53D1\u4E0A\u9650 \xB7 \u51FB\u6740\u706B\u94F3\u624B\u4E0E\u5F00\u542F\u6728\u5323\u8865\u5F39 \xB7 \u53EF\u6B63\u9762\u51FB\u788E\u91CD\u76FE\uFF09\n\u3010\u5DE6 Shift / L\u3011\u7FFB\u6EDA\uFF08\u6301\u706F\u65E0\u654C\uFF09/ \u8840\u5F71\u51B2\u523A\uFF08\u72C2\u66B4\u7A7F\u602A\u5E76\u649E\u788E\u5C01\u8DEF\u6728\u95E8\u89E6\u53D1\u6162\u653E\uFF09\n\u3010F\u3011\u6454\u788E\u5723\u6CB9\u63D0\u706F\u5316\u8EAB\u4F5B\u8036\u6208    \uFF5C    \u3010E\u3011\u5F00\u542F\u5B9D\u7BB1 / \u91CD\u71C3\u796D\u575B\uFF08\u72C2\u66B4\u89E6\u7BB1\u4F1A\u649E\u788E\uFF09\n\u3010Esc / Start\u3011\u6682\u505C\u8BBE\u7F6E    \uFF5C    \u3010R\u3011\u5C40\u7EC8\u91CD\u5F00    \uFF5C    \u3010F9\u3011\u6298\u53E0\u8BFE\u5802\u6F14\u793A\u53F0"
+    en: "[A / D] or [Arrows] Move   |   [W / Space] Jump (Viego Double-Jump)   |   [S + Space] Drop Through\n[LMB / J] Melee Combo (2-hit Silver Sword \xB7 3-hit Blood Claws; breaks shields at 8+ Debt)\n[RMB / K] Silver Flintlock (5-shot cap \xB7 Inquisitors & Chests refill \xB7 shatters heavy shields)\n[L-Shift / L] Tactical Roll (i-frames) / Blood Dash (phase foes & breach cracked doors in slow-mo)\n[F] Shatter Lantern into Viego   |   [E] Open Chest / Relight Altar (Frenzy smashes chests)\n[Esc / Start] Pause & Settings   |   [R] Quick Retry   |   [F9] Toggle Showcase Console"
+  - key: TUT_BADGE_FMT
+    speaker: 0
+    zh: "\u542F\u793A {0}/{1}"
+    en: GUIDE {0}/{1}
+  - key: TUT_STEP_0_KBM
+    speaker: 0
+    zh: "\u3010A / D\u3011\u79FB\u52A8\uFF0C\u3010\u7A7A\u683C\u3011\u8DF3\u8DC3\uFF1B\u3010\u5DE6\u952E / J\u3011\u6325\u780D\uFF0C\u3010\u53F3\u952E / K\u3011\u7528\u5723\u94F6\u706B\u94F3\u8FDC\u7A0B\u70B9\u6740\u9AD8\u53F0\u706B\u94F3\u624B\uFF08\u4EC5\u706B\u94F3\u624B\u4E0E\u5B9D\u7BB1\u8865\u5F39\uFF09\u3002"
+    en: Move with [A / D] & jump [Space]; [LMB / J] slashes while [RMB / K] snipes high-ground Inquisitors (Inquisitors & Chests refill ammo).
+  - key: TUT_STEP_0_PAD
+    speaker: 0
+    zh: "\u3010\u5DE6\u6447\u6746\u3011\u79FB\u52A8\uFF0C\u3010A\u3011\u8DF3\u8DC3\uFF1B\u3010X\u3011\u6325\u780D\uFF0C\u3010RT / RB\u3011\u5C04\u51FA\u5723\u94F6\u706B\u94F3\u70B9\u6740\u9AD8\u53F0\u654C\u4EBA\uFF0C\u3010LB\u3011\u5F00\u542F\u6728\u5323\u3002"
+    en: Move with [Left Stick], jump [A]; [X] slashes, [RT / RB] fires Flintlock, [LB] opens Chests.
+  - key: TUT_STEP_1_KBM
+    speaker: 0
+    zh: "\u51FB\u6740\u654C\u4EBA\u79EF\u6512\u3010\u8840\u503A\u3011\u81F3 8 \u5C42\u4EE5\u4E0A\uFF08\u9EC4\u91D1\u8F6C\u6298\u70B9\uFF09\uFF01\u672A\u6EE1 8 \u5C42\u8FC7\u65E9\u6454\u706F\u4F1A\u5BFC\u81F4\u4F24\u5BB3\u522E\u75E7\u5E76\u8FC5\u901F\u6D41\u8840\u66B4\u6BD9\u3002"
+    en: Slay foes to build 8+ Blood Debt before shattering! Transforming below 8 Debt deals weak damage and bleeds fast.
+  - key: TUT_STEP_1_PAD
+    speaker: 0
+    zh: "\u7EE7\u7EED\u6E05\u654C\u79EF\u6512\u3010\u8840\u503A\u3011\u81F3 8 \u5C42\u4EE5\u4E0A\uFF1B\u91CD\u76FE\u536B\u5175\u6B63\u9762\u683C\u6321\u77ED\u5251\uFF0C\u53EF\u7528\u706B\u94F3\u7834\u9632\u6216\u3010B\u3011\u7FFB\u6EDA\u7ED5\u80CC\u3002"
+    en: "Build 8+ Blood Debt! Heavy shields block swords\u2014break them with Flintlock or [B] Roll behind."
+  - key: TUT_STEP_2_KBM
+    speaker: 0
+    zh: "\u8840\u503A\u5DF2\u8DB3\uFF01\u6309\u3010F\u3011\u6454\u788E\u63D0\u706F\u91CA\u653E\u4F5B\u8036\u6208\uFF0C\u7528\u3010\u5DE6 Shift / L\u3011\u8840\u5F71\u51B2\u523A\u649E\u788E\u6728\u95E8\uFF1B\u6CE8\u610F\u72C2\u66B4\u65F6\u4F1A\u76F4\u63A5\u649E\u6BC1\u672A\u5F00\u5B9D\u7BB1\uFF01"
+    en: 'Debt ready! Press [F] to shatter lantern, then [Shift / L] Dash through cracked doors (careful: Viego smashes unopened chests!).'
+  - key: TUT_STEP_2_PAD
+    speaker: 0
+    zh: "\u8840\u503A\u5DF2\u8DB3\uFF01\u6309\u3010Y\u3011\u6454\u788E\u63D0\u706F\u91CA\u653E\u4F5B\u8036\u6208\uFF0C\u7528\u3010B / LT\u3011\u8840\u5F71\u51B2\u523A\u649E\u788E\u5C01\u8DEF\u6728\u95E8\uFF1B\u72C2\u66B4\u6001\u78B0\u89E6\u5B9D\u7BB1\u5C06\u76F4\u63A5\u649E\u788E\uFF01"
+    en: Debt ready! Press [Y] to shatter lantern and [B / LT] Dash through cracked doors (Viego smashes unopened chests!).
+  - key: TUT_STEP_3_KBM
+    speaker: 0
+    zh: "\u72C2\u66B4\u6001\u6301\u7EED\u5931\u8840\uFF1A\u4FDD\u6301\u8FDE\u6740\u89E6\u53D1\u3010\u6B62\u8840\u9501\u3011\u56DE\u8840\uFF0C\u6CBF\u8840\u7EA2\u6307\u793A\u4E00\u8DEF\u51B2\u81F3\u7EC8\u70B9\u3010\u5723\u6CB9\u796D\u575B\u3011\u6309\u3010E\u3011\u6216\u89E6\u78B0\u593A\u56DE\u63A7\u5236\u6743\uFF01"
+    en: 'Frenzy drains vitality: keep slaying to trigger Kill-Stanch heals, then reach the Sacred Altar at the far right!'
+  - key: TUT_STEP_3_PAD
+    speaker: 0
+    zh: "\u72C2\u66B4\u6001\u6301\u7EED\u5931\u8840\uFF1A\u4FDD\u6301\u8FDE\u6740\u89E6\u53D1\u3010\u6B62\u8840\u9501\u3011\u7EED\u822A\uFF0C\u51B2\u5F80\u53F3\u4FA7\u3010\u5723\u6CB9\u796D\u575B\u3011\u91CD\u71C3\u5723\u706B\u593A\u56DE\u8089\u8EAB\u4E0E\u5F3A\u5316\u5723\u7269\uFF01"
+    en: 'Frenzy drains vitality: chain kills to stanch bleed, then push right to the Sacred Altar!'
+  - key: FCT_BLOCKED
+    speaker: 0
+    zh: "\u683C\u6321"
+    en: BLOCKED
+  - key: FCT_SHIELD_BREAK_FMT
+    speaker: 0
+    zh: "\u7834\u76FE -{0}!"
+    en: BREAK -{0}!
+  - key: FCT_DEBT_GAIN_FMT
+    speaker: 0
+    zh: "+{0} \u8840\u503A"
+    en: +{0} DEBT
+  - key: FCT_STANCHED
+    speaker: 0
+    zh: "\u6B62\u8840"
+    en: STANCHED
+  - key: HUD_STREAK_FMT
+    speaker: 0
+    zh: "\xD7{0} \u8840\u5BB4\u8FDE\u6740"
+    en: "\xD7{0} BLOOD FEAST"
+  - key: LEDGER_BODY_FMT
+    speaker: 0
+    zh: "\u8017\u65F6 {0}   \uFF5C   \u65A9\u654C {1}\uFF08\u7CBE\u82F1 {2}\uFF09   \uFF5C   \u6700\u9AD8\u8FDE\u6740 \xD7{3}   \uFF5C   \u5DC5\u5CF0\u8840\u503A {4}\n\u7834\u95E8 {5}   \uFF5C   \u5F00\u542F/\u649E\u6BC1\u5B9D\u7BB1 {6} / {7}   \uFF5C   \u7D2F\u8BA1\u91D1\u5E01 {8}"
+    en: "Time {0}   |   Slain {1} (Elites {2})   |   Best Feast \xD7{3}   |   Peak Debt {4}\nBreached {5}   |   Chests Opened/Smashed {6}/{7}   |   Gold Earned {8}"
+  - key: LEDGER_CAUSE_FMT
+    speaker: 0
+    zh: "\u9668\u843D\u56E0\u679C\uFF1A{0}"
+    en: 'Cause of Fall: {0}'
+  - key: CAUSE_BLOOD_DRAIN
+    speaker: 0
+    zh: "\u8840\u503A\u53CD\u566C \xB7 \u8EAF\u58F3\u5931\u8840\u7AED\u5C3D"
+    en: Consumed by Blood Drain
+  - key: CAUSE_SPIKES
+    speaker: 0
+    zh: "\u5730\u7A96\u94C1\u523A\u8D2F\u7A7F"
+    en: Impaled on Crypt Spikes
+  - key: CAUSE_ENEMY_SHOT
+    speaker: 0
+    zh: "\u6559\u5EF7\u94C5\u5F39\u8D2F\u80F8"
+    en: Gunned Down by Church Shot
+  - key: CAUSE_ENEMY_MELEE
+    speaker: 0
+    zh: "\u5821\u5792\u5B88\u519B\u5229\u5203\u7EDD\u6740"
+    en: Struck Down in Melee

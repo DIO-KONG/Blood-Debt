@@ -46,6 +46,8 @@ namespace BloodDebt.Gameplay.Enemies
         private Color _flashTint = Color.white;
         private float _appliedScale = 1f;
         private MaterialPropertyBlock _mpb;
+        private float _telegraphTimerSec;
+        private float _telegraphDurationSec;
 
         private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
         private static readonly int FlashColorId = Shader.PropertyToID("_FlashColor");
@@ -57,6 +59,8 @@ namespace BloodDebt.Gameplay.Enemies
         public float CurrentBloodShield => BloodShieldHp;
         public bool IsElite => config != null && config.isElite;
         public bool HasSpeedBuff => SpeedBuffTimerSec > 0f;
+        public bool IsTelegraphingAttack => IsAlive && _telegraphTimerSec > 0f;
+        public float TelegraphNormalized => _telegraphDurationSec > 0.001f ? Mathf.Clamp01(_telegraphTimerSec / _telegraphDurationSec) : 0f;
         public float EffectiveMoveSpeed => (config != null ? config.moveSpeed : 3f) * (SpeedBuffTimerSec > 0f ? SpeedBuffMultiplier : 1f);
         public float EffectivePatrolSpeed => (config != null ? config.patrolSpeed : 1.5f) * (SpeedBuffTimerSec > 0f ? SpeedBuffMultiplier : 1f);
         public EnemyConfigSO Config => config;
@@ -119,6 +123,8 @@ namespace BloodDebt.Gameplay.Enemies
             BloodShieldHp = 0f;
             SpeedBuffTimerSec = 0f;
             SpeedBuffMultiplier = 1f;
+            _telegraphTimerSec = 0f;
+            _telegraphDurationSec = 0f;
             IsAlive = true;
             if (Capsule != null)
             {
@@ -141,6 +147,8 @@ namespace BloodDebt.Gameplay.Enemies
         public virtual void ForceStagger(float durationSec)
         {
             if (!IsAlive || durationSec <= 0f) return;
+            _telegraphTimerSec = 0f;
+            _telegraphDurationSec = 0f;
             HitstunTimerSec = Mathf.Max(HitstunTimerSec, durationSec);
             KnockbackVelX = 0f;
             TriggerFlash(new Color(1f, 0.35f, 0.20f, 1f), 0.18f);
@@ -221,6 +229,10 @@ namespace BloodDebt.Gameplay.Enemies
 
             AnimDriver.SetWorldScaleAndHitstop(false, worldScale);
             CooldownTimerSec = Mathf.Max(0f, CooldownTimerSec - dtWorld);
+            if (_telegraphTimerSec > 0f)
+            {
+                _telegraphTimerSec = Mathf.Max(0f, _telegraphTimerSec - dtWorld);
+            }
             if (SpeedBuffTimerSec > 0f)
             {
                 SpeedBuffTimerSec = Mathf.Max(0f, SpeedBuffTimerSec - dtWorld);
@@ -366,6 +378,8 @@ namespace BloodDebt.Gameplay.Enemies
                 return;
             }
 
+            _telegraphTimerSec = 0f;
+            _telegraphDurationSec = 0f;
             float dir = Mathf.Abs(request.HitDirection.x) > 0.01f ? Mathf.Sign(request.HitDirection.x) : -FacingDir;
             KnockbackVelX = dir * request.KnockbackSpeed;
             HitstunTimerSec = 0.22f;
@@ -375,9 +389,19 @@ namespace BloodDebt.Gameplay.Enemies
             }
         }
 
+        protected void BeginAttackTelegraph(float durationSec)
+        {
+            if (!IsAlive || durationSec <= 0f) return;
+            _telegraphDurationSec = durationSec;
+            _telegraphTimerSec = durationSec;
+            CombatFeedbackBus.RaiseEnemyTelegraphStarted((Vector2)transform.position + new Vector2(0f, 1.9f), durationSec);
+        }
+
         protected virtual void Die()
         {
             IsAlive = false;
+            _telegraphTimerSec = 0f;
+            _telegraphDurationSec = 0f;
             Capsule.enabled = false;
             Rb.linearVelocity = Vector2.zero;
             DeathCleanupTimerSec = 0.65f;

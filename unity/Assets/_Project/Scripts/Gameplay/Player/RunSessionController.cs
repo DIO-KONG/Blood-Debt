@@ -84,6 +84,7 @@ namespace BloodDebt.Gameplay.Player
 
             LocalTimeScaleService.Reset();
             Time.timeScale = 1.0f;
+            GameEventBus.SetGamePaused(false);
             if (poolManager != null)
             {
                 poolManager.ReclaimAllActive();
@@ -178,6 +179,7 @@ namespace BloodDebt.Gameplay.Player
 
             LocalTimeScaleService.Reset();
             Time.timeScale = 1.0f;
+            GameEventBus.SetGamePaused(false);
             if (poolManager != null)
             {
                 poolManager.ReclaimAllActive();
@@ -253,7 +255,7 @@ namespace BloodDebt.Gameplay.Player
         {
             LocalTimeScaleService.Tick(Time.deltaTime);
 
-            if (playerInput != null && player != null &&
+            if (!GameEventBus.IsGamePaused && playerInput != null && player != null &&
                 (player.CurrentRunPhase == RunPhase.Victory || player.CurrentRunPhase == RunPhase.Defeat) &&
                 playerInput.TryConsume(PlayerInputCommand.Restart))
             {

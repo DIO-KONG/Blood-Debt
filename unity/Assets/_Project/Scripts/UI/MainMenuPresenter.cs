@@ -1,6 +1,7 @@
 using BloodDebt.Core;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 namespace BloodDebt.UI
@@ -34,6 +35,9 @@ namespace BloodDebt.UI
         [SerializeField] private TextMeshProUGUI quitButtonLabel;
         [SerializeField] private UnityEngine.UI.Button languageToggleButton;
         [SerializeField] private TextMeshProUGUI languageToggleLabel;
+        [SerializeField] private UnityEngine.UI.Button settingsButton;
+        [SerializeField] private TextMeshProUGUI settingsButtonLabel;
+        [SerializeField] private SettingsPanelView settingsPanel;
         [SerializeField] private Sprite activeButtonSprite;
         [SerializeField] private Sprite inactiveButtonSprite;
 
@@ -60,12 +64,21 @@ namespace BloodDebt.UI
         private void OnEnable()
         {
             LocalizationService.OnLanguageChanged += HandleLanguageChanged;
+            if (settingsPanel != null)
+            {
+                settingsPanel.OnBackRequested += HandleSettingsClosed;
+            }
             RefreshVisuals();
+            FocusStartButton();
         }
 
         private void OnDisable()
         {
             LocalizationService.OnLanguageChanged -= HandleLanguageChanged;
+            if (settingsPanel != null)
+            {
+                settingsPanel.OnBackRequested -= HandleSettingsClosed;
+            }
         }
 
         private void OnDestroy()
@@ -127,6 +140,20 @@ namespace BloodDebt.UI
             RefreshVisuals();
         }
 
+        public void WireSettings(UnityEngine.UI.Button settingsBtn, TextMeshProUGUI settingsLbl, SettingsPanelView panel)
+        {
+            settingsButton = settingsBtn;
+            settingsButtonLabel = settingsLbl;
+            settingsPanel = panel;
+            BindListeners();
+            if (settingsPanel != null)
+            {
+                settingsPanel.OnBackRequested -= HandleSettingsClosed;
+                settingsPanel.OnBackRequested += HandleSettingsClosed;
+            }
+            RefreshVisuals();
+        }
+
         private void BindListeners()
         {
             if (fullRunModeButton != null)
@@ -157,7 +184,7 @@ namespace BloodDebt.UI
             if (startGameButton != null)
             {
                 startGameButton.onClick.RemoveAllListeners();
-                startGameButton.onClick.AddListener(LaunchGameplayRun);
+                startGameButton.onClick.AddListener(LaunchGameplayRunWithFade);
             }
             if (quitButton != null)
             {
@@ -170,8 +197,34 @@ namespace BloodDebt.UI
                 languageToggleButton.onClick.AddListener(() =>
                 {
                     GameEventBus.RaiseUiClickTriggered();
-                    LocalizationService.ToggleLanguage();
+                    GameLanguage next = LocalizationService.CurrentLanguage == GameLanguage.ZhHans
+                        ? GameLanguage.En
+                        : GameLanguage.ZhHans;
+                    SettingsService.SetLanguage(next, save: true);
                 });
+            }
+            if (settingsButton != null)
+            {
+                settingsButton.onClick.RemoveAllListeners();
+                settingsButton.onClick.AddListener(() =>
+                {
+                    GameEventBus.RaiseUiClickTriggered();
+                    if (settingsPanel != null) settingsPanel.Open();
+                });
+            }
+        }
+
+        private void HandleSettingsClosed()
+        {
+            RefreshVisuals();
+            FocusStartButton();
+        }
+
+        private void FocusStartButton()
+        {
+            if (EventSystem.current != null && startGameButton != null && startGameButton.gameObject.activeInHierarchy)
+            {
+                EventSystem.current.SetSelectedGameObject(startGameButton.gameObject);
             }
         }
 
@@ -209,6 +262,20 @@ namespace BloodDebt.UI
 
         public void LaunchGameplayRun()
         {
+            PrepareRunLaunchConfig();
+            Time.timeScale = 1.0f;
+            GameEventBus.SetGamePaused(false);
+            SceneManager.LoadScene("Gameplay_Run", LoadSceneMode.Single);
+        }
+
+        public void LaunchGameplayRunWithFade()
+        {
+            PrepareRunLaunchConfig();
+            SceneTransitionFader.LoadSceneWithFade("Gameplay_Run", 0.22f, 0.28f);
+        }
+
+        private void PrepareRunLaunchConfig()
+        {
             if (seedInputField != null && int.TryParse(seedInputField.text, out int parsed))
             {
                 CurrentSeed = parsed;
@@ -222,8 +289,6 @@ namespace BloodDebt.UI
             {
                 RunLaunchConfig.ConfigureShowcase(SelectedShowcaseTheme, CurrentSeed);
             }
-
-            SceneManager.LoadScene("Gameplay_Run", LoadSceneMode.Single);
         }
 
         private void RefreshVisuals()
@@ -254,6 +319,7 @@ namespace BloodDebt.UI
             if (startButtonLabel != null) startButtonLabel.text = LocalizationService.Get("MENU_START_GAME");
             if (quitButtonLabel != null) quitButtonLabel.text = LocalizationService.Get("MENU_QUIT_GAME");
             if (languageToggleLabel != null) languageToggleLabel.text = LocalizationService.Get("MENU_LANG_BTN");
+            if (settingsButtonLabel != null) settingsButtonLabel.text = LocalizationService.Get("MENU_SETTINGS_BTN");
 
             if (showcaseThemeLabels != null)
             {

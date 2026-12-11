@@ -144,6 +144,7 @@ namespace BloodDebt.Gameplay.Enemies
             _comboSwingCount = comboIndex;
             float totalDur = windupSec + config.activeSec + config.recoverySec;
             AnimDriver.PlayOneShot("cleave", totalDur, forceRestart: true);
+            BeginAttackTelegraph(windupSec);
             TriggerFlash(new Color(1f, 0.25f, 0.28f, 1f), 0.14f);
         }
 

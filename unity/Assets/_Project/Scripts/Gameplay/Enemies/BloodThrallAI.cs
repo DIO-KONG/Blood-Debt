@@ -63,6 +63,7 @@ namespace BloodDebt.Gameplay.Enemies
                         _didStrike = false;
                         float totalAtkSec = config.windupSec + config.activeSec + config.recoverySec;
                         AnimDriver.PlayOneShot("attack", totalAtkSec, forceRestart: true);
+                        BeginAttackTelegraph(config.windupSec);
                         Rb.linearVelocity = new Vector2(0f, vy * worldScale);
                         break;
                     }

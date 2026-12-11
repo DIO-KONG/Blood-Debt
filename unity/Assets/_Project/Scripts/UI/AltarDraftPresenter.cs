@@ -2,6 +2,7 @@ using BloodDebt.Core;
 using BloodDebt.Gameplay.Player;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace BloodDebt.UI
 {
@@ -231,6 +232,10 @@ namespace BloodDebt.UI
             BuildDeterministicDraftOptions();
             if (altarRootPanel != null) altarRootPanel.SetActive(true);
             RefreshUI();
+            if (EventSystem.current != null && draftButton0 != null && draftButton0.gameObject.activeInHierarchy)
+            {
+                EventSystem.current.SetSelectedGameObject(draftButton0.gameObject);
+            }
         }
 
         private void BuildDeterministicDraftOptions()
@@ -313,6 +318,10 @@ namespace BloodDebt.UI
 
             CurrentStep = AltarFlowStep.GoldForge;
             RefreshUI();
+            if (EventSystem.current != null && proceedButton != null && proceedButton.gameObject.activeInHierarchy)
+            {
+                EventSystem.current.SetSelectedGameObject(proceedButton.gameObject);
+            }
             return true;
         }
 

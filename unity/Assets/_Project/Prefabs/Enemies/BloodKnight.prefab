@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 764395395304149152}
   - component: {fileID: 8383487177633206238}
   - component: {fileID: 7123052545244576695}
+  - component: {fileID: 121056941055967044}
   m_Layer: 12
   m_Name: BloodKnight
   m_TagString: Untagged
@@ -228,6 +229,18 @@ MonoBehaviour:
   maxGroundDistance: 4.5
   baseScale: {x: 1.6, y: 1.15}
   maxAlpha: 0.58
+--- !u!114 &121056941055967044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4109907676067149927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e942863a572a74a43ae2eb2ee08e6e08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BloodDebt.Presentation::BloodDebt.Presentation.EnemyWorldStatusBar
 --- !u!1 &6002122961669586818
 GameObject:
   m_ObjectHideFlags: 0

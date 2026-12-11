@@ -25,8 +25,15 @@ namespace BloodDebt.Core
         public static event Action OnUiClickTriggered;
         public static event Action<RunPhase> OnRunPhaseChanged;
         public static event Action<bool> OnLightingComparisonModeChanged;
+        public static event Action<bool> OnGamePausedChanged;
+        public static event Action<int, float> OnKillStreakChanged;
+        public static event Action<string> OnPlayerKilledBy;
+        public static event Action<UnityEngine.Vector2, string, int> OnFloatingStatusRequested;
+        public static event Action<bool> OnInputDeviceChanged;
 
         public static bool IsLightingComparisonModeActive { get; private set; }
+        public static bool IsGamePaused { get; private set; }
+        public static bool IsUsingGamepad { get; private set; }
 
         public static void RaiseFormChanged(PlayerForm form)
             => OnFormChanged?.Invoke(form);
@@ -91,6 +98,35 @@ namespace BloodDebt.Core
             OnLightingComparisonModeChanged?.Invoke(flatComparisonActive);
         }
 
+        public static void SetGamePaused(bool paused)
+        {
+            if (IsGamePaused == paused)
+            {
+                return;
+            }
+            IsGamePaused = paused;
+            OnGamePausedChanged?.Invoke(paused);
+        }
+
+        public static void RaiseKillStreakChanged(int streak, float remainingNormalized)
+            => OnKillStreakChanged?.Invoke(streak, remainingNormalized);
+
+        public static void RaisePlayerKilledBy(string sourceKey)
+            => OnPlayerKilledBy?.Invoke(sourceKey);
+
+        public static void RaiseFloatingStatus(UnityEngine.Vector2 worldPos, string text, int styleCode)
+            => OnFloatingStatusRequested?.Invoke(worldPos, text, styleCode);
+
+        public static void SetUsingGamepad(bool usingGamepad)
+        {
+            if (IsUsingGamepad == usingGamepad)
+            {
+                return;
+            }
+            IsUsingGamepad = usingGamepad;
+            OnInputDeviceChanged?.Invoke(usingGamepad);
+        }
+
         public static void ClearAll()
         {
             OnFormChanged = null;
@@ -111,7 +147,14 @@ namespace BloodDebt.Core
             OnUiClickTriggered = null;
             OnRunPhaseChanged = null;
             OnLightingComparisonModeChanged = null;
+            OnGamePausedChanged = null;
+            OnKillStreakChanged = null;
+            OnPlayerKilledBy = null;
+            OnFloatingStatusRequested = null;
+            OnInputDeviceChanged = null;
             IsLightingComparisonModeActive = false;
+            IsGamePaused = false;
+            IsUsingGamepad = false;
         }
     }
 }

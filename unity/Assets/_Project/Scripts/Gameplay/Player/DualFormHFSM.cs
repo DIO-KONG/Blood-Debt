@@ -216,6 +216,11 @@ namespace BloodDebt.Gameplay.Player
 
         private void Update()
         {
+            if (GameEventBus.IsGamePaused)
+            {
+                return;
+            }
+
             _combat.TickVisualFlashes(Time.deltaTime);
 
             if (_playerFlashTimerSec > 0f)
@@ -263,7 +268,7 @@ namespace BloodDebt.Gameplay.Player
                 GameEventBus.RaiseHealthChanged(CurrentHp, MaxHp, _debt.IsDrainFrozen || wasFrozen);
                 if (CurrentHp <= 0f)
                 {
-                    DieFromBleedOrDamage();
+                    DieFromBleedOrDamage("CAUSE_BLOOD_DRAIN");
                     return;
                 }
             }
@@ -273,6 +278,11 @@ namespace BloodDebt.Gameplay.Player
 
         private void FixedUpdate()
         {
+            if (GameEventBus.IsGamePaused)
+            {
+                return;
+            }
+
             if (CurrentRunPhase != RunPhase.Playing)
             {
                 _motor.IntegrateMovementStep(0f, suspendGravity: true);
@@ -983,7 +993,8 @@ namespace BloodDebt.Gameplay.Player
                         Kind = request.Kind,
                         Outcome = DamageOutcome.Hit,
                         HitstopSec = 0.02f,
-                        ImpulseForce = 0.25f
+                        ImpulseForce = 0.25f,
+                        AppliedDamage = request.Amount
                     });
                     return new DamageReport { Outcome = DamageOutcome.Hit, AppliedDamage = request.Amount };
                 }
@@ -1005,7 +1016,8 @@ namespace BloodDebt.Gameplay.Player
                     Kind = request.Kind,
                     Outcome = DamageOutcome.Hit,
                     HitstopSec = 0.06f,
-                    ImpulseForce = 0.85f
+                    ImpulseForce = 0.85f,
+                    AppliedDamage = Mathf.Max(1f, request.Amount)
                 });
                 return new DamageReport { Outcome = DamageOutcome.Hit, AppliedDamage = Mathf.Max(1f, request.Amount) };
             }
@@ -1015,7 +1027,10 @@ namespace BloodDebt.Gameplay.Player
 
             if (CurrentHp <= 0f)
             {
-                DieFromBleedOrDamage();
+                string causeKey = request.Kind == AttackKind.HazardSpike
+                    ? "CAUSE_SPIKES"
+                    : (request.Kind == AttackKind.EnemyProjectile ? "CAUSE_ENEMY_SHOT" : "CAUSE_ENEMY_MELEE");
+                DieFromBleedOrDamage(causeKey);
                 return new DamageReport { Outcome = DamageOutcome.Killed, AppliedDamage = request.Amount };
             }
 
@@ -1034,18 +1049,20 @@ namespace BloodDebt.Gameplay.Player
                 Kind = request.Kind,
                 Outcome = DamageOutcome.Hit,
                 HitstopSec = 0.04f,
-                ImpulseForce = 0.45f
+                ImpulseForce = 0.45f,
+                AppliedDamage = request.Amount
             });
 
             return new DamageReport { Outcome = DamageOutcome.Hit, AppliedDamage = request.Amount };
         }
 
-        private void DieFromBleedOrDamage()
+        private void DieFromBleedOrDamage(string causeKey)
         {
             CurrentHp = 0f;
             _motor.ClearHorizontalOverride();
             _motor.SetDodgeLayer(false);
             EnterOneShotState(PlayerActionState.Death, "death", config.deathAnimDurationSec);
+            GameEventBus.RaisePlayerKilledBy(causeKey);
             GameEventBus.RaiseHealthChanged(0f, MaxHp, false);
         }
 

@@ -134,6 +134,7 @@ namespace BloodDebt.Gameplay.Enemies
                             _stateTimerSec = 0f;
                             _didSlam = false;
                             AnimDriver.PlayOneShot("attack", config.windupSec + config.activeSec + config.recoverySec, forceRestart: true);
+                            BeginAttackTelegraph(config.windupSec);
                             Rb.linearVelocity = new Vector2(0f, vy * worldScale);
                             break;
                         }

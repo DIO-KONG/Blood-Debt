@@ -14,6 +14,8 @@ namespace BloodDebt.UI
 
         private void Awake()
         {
+            SettingsService.LoadIfNeeded();
+            SettingsService.ApplyDisplaySettings();
             Time.fixedDeltaTime = 1f / 60f;
             Time.timeScale = 1.0f;
             LocalTimeScaleService.Reset();

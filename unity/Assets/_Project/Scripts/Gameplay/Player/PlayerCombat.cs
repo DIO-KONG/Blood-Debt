@@ -242,6 +242,14 @@ namespace BloodDebt.Gameplay.Player
                         }
                     }
 
+                    if (report.Outcome == DamageOutcome.Killed && form == PlayerForm.Viego)
+                    {
+                        GameEventBus.RaiseFloatingStatus(
+                            (Vector2)transform.position + new Vector2(0f, 2.2f),
+                            LocalizationService.Get("FCT_STANCHED"),
+                            5);
+                    }
+
                     CombatFeedbackBus.RaiseCombatHit(new HitContext
                     {
                         Point = hitPt,
@@ -251,7 +259,9 @@ namespace BloodDebt.Gameplay.Player
                         IsElite = report.TargetIsElite,
                         ShieldBroken = report.ShieldWasBroken,
                         HitstopSec = hitstopSec,
-                        ImpulseForce = report.Outcome == DamageOutcome.Killed ? 0.50f : 0.32f
+                        ImpulseForce = report.Outcome == DamageOutcome.Killed ? 0.50f : 0.32f,
+                        AppliedDamage = report.AppliedDamage,
+                        BloodDebtReward = report.Outcome == DamageOutcome.Killed ? report.BloodDebtReward : 0
                     });
                 }
             }
@@ -394,7 +404,11 @@ namespace BloodDebt.Gameplay.Player
                         IsElite = report.TargetIsElite,
                         ShieldBroken = report.ShieldWasBroken,
                         HitstopSec = 0.05f,
-                        ImpulseForce = 0.65f
+                        ImpulseForce = 0.65f,
+                        AppliedDamage = report.AppliedDamage,
+                        BloodDebtReward = report.Outcome == DamageOutcome.Killed
+                            ? (silverLv >= 1 ? (silverParams.stackDamageScale > 0f ? Mathf.RoundToInt(silverParams.stackDamageScale) : 2) : report.BloodDebtReward)
+                            : 0
                     });
 
                     // Standard flintlock stops on first enemy; Piercing Silver pierces every enemy along the line!
@@ -498,6 +512,23 @@ namespace BloodDebt.Gameplay.Player
                     }
                     if (debtSystem != null) debtSystem.AddStacks(Mathf.Max(1, rep.BloodDebtReward));
                 }
+
+                if (rep.Outcome == DamageOutcome.Hit || rep.Outcome == DamageOutcome.Killed)
+                {
+                    CombatFeedbackBus.RaiseCombatHit(new HitContext
+                    {
+                        Point = col.ClosestPoint(center),
+                        Direction = ((Vector2)col.transform.position - center).normalized,
+                        Kind = AttackKind.MordecaiFlintlock,
+                        Outcome = rep.Outcome,
+                        IsElite = rep.TargetIsElite,
+                        ShieldBroken = rep.ShieldWasBroken,
+                        HitstopSec = 0f,
+                        ImpulseForce = 0.18f,
+                        AppliedDamage = rep.AppliedDamage,
+                        BloodDebtReward = rep.Outcome == DamageOutcome.Killed ? Mathf.Max(1, rep.BloodDebtReward) : 0
+                    });
+                }
             }
         }
 
@@ -575,6 +606,22 @@ namespace BloodDebt.Gameplay.Player
                         }
                         if (debtSystem != null) debtSystem.AddStacks(Mathf.Max(1, chipReport.BloodDebtReward));
                     }
+                    if (chipReport.Outcome == DamageOutcome.Hit || chipReport.Outcome == DamageOutcome.Killed)
+                    {
+                        CombatFeedbackBus.RaiseCombatHit(new HitContext
+                        {
+                            Point = closest,
+                            Direction = (closest - center).normalized,
+                            Kind = AttackKind.RelicOverloadShatter,
+                            Outcome = chipReport.Outcome,
+                            IsElite = chipReport.TargetIsElite,
+                            ShieldBroken = chipReport.ShieldWasBroken,
+                            HitstopSec = 0.02f,
+                            ImpulseForce = 0.25f,
+                            AppliedDamage = chipReport.AppliedDamage,
+                            BloodDebtReward = chipReport.Outcome == DamageOutcome.Killed ? Mathf.Max(1, chipReport.BloodDebtReward) : 0
+                        });
+                    }
                 }
                 else
                 {
@@ -597,6 +644,22 @@ namespace BloodDebt.Gameplay.Player
                             GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_BULLET_REFUND"), 1.5f);
                         }
                         if (debtSystem != null) debtSystem.AddStacks(Mathf.Max(1, nukeReport.BloodDebtReward));
+                    }
+                    if (nukeReport.Outcome == DamageOutcome.Hit || nukeReport.Outcome == DamageOutcome.Killed)
+                    {
+                        CombatFeedbackBus.RaiseCombatHit(new HitContext
+                        {
+                            Point = closest,
+                            Direction = (closest - center).sqrMagnitude > 0.01f ? (closest - center).normalized : Vector2.right,
+                            Kind = AttackKind.RelicOverloadShatter,
+                            Outcome = nukeReport.Outcome,
+                            IsElite = nukeReport.TargetIsElite,
+                            ShieldBroken = nukeReport.ShieldWasBroken,
+                            HitstopSec = 0.02f,
+                            ImpulseForce = 0.22f,
+                            AppliedDamage = nukeReport.AppliedDamage,
+                            BloodDebtReward = nukeReport.Outcome == DamageOutcome.Killed ? Mathf.Max(1, nukeReport.BloodDebtReward) : 0
+                        });
                     }
                 }
             }

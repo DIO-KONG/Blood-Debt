@@ -75,7 +75,7 @@ namespace BloodDebt.Presentation
 
         private void HandleCombatHit(HitContext ctx)
         {
-            if (impulseSource == null) return;
+            if (impulseSource == null || !SettingsService.ScreenShakeEnabled || ctx.ImpulseForce <= 0.001f) return;
             Vector2 dir = ctx.Direction.sqrMagnitude > 0.001f ? ctx.Direction.normalized : Vector2.right;
             Vector3 velocity = new Vector3(dir.x, -0.35f, 0f).normalized * Mathf.Max(0.15f, ctx.ImpulseForce);
             impulseSource.GenerateImpulseAtPositionWithVelocity(ctx.Point, velocity);
@@ -84,7 +84,7 @@ namespace BloodDebt.Presentation
         private void HandleDoorBreached(DoorBreachContext ctx)
         {
             _breachPulseTimerSec = ctx.DilationDurationSec;
-            if (impulseSource != null)
+            if (impulseSource != null && SettingsService.ScreenShakeEnabled)
             {
                 Vector3 velocity = new Vector3(ctx.DirectionX * 0.9f, -0.45f, 0f);
                 impulseSource.GenerateImpulseAtPositionWithVelocity(ctx.Position, velocity);
@@ -93,7 +93,7 @@ namespace BloodDebt.Presentation
 
         private void HandleFlintlockFired(Vector2 muzzlePos, Vector2 dir)
         {
-            if (impulseSource == null) return;
+            if (impulseSource == null || !SettingsService.ScreenShakeEnabled) return;
             Vector3 velocity = new Vector3(-dir.x * 0.65f, 0.25f, 0f);
             impulseSource.GenerateImpulseAtPositionWithVelocity(muzzlePos, velocity);
         }

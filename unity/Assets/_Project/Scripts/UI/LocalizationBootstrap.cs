@@ -13,9 +13,14 @@ namespace BloodDebt.UI
 
         private void Awake()
         {
+            SettingsService.LoadIfNeeded();
             if (localizationTable != null)
             {
                 LocalizationService.SetTable(localizationTable);
+            }
+            if (LocalizationService.CurrentLanguage != SettingsService.Language)
+            {
+                LocalizationService.SetLanguage(SettingsService.Language);
             }
         }
 

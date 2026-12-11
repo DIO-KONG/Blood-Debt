@@ -569,10 +569,13 @@ namespace BloodDebt.Presentation
                 parallaxController.SetViegoFormBlend(_viegoLightBlend);
             }
 
+            float brightnessOffset = SettingsService.BrightnessOffset;
+            float ambientBrightnessMult = Mathf.Clamp(1f + brightnessOffset * 0.85f, 0.45f, 2.2f);
+
             if (globalLight2D != null)
             {
                 float breachBoost = _breachFlashTimerSec > 0f ? 0.08f : 0f;
-                globalLight2D.intensity = Mathf.Lerp(baseInt + breachBoost, 0.60f, lightningFactor);
+                globalLight2D.intensity = Mathf.Lerp(baseInt + breachBoost, 0.60f, lightningFactor) * ambientBrightnessMult;
                 globalLight2D.color = Color.Lerp(baseCol, new Color(0.84f, 0.90f, 0.99f, 1f), lightningFactor);
             }
 
@@ -595,7 +598,7 @@ namespace BloodDebt.Presentation
                 _colorAdj.contrast.overrideState = true;
                 _colorAdj.saturation.overrideState = true;
                 _colorAdj.colorFilter.overrideState = true;
-                _colorAdj.postExposure.value = _currentForm == PlayerForm.Viego ? -0.20f : 0.02f;
+                _colorAdj.postExposure.value = (_currentForm == PlayerForm.Viego ? -0.20f : 0.02f) + brightnessOffset * 0.75f;
                 _colorAdj.contrast.value = _currentForm == PlayerForm.Viego ? 34f : 17f;
                 _colorAdj.saturation.value = _currentForm == PlayerForm.Viego ? -20f : -25f;
                 _colorAdj.colorFilter.value = _currentForm == PlayerForm.Viego
@@ -645,13 +648,13 @@ namespace BloodDebt.Presentation
                 if (_currentForm == PlayerForm.Viego)
                 {
                     _liftGammaGain.lift.value = new Vector4(0.96f, 0.97f, 1.02f, -0.012f);
-                    _liftGammaGain.gamma.value = new Vector4(0.98f, 0.97f, 1.00f, -0.018f);
+                    _liftGammaGain.gamma.value = new Vector4(0.98f, 0.97f, 1.00f, -0.018f + brightnessOffset * 0.12f);
                     _liftGammaGain.gain.value = new Vector4(1.02f, 0.98f, 0.95f, 0.0f);
                 }
                 else
                 {
                     _liftGammaGain.lift.value = new Vector4(0.97f, 0.98f, 1.02f, 0.004f);
-                    _liftGammaGain.gamma.value = new Vector4(1.00f, 0.99f, 1.01f, 0.010f);
+                    _liftGammaGain.gamma.value = new Vector4(1.00f, 0.99f, 1.01f, 0.010f + brightnessOffset * 0.12f);
                     _liftGammaGain.gain.value = new Vector4(1.04f, 1.00f, 0.96f, 0.03f);
                 }
             }
