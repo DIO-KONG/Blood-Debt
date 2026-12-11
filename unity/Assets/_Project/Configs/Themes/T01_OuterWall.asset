@@ -57,10 +57,10 @@ MonoBehaviour:
   - entityId: inquisitor
     maxHp: 45
   - entityId: silver_sentinel
-    maxHp: 110
+    maxHp: 95
   - entityId: blood_bat
     maxHp: 35
   - entityId: blood_priest
     maxHp: 75
   - entityId: blood_knight
-    maxHp: 400
+    maxHp: 340

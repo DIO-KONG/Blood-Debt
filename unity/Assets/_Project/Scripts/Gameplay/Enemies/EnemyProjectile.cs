@@ -53,7 +53,8 @@ namespace BloodDebt.Gameplay.Enemies
         {
             if (other == null) return;
 
-            if (other.gameObject.layer == BloodDebtConstants.LayerTerrainSolid)
+            if (other.gameObject.layer == BloodDebtConstants.LayerTerrainSolid ||
+                other.gameObject.layer == BloodDebtConstants.LayerDestructibleDoor)
             {
                 ReturnToPool();
                 return;

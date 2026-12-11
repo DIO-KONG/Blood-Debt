@@ -74,16 +74,16 @@ namespace BloodDebt.Editor
                 so.entityId = "blood_bat";
                 so.displayName = "血蝠斥候";
                 so.maxHp = 35f;
-                so.moveSpeed = 12.5f;
+                so.moveSpeed = 10.8f;
                 so.patrolSpeed = 2.6f;
                 so.patrolRadius = 3.5f;
                 so.aggroRange = 9.0f;
                 so.attackRange = 9.0f;
-                so.windupSec = 0.45f;
+                so.windupSec = 0.55f;
                 so.activeSec = 0.42f;
                 so.recoverySec = 0.55f;
-                so.cooldownSec = 1.35f;
-                so.attackDamage = 18f;
+                so.cooldownSec = 1.65f;
+                so.attackDamage = 13f;
                 so.bloodDebtReward = 1;
                 so.goldReward = 10;
                 so.ammoRewardOnKill = 0;
@@ -110,7 +110,7 @@ namespace BloodDebt.Editor
                 so.windupSec = 1.00f;
                 so.activeSec = 0.10f;
                 so.recoverySec = 0.20f;
-                so.cooldownSec = 4.50f;
+                so.cooldownSec = 5.20f;
                 so.attackDamage = 0f;
                 so.bloodDebtReward = 3;
                 so.goldReward = 24;
@@ -128,17 +128,17 @@ namespace BloodDebt.Editor
             {
                 so.entityId = "blood_knight";
                 so.displayName = "重甲血骑";
-                so.maxHp = 400f;
+                so.maxHp = 340f;
                 so.moveSpeed = 2.8f;
                 so.patrolSpeed = 1.4f;
                 so.patrolRadius = 3.8f;
                 so.aggroRange = 12.0f;
                 so.attackRange = 2.65f;
-                so.windupSec = 0.42f;
+                so.windupSec = 0.50f;
                 so.activeSec = 0.16f;
                 so.recoverySec = 0.30f;
-                so.cooldownSec = 0.65f;
-                so.attackDamage = 38f;
+                so.cooldownSec = 0.85f;
+                so.attackDamage = 30f;
                 so.bloodDebtReward = 3;
                 so.goldReward = 45;
                 so.ammoRewardOnKill = 0;
@@ -202,7 +202,7 @@ namespace BloodDebt.Editor
                 new Color(0.014f, 0.017f, 0.028f, 1f),
                 new Color(0.58f, 0.65f, 0.80f, 1f), 0.115f,
                 new Color(0.62f, 0.22f, 0.30f, 1f), 0.085f,
-                40f, 45f, 110f, 35f, 75f, 400f);
+                40f, 45f, 95f, 35f, 75f, 340f);
 
             ThemeConfigSO t02 = BuildThemeConfig(
                 "T02_BloodFortress",
@@ -213,7 +213,7 @@ namespace BloodDebt.Editor
                 new Color(0.018f, 0.009f, 0.013f, 1f),
                 new Color(0.64f, 0.50f, 0.54f, 1f), 0.108f,
                 new Color(0.68f, 0.18f, 0.26f, 1f), 0.080f,
-                55f, 60f, 140f, 50f, 95f, 520f);
+                48f, 55f, 120f, 45f, 90f, 440f);
 
             ThemeConfigSO t03 = BuildThemeConfig(
                 "T03_AlchemicalCrypt",
@@ -224,7 +224,7 @@ namespace BloodDebt.Editor
                 new Color(0.009f, 0.017f, 0.016f, 1f),
                 new Color(0.50f, 0.66f, 0.60f, 1f), 0.100f,
                 new Color(0.58f, 0.20f, 0.34f, 1f), 0.075f,
-                70f, 75f, 175f, 65f, 120f, 650f);
+                60f, 65f, 150f, 55f, 110f, 550f);
 
             ThemeConfigSO[] allThemes = { t01, t02, t03 };
 

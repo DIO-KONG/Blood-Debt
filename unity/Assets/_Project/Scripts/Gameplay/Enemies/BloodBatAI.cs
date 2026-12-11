@@ -177,14 +177,16 @@ namespace BloodDebt.Gameplay.Enemies
             Vector2 delta = dest - origin;
             float dist = delta.magnitude;
             if (dist < 0.1f) return true;
-            RaycastHit2D hit = Physics2D.Raycast(origin, delta / dist, dist, 1 << BloodDebtConstants.LayerTerrainSolid);
+            int mask = (1 << BloodDebtConstants.LayerTerrainSolid) | (1 << BloodDebtConstants.LayerDestructibleDoor);
+            RaycastHit2D hit = Physics2D.Raycast(origin, delta / dist, dist, mask);
             return hit.collider == null;
         }
 
         private bool IsFlyingBlockedInDirection(Vector2 dir, float dist)
         {
             if (dir.sqrMagnitude < 0.001f) return false;
-            RaycastHit2D hit = Physics2D.CircleCast(transform.position, 0.30f, dir.normalized, dist, 1 << BloodDebtConstants.LayerTerrainSolid);
+            int mask = (1 << BloodDebtConstants.LayerTerrainSolid) | (1 << BloodDebtConstants.LayerDestructibleDoor);
+            RaycastHit2D hit = Physics2D.CircleCast(transform.position, 0.30f, dir.normalized, dist, mask);
             return hit.collider != null;
         }
     }

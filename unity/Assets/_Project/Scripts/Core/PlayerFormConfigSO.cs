@@ -29,32 +29,32 @@ namespace BloodDebt.Core
         public float mordecaiJumpHeight = 3.55f;
         public float rollDistance = 3.4f;
         public float rollDurationSec = 0.36f;
-        public float rollIFrameSec = 0.28f;
-        public float rollCooldownSec = 0.55f;
+        public float rollIFrameSec = 0.32f;
+        public float rollCooldownSec = 0.46f;
         public float fallToRollDurationSec = 0.40f;
 
         [Header("Mordecai Combat & Actions")]
         public int maxSilverBullets = 5;
-        public float slashADamage = 14f;
+        public float slashADamage = 16f;
         public float slashADurationSec = 0.46f;
         public float slashAActiveStartSec = 0.12f;
         public float slashAActiveEndSec = 0.26f;
         public float slashACancelSec = 0.32f;
-        public float slashBDamage = 18f;
+        public float slashBDamage = 21f;
         public float slashBDurationSec = 0.52f;
         public float slashBActiveStartSec = 0.13f;
         public float slashBActiveEndSec = 0.28f;
         public float slashBCancelSec = 0.38f;
-        public float mordecaiSlashAFatigueSec = 0.24f;
-        public float mordecaiSlashBFatigueSec = 0.42f;
+        public float mordecaiSlashAFatigueSec = 0.18f;
+        public float mordecaiSlashBFatigueSec = 0.34f;
         public Vector2 swordHitboxSize = new Vector2(1.75f, 1.45f);
         public Vector2 swordHitboxOffset = new Vector2(1.05f, 0.95f);
 
-        public float flintlockDamage = 36f;
+        public float flintlockDamage = 40f;
         public float flintlockRange = 13.5f;
         public float shootDurationSec = 0.46f;
         public float shootFireAtSec = 0.10f;
-        public float mordecaiShootFatigueSec = 0.45f;
+        public float mordecaiShootFatigueSec = 0.36f;
         public float flintlockRecoilDistance = 0.40f;
         public float flintlockRecoilDurationSec = 0.10f;
         public float muzzleFlashDurationSec = 0.06f;
@@ -62,7 +62,7 @@ namespace BloodDebt.Core
         public float interactAnimDurationSec = 0.28f;
         public float transformAnimDurationSec = 0.52f;
         public float mordecaiHitstunSec = 0.22f;
-        public float mordecaiPostHitInvulnSec = 0.55f;
+        public float mordecaiPostHitInvulnSec = 0.78f;
 
         [Header("Viego (Blood King) Movement")]
         public float viegoBaseMoveSpeed = 9.5f;
@@ -100,7 +100,7 @@ namespace BloodDebt.Core
         public Vector2 clawHitboxSize = new Vector2(2.15f, 1.75f);
         public Vector2 clawHitboxOffset = new Vector2(1.18f, 1.0f);
         public float viegoHitstunSec = 0.18f;
-        public float viegoPostHitInvulnSec = 0.45f;
+        public float viegoPostHitInvulnSec = 0.65f;
         public float comboChainWindowSec = 0.24f;
         public float deathAnimDurationSec = 0.85f;
     }

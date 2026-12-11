@@ -86,7 +86,7 @@ namespace BloodDebt.Gameplay.Enemies
             SolidAndOneWayFilter.SetLayerMask((1 << BloodDebtConstants.LayerTerrainSolid) | (1 << BloodDebtConstants.LayerTerrainOneWay));
 
             SolidFilter = new ContactFilter2D { useTriggers = false, useLayerMask = true };
-            SolidFilter.SetLayerMask(1 << BloodDebtConstants.LayerTerrainSolid);
+            SolidFilter.SetLayerMask((1 << BloodDebtConstants.LayerTerrainSolid) | (1 << BloodDebtConstants.LayerDestructibleDoor));
 
             PlayerFilter = new ContactFilter2D { useTriggers = false, useLayerMask = true };
             PlayerFilter.SetLayerMask((1 << BloodDebtConstants.LayerPlayer) | (1 << BloodDebtConstants.LayerPlayerDodge));
@@ -315,7 +315,8 @@ namespace BloodDebt.Gameplay.Enemies
             Vector2 delta = dest - origin;
             float dist = delta.magnitude;
             if (dist < 0.05f) return true;
-            RaycastHit2D hit = Physics2D.Raycast(origin, delta / dist, dist, 1 << BloodDebtConstants.LayerTerrainSolid);
+            int losMask = (1 << BloodDebtConstants.LayerTerrainSolid) | (1 << BloodDebtConstants.LayerDestructibleDoor);
+            RaycastHit2D hit = Physics2D.Raycast(origin, delta / dist, dist, losMask);
             return hit.collider == null;
         }
 

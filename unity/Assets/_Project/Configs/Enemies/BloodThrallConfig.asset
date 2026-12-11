@@ -20,11 +20,11 @@ MonoBehaviour:
   patrolRadius: 3.5
   aggroRange: 8
   attackRange: 1.5
-  windupSec: 0.35
+  windupSec: 0.42
   activeSec: 0.14
   recoverySec: 0.35
-  cooldownSec: 0.9
-  attackDamage: 16
+  cooldownSec: 1.1
+  attackDamage: 12
   projectileSpeed: 15.5
   recoilStepSpeed: 3.2
   bloodDebtReward: 1

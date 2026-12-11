@@ -20,6 +20,9 @@ namespace BloodDebt.Gameplay.Enemies
         private bool _firedShot;
         private PoolManager _pool;
 
+        public bool IsAimingTelegraph => _state == State.AimTelegraph;
+        public bool IsAimLineVisible => aimLineRenderer != null && aimLineRenderer.enabled;
+
         protected override void Awake()
         {
             base.Awake();
@@ -37,6 +40,34 @@ namespace BloodDebt.Gameplay.Enemies
         public void SetProjectilePrefab(EnemyProjectile prefab)
         {
             projectilePrefab = prefab;
+        }
+
+        public override void ForceStagger(float durationSec)
+        {
+            CancelAimTelegraph(Mathf.Max(0.95f, durationSec));
+            base.ForceStagger(durationSec);
+        }
+
+        protected override void OnNonLethalHit(in DamageRequest request)
+        {
+            float interruptCd = config != null ? Mathf.Max(0.95f, config.cooldownSec * 0.55f) : 0.95f;
+            CancelAimTelegraph(interruptCd);
+            base.OnNonLethalHit(request);
+        }
+
+        private void CancelAimTelegraph(float interruptCooldownSec)
+        {
+            if (aimLineRenderer != null)
+            {
+                aimLineRenderer.enabled = false;
+            }
+            if (_state == State.AimTelegraph || (_state == State.ShootRecovery && !_firedShot))
+            {
+                _state = State.Guard;
+                _stateTimerSec = 0f;
+                _firedShot = false;
+                CooldownTimerSec = Mathf.Max(CooldownTimerSec, interruptCooldownSec);
+            }
         }
 
         protected override void TickAI(float dtWorld, float worldScale)
@@ -61,6 +92,7 @@ namespace BloodDebt.Gameplay.Enemies
                                 _state = State.AimTelegraph;
                                 _stateTimerSec = 0f;
                                 _firedShot = false;
+                                BeginAttackTelegraph(config.windupSec * OathWindupMultiplier);
                                 AnimDriver.PlayLoop("idle");
                                 break;
                             }
@@ -83,10 +115,12 @@ namespace BloodDebt.Gameplay.Enemies
 
                 case State.AimTelegraph:
                     Rb.linearVelocity = new Vector2(0f, vy * worldScale);
-                    if (TargetPlayer != null)
+                    if (TargetPlayer == null || !HasLineOfSightToPlayer())
                     {
-                        SetFacing(TargetPlayer.position.x >= transform.position.x ? 1 : -1);
+                        CancelAimTelegraph(0.45f);
+                        break;
                     }
+                    SetFacing(TargetPlayer.position.x >= transform.position.x ? 1 : -1);
                     UpdateAimLine();
                     if (_stateTimerSec >= config.windupSec * OathWindupMultiplier)
                     {

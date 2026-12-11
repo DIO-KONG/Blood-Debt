@@ -14,17 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.EnemyConfigSO
   entityId: silver_sentinel
   displayName: "\u5723\u94F6\u91CD\u76FE\u536B\u5175"
-  maxHp: 110
+  maxHp: 95
   moveSpeed: 1.8
   patrolSpeed: 1.1
   patrolRadius: 3
   aggroRange: 8.5
   attackRange: 1.8
-  windupSec: 0.55
+  windupSec: 0.65
   activeSec: 0.16
   recoverySec: 0.45
-  cooldownSec: 1.25
-  attackDamage: 30
+  cooldownSec: 1.45
+  attackDamage: 22
   projectileSpeed: 15.5
   recoilStepSpeed: 3.2
   bloodDebtReward: 2

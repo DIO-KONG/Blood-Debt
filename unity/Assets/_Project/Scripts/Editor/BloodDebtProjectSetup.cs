@@ -204,7 +204,7 @@ namespace BloodDebt.Editor
             tagManager.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void ConfigurePhysics2DMatrix()
+        public static void ConfigurePhysics2DMatrix()
         {
             // First ignore all pairs among custom layers 8..18 and between custom layers and 0..7
             for (int a = 8; a <= 18; a++)
@@ -244,14 +244,17 @@ namespace BloodDebt.Editor
             Allow(BloodDebtConstants.LayerPlayerDodge, BloodDebtConstants.LayerInteractable);
             Allow(BloodDebtConstants.LayerPlayerDodge, BloodDebtConstants.LayerDestructibleDoor);
 
-            // Enemy (12)
+            // Enemy (12) & EnemyHitbox (14) — closed wooden doors physically block enemies and enemy projectiles
             Allow(BloodDebtConstants.LayerEnemy, BloodDebtConstants.LayerPlayerHitbox);
+            Allow(BloodDebtConstants.LayerEnemy, BloodDebtConstants.LayerDestructibleDoor);
+            Allow(BloodDebtConstants.LayerEnemyHitbox, BloodDebtConstants.LayerDestructibleDoor);
 
             var p2dAssets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/Physics2DSettings.asset");
             if (p2dAssets != null && p2dAssets.Length > 0)
             {
                 EditorUtility.SetDirty(p2dAssets[0]);
             }
+            AssetDatabase.SaveAssets();
         }
 
         private static VolumeProfile CreateOrUpdateVolumeProfile(string assetPath)

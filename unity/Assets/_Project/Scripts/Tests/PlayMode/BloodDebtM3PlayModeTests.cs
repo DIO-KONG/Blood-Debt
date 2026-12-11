@@ -199,16 +199,16 @@ namespace BloodDebt.Tests.PlayMode
             Assert.GreaterOrEqual(_debt.CurrentStacks, debtBeforePriestKill + 3, "BloodPriest kill must award +3 Blood Debt stacks.");
             Assert.Greater(_player.CurrentHp, viegoHpBeforePriestKill + 12f, "BloodPriest kill must grant 20% Viego Kill Grace heal.");
 
-            // 3. BloodKnight: Super Armor ignores normal stagger, buffed 400 HP & faster 38 dmg cleave
+            // 3. BloodKnight: Super Armor ignores normal stagger, heavy cleave
             BloodKnightAI knight = Object.FindAnyObjectByType<BloodKnightAI>();
             Assert.IsNotNull(knight, "Expected BloodKnightAI in EliteArena");
-            Assert.AreEqual(400f, knight.MaxHp, 0.5f);
+            Assert.AreEqual(340f, knight.MaxHp, 0.5f);
 
             _player.ForceSetStateForTest(10, 95f);
             _motor.ResetMotor(knight.transform.position + new Vector3(-1.9f, 0f, 0f), 1);
             yield return new WaitForFixedUpdate();
 
-            //Wait for knight windup + strike (verify 38 cleave damage or windup transition)
+            //Wait for knight windup + strike (verify 30 cleave damage or windup transition)
             bool knightStartedWindup = false;
             float hpBeforeCleave = _player.CurrentHp;
             for (int i = 0; i < 80; i++)
@@ -218,7 +218,7 @@ namespace BloodDebt.Tests.PlayMode
                 if (_player.CurrentHp < hpBeforeCleave - 20f) break;
             }
             Assert.IsTrue(knightStartedWindup, "BloodKnight must enter CleaveWindup in melee range.");
-            Assert.LessOrEqual(_player.CurrentHp, hpBeforeCleave - 25f, "BloodKnight heavy cleave must deal heavy 38 damage.");
+            Assert.LessOrEqual(_player.CurrentHp, hpBeforeCleave - 20f, "BloodKnight heavy cleave must deal heavy 30 damage.");
         }
 
         [UnityTest]
@@ -375,7 +375,7 @@ namespace BloodDebt.Tests.PlayMode
             yield return null;
             yield return new WaitForFixedUpdate();
 
-            // Verify Act II (T02_BloodFortress) streamed in-scene with preserved gold, ammo & relics + T02 scaled HP (520 HP knight)
+            // Verify Act II (T02_BloodFortress) streamed in-scene with preserved gold, ammo & relics + T02 scaled HP (440 HP knight)
             Assert.AreEqual(1, _session.CurrentStageIndex);
             Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
             Assert.AreEqual(RunPhase.Playing, _player.CurrentRunPhase);
@@ -384,7 +384,7 @@ namespace BloodDebt.Tests.PlayMode
             Assert.AreEqual(1, _player.RelicInventory.OwnedCount, "Drafted Relic must persist into Theme 02.");
             BloodKnightAI t02Knight = Object.FindAnyObjectByType<BloodKnightAI>();
             Assert.IsNotNull(t02Knight);
-            Assert.AreEqual(520f, t02Knight.MaxHp, 0.5f, "Theme 02 BloodKnight must scale to 520 HP.");
+            Assert.AreEqual(440f, t02Knight.MaxHp, 0.5f, "Theme 02 BloodKnight must scale to 440 HP.");
 
             // Clear Act II Altar -> Act III Alchemical Crypt
             SacredAltar altar2 = Object.FindAnyObjectByType<SacredAltar>();
@@ -403,7 +403,7 @@ namespace BloodDebt.Tests.PlayMode
             Assert.AreEqual(2, _player.RelicInventory.OwnedCount);
             BloodKnightAI t03Knight = Object.FindAnyObjectByType<BloodKnightAI>();
             Assert.IsNotNull(t03Knight);
-            Assert.AreEqual(650f, t03Knight.MaxHp, 0.5f, "Theme 03 BloodKnight must scale to 650 HP.");
+            Assert.AreEqual(550f, t03Knight.MaxHp, 0.5f, "Theme 03 BloodKnight must scale to 550 HP.");
 
             // Clear Act III Altar -> Final Victory & clean [R] restart to Act I
             SacredAltar altar3 = Object.FindAnyObjectByType<SacredAltar>();

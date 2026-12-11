@@ -14,17 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.EnemyConfigSO
   entityId: blood_knight
   displayName: "\u91CD\u7532\u8840\u9A91"
-  maxHp: 400
+  maxHp: 340
   moveSpeed: 2.8
   patrolSpeed: 1.4
   patrolRadius: 3.8
   aggroRange: 12
   attackRange: 2.65
-  windupSec: 0.42
+  windupSec: 0.5
   activeSec: 0.16
   recoverySec: 0.3
-  cooldownSec: 0.65
-  attackDamage: 38
+  cooldownSec: 0.85
+  attackDamage: 30
   projectileSpeed: 15.5
   recoilStepSpeed: 3.2
   bloodDebtReward: 3

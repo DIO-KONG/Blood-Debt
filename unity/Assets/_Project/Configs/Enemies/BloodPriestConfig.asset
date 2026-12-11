@@ -23,7 +23,7 @@ MonoBehaviour:
   windupSec: 1
   activeSec: 0.1
   recoverySec: 0.2
-  cooldownSec: 4.5
+  cooldownSec: 5.2
   attackDamage: 0
   projectileSpeed: 15.5
   recoilStepSpeed: 3.2

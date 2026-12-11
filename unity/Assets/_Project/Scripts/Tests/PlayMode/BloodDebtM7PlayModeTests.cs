@@ -133,7 +133,7 @@ namespace BloodDebt.Tests.PlayMode
 
             // Test Relic #4: BlackpowderShrapnel splash damages nearby enemy
             _player.RelicInventory.ForceSetLevelForTest(RelicId.BlackpowderShrapnel, 2);
-            BloodThrallAI[] thralls = Object.FindObjectsByType<BloodThrallAI>(FindObjectsSortMode.None);
+            BloodThrallAI[] thralls = Object.FindObjectsByType<BloodThrallAI>();
             Assert.GreaterOrEqual(thralls.Length, 2);
             BloodThrallAI primary = thralls[0];
             BloodThrallAI bystander = thralls[1];

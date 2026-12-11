@@ -15,16 +15,16 @@ MonoBehaviour:
   entityId: blood_bat
   displayName: "\u8840\u8760\u65A5\u5019"
   maxHp: 35
-  moveSpeed: 12.5
+  moveSpeed: 10.8
   patrolSpeed: 2.6
   patrolRadius: 3.5
   aggroRange: 9
   attackRange: 9
-  windupSec: 0.45
+  windupSec: 0.55
   activeSec: 0.42
   recoverySec: 0.55
-  cooldownSec: 1.35
-  attackDamage: 18
+  cooldownSec: 1.65
+  attackDamage: 13
   projectileSpeed: 15.5
   recoilStepSpeed: 3.2
   bloodDebtReward: 1

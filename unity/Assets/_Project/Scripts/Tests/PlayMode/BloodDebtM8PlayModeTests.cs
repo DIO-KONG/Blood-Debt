@@ -78,8 +78,15 @@ namespace BloodDebt.Tests.PlayMode
         [UnityTest]
         public IEnumerator ThemeHazards_ExplosiveBarrelBrazierAndAlchemyPool_WorkAcrossThreeThemes()
         {
-            // 1. Theme 01: ExplosiveBarrelHazard detonates on flintlock shot and damages adjacent enemy
+            // 1. Theme 01: ExplosiveBarrelHazard detonates on flintlock shot and damages adjacent enemy; Spikes show visual warnings
             yield return LoadGameplayRun(20260811, ThemeId.T01_OuterWall);
+            SpikeHazardZone[] spikes1 = Object.FindObjectsByType<SpikeHazardZone>();
+            Assert.Greater(spikes1.Length, 0, "T01 GreedVault should still contain a warned SpikeHazardZone.");
+            foreach (SpikeHazardZone sp in spikes1)
+            {
+                Assert.IsNotNull(sp.transform.Find("_SpikeWarnings"), "SpikeHazardZone must create _SpikeWarnings visual markers.");
+            }
+
             ExplosiveBarrelHazard barrel = Object.FindAnyObjectByType<ExplosiveBarrelHazard>();
             BloodThrallAI thrall1 = Object.FindAnyObjectByType<BloodThrallAI>();
             Assert.IsNotNull(barrel, "T01 must contain at least one ExplosiveBarrelHazard.");
@@ -95,35 +102,61 @@ namespace BloodDebt.Tests.PlayMode
             Assert.IsTrue(barrel.IsDetonated, "Flintlock shot must detonate ExplosiveBarrelHazard.");
             Assert.IsTrue(!thrall1.IsAlive || thrall1.Hp < hpBeforeBlast, "Barrel detonation must damage nearby enemy.");
 
-            // 2. Theme 02: BrazierFlameHazard active surge damages adjacent enemy
+            // 2. Theme 02: BrazierFlameHazard active surge damages adjacent enemy + displays telegraph & flame pillar + omitted from EliteArena
             _session.DebugCycleToNextThemeStage();
             yield return null;
             yield return new WaitForFixedUpdate();
             Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
+            foreach (GameObject chunk in _session.Stitcher.ActiveChunks)
+            {
+                ChunkDescriptor cdesc = chunk != null ? chunk.GetComponent<ChunkDescriptor>() : null;
+                if (cdesc != null && cdesc.slotType == ChunkSlotType.EliteArena)
+                {
+                    Assert.IsNull(chunk.GetComponentInChildren<BrazierFlameHazard>(true), "EliteArena must not spawn active BrazierFlameHazard.");
+                }
+            }
 
             BrazierFlameHazard brazier = Object.FindAnyObjectByType<BrazierFlameHazard>();
             BloodThrallAI thrall2 = Object.FindAnyObjectByType<BloodThrallAI>();
             Assert.IsNotNull(brazier, "T02 must contain at least one BrazierFlameHazard.");
             Assert.IsNotNull(thrall2);
 
+            brazier.ForcePhaseForTest(BrazierPhase.Telegraph);
+            yield return null;
+            Transform telZone = brazier.transform.Find("BrazierTelegraphZone");
+            Assert.IsNotNull(telZone, "BrazierFlameHazard must create BrazierTelegraphZone.");
+            Assert.IsTrue(telZone.gameObject.activeSelf, "Telegraph phase must show BrazierTelegraphZone.");
+
             thrall2.transform.position = brazier.transform.position + new Vector3(0.1f, 0.2f, 0f);
             yield return new WaitForFixedUpdate();
             float hpBeforeFlame = thrall2.Hp;
             brazier.ForcePhaseForTest(BrazierPhase.Active);
             yield return null;
+            Transform flamePillar = brazier.transform.Find("BrazierFlamePillar");
+            Assert.IsNotNull(flamePillar, "BrazierFlameHazard must create BrazierFlamePillar.");
+            Assert.IsTrue(flamePillar.gameObject.activeSelf, "Active phase must show BrazierFlamePillar.");
 
             Assert.Greater(brazier.FlameDamageTicksDealt, 0, "BrazierFlameHazard Active pulse must hit overlapping target.");
             Assert.Less(thrall2.Hp, hpBeforeFlame, "Brazier flame surge must scorch nearby enemy.");
 
-            // 3. Theme 03: AlchemyPoolHazard vial splash damages adjacent enemy
+            // 3. Theme 03: AlchemyPoolHazard vial splash damages adjacent enemy + shows puddle visual + omitted from EliteArena
             _session.DebugCycleToNextThemeStage();
             yield return null;
             yield return new WaitForFixedUpdate();
             Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _session.Stitcher.CurrentThemeId);
+            foreach (GameObject chunk in _session.Stitcher.ActiveChunks)
+            {
+                ChunkDescriptor cdesc = chunk != null ? chunk.GetComponent<ChunkDescriptor>() : null;
+                if (cdesc != null && cdesc.slotType == ChunkSlotType.EliteArena)
+                {
+                    Assert.IsNull(chunk.GetComponentInChildren<AlchemyPoolHazard>(true), "EliteArena must not spawn active AlchemyPoolHazard.");
+                }
+            }
 
             AlchemyPoolHazard alchemy = Object.FindAnyObjectByType<AlchemyPoolHazard>();
             BloodThrallAI thrall3 = Object.FindAnyObjectByType<BloodThrallAI>();
             Assert.IsNotNull(alchemy, "T03 must contain at least one AlchemyPoolHazard.");
+            Assert.IsNotNull(alchemy.transform.Find("AcidPuddleVisual"), "AlchemyPoolHazard must create AcidPuddleVisual.");
             Assert.IsNotNull(thrall3);
 
             thrall3.transform.position = alchemy.transform.position + new Vector3(1.5f, 0f, 0f);
@@ -218,6 +251,86 @@ namespace BloodDebt.Tests.PlayMode
             yield return null;
             Assert.IsTrue(_boss.IsConfigured);
             Assert.AreEqual(2, _boss.TrackedBossCount, "Act II Twin Wardens must track both BloodKnight and BloodPriest.");
+        }
+
+        [UnityTest]
+        public IEnumerator EnemiesBlockedByClosedWoodenDoor_And_InquisitorHitCancelsAimLaser()
+        {
+            Assert.IsFalse(Physics2D.GetIgnoreLayerCollision(BloodDebtConstants.LayerEnemy, BloodDebtConstants.LayerDestructibleDoor),
+                "Physics2D matrix must collide Enemy with DestructibleDoor.");
+            Assert.IsFalse(Physics2D.GetIgnoreLayerCollision(BloodDebtConstants.LayerEnemyHitbox, BloodDebtConstants.LayerDestructibleDoor),
+                "Physics2D matrix must collide EnemyHitbox with DestructibleDoor.");
+
+            yield return LoadGameplayRun(20260844, ThemeId.T01_OuterWall);
+
+            // 1. Closed wooden door blocks patrolling/chasing enemy
+            DestructibleDoor door = null;
+            DestructibleDoor[] allDoors = Object.FindObjectsByType<DestructibleDoor>();
+            for (int i = 0; i < allDoors.Length; i++)
+            {
+                if (allDoors[i] != null && !allDoors[i].IsShattered && allDoors[i].transform.position.x > 100f)
+                {
+                    door = allDoors[i];
+                    break;
+                }
+            }
+            if (door == null && allDoors.Length > 0) door = allDoors[0];
+            Assert.IsNotNull(door, "Expected at least one intact DestructibleDoor in T01.");
+
+            BloodThrallAI thrall = Object.FindAnyObjectByType<BloodThrallAI>();
+            Assert.IsNotNull(thrall);
+            thrall.transform.position = door.transform.position + new Vector3(-2.0f, 0f, 0f);
+            _motor.ResetMotor(door.transform.position + new Vector3(2.2f, 0f, 0f), -1);
+
+            for (int i = 0; i < 30; i++)
+            {
+                yield return new WaitForFixedUpdate();
+            }
+
+            Assert.IsFalse(door.IsShattered, "Enemy movement must not shatter closed door.");
+            Assert.Less(thrall.transform.position.x, door.transform.position.x - 0.1f,
+                "Closed DestructibleDoor must prevent enemy from crossing onto player's side.");
+
+            // 2. Taking non-lethal damage during Inquisitor red aim laser must immediately cancel the shot
+            InquisitorAI inq = Object.FindAnyObjectByType<InquisitorAI>();
+            Assert.IsNotNull(inq);
+            inq.transform.position = new Vector3(11.0f, 4.0f, 0f);
+            _motor.ResetMotor(new Vector3(5.0f, 4.0f, 0f), 1);
+
+            bool enteredAim = false;
+            for (int i = 0; i < 45; i++)
+            {
+                yield return new WaitForFixedUpdate();
+                if (inq.IsAimingTelegraph && inq.IsAimLineVisible)
+                {
+                    enteredAim = true;
+                    break;
+                }
+            }
+            Assert.IsTrue(enteredAim, "Inquisitor must enter AimTelegraph with visible red laser before interrupt test.");
+
+            float hpBefore = _player.CurrentHp;
+            inq.ReceiveDamage(new DamageRequest
+            {
+                Amount = 10f,
+                HitPoint = inq.transform.position,
+                HitDirection = Vector2.right,
+                Kind = AttackKind.MordecaiSword,
+                KnockbackSpeed = 3.0f
+            });
+
+            Assert.IsFalse(inq.IsAimingTelegraph, "Non-lethal hit must cancel Inquisitor AimTelegraph immediately.");
+            Assert.IsFalse(inq.IsAimLineVisible, "Non-lethal hit must hide Inquisitor aim laser immediately.");
+
+            // Wait ~0.60s (past interrupted aim completion, before new interrupt cooldown finishes) and verify no shot fired
+            for (int i = 0; i < 30; i++)
+            {
+                yield return new WaitForFixedUpdate();
+            }
+            Assert.AreEqual(0, Object.FindObjectsByType<EnemyProjectile>().Length,
+                "Interrupted Inquisitor must NOT still trigger projectile after taking hit.");
+            Assert.AreEqual(hpBefore, _player.CurrentHp, 0.5f,
+                "Player must not be hit by a canceled Inquisitor shot.");
         }
     }
 }

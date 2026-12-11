@@ -14,7 +14,7 @@ namespace BloodDebt.Gameplay.Enemies
         public enum PriestState { KeepDistance = 0, ChantCast = 1 }
 
         [SerializeField] private float buffRadius = 8.0f;
-        [SerializeField] private float shieldFraction = 0.35f;
+        [SerializeField] private float shieldFraction = 0.28f;
         [SerializeField] private float allySpeedMultiplier = 1.25f;
         [SerializeField] private float buffDurationSec = 5.0f;
 

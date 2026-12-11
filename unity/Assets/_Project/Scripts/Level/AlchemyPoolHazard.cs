@@ -12,15 +12,18 @@ namespace BloodDebt.Level
     /// </summary>
     public class AlchemyPoolHazard : MonoBehaviour
     {
-        [SerializeField] private float playerTickDamage = 10f;
+        [SerializeField] private float playerTickDamage = 6f;
         [SerializeField] private float enemyTickDamage = 14f;
-        [SerializeField] private float tickCooldownSec = 0.65f;
+        [SerializeField] private float tickCooldownSec = 0.90f;
         [SerializeField] private float splashRadius = 2.9f;
-        [SerializeField] private float splashDamage = 35f;
+        [SerializeField] private float splashDamage = 40f;
 
         private BoxCollider2D _poolTrigger;
         private Light2D _acidGlow;
         private SpriteRenderer _sr;
+        private SpriteRenderer _puddleOuterSr;
+        private SpriteRenderer _puddleInnerSr;
+        private SpriteRenderer _vialGlintSr;
         private readonly Dictionary<EntityId, float> _lastTickByEntity = new Dictionary<EntityId, float>(8);
         private float _elapsedWorldTime;
 
@@ -43,6 +46,10 @@ namespace BloodDebt.Level
             if (_sr != null) _sr.color = Color.white;
             EnsureTriggerAndGlow();
             if (_poolTrigger != null) _poolTrigger.enabled = true;
+            if (_vialGlintSr != null)
+            {
+                _vialGlintSr.enabled = true;
+            }
             if (_acidGlow != null)
             {
                 _acidGlow.enabled = true;
@@ -76,6 +83,45 @@ namespace BloodDebt.Level
                 _acidGlow.intensity = 1.15f;
                 _acidGlow.falloffIntensity = 0.45f;
                 _acidGlow.color = new Color(0.32f, 0.94f, 0.56f, 1f);
+            }
+
+            if (_puddleOuterSr == null)
+            {
+                Transform existing = transform.Find("AcidPuddleVisual");
+                GameObject puddleGo = existing != null ? existing.gameObject : new GameObject("AcidPuddleVisual");
+                puddleGo.transform.SetParent(transform, false);
+                puddleGo.transform.localPosition = Vector3.zero;
+                _puddleOuterSr = HazardDamageUtility.CreateVisualQuad(
+                    puddleGo.transform, "OuterSpill",
+                    new Vector3(0f, 0.14f, 0f), new Vector3(2.15f, 0.34f, 1f),
+                    new Color(0.22f, 0.88f, 0.46f, 0.62f), sortingOrder: 14);
+                _puddleInnerSr = HazardDamageUtility.CreateVisualQuad(
+                    puddleGo.transform, "InnerCore",
+                    new Vector3(0f, 0.16f, 0f), new Vector3(1.65f, 0.18f, 1f),
+                    new Color(0.56f, 1.0f, 0.68f, 0.78f), sortingOrder: 15);
+            }
+
+            if (_vialGlintSr == null)
+            {
+                _vialGlintSr = HazardDamageUtility.CreateVisualQuad(
+                    transform, "AlchemyVialGlint",
+                    new Vector3(0f, 1.35f, 0f), new Vector3(0.26f, 0.26f, 1f),
+                    new Color(0.65f, 1.0f, 0.72f, 0.85f), sortingOrder: 16, rotationZ: 45f);
+            }
+        }
+
+        private void Update()
+        {
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 3.8f);
+            if (_puddleInnerSr != null)
+            {
+                _puddleInnerSr.color = new Color(0.56f, 1.0f, 0.68f, 0.52f + 0.34f * pulse);
+                _puddleInnerSr.transform.localScale = new Vector3(1.55f + 0.22f * pulse, 0.16f + 0.04f * pulse, 1f);
+            }
+            if (_vialGlintSr != null && _vialGlintSr.enabled)
+            {
+                float glint = 0.5f + 0.5f * Mathf.Sin(Time.time * 6.0f);
+                _vialGlintSr.color = new Color(0.68f, 1.0f, 0.74f, 0.45f + 0.48f * glint);
             }
         }
 
@@ -139,9 +185,14 @@ namespace BloodDebt.Level
             }
 
             IsVialSplashed = true;
+            if (_vialGlintSr != null) _vialGlintSr.enabled = false;
             if (_sr != null)
             {
                 _sr.color = new Color(0.68f, 0.90f, 0.72f, 0.90f);
+            }
+            if (_vialGlintSr != null)
+            {
+                _vialGlintSr.enabled = true;
             }
             if (_acidGlow != null)
             {

@@ -53,14 +53,14 @@ MonoBehaviour:
     - {fileID: 6066708132863388993, guid: b7b02ccf050ca41578e6fc552383b2e1, type: 3}
   enemyHpTable:
   - entityId: blood_thrall
-    maxHp: 55
+    maxHp: 48
   - entityId: inquisitor
-    maxHp: 60
+    maxHp: 55
   - entityId: silver_sentinel
-    maxHp: 140
+    maxHp: 120
   - entityId: blood_bat
-    maxHp: 50
+    maxHp: 45
   - entityId: blood_priest
-    maxHp: 95
+    maxHp: 90
   - entityId: blood_knight
-    maxHp: 520
+    maxHp: 440

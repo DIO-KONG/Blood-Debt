@@ -28,29 +28,29 @@ MonoBehaviour:
   mordecaiJumpHeight: 3.55
   rollDistance: 3.4
   rollDurationSec: 0.36
-  rollIFrameSec: 0.28
-  rollCooldownSec: 0.55
+  rollIFrameSec: 0.32
+  rollCooldownSec: 0.46
   fallToRollDurationSec: 0.4
   maxSilverBullets: 5
-  slashADamage: 14
+  slashADamage: 16
   slashADurationSec: 0.46
   slashAActiveStartSec: 0.12
   slashAActiveEndSec: 0.26
   slashACancelSec: 0.32
-  slashBDamage: 18
+  slashBDamage: 21
   slashBDurationSec: 0.52
   slashBActiveStartSec: 0.13
   slashBActiveEndSec: 0.28
   slashBCancelSec: 0.38
-  mordecaiSlashAFatigueSec: 0.24
-  mordecaiSlashBFatigueSec: 0.42
+  mordecaiSlashAFatigueSec: 0.18
+  mordecaiSlashBFatigueSec: 0.34
   swordHitboxSize: {x: 1.75, y: 1.45}
   swordHitboxOffset: {x: 1.05, y: 0.95}
-  flintlockDamage: 36
+  flintlockDamage: 40
   flintlockRange: 13.5
   shootDurationSec: 0.46
   shootFireAtSec: 0.1
-  mordecaiShootFatigueSec: 0.45
+  mordecaiShootFatigueSec: 0.36
   flintlockRecoilDistance: 0.4
   flintlockRecoilDurationSec: 0.1
   muzzleFlashDurationSec: 0.06
@@ -58,7 +58,7 @@ MonoBehaviour:
   interactAnimDurationSec: 0.28
   transformAnimDurationSec: 0.52
   mordecaiHitstunSec: 0.22
-  mordecaiPostHitInvulnSec: 0.55
+  mordecaiPostHitInvulnSec: 0.78
   viegoBaseMoveSpeed: 9.5
   viegoMaxMoveSpeedCap: 13.2
   viegoFirstJumpHeight: 3.55
@@ -89,6 +89,6 @@ MonoBehaviour:
   clawHitboxSize: {x: 2.15, y: 1.75}
   clawHitboxOffset: {x: 1.18, y: 1}
   viegoHitstunSec: 0.18
-  viegoPostHitInvulnSec: 0.45
+  viegoPostHitInvulnSec: 0.65
   comboChainWindowSec: 0.24
   deathAnimDurationSec: 0.85

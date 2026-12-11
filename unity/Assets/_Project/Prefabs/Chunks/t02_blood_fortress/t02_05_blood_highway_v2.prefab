@@ -1616,7 +1616,7 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 8041832700620309086
+    rid: 8041832700620309462
   m_FalloffIntensity: 0.4
   m_Color: {r: 1, g: 0.59607846, b: 0.28235295, a: 1}
   m_Intensity: 2.35
@@ -1662,7 +1662,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 8041832700620309086
+    - rid: 8041832700620309462
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3
@@ -25555,7 +25555,7 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 8041832700620309088
+    rid: 8041832700620309464
   m_FalloffIntensity: 0.4
   m_Color: {r: 1, g: 0.59607846, b: 0.28235295, a: 1}
   m_Intensity: 1.9975
@@ -25601,7 +25601,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 8041832700620309088
+    - rid: 8041832700620309464
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3
@@ -25984,7 +25984,7 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 8041832700620309087
+    rid: 8041832700620309463
   m_FalloffIntensity: 0.4
   m_Color: {r: 1, g: 0.59607846, b: 0.28235295, a: 1}
   m_Intensity: 1.9975
@@ -26030,7 +26030,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 8041832700620309087
+    - rid: 8041832700620309463
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3

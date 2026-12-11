@@ -20,9 +20,9 @@ namespace BloodDebt.Tests.EditMode
                 "Assets/_Project/Configs/Themes/T02_BloodFortress.asset",
                 "Assets/_Project/Configs/Themes/T03_AlchemicalCrypt.asset"
             };
-            float[] expectedKnightHp = { 400f, 520f, 650f };
-            float[] expectedPriestHp = { 75f, 95f, 120f };
-            float[] expectedBatHp = { 35f, 50f, 65f };
+            float[] expectedKnightHp = { 340f, 440f, 550f };
+            float[] expectedPriestHp = { 75f, 90f, 110f };
+            float[] expectedBatHp = { 35f, 45f, 55f };
 
             for (int t = 0; t < paths.Length; t++)
             {
@@ -84,10 +84,10 @@ namespace BloodDebt.Tests.EditMode
             Assert.IsNotNull(knightAi);
             Assert.IsTrue(knightAi.Config.isElite);
             Assert.IsTrue(knightAi.Config.hasSuperArmor);
-            Assert.AreEqual(400f, knightAi.Config.maxHp, 0.01f);
-            Assert.LessOrEqual(knightAi.Config.windupSec, 0.45f, "Buffed BloodKnight must wind up faster.");
-            Assert.LessOrEqual(knightAi.Config.cooldownSec, 0.70f, "Buffed BloodKnight must have shorter attack cooldown.");
-            Assert.AreEqual(38f, knightAi.Config.attackDamage, 0.01f);
+            Assert.AreEqual(340f, knightAi.Config.maxHp, 0.01f);
+            Assert.LessOrEqual(knightAi.Config.windupSec, 0.52f, "BloodKnight windup must match balanced config.");
+            Assert.LessOrEqual(knightAi.Config.cooldownSec, 0.90f, "BloodKnight cooldown must match balanced config.");
+            Assert.AreEqual(30f, knightAi.Config.attackDamage, 0.01f);
             ActorAnimatorDriver knightDriver = knight.GetComponent<ActorAnimatorDriver>();
             Assert.IsTrue(knightDriver.HasAction("idle"));
             Assert.IsTrue(knightDriver.HasAction("walk"));

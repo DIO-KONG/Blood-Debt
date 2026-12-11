@@ -16,6 +16,7 @@ namespace BloodDebt.Level
         private SpriteRenderer _sr;
         private BoxCollider2D _triggerCol;
         private Light2D _emberGlow;
+        private SpriteRenderer _fuseSparkSr;
 
         public bool IsDetonated { get; private set; }
 
@@ -33,6 +34,7 @@ namespace BloodDebt.Level
             EnsureTriggerSetup();
             if (_triggerCol != null) _triggerCol.enabled = true;
             if (_emberGlow != null) _emberGlow.enabled = true;
+            if (_fuseSparkSr != null) _fuseSparkSr.enabled = true;
         }
 
         private void EnsureTriggerSetup()
@@ -62,6 +64,25 @@ namespace BloodDebt.Level
                 _emberGlow.falloffIntensity = 0.5f;
                 _emberGlow.color = new Color(1.0f, 0.42f, 0.16f, 1f);
             }
+
+            if (_fuseSparkSr == null)
+            {
+                _fuseSparkSr = HazardDamageUtility.CreateVisualQuad(
+                    transform, "BarrelFuseSpark",
+                    new Vector3(0.08f, 1.48f, 0f), new Vector3(0.24f, 0.24f, 1f),
+                    new Color(1.0f, 0.68f, 0.20f, 0.90f), sortingOrder: 16, rotationZ: 45f);
+            }
+        }
+
+        private void Update()
+        {
+            if (_fuseSparkSr != null && _fuseSparkSr.enabled)
+            {
+                float flicker = 0.5f + 0.5f * Mathf.Sin(Time.time * 16f);
+                _fuseSparkSr.color = new Color(1.0f, 0.55f + 0.35f * flicker, 0.18f, 0.55f + 0.40f * flicker);
+                float sz = 0.18f + 0.10f * flicker;
+                _fuseSparkSr.transform.localScale = new Vector3(sz, sz, 1f);
+            }
         }
 
         public HazardBurstResult TryDetonate()
@@ -75,6 +96,7 @@ namespace BloodDebt.Level
             if (_sr != null) _sr.enabled = false;
             if (_triggerCol != null) _triggerCol.enabled = false;
             if (_emberGlow != null) _emberGlow.enabled = false;
+            if (_fuseSparkSr != null) _fuseSparkSr.enabled = false;
 
             Vector2 center = (Vector2)transform.position + new Vector2(0f, 0.85f);
             HazardBurstResult result = HazardDamageUtility.DealRadialEnemyDamage(

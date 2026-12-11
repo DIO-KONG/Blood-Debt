@@ -227,7 +227,7 @@ namespace BloodDebt.Gameplay.Enemies
                 EnemyBase actor = _bossActors[i];
                 if (actor != null && actor.IsAlive)
                 {
-                    float shieldFrac = _themeId == ThemeId.T03_AlchemicalCrypt ? 0.25f : 0.18f;
+                    float shieldFrac = _themeId == ThemeId.T03_AlchemicalCrypt ? 0.18f : 0.14f;
                     float spdMult = _themeId == ThemeId.T01_OuterWall ? 1.22f : 1.28f;
                     actor.ApplyBloodPriestBuff(shieldFrac, spdMult, 10f);
                 }

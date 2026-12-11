@@ -242,35 +242,40 @@ namespace BloodDebt.Level
                 altars[a].ResetAltar();
             }
 
-            bool isCombatChunk = desc.slotType != ChunkSlotType.StartPorch && desc.slotType != ChunkSlotType.AltarSanctuary;
-            if (isCombatChunk)
+            bool allowBarrelSlot = desc.slotType >= ChunkSlotType.CombatFork && desc.slotType <= ChunkSlotType.BloodHighway;
+            bool allowEnvironmentalHazardSlot = desc.slotType >= ChunkSlotType.CombatFork && desc.slotType <= ChunkSlotType.BastionMid;
+            if (allowBarrelSlot || allowEnvironmentalHazardSlot)
             {
                 Transform propsRoot = chunkGo.transform.Find("_Props");
                 if (propsRoot != null)
                 {
-                    int brazierIdx = 0;
+                    int barrelCount = 0;
+                    int brazierCount = 0;
+                    int acidCount = 0;
                     for (int p = 0; p < propsRoot.childCount; p++)
                     {
                         GameObject propGo = propsRoot.GetChild(p).gameObject;
                         string pname = propGo.name;
-                        if (pname.StartsWith("prop_t01_barrels_barricade", StringComparison.Ordinal))
+                        if (allowBarrelSlot && barrelCount < 1 && pname.StartsWith("prop_t01_barrels_barricade", StringComparison.Ordinal))
                         {
                             var barrel = propGo.GetComponent<ExplosiveBarrelHazard>();
                             if (barrel == null) barrel = propGo.AddComponent<ExplosiveBarrelHazard>();
                             barrel.Configure();
+                            barrelCount++;
                         }
-                        else if (pname.StartsWith("prop_t02_brazier", StringComparison.Ordinal))
+                        else if (allowEnvironmentalHazardSlot && brazierCount < 1 && pname.StartsWith("prop_t02_brazier", StringComparison.Ordinal))
                         {
                             var brazier = propGo.GetComponent<BrazierFlameHazard>();
                             if (brazier == null) brazier = propGo.AddComponent<BrazierFlameHazard>();
-                            brazier.Configure(brazierIdx * 0.9f);
-                            brazierIdx++;
+                            brazier.Configure(brazierCount * 0.9f);
+                            brazierCount++;
                         }
-                        else if (pname.StartsWith("prop_t03_alchemy_stand", StringComparison.Ordinal))
+                        else if (allowEnvironmentalHazardSlot && acidCount < 1 && pname.StartsWith("prop_t03_alchemy_stand", StringComparison.Ordinal))
                         {
                             var acid = propGo.GetComponent<AlchemyPoolHazard>();
                             if (acid == null) acid = propGo.AddComponent<AlchemyPoolHazard>();
                             acid.Configure();
+                            acidCount++;
                         }
                     }
                 }
