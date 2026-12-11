@@ -130,14 +130,14 @@
 
 #### A. 6 幕核心分格章节与既有原画素材映射表
 
-| `CutsceneId` | 播放时机与排版结构 | 画面分镜与情感核心 | 直接喂给 Google Flow 的现有原画路径（只读参考） |
+| `CutsceneId` | 播放时机与排版结构 | 画面分镜与情感核心 | 直接喂给 Google Flow 的现有原画路径（统一远景 `_far`＋人物三视图） |
 | :--- | :--- | :--- | :--- |
-| **`cg_00_menu_cover`** | **主菜单循环封面** (`16:9` Key Art，可选 3 层 RGBA 视差拆层) | 暴雨孤堡城垛前，猎人莫德凯独持微光琥珀提灯背对城墙，背后暴雨雨影中浮现半透明猩红王冠幽影与血雾（兼作全套漫画 **Master Style Ref**）。 | `design/raw_assets/characters/mordecai/refs/mordecai_ref_side_profile.jpg`<br>`design/raw_assets/characters/viego/refs/viego_ref_side_profile.jpg`<br>`design/raw_assets/environments/t01_outer_wall/env_t01_outer_wall_far.jpg` |
-| **`cg_01_p1..p3`** | **新局开场序幕** (`2×16:9` + `1×4:3` 3 格逐拍，~`8.8s`) | `p1`：暴雨夜铁闸轰然砸落；`p2`：莫德凯碎圣银血瓶点燃提灯；`p3`：琥珀灯罩内倒映佛耶戈冷笑双眸，莫德凯拔出黑火药燧发铳（完美衔接 `INTRO_01` / `INTRO_02`）。 | `mordecai_anchor_lantern_slam.jpg`<br>`mordecai_anchor_shoot_recoil.jpg`<br>`viego_anchor_blood_dash.jpg`<br>`env_t01_outer_wall_bg_wall.jpg` |
-| **`cg_02_p1..p3`** | **进入 Theme 02 转场** (3 格逐拍，~`8.5s`) | `p1`：破门踏入血月钟楼回廊；`p2`：石阶上闪现伊苏尔德跌倒遗落发簪的苍白残影；`p3`：佛耶戈狰狞血爪斜劈撕碎残影。 | `env_t02_blood_fortress_far.jpg`<br>`env_t02_blood_fortress_mid.jpg`<br>`viego_ref_turnaround.jpg` |
-| **`cg_03_p1..p3`** | **进入 Theme 03 转场** (3 格逐拍，~`8.5s`) | `p1`：沿螺旋石阶坠入幽绿磷火炼金禁窖；`p2`：扯断的圣银长钉与旧王石棺前现出血祭司；`p3`：绿雾中莫德凯举起火铳拉响击锤亮起火花。 | `env_t03_alchemical_crypt_far.jpg`<br>`env_t03_alchemical_crypt_mid.jpg`<br>`mordecai_ref_turnaround.jpg` |
-| **`cg_04_p1..p3`** | **常规通关结局 (`Oath 0–IV`)** (3 格逐拍，~`8.8s`) | `p1`：断剑与圣银甲片散落的残破地窖祭坛；`p2`：浑身浴血单膝跪地举灯的莫德凯；`p3`：灯火化作猩红漩涡、佛耶戈黑红披风重新缠裹而上。 | `mordecai_ref_side_profile.jpg`<br>`viego_ref_side_profile.jpg`<br>`env_t03_alchemical_crypt_bg_wall.jpg` |
-| **`cg_05_p1..p3`** | **Oath V 真结局** (3 格逐拍，~`8.8s`) | `p1`：血云散尽、冷金破晓光刺破古堡穹顶；`p2`：黑铁王冠碎成光尘消散、石台静留素雅银发簪；`p3`：莫德凯首次吹灭提灯，独步走向破晓石门。 | `viego_ref_side_profile.jpg`<br>`mordecai_ref_side_profile.jpg`<br>`env_t01_outer_wall_far.jpg` |
+| **`cg_00_menu_cover`** | **主菜单循环封面** (`16:9` Key Art，可选 3 层 RGBA 视差拆层) | 暴雨夜城垛高处，**莫德凯（实体）与半透明佛耶戈（幽影）均以侧背面共同望向远方暴雨中的古堡**（兼作全套漫画 **Master Style Ref**）。 | `design/raw_assets/characters/mordecai/refs/mordecai_ref_turnaround.jpg`<br>`design/raw_assets/characters/viego/refs/viego_ref_turnaround.jpg`<br>`design/raw_assets/environments/t01_outer_wall/env_t01_outer_wall_far.jpg` |
+| **`cg_01_p1..p3`** | **新局开场序幕** (`2×16:9` + `1×4:3` 3 格逐拍，~`8.8s`) | `p1`：暴雨夜死锁的外城铁闸与荒凉雨道；`p2`：城下手提琥珀油灯静立的莫德凯；`p3`：提灯暖光下肩后浮现的半透明佛耶戈低语共生（衔接 `INTRO_01` / `INTRO_02`）。 | `mordecai_ref_turnaround.jpg`<br>`viego_ref_turnaround.jpg`<br>`env_t01_outer_wall_far.jpg` |
+| **`cg_02_p1..p3`** | **进入 Theme 02 转场** (3 格逐拍，~`8.5s`) | `p1`：血月笼罩的钟楼回廊远景；`p2`：回廊尽头伊苏尔德苍白虚影＋湿石上的银发簪；`p3`：阴影中手扶石柱凝望钟楼的失心古王佛耶戈。 | `viego_ref_turnaround.jpg`<br>`env_t02_blood_fortress_far.jpg` |
+| **`cg_03_p1..p3`** | **进入 Theme 03 转场** (3 格逐拍，~`8.5s`) | `p1`：螺旋石阶通往幽绿磷火地下炼金禁窖远景；`p2`：挣断圣银长钉与破封古王石棺静物；`p3`：绿雾走廊入口处左灯右铳静立凝视深处的莫德凯。 | `mordecai_ref_turnaround.jpg`<br>`env_t03_alchemical_crypt_far.jpg` |
+| **`cg_04_p1..p3`** | **常规通关结局 (`Oath 0–IV`)** (3 格逐拍，~`8.8s`) | `p1`：断剑与碎银甲静卧血泊的地窖残垣；`p2`：石阶上低头注视猩红余烬提灯的疲惫莫德凯；`p3`：暴雨石门前，半透明佛耶戈静静笼罩其身后的永夜共生剪影。 | `mordecai_ref_turnaround.jpg`<br>`viego_ref_turnaround.jpg`<br>`env_t03_alchemical_crypt_far.jpg` |
+| **`cg_05_p1..p3`** | **Oath V 真结局** (3 格逐拍，~`8.8s`) | `p1`：血云散尽、冷金破晓光穿透古堡废墟穹顶；`p2`：晨光中冠冕化作微尘消散的佛耶戈与石台上的银发簪；`p3`：提灯熄灭飘起白烟，莫德凯独自侧背面走向破晓（与主封面首尾呼应）。 | `viego_ref_turnaround.jpg`<br>`mordecai_ref_turnaround.jpg`<br>`env_t01_outer_wall_far.jpg` |
 
 #### B. Google Flow × Nano Banana 3 统一制作与工程规范
 - **统一风格锚点词（Mike Mignola × Darkest Dungeon 哥特墨绘）**：依托 Nano Banana 3 最高 14 张多图参考与精确 Hex 色码控制，先定稿 `cg_00_menu_cover.png` 并锁入参考槽 #1；统一采用 65% `#0B0E14` 重影黑块、冷石蓝 `#2A394D`、骨白 `#E8DFCE`、琥珀金 `#F2A93B` 与猩红 `#C81E32`（第三幕加 `#2E9B78` 磷火绿），严禁文字/气泡/漫画边框与维多利亚蒸汽朋克元素。
