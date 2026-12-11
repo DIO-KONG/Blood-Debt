@@ -1,6 +1,6 @@
 # 《血债》（*Blood Debt*）项目文档总控导航
 
-> **项目当前里程碑**：🎨 **前置人工智能与 CV 美术生产阶段已收口完毕**（全 8 实体 583 帧 HD 序列帧 ＋ 81 份 HD 地图图集/视差/交互件均以 **`PPU=64`** 就绪） $\rightarrow$ ⚙️ **正式进入 Unity `6000.6.9f1` (URP 2D) 工程研发阶段**。  
+> **项目当前里程碑**：🎨 **前置 AI 美术管线**（583 帧 HD 序列帧 ＋ 81 份图集/视差）$\rightarrow$ ✅ **M1–M5 MVP 已正式收口**（Unity `6000.6.9f1` 核心玩法闭环、全 12 EditMode + 13 PlayMode 验收、macOS & Windows 双平台出包完毕） $\rightarrow$ 🚀 **进入后 MVP 商业化完整体演进阶段（M6–M9）**。  
 > **阅读原则**：所有后续游戏设计与开发以 **`docs/gdd/`** 为唯一现行真值来源（Single Source of Truth）；**`docs/pipelines/`** 为配套资产生成手册；**`docs/archive/`** 为历史只读归档。
 
 ---
@@ -13,7 +13,8 @@
 | **02** | [`02_Gameplay_Level_and_Roguelike.md`](gdd/02_Gameplay_Level_and_Roguelike.md) | **核心玩法、关卡流程与肉鸽设计** —— “双重死局”博弈支柱、全 50 条动画的操控映射、血债分层数值公式与 4 大保护阀、金币驱动的 `Lv.1–Lv.3` 质变圣物强化、6 类敌人 AI 状态机、7 区块肉鸽拓扑与自动验图门禁。 |
 | **03** | [`03_Unity_Assets_and_Scene_Architecture.md`](gdd/03_Unity_Assets_and_Scene_Architecture.md) | **Unity 6 游戏资产与场景架构** —— `unity/` 子目录隔离布局、UPM 依赖清单（含禁装警告）、`.asmdef` 模块拆分、Legacy Physics2D 碰撞矩阵、事件总线、局部时间减速与对象池设计。 |
 | **04** | [`04_Unity_Art_and_Rendering_Pipeline.md`](gdd/04_Unity_Art_and_Rendering_Pipeline.md) | **Unity 6 美术资产与渲染管线** —— 583 帧角色与 81 份地图资产实测台账、URP `PixelPerfectCamera (PPU=64)` 与 `8192` 导入规范、8 层渲染栈、`SpriteAtlas V2` 防缝打包、动态法线/Volume 导演，以及缺失 VFX 与音频的程序化/CC0 补齐管线。 |
-| **05** | [`05_Development_Roadmap.md`](gdd/05_Development_Roadmap.md) | **开发 Roadmap（M1–M5）** —— 里程碑驱动实施计划、每一阶段核心交付物与 DoD 验收门禁、风险熔断与降级预案。 |
+| **05** | [`05_Development_Roadmap.md`](gdd/05_Development_Roadmap.md) | **MVP 开发 Roadmap（M1–M5，已完成）** —— 里程碑驱动实施计划、每一阶段核心交付物与 DoD 验收门禁、风险熔断与降级预案。 |
+| **06** | [`06_Post_MVP_Development_Plan.md`](gdd/06_Post_MVP_Development_Plan.md) | **后 MVP 商业化完整体演进企划（M6–M9）** —— 现状诊断与商业对标 ROI 矩阵、真·Roguelite 局外成长与 6 阶血誓厄兆、三主题关卡重构/机关与具名首领、Google Flow 6 支 CG 管线与双语字幕框架，以及高性价比 Quick Wins。 |
 
 ---
 
