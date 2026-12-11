@@ -124,31 +124,30 @@
 
 ---
 
-### 3.3 Google Flow 极速 CG 生产管线与 Unity 双语演出框架
+### 3.3 Google Flow × Nano Banana 3 哥特分格漫画管线与 Unity 双语演出框架
 
-针对你提到的 **“基于已有设定图，利用 Google Flow 快速产出精致 CG”**，最佳策略是采用 **“6 支 `6–12s` 高密度动态分镜短片 + Unity 运行时原生双语字幕叠加”**，切忌把文字烤死在视频画面里（确保中/英切换正常且支持随时更新文案）。
+针对“高质量商业感且可控的叙事演出”，本项目已从易产生时序闪烁与风格漂移的 AI 视频 CG 正式转向 **“Google Flow × Nano Banana 3 哥特黑绘分格动态漫画（1 张主菜单封面 + 5 幕 × 3 格 = 16 张无框 `.png`）＋ Unity 运行时逐格拍入与双语字幕叠加”**（完整 16 张需求文件名、Hex 色盘锁死规范、防崩 SOP 与逐格 Prompt 已拆分为专册 [`07_CG_Asset_Requests_and_Prompts.md`](07_CG_Asset_Requests_and_Prompts.md)）。
 
-#### A. 6 支核心 CG 短片与既有原画素材映射表
+#### A. 6 幕核心分格章节与既有原画素材映射表
 
-| CG ID | 播放时机与时长 | 画面分镜与情感核心 | 直接喂给 Google Flow 的现有原画路径（只读参考） |
+| `CutsceneId` | 播放时机与排版结构 | 画面分镜与情感核心 | 直接喂给 Google Flow 的现有原画路径（只读参考） |
 | :--- | :--- | :--- | :--- |
-| **`cg_menu_loop`** | **主菜单循环背景** (`6–8s` 无缝暗景) | 暴雨孤堡城垛前，猎人莫德凯独持微光晃动的铸铁提灯背对城墙，背后石影中浮现一丝半透明猩红王冠残影与缓缓落下的雨丝与血雾。 | `design/raw_assets/characters/mordecai/refs/mordecai_ref_side_profile.jpg`<br>`design/raw_assets/characters/viego/refs/viego_ref_side_profile.jpg`<br>`design/raw_assets/environments/t01_outer_wall/env_t01_outer_wall_far.jpg` |
-| **`cg_opening`** | **新局开场序幕** (`10–12s`) | 第 1 幕（0–5s）：暴雨夜铁闸轰然落下，火光与鲜血溅上石墙，莫德凯焚烧誓言将圣银封血瓶砸碎注入手腕；第 2 幕（5–12s）：圣油提灯猛然燃起琥珀火苗，玻璃灯罩倒映出佛耶戈冷笑的双眸（完美衔接现已配音的 `INTRO_01` / `INTRO_02` 台词）。 | `mordecai_anchor_lantern_slam.jpg`<br>`mordecai_anchor_shoot_recoil.jpg`<br>`viego_anchor_blood_dash.jpg`<br>`env_t01_outer_wall_bg_wall.jpg` |
-| **`cg_act2_fortress`** | **进入 Theme 02 转场** (`6–8s`) | 镜头穿过碎裂染血的要塞铁门推入血红钟楼回廊，摇曳红光中短暂闪现百年前伊苏尔德倒下的白色残影，随后被佛耶戈狰狞血爪撕碎画面。 | `env_t02_blood_fortress_far.jpg`<br>`env_t02_blood_fortress_mid.jpg`<br>`viego_ref_turnaround.jpg` |
-| **`cg_act3_crypt`** | **进入 Theme 03 转场** (`6–8s`) | 螺旋石阶向下深入幽绿磷火缭绕的地下炼金禁窖，画面角落可见被扯断的圣银长钉与铁链，莫德凯举起火铳拉响击锤。 | `env_t03_alchemical_crypt_far.jpg`<br>`env_t03_alchemical_crypt_mid.jpg`<br>`mordecai_ref_turnaround.jpg` |
-| **`cg_ending_normal`** | **常规通关结局** (`8–10s`) | 瓦莱里乌斯与康拉德在废墟祭坛前伏诛；黎明暴雨停歇，莫德凯浑身浴血单膝跪于石阶，重燃的新提灯死死囚住佛耶戈低嘶的残魂——复仇已成，共生噩梦尚未结束。 | `mordecai_ref_side_profile.jpg`<br>`viego_ref_side_profile.jpg`<br>`env_t03_alchemical_crypt_bg_wall.jpg` |
-| **`cg_ending_true`** | **Oath V 真结局** (`8–10s`) | 血债终偿之夜，康拉德王冠粉碎，伊苏尔德的最后一丝温柔余晖在漫天血雾中轻轻散开；佛耶戈第一次松开血爪化作微尘归于寂静，莫德凯终于吹灭提灯走出黎明古堡。 | `viego_ref_side_profile.jpg`<br>`mordecai_ref_side_profile.jpg`<br>`env_t01_outer_wall_far.jpg` |
+| **`cg_00_menu_cover`** | **主菜单循环封面** (`16:9` Key Art，可选 3 层 RGBA 视差拆层) | 暴雨孤堡城垛前，猎人莫德凯独持微光琥珀提灯背对城墙，背后暴雨雨影中浮现半透明猩红王冠幽影与血雾（兼作全套漫画 **Master Style Ref**）。 | `design/raw_assets/characters/mordecai/refs/mordecai_ref_side_profile.jpg`<br>`design/raw_assets/characters/viego/refs/viego_ref_side_profile.jpg`<br>`design/raw_assets/environments/t01_outer_wall/env_t01_outer_wall_far.jpg` |
+| **`cg_01_p1..p3`** | **新局开场序幕** (`2×16:9` + `1×4:3` 3 格逐拍，~`8.8s`) | `p1`：暴雨夜铁闸轰然砸落；`p2`：莫德凯碎圣银血瓶点燃提灯；`p3`：琥珀灯罩内倒映佛耶戈冷笑双眸，莫德凯拔出黑火药燧发铳（完美衔接 `INTRO_01` / `INTRO_02`）。 | `mordecai_anchor_lantern_slam.jpg`<br>`mordecai_anchor_shoot_recoil.jpg`<br>`viego_anchor_blood_dash.jpg`<br>`env_t01_outer_wall_bg_wall.jpg` |
+| **`cg_02_p1..p3`** | **进入 Theme 02 转场** (3 格逐拍，~`8.5s`) | `p1`：破门踏入血月钟楼回廊；`p2`：石阶上闪现伊苏尔德跌倒遗落发簪的苍白残影；`p3`：佛耶戈狰狞血爪斜劈撕碎残影。 | `env_t02_blood_fortress_far.jpg`<br>`env_t02_blood_fortress_mid.jpg`<br>`viego_ref_turnaround.jpg` |
+| **`cg_03_p1..p3`** | **进入 Theme 03 转场** (3 格逐拍，~`8.5s`) | `p1`：沿螺旋石阶坠入幽绿磷火炼金禁窖；`p2`：扯断的圣银长钉与旧王石棺前现出血祭司；`p3`：绿雾中莫德凯举起火铳拉响击锤亮起火花。 | `env_t03_alchemical_crypt_far.jpg`<br>`env_t03_alchemical_crypt_mid.jpg`<br>`mordecai_ref_turnaround.jpg` |
+| **`cg_04_p1..p3`** | **常规通关结局 (`Oath 0–IV`)** (3 格逐拍，~`8.8s`) | `p1`：断剑与圣银甲片散落的残破地窖祭坛；`p2`：浑身浴血单膝跪地举灯的莫德凯；`p3`：灯火化作猩红漩涡、佛耶戈黑红披风重新缠裹而上。 | `mordecai_ref_side_profile.jpg`<br>`viego_ref_side_profile.jpg`<br>`env_t03_alchemical_crypt_bg_wall.jpg` |
+| **`cg_05_p1..p3`** | **Oath V 真结局** (3 格逐拍，~`8.8s`) | `p1`：血云散尽、冷金破晓光刺破古堡穹顶；`p2`：黑铁王冠碎成光尘消散、石台静留素雅银发簪；`p3`：莫德凯首次吹灭提灯，独步走向破晓石门。 | `viego_ref_side_profile.jpg`<br>`mordecai_ref_side_profile.jpg`<br>`env_t01_outer_wall_far.jpg` |
 
-#### B. Google Flow 统一制作与工程规范
-- **统一风格锚点词（Negative & Style Guardrail）**：在 Google Flow 中全程锚定 `Late medieval dark fantasy gothic oil-ink & pixel-detailed chiaroscuro illustration, heavy rain, cold slate blue & amber lantern light & deep crimson blood accents, no Victorian top hats, no steampunk gears, no glowing fantasy neon, no text or subtitles on screen`。
-- **双帧控场技巧**：用 `First Frame -> Last Frame` 模式配合 `mordecai_anchor_*` 与 `env_*` 图片做镜头缓推、雨雾飘动、提灯闪灭与血影显形，比纯文生视频一致性高出一个量级。
-- **交付规格**：统一导出到 `unity/Assets/_Project/Video/CG/`（例如 `cg_opening.mp4`），规格 **`1920×1080`（或 `1280×720`）16:9、H.264 `.mp4`、`24/30fps`**；如需声音由 Google Flow 保留底噪或静音导出，交由 Unity `AudioDirector` 叠入现有高质感音效与 BGM。
+#### B. Google Flow × Nano Banana 3 统一制作与工程规范
+- **统一风格锚点词（Mike Mignola × Darkest Dungeon 哥特墨绘）**：依托 Nano Banana 3 最高 14 张多图参考与精确 Hex 色码控制，先定稿 `cg_00_menu_cover.png` 并锁入参考槽 #1；统一采用 65% `#0B0E14` 重影黑块、冷石蓝 `#2A394D`、骨白 `#E8DFCE`、琥珀金 `#F2A93B` 与猩红 `#C81E32`（第三幕加 `#2E9B78` 磷火绿），严禁文字/气泡/漫画边框与维多利亚蒸汽朋克元素。
+- **P0→P2 分批验证**：先按 [`07_CG_Asset_Requests_and_Prompts.md`](07_CG_Asset_Requests_and_Prompts.md) 生成 **P0 首批 4 张**（`cg_00_menu_cover.png` + `cg_01_p1..p3.png`）投入 `unity/Assets/_Project/Art/ComicCG/` 完成实机排版验收，再产出 P1/P2 其余 12 张。
 
 #### C. Unity 端轻量播放器架构：`CutscenePlayerController`
-1. **原生兼容双端**：采用 Unity `VideoPlayer`（`VideoRenderMode.RenderTexture`）输出到 Overlay `RawImage`，macOS（Apple Silicon Metal/AVFoundation）与 Windows（D3D11/MediaFoundation）均原生支持 H.264 `.mp4` 硬解，零第三方插件依赖。
-2. **字幕与配音轨道数据化**：新建 `CutsceneScriptSO`（保存每句台词的 `startSec / endSec / speakerColor / LocKey`），随视频播放进度读取 `LocalizationService` 渲染双语电影感底栏字幕，并触发对应音效。
-3. **无视频自动降级兜底（解耦开发！）**：若某支 `.mp4` 尚未放到工程目录，播放器自动切入 **“原画设定图 Ken Burns 缓慢推拉缩放 + 暗角遮罩 + 字幕配音”** 模式——代码逻辑可以先于任何视频渲染完成验收与测试！
-4. **交互体验**：提供右下角 **“按住 [Space]/[Esc] 跳过”** 环形进度条（防误触）；通关或看过任意 CG 后在主菜单解锁 **「记忆回廊（Gallery）」** 随时重看。
+1. **非对称 3 格动态漫画页与双端零兼容风险**：在保留可选 `VideoClip` 硬解兼容的同时，`CutscenePlayerController` 将单幕 3 张无框 `.png` 自动装入“左上 `16:9` + 左下 `16:9` + 右侧主视觉 `4:3`”的暗黑墨绘拼页，实现逐格拍入、旧格聚焦压暗、激活格缓慢 Ken Burns 推镜与轻微震屏。
+2. **字幕与配音轨道数据化**：基于 `CutsceneScriptSO`（保存每格显现节拍与台词 `startSec / endSec / speakerColor / LocKey`），随分格推进读取 `LocalizationService` 渲染双语电影感底栏字幕，并触发对应音效。
+3. **缺图自动降级兜底（解耦开发！）**：若某幕分格 `.png` 尚未放到工程目录，播放器自动切入 **“现有设定原画 Ken Burns 推拉缩放 + 暗角遮罩 + 字幕配音”** 模式——代码与全部测试不阻塞等待美术交付！
+4. **交互体验**：支持点击/`Space` 步进下一格及右下角 **“按住 [Space]/[Esc] 跳过”** 环形进度条；通关或看过任意章节后在主菜单解锁 **「记忆回廊（Gallery）」** 随时重看。
 
 ---
 
@@ -174,7 +173,7 @@ flowchart LR
     M5["M5: MVP 收口完毕<br/>(macOS & Windows 双端出包)"] --> M6["M6: 商业 QoL 基座与<br/>核心体验 Quick Wins"]
     M6 --> M7["M7: 真·Roguelite 闭环<br/>(存档/血誓祭台/厄兆0-5/6圣物)"]
     M7 --> M8["M8: 关卡深化重构<br/>(高密Props/大拱窗/主题机关/3Boss)"]
-    M5 -. "Google Flow 并行产片<br/>(先产出 Menu + Opening CG)" .-> M9["M9: CG 演出管线 &<br/>双语图鉴 / 终版商业包"]
+    M5 -. "Google Flow × Nano Banana 3 分格漫画<br/>(P0 先出封面 + 开场 3 格)" .-> M9["M9: 动态分格漫画管线 &<br/>双语图鉴 / 终版商业包"]
     M8 --> M9
 ```
 
@@ -185,10 +184,10 @@ flowchart LR
 | **M6** | **商业基础 QoL 与战斗可读性抛光** | `SettingsService`、`PauseMenuPresenter`（含音量/分辨率/亮度调节）、`SceneTransitionFader`、`DiegeticTutorialController`、`RunStatsTracker` 结算账簿、敌血条/前摇闪光/对象池跳字/连杀UI、手柄焦点导航 | ① 无鼠标纯键盘/手柄可从主菜单完整通关到结算并重启；② 亮度/音量调节跨场景保留；③ 首局 60s 内自然完成开火、攒 8 债、摔灯与破门教学；④ EditMode + PlayMode 全绿、Console 0 Error。 |
 | **M7** | **真·Roguelite 留存与难度阶梯** | `MetaSaveService` 原子持久化、局终「残血精华」结算、主菜单「血誓祭台（6 项 3 级可洗点）」、6 阶难度「血誓厄兆 `0–V`」选择器与倍率生效、新增 3 枚质变圣物 + 祭坛重抽 | ① 死亡后再开局可消耗精华解锁强化且属性实测生效；② 连续解锁 `Oath I -> V`；③ 单局圣物构筑不再 3/3 雷同；④ 存档损坏自动安全降级且多轮压测无内存泄漏。 |
 | **M8** | **三主题关卡重构与具名首领战** | 33+ Chunk 全面重构（每房 4–7 Props + `t02/t03` 大拱窗镂空透视差 + 每槽 3 变体）、3 个主题专属机关（爆桶/喷火钟锤/炼金毒池与脆瓶）、残碑遗物、3 主题具名首领战（含 Boss 血条与二阶段） | ① `tools/validate_map_chunks.py` 全绿；② 肉眼可一眼区分三主题架构与远景；③ 3 个首领二阶段AI稳定无卡墙；④ 新版 `Oath 0–V` 平衡性 PlayMode 回归通过。 |
-| **M9** | **Google Flow CG 演出与商业打包** | `CutscenePlayerController`（`.mp4` 硬解 + 动态字幕 + 原画 Ken Burns 兜底）、接入全 6 支 Google Flow CG（含真结局）、`CodexPresenter` 图鉴、记忆回廊 Gallery、最终双平台压测与 Release 封包 | ① CG 与 BGM/双语字幕严丝合缝，切换中/英字幕实时生效且无 TMP 缺字；② 未放入视频时自动退回原画运镜不报错；③ 真结局 `Oath V` 通关链路完整；④ macOS `.app` 与 Windows `.exe` 双端冒烟通过。 |
+| **M9** | **Nano Banana 3 分格漫画与商业打包** | `CutscenePlayerController`（3 格非对称墨绘拼页逐拍演出 + Ken Burns + 可选 `.mp4` 兼容）、接入 16 张 Google Flow × Nano Banana 3 分格 PNG（含 `Oath V` 真结局）、`CodexPresenter` 图鉴、记忆回廊 Gallery、最终双平台压测与 Release 封包 | ① 分格拍入、震屏与 BGM/双语字幕严丝合缝，切换中/英字幕实时生效且无 TMP 缺字；② 未放入漫画 PNG 时自动退回设定原画运镜不报错；③ 真结局 `Oath V` 通关链路完整；④ macOS `.app` 与 Windows `.exe` 双端冒烟通过。 |
 
 ---
 
-### 建议下一步执行策略（立即起步）
-1. **最高性价比起步顺序**：建议先启动 **M6**（2–3 批集中研发即可完成，零美术瓶颈，改完立刻玩出商业动作游戏的清爽反馈），再顺水推舟推进 **M7（肉鸽魂）** 与 **M8（关卡与 Boss）**。
-2. **与你并行的高效分工**：在我们推进 **M6 / M7** 代码的同时，你可以同步按第 `3.3` 节表投喂现有 `design/raw_assets/` 原画给 **Google Flow**，先试产最惊艳的 `cg_menu_loop.mp4`（主菜单动态封面）与 `cg_opening.mp4`（开场序幕），我这边会提前做好兼容原画兜底的 `CutscenePlayerController`，视频一就位即可无痛替换上线。
+### 建议下一步执行策略（当前进度：M6–M9 代码框架已完成，待漫画资源接入）
+1. **美术资产先行 P0 小步验证**：请按 [`07_CG_Asset_Requests_and_Prompts.md`](07_CG_Asset_Requests_and_Prompts.md) 在 Google Flow × Nano Banana 3 中先生成 **P0 首批 4 张（`cg_00_menu_cover.png` ＋ 开场 `cg_01_p1..p3.png`）** 并放入 `unity/Assets/_Project/Art/ComicCG/`。
+2. **无缝合入与商业打包**：P0 验收风格无误后，再补齐 P1/P2 共 12 张分格；我这边将立即把 `CutscenePlayerController` 升级为 3 格动态漫画播放器并完成最终双端（macOS / Windows）商业出包。

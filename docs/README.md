@@ -14,8 +14,8 @@
 | **03** | [`03_Unity_Assets_and_Scene_Architecture.md`](gdd/03_Unity_Assets_and_Scene_Architecture.md) | **Unity 6 游戏资产与场景架构** —— `unity/` 子目录隔离布局、UPM 依赖清单（含禁装警告）、`.asmdef` 模块拆分、Legacy Physics2D 碰撞矩阵、事件总线、局部时间减速与对象池设计。 |
 | **04** | [`04_Unity_Art_and_Rendering_Pipeline.md`](gdd/04_Unity_Art_and_Rendering_Pipeline.md) | **Unity 6 美术资产与渲染管线** —— 583 帧角色与 81 份地图资产实测台账、URP `PixelPerfectCamera (PPU=64)` 与 `8192` 导入规范、8 层渲染栈、`SpriteAtlas V2` 防缝打包、动态法线/Volume 导演，以及缺失 VFX 与音频的程序化/CC0 补齐管线。 |
 | **05** | [`05_Development_Roadmap.md`](gdd/05_Development_Roadmap.md) | **MVP 开发 Roadmap（M1–M5，已完成）** —— 里程碑驱动实施计划、每一阶段核心交付物与 DoD 验收门禁、风险熔断与降级预案。 |
-| **06** | [`06_Post_MVP_Development_Plan.md`](gdd/06_Post_MVP_Development_Plan.md) | **后 MVP 商业化完整体演进企划（M6–M9）** —— 现状诊断与商业对标 ROI 矩阵、真·Roguelite 局外成长与 6 阶血誓厄兆、三主题关卡重构/机关与具名首领、Google Flow 6 支 CG 管线与双语字幕框架，以及高性价比 Quick Wins。 |
-| **07** | [`07_CG_Asset_Requests_and_Prompts.md`](gdd/07_CG_Asset_Requests_and_Prompts.md) | **Google Flow 过场 CG 需求文件清单与提示词手册** —— `unity/Assets/_Project/Video/CG/` 6 支 `.mp4` 命名/编码交付规范、统一风格锚点、参考原画映射表、双语字幕时间轴与可直接复制的 Google Flow Prompt。 |
+| **06** | [`06_Post_MVP_Development_Plan.md`](gdd/06_Post_MVP_Development_Plan.md) | **后 MVP 商业化完整体演进企划（M6–M9）** —— 现状诊断与商业对标 ROI 矩阵、真·Roguelite 局外成长与 6 阶血誓厄兆、三主题关卡重构/机关与具名首领、Google Flow × Nano Banana 3 分格漫画演出管线与双语字幕框架，以及高性价比 Quick Wins。 |
+| **07** | [`07_CG_Asset_Requests_and_Prompts.md`](gdd/07_CG_Asset_Requests_and_Prompts.md) | **Google Flow × Nano Banana 3 分格漫画需求清单与提示词手册** —— Nano Banana 3 特性映射、哥特黑绘美术方案、`unity/Assets/_Project/Art/ComicCG/` 16 张 `.png`（含 P0 首批 4 张）交付规范、Hex 锁盘与防崩 SOP、双语字幕节奏与全套 Prompt。 |
 
 ---
 
