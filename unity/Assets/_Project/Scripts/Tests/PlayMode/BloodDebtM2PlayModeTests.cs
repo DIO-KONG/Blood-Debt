@@ -24,6 +24,8 @@ namespace BloodDebt.Tests.PlayMode
 
         private IEnumerator LoadCleanGameplayScene()
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = true;
+            RunLaunchConfig.ConfigureShowcase(ThemeId.T01_OuterWall, RunLaunchConfig.DefaultSeed);
             AsyncOperation op = SceneManager.LoadSceneAsync("Gameplay_Run", LoadSceneMode.Single);
             while (!op.isDone) yield return null;
             yield return null;
@@ -44,6 +46,7 @@ namespace BloodDebt.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = false;
             if (_input != null)
             {
                 _input.ClearSimulatedOverrides();
@@ -227,7 +230,7 @@ namespace BloodDebt.Tests.PlayMode
             Assert.IsNotNull(thrall);
             thrall.ReceiveDamage(new DamageRequest
             {
-                Amount = 32f,
+                Amount = Mathf.Max(1f, thrall.MaxHp - 10f),
                 HitPoint = thrall.transform.position,
                 HitDirection = Vector2.right,
                 Kind = AttackKind.MordecaiSword
@@ -246,7 +249,7 @@ namespace BloodDebt.Tests.PlayMode
             Assert.IsNotNull(inquisitor, "Expected InquisitorAI in Theme 01");
             inquisitor.ReceiveDamage(new DamageRequest
             {
-                Amount = 36f,
+                Amount = Mathf.Max(1f, inquisitor.MaxHp - 10f),
                 HitPoint = inquisitor.transform.position,
                 HitDirection = Vector2.right,
                 Kind = AttackKind.MordecaiSword
@@ -287,7 +290,7 @@ namespace BloodDebt.Tests.PlayMode
             _input.SimulatePress(PlayerInputCommand.PrimaryAttack);
             yield return new WaitForSeconds(0.22f);
             Assert.IsTrue(sentinel.ShieldPermanentlyShattered, "N >= 8 Viego claw must permanently shatter SilverSentinel shield.");
-            Assert.Less(sentinel.Hp, sentinel.Config.maxHp);
+            Assert.Less(sentinel.Hp, sentinel.MaxHp);
             Assert.IsTrue(_debt.IsDrainFrozen, "Hitting HighArmor target must trigger 0.30s Hit Stanch drain freeze.");
         }
 

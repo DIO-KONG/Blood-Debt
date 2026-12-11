@@ -78,6 +78,21 @@ namespace BloodDebt.UI
 
         private void HandleThemeStageStarted(ThemeId themeId, int stageIndex, int totalStages, int seed)
         {
+            CutscenePlayerController cgPlayer = FindAnyObjectByType<CutscenePlayerController>(FindObjectsInactive.Include);
+            if (cgPlayer != null && cgPlayer.IsPlaying)
+            {
+                HideImmediate();
+                return;
+            }
+
+            if (stageIndex == 0 && !CutscenePlayerController.SuppressAutoPlayForTests &&
+                cgPlayer != null && cgPlayer.TryGetScript(CutsceneId.Opening, out CutsceneScriptSO opening) &&
+                opening.HasPlayableMedia)
+            {
+                HideImmediate();
+                return;
+            }
+
             if (stageIndex == 0)
             {
                 BeginIntro();

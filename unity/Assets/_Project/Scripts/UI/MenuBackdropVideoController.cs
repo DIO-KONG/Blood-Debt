@@ -6,20 +6,34 @@ using UnityEngine.Video;
 namespace BloodDebt.UI
 {
     /// <summary>
-    /// Animated MainMenu backdrop controller: loops cg_menu_loop VideoClip when present,
-    /// or smoothly breathes the existing gothic citadel artwork with zero errors in fallback mode.
+    /// Animated MainMenu backdrop controller: swaps seamlessly from pre-clear menu art (menu.jpg)
+    /// to post-clear takeover art (ending_viego_killed_mordcai.jpg) once campaign is cleared,
+    /// or plays optional VideoClip loop, with smooth breathing motion.
     /// </summary>
     public class MenuBackdropVideoController : MonoBehaviour
     {
         [SerializeField] private CutsceneScriptSO menuLoopScript;
         [SerializeField] private RawImage videoBackdropRawImage;
         [SerializeField] private RectTransform fallbackArtworkRect;
+        [SerializeField] private Image backdropArtworkImage;
 
         private VideoPlayer _videoPlayer;
         private RenderTexture _renderTexture;
         private bool _usingVideo;
 
         public bool IsPlayingVideoLoop => _usingVideo;
+        public bool IsShowingPostClearBackdrop { get; private set; }
+        public Sprite ActiveBackdropSprite => backdropArtworkImage != null ? backdropArtworkImage.sprite : null;
+
+        private void OnEnable()
+        {
+            MetaSaveService.OnMetaProfileChanged += ApplyBackdropMode;
+        }
+
+        private void OnDisable()
+        {
+            MetaSaveService.OnMetaProfileChanged -= ApplyBackdropMode;
+        }
 
         private void Start()
         {
@@ -37,11 +51,14 @@ namespace BloodDebt.UI
             }
         }
 
-        public void WireReferences(CutsceneScriptSO script, RawImage videoRaw, RectTransform fallbackRect)
+        public void WireReferences(CutsceneScriptSO script, RawImage videoRaw, RectTransform fallbackRect, Image artworkImg = null)
         {
             menuLoopScript = script;
             videoBackdropRawImage = videoRaw;
             fallbackArtworkRect = fallbackRect;
+            backdropArtworkImage = artworkImg != null
+                ? artworkImg
+                : (fallbackRect != null ? fallbackRect.GetComponent<Image>() : null);
             if (Application.isPlaying)
             {
                 ApplyBackdropMode();
@@ -52,11 +69,12 @@ namespace BloodDebt.UI
             }
         }
 
-        private void ApplyBackdropMode()
+        public void ApplyBackdropMode()
         {
             _usingVideo = menuLoopScript != null && menuLoopScript.videoClip != null;
             if (_usingVideo && videoBackdropRawImage != null)
             {
+                IsShowingPostClearBackdrop = false;
                 if (_renderTexture == null)
                 {
                     _renderTexture = new RenderTexture(1280, 720, 0, RenderTextureFormat.ARGB32);
@@ -79,6 +97,16 @@ namespace BloodDebt.UI
             else
             {
                 if (videoBackdropRawImage != null) videoBackdropRawImage.gameObject.SetActive(false);
+                if (backdropArtworkImage != null && menuLoopScript != null)
+                {
+                    bool cleared = MetaSaveService.HasClearedCampaign && menuLoopScript.postClearMenuSprite != null;
+                    IsShowingPostClearBackdrop = cleared;
+                    Sprite chosen = cleared ? menuLoopScript.postClearMenuSprite : menuLoopScript.fallbackArtwork;
+                    if (chosen != null)
+                    {
+                        backdropArtworkImage.sprite = chosen;
+                    }
+                }
             }
         }
 

@@ -63,8 +63,15 @@ namespace BloodDebt.UI
         private TMP_FontAsset _clonedFont;
         private TMP_FontAsset _cjkFallback;
 
+        private static readonly ThemeId[] CampaignThemeOrder =
+        {
+            ThemeId.T03_AlchemicalCrypt,
+            ThemeId.T02_BloodFortress,
+            ThemeId.T01_OuterWall
+        };
+
         public RunGameMode SelectedMode { get; private set; } = RunGameMode.FullThreeThemeRun;
-        public ThemeId SelectedShowcaseTheme { get; private set; } = ThemeId.T01_OuterWall;
+        public ThemeId SelectedShowcaseTheme { get; private set; } = ThemeId.T03_AlchemicalCrypt;
         public int CurrentSeed { get; private set; } = RunLaunchConfig.DefaultSeed;
         public int SelectedOathTier { get; private set; }
 
@@ -276,7 +283,7 @@ namespace BloodDebt.UI
                 for (int i = 0; i < showcaseThemeButtons.Length; i++)
                 {
                     if (showcaseThemeButtons[i] == null) continue;
-                    ThemeId theme = (ThemeId)i;
+                    ThemeId theme = i < CampaignThemeOrder.Length ? CampaignThemeOrder[i] : (ThemeId)i;
                     showcaseThemeButtons[i].onClick.RemoveAllListeners();
                     showcaseThemeButtons[i].onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); SetShowcaseTheme(theme); });
                 }
@@ -467,7 +474,8 @@ namespace BloodDebt.UI
             {
                 for (int i = 0; i < showcaseThemeButtons.Length; i++)
                 {
-                    SetButtonHighlight(showcaseThemeButtons[i], (int)SelectedShowcaseTheme == i);
+                    ThemeId btnTheme = i < CampaignThemeOrder.Length ? CampaignThemeOrder[i] : (ThemeId)i;
+                    SetButtonHighlight(showcaseThemeButtons[i], SelectedShowcaseTheme == btnTheme);
                 }
             }
 
@@ -529,7 +537,7 @@ namespace BloodDebt.UI
                 }
                 else
                 {
-                    string act = SelectedShowcaseTheme == ThemeId.T01_OuterWall
+                    string act = SelectedShowcaseTheme == ThemeId.T03_AlchemicalCrypt
                         ? LocalizationService.Get("MENU_THEME_01")
                         : (SelectedShowcaseTheme == ThemeId.T02_BloodFortress
                             ? LocalizationService.Get("MENU_THEME_02")

@@ -15,17 +15,50 @@ MonoBehaviour:
   cutsceneId: 3
   videoFileName: cg_act3_crypt.mp4
   videoClip: {fileID: 0}
-  fallbackArtwork: {fileID: 21300000, guid: bb319c534695c4a69a52b3785815f60b, type: 3}
-  fallbackDurationSec: 6
+  fallbackArtwork: {fileID: 21300000, guid: 64c38d08c3e9b47c4999083fbc15a4e4, type: 3}
+  postClearMenuSprite: {fileID: 0}
+  fallbackDurationSec: 12
   loopBackgroundOnly: 0
   titleLocKey: CG_03_TITLE
   descLocKey: CG_03_DESC
+  slideBeats:
+  - sprite: {fileID: 21300000, guid: 31a28f1b4bb0e491986bee01e05554b0, type: 3}
+    startSec: 0
+    fadeInSec: 0.7
+    scaleStart: 1
+    scaleEnd: 1.045
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: 56ed613a114644704a2168af62b2e68b, type: 3}
+    startSec: 4
+    fadeInSec: 0.7
+    scaleStart: 1
+    scaleEnd: 1.05
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: 64c38d08c3e9b47c4999083fbc15a4e4, type: 3}
+    startSec: 8
+    fadeInSec: 0.7
+    scaleStart: 1.01
+    scaleEnd: 1.06
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
   subtitleLines:
   - startSec: 0.2
-    endSec: 2.9
+    endSec: 3.8
     locKey: CG_03_LINE1
-    speakerColor: {r: 0.92, g: 0.9, b: 0.85, a: 1}
-  - startSec: 3.1
-    endSec: 5.9
-    locKey: CG_03_LINE2
     speakerColor: {r: 0.9, g: 0.76, b: 0.44, a: 1}
+  - startSec: 4.1
+    endSec: 7.8
+    locKey: CG_03_LINE2
+    speakerColor: {r: 0.92, g: 0.9, b: 0.85, a: 1}
+  - startSec: 8.1
+    endSec: 11.8
+    locKey: CG_03_LINE3
+    speakerColor: {r: 0.92, g: 0.9, b: 0.85, a: 1}

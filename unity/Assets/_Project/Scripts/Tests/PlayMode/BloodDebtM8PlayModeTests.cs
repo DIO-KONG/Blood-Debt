@@ -22,8 +22,9 @@ namespace BloodDebt.Tests.PlayMode
         private LoreModalView _loreModal;
         private IntroSequencePresenter _intro;
 
-        private IEnumerator LoadGameplayRun(int seed = 20260801, ThemeId theme = ThemeId.T01_OuterWall)
+        private IEnumerator LoadGameplayRun(int seed = 20260801, ThemeId theme = ThemeId.T03_AlchemicalCrypt)
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = true;
             SettingsService.SetDiskPersistenceEnabledForTests(false);
             SettingsService.MarkTutorialCompleted(true, save: false);
             MetaSaveService.SetDiskPersistenceEnabledForTests(false);
@@ -61,6 +62,7 @@ namespace BloodDebt.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = false;
             Time.timeScale = 1.0f;
             GameEventBus.SetGamePaused(false);
             GameEventBus.SetLightingComparisonMode(false);
@@ -78,31 +80,34 @@ namespace BloodDebt.Tests.PlayMode
         [UnityTest]
         public IEnumerator ThemeHazards_ExplosiveBarrelBrazierAndAlchemyPool_WorkAcrossThreeThemes()
         {
-            // 1. Theme 01: ExplosiveBarrelHazard detonates on flintlock shot and damages adjacent enemy; Spikes show visual warnings
-            yield return LoadGameplayRun(20260811, ThemeId.T01_OuterWall);
-            SpikeHazardZone[] spikes1 = Object.FindObjectsByType<SpikeHazardZone>();
-            Assert.Greater(spikes1.Length, 0, "T01 GreedVault should still contain a warned SpikeHazardZone.");
-            foreach (SpikeHazardZone sp in spikes1)
+            // 1. Act I (T03_AlchemicalCrypt): AlchemyPoolHazard vial splash damages adjacent enemy + shows puddle visual + omitted from EliteArena
+            yield return LoadGameplayRun(20260811, ThemeId.T03_AlchemicalCrypt);
+            foreach (GameObject chunk in _session.Stitcher.ActiveChunks)
             {
-                Assert.IsNotNull(sp.transform.Find("_SpikeWarnings"), "SpikeHazardZone must create _SpikeWarnings visual markers.");
+                ChunkDescriptor cdesc = chunk != null ? chunk.GetComponent<ChunkDescriptor>() : null;
+                if (cdesc != null && cdesc.slotType == ChunkSlotType.EliteArena)
+                {
+                    Assert.IsNull(chunk.GetComponentInChildren<AlchemyPoolHazard>(true), "EliteArena must not spawn active AlchemyPoolHazard.");
+                }
             }
 
-            ExplosiveBarrelHazard barrel = Object.FindAnyObjectByType<ExplosiveBarrelHazard>();
-            BloodThrallAI thrall1 = Object.FindAnyObjectByType<BloodThrallAI>();
-            Assert.IsNotNull(barrel, "T01 must contain at least one ExplosiveBarrelHazard.");
-            Assert.IsNotNull(thrall1);
+            AlchemyPoolHazard alchemy = Object.FindAnyObjectByType<AlchemyPoolHazard>();
+            BloodThrallAI thrall3 = Object.FindAnyObjectByType<BloodThrallAI>();
+            Assert.IsNotNull(alchemy, "T03 must contain at least one AlchemyPoolHazard.");
+            Assert.IsNotNull(alchemy.transform.Find("AcidPuddleVisual"), "AlchemyPoolHazard must create AcidPuddleVisual.");
+            Assert.IsNotNull(thrall3);
 
-            thrall1.transform.position = barrel.transform.position + new Vector3(1.6f, 0f, 0f);
-            float hpBeforeBlast = thrall1.Hp;
-            _motor.ResetMotor(barrel.transform.position + new Vector3(-1.8f, 0f, 0f), 1);
+            thrall3.transform.position = alchemy.transform.position + new Vector3(1.5f, 0f, 0f);
+            float hpBeforeAcid = thrall3.Hp;
+            _motor.ResetMotor(alchemy.transform.position + new Vector3(-2.2f, 0f, 0f), 1);
             yield return new WaitForFixedUpdate();
             _input.SimulatePress(PlayerInputCommand.SecondaryAttack);
             yield return new WaitForSeconds(0.20f);
 
-            Assert.IsTrue(barrel.IsDetonated, "Flintlock shot must detonate ExplosiveBarrelHazard.");
-            Assert.IsTrue(!thrall1.IsAlive || thrall1.Hp < hpBeforeBlast, "Barrel detonation must damage nearby enemy.");
+            Assert.IsTrue(alchemy.IsVialSplashed, "Player attack must splash AlchemyPoolHazard vial.");
+            Assert.IsTrue(!thrall3.IsAlive || thrall3.Hp < hpBeforeAcid, "Alchemy vial splash must damage adjacent enemy.");
 
-            // 2. Theme 02: BrazierFlameHazard active surge damages adjacent enemy + displays telegraph & flame pillar + omitted from EliteArena
+            // 2. Act II (T02_BloodFortress): BrazierFlameHazard active surge damages adjacent enemy + displays telegraph & flame pillar + omitted from EliteArena
             _session.DebugCycleToNextThemeStage();
             yield return null;
             yield return new WaitForFixedUpdate();
@@ -139,35 +144,32 @@ namespace BloodDebt.Tests.PlayMode
             Assert.Greater(brazier.FlameDamageTicksDealt, 0, "BrazierFlameHazard Active pulse must hit overlapping target.");
             Assert.Less(thrall2.Hp, hpBeforeFlame, "Brazier flame surge must scorch nearby enemy.");
 
-            // 3. Theme 03: AlchemyPoolHazard vial splash damages adjacent enemy + shows puddle visual + omitted from EliteArena
+            // 3. Act III (T01_OuterWall): ExplosiveBarrelHazard detonates on flintlock shot and damages adjacent enemy; Spikes show visual warnings
             _session.DebugCycleToNextThemeStage();
             yield return null;
             yield return new WaitForFixedUpdate();
-            Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _session.Stitcher.CurrentThemeId);
-            foreach (GameObject chunk in _session.Stitcher.ActiveChunks)
+            Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
+            SpikeHazardZone[] spikes1 = Object.FindObjectsByType<SpikeHazardZone>();
+            Assert.Greater(spikes1.Length, 0, "T01 GreedVault should still contain a warned SpikeHazardZone.");
+            foreach (SpikeHazardZone sp in spikes1)
             {
-                ChunkDescriptor cdesc = chunk != null ? chunk.GetComponent<ChunkDescriptor>() : null;
-                if (cdesc != null && cdesc.slotType == ChunkSlotType.EliteArena)
-                {
-                    Assert.IsNull(chunk.GetComponentInChildren<AlchemyPoolHazard>(true), "EliteArena must not spawn active AlchemyPoolHazard.");
-                }
+                Assert.IsNotNull(sp.transform.Find("_SpikeWarnings"), "SpikeHazardZone must create _SpikeWarnings visual markers.");
             }
 
-            AlchemyPoolHazard alchemy = Object.FindAnyObjectByType<AlchemyPoolHazard>();
-            BloodThrallAI thrall3 = Object.FindAnyObjectByType<BloodThrallAI>();
-            Assert.IsNotNull(alchemy, "T03 must contain at least one AlchemyPoolHazard.");
-            Assert.IsNotNull(alchemy.transform.Find("AcidPuddleVisual"), "AlchemyPoolHazard must create AcidPuddleVisual.");
-            Assert.IsNotNull(thrall3);
+            ExplosiveBarrelHazard barrel = Object.FindAnyObjectByType<ExplosiveBarrelHazard>();
+            BloodThrallAI thrall1 = Object.FindAnyObjectByType<BloodThrallAI>();
+            Assert.IsNotNull(barrel, "T01 must contain at least one ExplosiveBarrelHazard.");
+            Assert.IsNotNull(thrall1);
 
-            thrall3.transform.position = alchemy.transform.position + new Vector3(1.5f, 0f, 0f);
-            float hpBeforeAcid = thrall3.Hp;
-            _motor.ResetMotor(alchemy.transform.position + new Vector3(-2.2f, 0f, 0f), 1);
+            thrall1.transform.position = barrel.transform.position + new Vector3(1.6f, 0f, 0f);
+            float hpBeforeBlast = thrall1.Hp;
+            _motor.ResetMotor(barrel.transform.position + new Vector3(-1.8f, 0f, 0f), 1);
             yield return new WaitForFixedUpdate();
             _input.SimulatePress(PlayerInputCommand.SecondaryAttack);
             yield return new WaitForSeconds(0.20f);
 
-            Assert.IsTrue(alchemy.IsVialSplashed, "Player attack must splash AlchemyPoolHazard vial.");
-            Assert.IsTrue(!thrall3.IsAlive || thrall3.Hp < hpBeforeAcid, "Alchemy vial splash must damage adjacent enemy.");
+            Assert.IsTrue(barrel.IsDetonated, "Flintlock shot must detonate ExplosiveBarrelHazard.");
+            Assert.IsTrue(!thrall1.IsAlive || thrall1.Hp < hpBeforeBlast, "Barrel detonation must damage nearby enemy.");
         }
 
         [UnityTest]
@@ -202,7 +204,7 @@ namespace BloodDebt.Tests.PlayMode
         [UnityTest]
         public IEnumerator BossEncounterController_ActivatesInEliteArenaTriggersPhase2AndAwardsDefeat()
         {
-            yield return LoadGameplayRun(20260833, ThemeId.T01_OuterWall);
+            yield return LoadGameplayRun(20260833, ThemeId.T03_AlchemicalCrypt);
 
             Assert.IsTrue(_boss.IsConfigured, "BossEncounterController must configure Act I Boss in EliteArena.");
             Assert.AreEqual(1, _boss.TrackedBossCount, "Act I Boss must track Gavin (BloodKnight).");

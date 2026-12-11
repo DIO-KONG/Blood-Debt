@@ -12,13 +12,15 @@ using UnityEngine.Video;
 namespace BloodDebt.Editor
 {
     /// <summary>
-    /// Editor builder helpers for Milestone M9 (Non-Blocking Pipeline):
-    /// Curated concept-art import to Assets/_Project/Art/Codex/, 6 CutsceneScriptSO assets,
-    /// MainMenu Codex &amp; Gallery + MenuBackdropVideoController, and Gameplay_Run CutscenePlayerController.
+    /// Editor builder helpers for Milestone M9:
+    /// Imports 12 user-delivered CG slides into Assets/_Project/Art/CutsceneSlides/,
+    /// builds 5 CutsceneScriptSO assets (Menu, Act I Opening, Act II Madness Flicker,
+    /// Act III Outer Gate, Single Ending), Codex art &amp; Gallery, and wires MainMenu + Gameplay_Run.
     /// </summary>
     public static class BloodDebtM9Setup
     {
         public const string CodexArtDir = "Assets/_Project/Art/Codex";
+        public const string CutsceneSlidesDir = "Assets/_Project/Art/CutsceneSlides";
         public const string CutscenesConfigDir = "Assets/_Project/Configs/Cutscenes";
         public const string VideoCgDir = "Assets/_Project/Video/CG";
 
@@ -30,36 +32,42 @@ namespace BloodDebt.Editor
                 L("MENU_CODEX_BTN", "血债手札", "Codex"),
                 L("MENU_GALLERY_BTN", "记忆回廊", "Gallery"),
 
-                // Cutscene Skip & Subtitles
+                // Cutscene Skip & 5-Act CG Narrative Subtitles
                 L("CG_SKIP_HINT", "长按 [Space] 或 [Esc] 跳过", "Hold [Space] / [Esc] to Skip"),
                 L("CG_00_TITLE", "血夜残碑 · 主幕景", "Title Vigil · Rain Over Carstein"),
-                L("CG_00_DESC", "暴雨古堡城垛之上，圣油提灯与绯红残影的无声对峙。", "Lantern flame and crimson shadow confronting above the storm-lashed ramparts."),
-                L("CG_01_TITLE", "序幕 · 圣银封血瓶", "Opening · The Shattered Vial"),
-                L("CG_01_DESC", "外城铁闸落下的雨夜，莫德凯燃尽最后誓约追讨叛徒。", "On the night the portcullis sealed, Mordecai kindled his final oath."),
-                L("CG_02_TITLE", "第二幕 · 血染钟楼回廊", "Act II · Cloister of Blood"),
-                L("CG_02_DESC", "穿破外城铁门踏入血染要塞，王后逝去的记忆在红光中闪现。", "Beyond the broken outer gate lies the crimson fortress where Isolde's echo lingers."),
-                L("CG_02_LINE1", "“百年前的钟楼回廊仍在淌血……康拉德把她的名字刻成了禁令。”", "\"The belfry cloister still bleeds after a century... Konrad carved her name into a curse.\""),
-                L("CG_02_LINE2", "佛耶戈低笑：「那就拆了他的钟楼，一寸一寸找回来。」", "Viego whispers: \"Then tear down his towers, stone by bloodstained stone.\""),
-                L("CG_03_TITLE", "第三幕 · 幽绿炼金禁窖", "Act III · Alchemical Crypt"),
-                L("CG_03_DESC", "沿螺旋石阶坠入圣银封窖，大主教与叛主的密谋即将终结。", "Descending the phosphor-lit crypt stairs toward the final reckoning."),
-                L("CG_03_LINE1", "“螺旋石阶尽头是瓦莱里乌斯的圣银封棺——提灯也快饮饱了血。”", "\"At the bottom lies Valerius's silver seal—and the lantern thirsts for one last debt.\""),
-                L("CG_03_LINE2", "莫德凯拉紧燧发击锤：「十步之内，圣银必穿胸膛。」", "Mordecai cocks his flintlock: \"Ten paces. Silver answers steel.\""),
-                L("CG_04_TITLE", "终局 · 残灯永夜", "Ending · Vigil Unending"),
-                L("CG_04_DESC", "叛徒虽已伏诛，提灯仍在灼烧血誓，猎人与古王的共生未完待续。", "The traitors lie fallen, yet the lantern burns on—hunter and king still bound."),
-                L("CG_04_LINE1", "“瓦莱里乌斯与康拉德伏诛了，但玻璃灯罩里的眼神还未闭上……”", "\"Valerius and Konrad have fallen, yet the eyes behind the lantern glass refuse to close...\""),
-                L("CG_04_LINE2", "「别熄灯，莫德凯。真正的长夜才刚刚开始。」", "\"Keep the flame lit, Mordecai. The longest night has only begun.\""),
-                L("CG_05_TITLE", "真结局 · 血债终偿（Oath V）", "True Ending · Blood Debt Settled"),
-                L("CG_05_DESC", "血王冠冕归于尘埃，伊苏尔德的温柔余晖散尽长夜，提灯首次真正熄灭。", "The Crown shatters to dust; Isolde's warm embers scatter the storm, and the lantern finally rests."),
-                L("CG_05_LINE1", "“卡斯坦因最后的冠冕化作微尘，她的发簪不再冰冷。”", "\"Carstein's last crown turns to ash; her silver hairpin grows warm once more.\""),
-                L("CG_05_LINE2", "莫德凯吹灭提灯，独自走向久违的黎明：「债已清，安息吧，陛下。」", "Mordecai exhales the flame and steps into dawn: \"The debt is paid. Rest now, my King.\""),
+                L("CG_00_DESC", "暴雨古堡之外，持灯猎人与圣银幽影无声遥望；通关后此处将被破败之王永久接管。", "Above the storm-lashed valley, hunter and phantom gaze at Carstein; replaced permanently upon clearing the campaign."),
+
+                L("CG_01_TITLE", "第一幕序幕 · 圣银封墓与血契", "Act I Opening · Tomb & Blood Pact"),
+                L("CG_01_DESC", "莫德凯潜入炼金地窖，以己血唤醒囚禁百年的血王佛耶戈，共赴复仇之路。", "Mordecai descends into the alchemical crypt, spilling his blood to awaken the chained King Viego."),
+                L("CG_01_LINE1", "“百年圣银长钉死死镇压着古王棺椁——直到复仇的脚步踏破了地窖寂静。”", "\"For a century silver spikes held the king's sarcophagus—until vengeful boots shattered the silence.\""),
+                L("CG_01_LINE2", "“教廷与叛军皆是仇敌。单凭凡人之躯，无法叩开那座血铸要塞。”", "\"Church and rebel alike owe me blood. Mortal steel alone cannot breach their iron gates.\""),
+                L("CG_01_LINE3", "「饮下这滴血吧，古王……我将躯壳与怨火献作灯油，带你杀穿卡斯坦因。」", "\"Drink, fallen king... Take my blood and hatred as fuel, and tear Castle Carstein apart.\""),
+                L("CG_01_LINE4", "「多美妙的恨意……点燃提灯吧，猎人。我的王后伊苏尔德，还在钟楼回廊等我。」", "\"What exquisite hatred... Light your lantern, hunter. My queen, Isolde, waits beyond those halls.\""),
+
+                L("CG_02_TITLE", "第二幕转场 · 血染钟楼与碎魂狂乱", "Act II · Belfry of Fractured Memory"),
+                L("CG_02_DESC", "踏入王后伊苏尔德当年遇害的钟楼，血夜惨死的记忆与分裂狂乱在佛耶戈脑海中撕裂闪回。", "Beyond the belfry gates, fractured visions of Queen Isolde's murder rip through Viego's mind."),
+                L("CG_02_LINE1", "“推开血染回廊铁门的一瞬——百年积怨瞬间吞没了古王仅存的理智。”", "\"Beyond the bloodstained belfry doors, a century of grief consumes what little reason remains.\""),
+                L("CG_02_LINE2", "「叛徒！！伊苏尔德的颈血……铁柱后冷眼旁观的甲士……我全想起来了！！」", "\"Traitors!! Isolde's spilled blood... silent guards along the pillars... I remember ALL OF IT!!\""),
+                L("CG_02_LINE3", "「别再压着那盏破灯了……我要亲手拆了这座钟楼，把康拉德挫骨扬灰！」", "\"Stop choking the lantern flame... I will tear this belfry stone from stone until Konrad burns!\""),
+
+                L("CG_03_TITLE", "第三幕转场 · 雨夜铁闸与背叛血账", "Act III · The Sealed Portcullis"),
+                L("CG_03_DESC", "杀至雨夜外城铁闸——当年大主教锁门见死不救、袍泽难民惨死墙外的血夜往事迎来最终清算。", "Standing before the outer portcullis where Valerius barred the gate and left Mordecai's kin to slaughter."),
+                L("CG_03_LINE1", "“那夜暴雨倾盆，大主教在城垛冷火炬后下令死锁铁闸——门外袍泽与难民，无一生还。”", "\"In pouring storm rain, the Archbishop locked the iron gate from high battlements—leaving every soul outside to die.\""),
+                L("CG_03_LINE2", "「我从战友的尸堆里爬了出来，把教廷的骑士誓言烧成了泥水里的灰。」", "\"I dragged myself out of my fallen brothers' corpses and burned my sacred oath into mud.\""),
+                L("CG_03_LINE3", "「大主教与康拉德就在那扇死门后面。今晚，所有人，都得死。」", "\"Valerius and Konrad hide behind that iron gate. Tonight, every last one of them pays.\""),
+
+                L("CG_04_TITLE", "终局 · 破败之王重临世间", "Finale · Rise of the Ruined King"),
+                L("CG_04_DESC", "血仇得报，提灯压制彻底碎裂；佛耶戈夺取莫德凯的躯壳，向世界宣战寻找伊苏尔德的灵魂。", "Vengeance paid, the lantern shatters; Viego claims Mordecai's body to scour the world for Isolde's soul."),
+                L("CG_04_LINE1", "“所有背叛者皆已伏诛。执念燃尽的一息，提灯彻底崩解——凡人的躯壳，归属于古王了。”", "\"Every traitor lies dead. With Mordecai's hatred spent, the lantern breaks—and his vessel belongs to the King.\""),
+                L("CG_04_LINE2", "「血债已清，猎人。现在轮到整个世界……替我找回伊苏尔德的灵魂了。」", "\"Your debt is paid, hunter. Now let the whole world bleed... until Isolde's soul returns to my hands.\""),
 
                 // Gallery UI
                 L("GALLERY_TITLE", "记 忆 回 廊 · 影 像 典 藏", "MEMORY GALLERY · CHRONICLE REELS"),
-                L("GALLERY_SUMMARY_FMT", "已解锁记忆片段：{0} / {1}   （将 Google Flow .mp4 放入 Video/CG 目录即可无缝替换为高清动画）", "Unlocked Reels: {0} / {1}   (Drop Google Flow .mp4 into Video/CG to auto-upgrade from artwork fallback)"),
+                L("GALLERY_SUMMARY_FMT", "已解锁记忆章节：{0} / {1}   （已实装全屏动态叙事 CG · 终局通关后主菜单将永久异变）", "Unlocked Chapters: {0} / {1}   (Full-Screen Narrative CG Ready · Victory Permanently Alters Main Menu)"),
                 L("GALLERY_LOCKED_CARD", "未解锁记忆", "Locked Memory"),
-                L("GALLERY_BADGE_LOCKED", "通关对应幕/厄兆解锁", "Play Campaign / Oath V to Unlock"),
-                L("GALLERY_BADGE_MP4", "高清 CG 已装填 · 点击播放", "HD Video Ready · Click to Play"),
-                L("GALLERY_BADGE_KENBURNS", "原画动态运镜预览 · 点击播放", "Artwork Ken Burns Preview · Play"),
+                L("GALLERY_BADGE_LOCKED", "推进对应关卡或通关解锁", "Progress Campaign to Unlock"),
+                L("GALLERY_BADGE_MP4", "全屏 CG 已装填 · 点击播放", "Full CG Ready · Click to Play"),
+                L("GALLERY_BADGE_KENBURNS", "原画运镜预览 · 点击播放", "Artwork Preview · Play"),
 
                 // Codex UI
                 L("CODEX_TITLE", "血 债 手 札 · 档 案 图 鉴", "BLOOD DEBT CODEX · ARCHIVE"),
@@ -127,10 +135,10 @@ namespace BloodDebt.Editor
                 L("CX_REL_4_S", "可解锁圣物 ｜ 血影冲刺穿怪引爆延迟残刺", "Pool Relic | Dash Impale + Cooldown Refund"),
                 L("CX_REL_5_S", "可解锁圣物 ｜ 持灯期间周期性凝结圣油护盾", "Pool Relic | Periodic Lantern Shield"),
 
-                // Codex Tablets Subtitle
-                L("CODEX_LORE_SUB_0", "第一幕 · 雨夜外城 残碑", "Act I · Outer Wall Tablet"),
+                // Codex Tablets Subtitle (Act I Crypt -> Act II Fortress -> Act III Outer Wall)
+                L("CODEX_LORE_SUB_0", "第三幕 · 雨夜外城 残碑", "Act III · Outer Wall Tablet"),
                 L("CODEX_LORE_SUB_1", "第二幕 · 血染要塞 密札", "Act II · Crimson Fortress Ledger"),
-                L("CODEX_LORE_SUB_2", "第三幕 · 炼金地窖 手记", "Act III · Alchemical Crypt Folio")
+                L("CODEX_LORE_SUB_2", "第一幕 · 炼金地窖 手记", "Act I · Alchemical Crypt Folio")
             };
         }
 
@@ -209,121 +217,275 @@ namespace BloodDebt.Editor
             return sprites;
         }
 
+        public static Dictionary<string, Sprite> ImportCutsceneSlides()
+        {
+            EnsureFolder(CutsceneSlidesDir);
+            string projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
+            string cgRoot = Path.Combine(projectRoot, "design", "raw_assets", "CG");
+
+            var files = new (string key, string fileName)[]
+            {
+                ("menu", "menu.jpg"),
+                ("ending_viego", "ending_viego_killed_mordcai.jpg"),
+                ("king_tomb", "king_tomb.jpg"),
+                ("found_tomb", "Mordecai_found_the_tomb.jpg"),
+                ("feed_blood", "feed_blood.jpg"),
+                ("contract", "contract.jpg"),
+                ("tower_entrance", "towwer_entence.jpg"),
+                ("queen_dead", "queue_dead.jpg"),
+                ("viego_sad_place", "viego_visiting_his_sad_place.jpg"),
+                ("people_killed", "mordcai_people_get_killed.jpg"),
+                ("in_bodies", "mordcai_in_bodies.jpg"),
+                ("castle_entrance", "castle_entrence.jpg")
+            };
+
+            bool copiedAny = false;
+            var destPaths = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var (key, fileName) in files)
+            {
+                string srcAbs = Path.Combine(cgRoot, fileName);
+                string dstUnity = $"{CutsceneSlidesDir}/{fileName}";
+                string dstAbs = Path.Combine(Application.dataPath, "_Project", "Art", "CutsceneSlides", fileName);
+                destPaths[key] = dstUnity;
+
+                if (File.Exists(srcAbs))
+                {
+                    bool needCopy = !File.Exists(dstAbs) || new FileInfo(srcAbs).Length != new FileInfo(dstAbs).Length;
+                    if (needCopy)
+                    {
+                        File.Copy(srcAbs, dstAbs, overwrite: true);
+                        copiedAny = true;
+                    }
+                }
+            }
+
+            if (copiedAny)
+            {
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            }
+
+            var sprites = new Dictionary<string, Sprite>(StringComparer.Ordinal);
+            foreach (var kv in destPaths)
+            {
+                TextureImporter imp = AssetImporter.GetAtPath(kv.Value) as TextureImporter;
+                if (imp != null)
+                {
+                    bool dirty = false;
+                    if (imp.textureType != TextureImporterType.Sprite) { imp.textureType = TextureImporterType.Sprite; dirty = true; }
+                    if (imp.spriteImportMode != SpriteImportMode.Single) { imp.spriteImportMode = SpriteImportMode.Single; dirty = true; }
+                    if (imp.filterMode != FilterMode.Bilinear) { imp.filterMode = FilterMode.Bilinear; dirty = true; }
+                    if (imp.maxTextureSize != 2048) { imp.maxTextureSize = 2048; dirty = true; }
+                    if (dirty) imp.SaveAndReimport();
+                }
+
+                Sprite sp = AssetDatabase.LoadAssetAtPath<Sprite>(kv.Value);
+                if (sp != null) sprites[kv.Key] = sp;
+            }
+            return sprites;
+        }
+
         public static CutsceneScriptSO[] BuildCutsceneScriptAssets(Dictionary<string, Sprite> art)
         {
             EnsureFolder(CutscenesConfigDir);
             EnsureFolder(VideoCgDir);
 
-            Sprite GetArt(string k) => art != null && art.TryGetValue(k, out Sprite sp) ? sp : null;
+            Dictionary<string, Sprite> slides = ImportCutsceneSlides();
+            Sprite GetSlide(string k, string fallbackArtKey = null)
+            {
+                if (slides != null && slides.TryGetValue(k, out Sprite s) && s != null) return s;
+                return art != null && !string.IsNullOrEmpty(fallbackArtKey) && art.TryGetValue(fallbackArtKey, out Sprite fb) ? fb : null;
+            }
+
             VideoClip FindClip(string fileName)
             {
                 string vp = $"{VideoCgDir}/{fileName}";
                 return AssetDatabase.LoadAssetAtPath<VideoClip>(vp);
             }
 
+            static CutsceneSlideBeat Beat(
+                Sprite sp,
+                float startSec,
+                float fadeInSec,
+                float scaleStart = 1.0f,
+                float scaleEnd = 1.045f,
+                float shake = 0f,
+                Color? tint = null)
+            {
+                return new CutsceneSlideBeat
+                {
+                    sprite = sp,
+                    startSec = startSec,
+                    fadeInSec = fadeInSec,
+                    scaleStart = scaleStart,
+                    scaleEnd = scaleEnd,
+                    panStart = Vector2.zero,
+                    panEnd = Vector2.zero,
+                    shakeIntensity = shake,
+                    tint = tint ?? Color.white
+                };
+            }
+
             Color bone = new Color(0.92f, 0.90f, 0.85f, 1f);
             Color crimson = new Color(0.94f, 0.24f, 0.30f, 1f);
             Color gold = new Color(0.90f, 0.76f, 0.44f, 1f);
+            Color madnessFlashTint = new Color(1.0f, 0.82f, 0.84f, 1f);
+            Color phantomFlashTint = new Color(0.88f, 0.72f, 0.76f, 1f);
+
+            // Clean up legacy CG_05_EndingTrue if present (single unified ending)
+            string legacyTruePath = $"{CutscenesConfigDir}/CG_05_EndingTrue.asset";
+            if (AssetDatabase.LoadAssetAtPath<CutsceneScriptSO>(legacyTruePath) != null)
+            {
+                AssetDatabase.DeleteAsset(legacyTruePath);
+            }
 
             var cg0 = CreateOrUpdateCutscene($"{CutscenesConfigDir}/CG_00_MenuLoop.asset", so =>
             {
+                Sprite menuSp = GetSlide("menu", "t01_far");
+                Sprite postClearSp = GetSlide("ending_viego", "viego_dash");
                 so.cutsceneId = CutsceneId.MenuLoop;
                 so.videoFileName = "cg_menu_loop.mp4";
                 so.videoClip = FindClip(so.videoFileName);
-                so.fallbackArtwork = GetArt("t01_far");
+                so.fallbackArtwork = menuSp;
+                so.postClearMenuSprite = postClearSp;
                 so.fallbackDurationSec = 6.0f;
                 so.loopBackgroundOnly = true;
                 so.titleLocKey = "CG_00_TITLE";
                 so.descLocKey = "CG_00_DESC";
+                so.slideBeats = new[]
+                {
+                    Beat(menuSp, 0.0f, 0.65f, 1.00f, 1.05f)
+                };
                 so.subtitleLines = Array.Empty<CutsceneSubtitleLine>();
             });
 
+            // Before Act I (Crypt): king_tomb -> Mordecai_found_the_tomb -> feed_blood -> contract
             var cg1 = CreateOrUpdateCutscene($"{CutscenesConfigDir}/CG_01_Opening.asset", so =>
             {
+                Sprite sTomb = GetSlide("king_tomb", "t03_far");
+                Sprite sFound = GetSlide("found_tomb", "mordecai");
+                Sprite sBlood = GetSlide("feed_blood", "mordecai_slam");
+                Sprite sContract = GetSlide("contract", "viego_dash");
+
                 so.cutsceneId = CutsceneId.Opening;
                 so.videoFileName = "cg_opening.mp4";
                 so.videoClip = FindClip(so.videoFileName);
-                so.fallbackArtwork = GetArt("mordecai_slam");
-                so.fallbackDurationSec = 6.5f;
+                so.fallbackArtwork = sContract;
+                so.postClearMenuSprite = null;
+                so.fallbackDurationSec = 14.5f;
                 so.loopBackgroundOnly = false;
                 so.titleLocKey = "CG_01_TITLE";
                 so.descLocKey = "CG_01_DESC";
+                so.slideBeats = new[]
+                {
+                    Beat(sTomb, 0.0f, 0.70f, 1.00f, 1.045f),
+                    Beat(sFound, 3.4f, 0.70f, 1.00f, 1.045f),
+                    Beat(sBlood, 6.8f, 0.70f, 1.00f, 1.045f),
+                    Beat(sContract, 10.4f, 0.75f, 1.01f, 1.06f)
+                };
                 so.subtitleLines = new[]
                 {
-                    new CutsceneSubtitleLine { startSec = 0.2f, endSec = 3.2f, locKey = "INTRO_01", speakerColor = bone },
-                    new CutsceneSubtitleLine { startSec = 3.4f, endSec = 6.4f, locKey = "INTRO_02", speakerColor = crimson }
+                    new CutsceneSubtitleLine { startSec = 0.2f, endSec = 3.2f, locKey = "CG_01_LINE1", speakerColor = gold },
+                    new CutsceneSubtitleLine { startSec = 3.5f, endSec = 6.6f, locKey = "CG_01_LINE2", speakerColor = bone },
+                    new CutsceneSubtitleLine { startSec = 6.9f, endSec = 10.2f, locKey = "CG_01_LINE3", speakerColor = bone },
+                    new CutsceneSubtitleLine { startSec = 10.5f, endSec = 14.3f, locKey = "CG_01_LINE4", speakerColor = crimson }
                 };
             });
 
+            // Before Act II (Fortress): rapid strobe alternating towwer_entence <-> queue_dead + menu flashes -> viego_visiting_his_sad_place
             var cg2 = CreateOrUpdateCutscene($"{CutscenesConfigDir}/CG_02_Act2Fortress.asset", so =>
             {
+                Sprite sTower = GetSlide("tower_entrance", "t02_far");
+                Sprite sQueen = GetSlide("queen_dead", "t02_far");
+                Sprite sMenu = GetSlide("menu", "t01_far");
+                Sprite sSad = GetSlide("viego_sad_place", "viego");
+
                 so.cutsceneId = CutsceneId.Act2Fortress;
                 so.videoFileName = "cg_act2_fortress.mp4";
                 so.videoClip = FindClip(so.videoFileName);
-                so.fallbackArtwork = GetArt("t02_far");
-                so.fallbackDurationSec = 6.0f;
+                so.fallbackArtwork = sSad;
+                so.postClearMenuSprite = null;
+                so.fallbackDurationSec = 10.8f;
                 so.loopBackgroundOnly = false;
                 so.titleLocKey = "CG_02_TITLE";
                 so.descLocKey = "CG_02_DESC";
+                so.slideBeats = new[]
+                {
+                    Beat(sTower, 0.00f, 0.60f, 1.00f, 1.03f, 0f),
+                    Beat(sQueen, 2.20f, 0.05f, 1.02f, 1.04f, 6.5f, madnessFlashTint),
+                    Beat(sTower, 2.55f, 0.04f, 1.01f, 1.02f, 4.0f),
+                    Beat(sQueen, 2.95f, 0.04f, 1.03f, 1.05f, 9.0f, madnessFlashTint),
+                    Beat(sMenu, 3.30f, 0.03f, 1.05f, 1.06f, 11.0f, phantomFlashTint),
+                    Beat(sQueen, 3.52f, 0.04f, 1.03f, 1.06f, 10.0f, madnessFlashTint),
+                    Beat(sTower, 4.15f, 0.04f, 1.02f, 1.03f, 7.0f),
+                    Beat(sQueen, 4.42f, 0.03f, 1.04f, 1.07f, 12.0f, madnessFlashTint),
+                    Beat(sMenu, 4.85f, 0.03f, 1.05f, 1.07f, 8.5f, phantomFlashTint),
+                    Beat(sQueen, 5.05f, 0.04f, 1.04f, 1.06f, 9.0f, madnessFlashTint),
+                    Beat(sSad, 6.40f, 0.75f, 1.00f, 1.06f, 0f)
+                };
                 so.subtitleLines = new[]
                 {
-                    new CutsceneSubtitleLine { startSec = 0.2f, endSec = 2.9f, locKey = "CG_02_LINE1", speakerColor = gold },
-                    new CutsceneSubtitleLine { startSec = 3.1f, endSec = 5.9f, locKey = "CG_02_LINE2", speakerColor = crimson }
+                    new CutsceneSubtitleLine { startSec = 0.15f, endSec = 2.15f, locKey = "CG_02_LINE1", speakerColor = gold },
+                    new CutsceneSubtitleLine { startSec = 2.25f, endSec = 6.25f, locKey = "CG_02_LINE2", speakerColor = crimson },
+                    new CutsceneSubtitleLine { startSec = 6.50f, endSec = 10.60f, locKey = "CG_02_LINE3", speakerColor = crimson }
                 };
             });
 
+            // Before Act III (Outer Wall): mordcai_people_get_killed -> mordcai_in_bodies -> castle_entrence
             var cg3 = CreateOrUpdateCutscene($"{CutscenesConfigDir}/CG_03_Act3Crypt.asset", so =>
             {
+                Sprite sKilled = GetSlide("people_killed", "t01_far");
+                Sprite sBodies = GetSlide("in_bodies", "mordecai");
+                Sprite sGate = GetSlide("castle_entrance", "t01_far");
+
                 so.cutsceneId = CutsceneId.Act3Crypt;
                 so.videoFileName = "cg_act3_crypt.mp4";
                 so.videoClip = FindClip(so.videoFileName);
-                so.fallbackArtwork = GetArt("t03_far");
-                so.fallbackDurationSec = 6.0f;
+                so.fallbackArtwork = sGate;
+                so.postClearMenuSprite = null;
+                so.fallbackDurationSec = 12.0f;
                 so.loopBackgroundOnly = false;
                 so.titleLocKey = "CG_03_TITLE";
                 so.descLocKey = "CG_03_DESC";
+                so.slideBeats = new[]
+                {
+                    Beat(sKilled, 0.0f, 0.70f, 1.00f, 1.045f),
+                    Beat(sBodies, 4.0f, 0.70f, 1.00f, 1.05f),
+                    Beat(sGate, 8.0f, 0.70f, 1.01f, 1.06f)
+                };
                 so.subtitleLines = new[]
                 {
-                    new CutsceneSubtitleLine { startSec = 0.2f, endSec = 2.9f, locKey = "CG_03_LINE1", speakerColor = bone },
-                    new CutsceneSubtitleLine { startSec = 3.1f, endSec = 5.9f, locKey = "CG_03_LINE2", speakerColor = gold }
+                    new CutsceneSubtitleLine { startSec = 0.2f, endSec = 3.8f, locKey = "CG_03_LINE1", speakerColor = gold },
+                    new CutsceneSubtitleLine { startSec = 4.1f, endSec = 7.8f, locKey = "CG_03_LINE2", speakerColor = bone },
+                    new CutsceneSubtitleLine { startSec = 8.1f, endSec = 11.8f, locKey = "CG_03_LINE3", speakerColor = bone }
                 };
             });
 
+            // Single Ending: ending_viego_killed_mordcai (Mordecai's debt paid, Viego seizes body & takes over MainMenu)
             var cg4 = CreateOrUpdateCutscene($"{CutscenesConfigDir}/CG_04_EndingNormal.asset", so =>
             {
+                Sprite sEnding = GetSlide("ending_viego", "viego_dash");
+
                 so.cutsceneId = CutsceneId.EndingNormal;
                 so.videoFileName = "cg_ending_normal.mp4";
                 so.videoClip = FindClip(so.videoFileName);
-                so.fallbackArtwork = GetArt("viego_dash");
-                so.fallbackDurationSec = 6.5f;
+                so.fallbackArtwork = sEnding;
+                so.postClearMenuSprite = null;
+                so.fallbackDurationSec = 9.8f;
                 so.loopBackgroundOnly = false;
                 so.titleLocKey = "CG_04_TITLE";
                 so.descLocKey = "CG_04_DESC";
+                so.slideBeats = new[]
+                {
+                    Beat(sEnding, 0.0f, 0.90f, 1.00f, 1.07f)
+                };
                 so.subtitleLines = new[]
                 {
-                    new CutsceneSubtitleLine { startSec = 0.2f, endSec = 3.2f, locKey = "CG_04_LINE1", speakerColor = bone },
-                    new CutsceneSubtitleLine { startSec = 3.4f, endSec = 6.4f, locKey = "CG_04_LINE2", speakerColor = crimson }
+                    new CutsceneSubtitleLine { startSec = 0.3f, endSec = 4.7f, locKey = "CG_04_LINE1", speakerColor = gold },
+                    new CutsceneSubtitleLine { startSec = 4.9f, endSec = 9.5f, locKey = "CG_04_LINE2", speakerColor = crimson }
                 };
             });
 
-            var cg5 = CreateOrUpdateCutscene($"{CutscenesConfigDir}/CG_05_EndingTrue.asset", so =>
-            {
-                so.cutsceneId = CutsceneId.EndingTrue;
-                so.videoFileName = "cg_ending_true.mp4";
-                so.videoClip = FindClip(so.videoFileName);
-                so.fallbackArtwork = GetArt("t01_far");
-                so.fallbackDurationSec = 6.5f;
-                so.loopBackgroundOnly = false;
-                so.titleLocKey = "CG_05_TITLE";
-                so.descLocKey = "CG_05_DESC";
-                so.subtitleLines = new[]
-                {
-                    new CutsceneSubtitleLine { startSec = 0.2f, endSec = 3.2f, locKey = "CG_05_LINE1", speakerColor = gold },
-                    new CutsceneSubtitleLine { startSec = 3.4f, endSec = 6.4f, locKey = "CG_05_LINE2", speakerColor = bone }
-                };
-            });
-
-            return new[] { cg0, cg1, cg2, cg3, cg4, cg5 };
+            return new[] { cg0, cg1, cg2, cg3, cg4 };
         }
 
         private static CutsceneScriptSO CreateOrUpdateCutscene(string path, Action<CutsceneScriptSO> configure)
@@ -380,7 +542,12 @@ namespace BloodDebt.Editor
             var backdropCtrl = canvasGo.GetComponent<MenuBackdropVideoController>();
             if (backdropCtrl == null) backdropCtrl = canvasGo.AddComponent<MenuBackdropVideoController>();
             CutsceneScriptSO menuLoop = cutscenes != null && cutscenes.Length > 0 ? cutscenes[0] : null;
-            backdropCtrl.WireReferences(menuLoop, videoBgRaw, bgArtTf != null ? bgArtTf.GetComponent<RectTransform>() : null);
+            Image bgArtImg = bgArtTf != null ? bgArtTf.GetComponent<Image>() : null;
+            if (bgArtImg != null && menuLoop != null && menuLoop.fallbackArtwork != null)
+            {
+                bgArtImg.sprite = menuLoop.fallbackArtwork;
+            }
+            backdropCtrl.WireReferences(menuLoop, videoBgRaw, bgArtTf != null ? bgArtTf.GetComponent<RectTransform>() : null, bgArtImg);
 
             // 2. Top bar Codex & Gallery buttons (no overlap with Settings @0.11, Sanctum @0.32, Lang @0.87)
             Button codexBtn = CreateButton(canvasGo.transform, "BtnMenuCodex", "血债手札", 19, new Vector2(0.51f, 0.93f), new Vector2(210f, 54f), btnDarkSprite, gold, cjkFont, out TextMeshProUGUI codexLbl);
@@ -430,19 +597,30 @@ namespace BloodDebt.Editor
             var fallbackGo = new GameObject("FallbackArtImage");
             fallbackGo.transform.SetParent(overlay.transform, false);
             var fbRt = fallbackGo.AddComponent<RectTransform>();
-            fbRt.anchorMin = new Vector2(0.04f, 0.14f);
-            fbRt.anchorMax = new Vector2(0.96f, 0.90f);
+            fbRt.anchorMin = new Vector2(0.01f, 0.02f);
+            fbRt.anchorMax = new Vector2(0.99f, 0.98f);
             fbRt.offsetMin = Vector2.zero;
             fbRt.offsetMax = Vector2.zero;
             var fallbackImg = fallbackGo.AddComponent<Image>();
             fallbackImg.preserveAspect = true;
             fallbackImg.raycastTarget = false;
 
+            var frontGo = new GameObject("SlideFrontImage");
+            frontGo.transform.SetParent(overlay.transform, false);
+            var frRt = frontGo.AddComponent<RectTransform>();
+            frRt.anchorMin = new Vector2(0.01f, 0.02f);
+            frRt.anchorMax = new Vector2(0.99f, 0.98f);
+            frRt.offsetMin = Vector2.zero;
+            frRt.offsetMax = Vector2.zero;
+            var frontImg = frontGo.AddComponent<Image>();
+            frontImg.preserveAspect = true;
+            frontImg.raycastTarget = false;
+
             var videoGo = new GameObject("VideoRawImage");
             videoGo.transform.SetParent(overlay.transform, false);
             var vidRt = videoGo.AddComponent<RectTransform>();
-            vidRt.anchorMin = new Vector2(0.04f, 0.14f);
-            vidRt.anchorMax = new Vector2(0.96f, 0.90f);
+            vidRt.anchorMin = new Vector2(0.01f, 0.02f);
+            vidRt.anchorMax = new Vector2(0.99f, 0.98f);
             vidRt.offsetMin = Vector2.zero;
             vidRt.offsetMax = Vector2.zero;
             var videoRaw = videoGo.AddComponent<RawImage>();
@@ -450,14 +628,14 @@ namespace BloodDebt.Editor
 
             var titleBanner = CreateTmpText(
                 overlay.transform, "CutsceneTitle", "CG", 24,
-                new Vector2(0.06f, 0.91f), new Vector2(0.75f, 0.98f), Vector2.zero, Vector2.zero,
+                new Vector2(0.04f, 0.915f), new Vector2(0.75f, 0.985f), Vector2.zero, Vector2.zero,
                 TextAlignmentOptions.MidlineLeft, new Color(0.863f, 0.722f, 0.431f, 1f), cjkFont);
 
             var subBar = CreateSpriteBox(
                 overlay.transform, "SubtitleBar",
                 new Vector2(0.5f, 0.08f), new Vector2(0.5f, 0.08f), new Vector2(0.5f, 0.5f),
-                Vector2.zero, new Vector2(1420f, 108f),
-                panelSprite, Image.Type.Sliced, new Color(0.96f, 0.94f, 0.92f, 0.92f));
+                Vector2.zero, new Vector2(1460f, 108f),
+                panelSprite, Image.Type.Sliced, new Color(0.96f, 0.94f, 0.92f, 0.86f));
             var subTxt = CreateTmpText(
                 subBar.transform, "SubtitleText", "", 24,
                 new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.92f), Vector2.zero, Vector2.zero,
@@ -465,7 +643,7 @@ namespace BloodDebt.Editor
 
             Button skipBtn = CreateButton(
                 overlay.transform, "BtnSkipCutscene", "跳过", 16,
-                new Vector2(0.88f, 0.94f), new Vector2(300f, 46f),
+                new Vector2(0.88f, 0.945f), new Vector2(300f, 46f),
                 btnCrimsonSprite, new Color(0.922f, 0.886f, 0.824f, 1f), cjkFont, out TextMeshProUGUI skipLbl);
 
             var ringGo = new GameObject("SkipHoldProgress");
@@ -485,7 +663,7 @@ namespace BloodDebt.Editor
 
             var ctrl = canvasGo.GetComponent<CutscenePlayerController>();
             if (ctrl == null) ctrl = canvasGo.AddComponent<CutscenePlayerController>();
-            ctrl.WireReferences(cutscenes, pauseGameplay, overlay, videoRaw, fallbackImg, titleBanner, subTxt, skipLbl, skipRing, skipBtn);
+            ctrl.WireReferences(cutscenes, pauseGameplay, overlay, videoRaw, fallbackImg, titleBanner, subTxt, skipLbl, skipRing, skipBtn, frontImg);
             return ctrl;
         }
 
@@ -603,17 +781,19 @@ namespace BloodDebt.Editor
             CreateSpriteBox(box.transform, "GalleryDivider", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -72f), new Vector2(620f, 14f), dividerSprite, Image.Type.Simple, Color.white);
             TextMeshProUGUI summaryTxt = CreateTmpText(box.transform, "GallerySummary", "", 16, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(24f, -108f), new Vector2(-24f, -78f), TextAlignmentOptions.Center, parchment, cjkFont);
 
-            var cardBtns = new Button[6];
-            var cardThumbs = new Image[6];
-            var cardTitles = new TextMeshProUGUI[6];
-            var cardBadges = new TextMeshProUGUI[6];
+            int cardCount = cutscenes != null && cutscenes.Length > 0 ? cutscenes.Length : MetaSaveService.ActiveCutsceneCount;
+            var cardBtns = new Button[cardCount];
+            var cardThumbs = new Image[cardCount];
+            var cardTitles = new TextMeshProUGUI[cardCount];
+            var cardBadges = new TextMeshProUGUI[cardCount];
 
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < cardCount; i++)
             {
-                int col = i % 3;
-                int row = i / 3;
-                float ax = 0.19f + col * 0.31f;
-                float ay = 0.65f - row * 0.32f;
+                bool secondRow = i >= 3;
+                float ax = secondRow
+                    ? (cardCount == 5 ? (0.345f + (i - 3) * 0.31f) : (0.19f + (i - 3) * 0.31f))
+                    : (0.19f + i * 0.31f);
+                float ay = secondRow ? 0.33f : 0.65f;
                 var cardGo = CreateSpriteBox(box.transform, $"GalleryCard_{i}", new Vector2(ax, ay), new Vector2(ax, ay), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(400f, 240f), cardSprite, Image.Type.Sliced, Color.white);
                 var btn = cardGo.AddComponent<Button>();
                 btn.targetGraphic = cardGo.GetComponent<Image>();

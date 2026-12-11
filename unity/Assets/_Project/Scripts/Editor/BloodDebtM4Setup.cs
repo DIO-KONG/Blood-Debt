@@ -496,15 +496,15 @@ namespace BloodDebt.Editor
                 E("INTRO_02", BarkSpeaker.Viego,
                     "「多美妙的恨意……带我走进那座回廊吧，猎人，我的王后<b>伊苏尔德</b>还等在血泊里。」",
                     "\"What exquisite hatred... Carry me into those halls, hunter. My queen, <b>Isolde</b>, still waits in the blood.\""),
-                E("STAGE_T01_ENTER", BarkSpeaker.Mordecai,
-                    "「铁闸当年落在这里。今晚，我来讨账。」",
-                    "\"The iron gate dropped right here. Tonight, I collect.\""),
-                E("STAGE_T02_ENTER", BarkSpeaker.Viego,
-                    "「真怀念这座回廊的石味……可那群叛徒，竟把我的王座擦得这么脏。」",
-                    "\"How I missed the stone of these cloisters... yet those traitors have sullied my throne.\""),
                 E("STAGE_T03_ENTER", BarkSpeaker.Mordecai,
-                    "「你被钉死的地方就在下面。别急，他们一个都逃不掉。」",
-                    "\"The vault where they nailed you down lies below. Patience—none of them leave alive.\""),
+                    "「古王被圣银钉死在这里。放血醒王，讨第一笔账。」",
+                    "\"The old king lay nailed beneath these vaults. Spill blood, awaken the pact.\""),
+                E("STAGE_T02_ENTER", BarkSpeaker.Viego,
+                    "「真怀念这座钟楼回廊……可那群叛徒，曾在此将伊苏尔德推入血泊。」",
+                    "\"How I remember these belfry stones... where traitors spilled Isolde's blood.\""),
+                E("STAGE_T01_ENTER", BarkSpeaker.Mordecai,
+                    "「外城铁闸就在眼前。康拉德与大主教的血账，就在今夜算清。」",
+                    "\"The outer iron portcullis stands ahead. Tonight, Konrad and Valerius pay in full.\""),
 
                 // GDD Vol.1 §7.2 Micro-Barks (12s cooldown)
                 E("BARK_DEBT_READY_01", BarkSpeaker.Viego,
@@ -581,18 +581,18 @@ namespace BloodDebt.Editor
                 // MainMenu (100% Pure Chinese / Pure English)
                 E("MENU_TITLE", BarkSpeaker.None, "血   债", "BLOOD DEBT"),
                 E("MENU_SUBTITLE", BarkSpeaker.None, "—— 卡斯坦因血夜讨债录 ——", "— VENGEANCE OF HOUSE VON CARSTEIN —"),
-                E("MENU_MODE_FULL", BarkSpeaker.None, "完整三幕征途（外城 → 要塞 → 地窖）", "Full Three-Act Pilgrimage (Wall → Fortress → Crypt)"),
+                E("MENU_MODE_FULL", BarkSpeaker.None, "完整三幕征途（地窖 → 要塞 → 外城）", "Full Three-Act Pilgrimage (Crypt → Fortress → Outer Wall)"),
                 E("MENU_MODE_SHOWCASE", BarkSpeaker.None, "单幕试炼模式", "Single-Act Trial Mode"),
-                E("MENU_THEME_01", BarkSpeaker.None, "第一幕 · 雨夜外城", "Act I · Rain-Swept Outer Wall"),
+                E("MENU_THEME_01", BarkSpeaker.None, "第一幕 · 炼金地窖", "Act I · Alchemical Crypt"),
                 E("MENU_THEME_02", BarkSpeaker.None, "第二幕 · 血染要塞", "Act II · Crimson Fortress"),
-                E("MENU_THEME_03", BarkSpeaker.None, "第三幕 · 炼金地窖", "Act III · Alchemical Crypt"),
+                E("MENU_THEME_03", BarkSpeaker.None, "第三幕 · 雨夜外城", "Act III · Rain-Swept Outer Wall"),
                 E("MENU_SEED_LABEL", BarkSpeaker.None, "命定火印：", "Fate Seed:"),
                 E("MENU_SEED_PLACEHOLDER", BarkSpeaker.None, "输入数字火印…", "Enter numeric seed..."),
                 E("MENU_RANDOM_SEED", BarkSpeaker.None, "重铸", "Roll"),
                 E("MENU_START_GAME", BarkSpeaker.None, "踏入血夜 · 开启征途", "Enter the Blood Night"),
                 E("MENU_QUIT_GAME", BarkSpeaker.None, "暂离尘世", "Quit"),
                 E("MENU_LANG_BTN", BarkSpeaker.None, "界面语言：简体中文", "Language: English"),
-                E("MENU_SUMMARY_FULL", BarkSpeaker.None, "当前征途：完整三幕（雨夜外城 → 血染要塞 → 炼金地窖）  ｜  火印：{0}", "Pilgrimage: Full Three-Act Run (Outer Wall → Fortress → Crypt)  |  Seed: {0}"),
+                E("MENU_SUMMARY_FULL", BarkSpeaker.None, "当前征途：完整三幕（炼金地窖 → 血染要塞 → 雨夜外城）  ｜  火印：{0}", "Pilgrimage: Full Three-Act Run (Crypt → Fortress → Outer Wall)  |  Seed: {0}"),
                 E("MENU_SUMMARY_SHOWCASE", BarkSpeaker.None, "当前征途：单幕试炼（{0}）  ｜  火印：{1}", "Pilgrimage: Single-Act Trial ({0})  |  Seed: {1}"),
 
                 // HUD (100% Pure Chinese / Pure English)
@@ -643,7 +643,7 @@ namespace BloodDebt.Editor
                 // Runtime Prompts
                 E("MODE_FULL_SHORT", BarkSpeaker.None, "完整三幕征途", "Full 3-Act Run"),
                 E("MODE_SHOWCASE_SHORT", BarkSpeaker.None, "单幕试炼", "Trial Showcase"),
-                E("ACT_01_NAME", BarkSpeaker.None, "第一幕 · 雨夜外城", "Act I · Outer Wall"),
+                E("ACT_01_NAME", BarkSpeaker.None, "第一幕 · 炼金地窖", "Act I · Alchemical Crypt"),
                 E("PROMPT_RUN_START_FMT", BarkSpeaker.None, "{0} · {1}（火印 {2}）", "{0} · {1} (Seed {2})"),
                 E("PROMPT_STAGE_ENTER", BarkSpeaker.None, "踏入雾门 · 进入 {0}（第 {1}/{2} 幕）", "Crossed Mist Gate · {0} ({1}/{2})"),
                 E("PROMPT_VICTORY", BarkSpeaker.None, "圣油重燃 · 终结血债征途！按【R】开启新一轮征战", "Sacred Oil Relit · Blood Debt Settled! Press [R] to Restart"),
@@ -1192,18 +1192,19 @@ namespace BloodDebt.Editor
             scaler.matchWidthOrHeight = 0.5f;
             canvasGo.AddComponent<GraphicRaycaster>();
 
-            // Gothic Cathedral Backdrop from t01 parallax artwork + abyssal darkness veil
+            // Gothic CG Backdrop from MenuLoop artwork + subtle dark veil so CG stands out clearly
             CreateUiPanel(canvasGo.transform, "BgBackdrop", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.020f, 0.016f, 0.024f, 1f));
-            Sprite farBgSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Tilesets/t01_outer_wall/parallax_far.png");
+            Sprite farBgSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/CutsceneSlides/menu.jpg");
+            if (farBgSp == null) farBgSp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Tilesets/t01_outer_wall/parallax_far.png");
             if (farBgSp != null)
             {
-                var artBg = CreateUiSpriteBox(canvasGo.transform, "BackdropArtwork", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, farBgSp, UnityEngine.UI.Image.Type.Simple, new Color(0.56f, 0.54f, 0.62f, 0.95f));
+                var artBg = CreateUiSpriteBox(canvasGo.transform, "BackdropArtwork", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, farBgSp, UnityEngine.UI.Image.Type.Simple, new Color(0.92f, 0.90f, 0.94f, 1f));
                 artBg.GetComponent<UnityEngine.UI.Image>().preserveAspect = false;
             }
-            CreateUiPanel(canvasGo.transform, "BgVeil", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.02f, 0.01f, 0.02f, 0.38f));
+            CreateUiPanel(canvasGo.transform, "BgVeil", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0.02f, 0.01f, 0.02f, 0.22f));
 
             // Center Reliquary Panel (9-sliced wrought iron & tarnished brass)
-            var panel = CreateUiSpriteBox(canvasGo.transform, "MenuPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1140f, 790f), uiKit.Panel, UnityEngine.UI.Image.Type.Sliced, new Color(0.96f, 0.94f, 0.92f, 0.96f));
+            var panel = CreateUiSpriteBox(canvasGo.transform, "MenuPanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1140f, 790f), uiKit.Panel, UnityEngine.UI.Image.Type.Sliced, new Color(0.96f, 0.94f, 0.92f, 0.80f));
 
             UnityEngine.UI.Button langBtn = CreateGothicButton(canvasGo.transform, "BtnLangToggle", "界面语言：简体中文", 20, new Vector2(0.87f, 0.93f), new Vector2(310f, 54f), uiKit.BtnDark, new Color(0.92f, 0.88f, 0.80f, 1f), cjkFont, out TextMeshProUGUI langLbl);
 
@@ -1216,15 +1217,15 @@ namespace BloodDebt.Editor
 
             CreateUiSpriteBox(panel.transform, "TitleDivider", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -150f), new Vector2(620f, 18f), uiKit.Divider, UnityEngine.UI.Image.Type.Simple, new Color(1f, 0.95f, 0.90f, 0.95f));
 
-            TextMeshProUGUI summaryTxt = CreateTmpText(panel.transform, "ModeSummary", "当前征途：完整三幕（雨夜外城 → 血染要塞 → 炼金地窖）", 21, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(40f, -206f), new Vector2(-40f, -162f), TextAlignmentOptions.Center, parchmentColor, cjkFont);
+            TextMeshProUGUI summaryTxt = CreateTmpText(panel.transform, "ModeSummary", "当前征途：完整三幕（炼金地窖 → 血染要塞 → 雨夜外城）", 21, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(40f, -206f), new Vector2(-40f, -162f), TextAlignmentOptions.Center, parchmentColor, cjkFont);
 
-            UnityEngine.UI.Button fullBtn = CreateGothicButton(panel.transform, "BtnFullRun", "完整三幕征途（外城 → 要塞 → 地窖）", 21, new Vector2(0.28f, 0.68f), new Vector2(460f, 68f), uiKit.BtnCrimson, parchmentColor, cjkFont, out TextMeshProUGUI fullLbl);
+            UnityEngine.UI.Button fullBtn = CreateGothicButton(panel.transform, "BtnFullRun", "完整三幕征途（地窖 → 要塞 → 外城）", 21, new Vector2(0.28f, 0.68f), new Vector2(460f, 68f), uiKit.BtnCrimson, parchmentColor, cjkFont, out TextMeshProUGUI fullLbl);
             UnityEngine.UI.Button showcaseBtn = CreateGothicButton(panel.transform, "BtnShowcase", "单幕试炼模式", 21, new Vector2(0.72f, 0.68f), new Vector2(460f, 68f), uiKit.BtnDark, parchmentColor, cjkFont, out TextMeshProUGUI showcaseLbl);
 
             var themeGroup = CreateUiPanel(panel.transform, "ShowcaseThemeGroup", new Vector2(0.5f, 0.56f), new Vector2(0.5f, 0.56f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(980f, 68f), new Color(0f, 0f, 0f, 0f));
             var themeBtns = new UnityEngine.UI.Button[3];
             var themeLbls = new TextMeshProUGUI[3];
-            string[] themeNames = { "第一幕 · 雨夜外城", "第二幕 · 血染要塞", "第三幕 · 炼金地窖" };
+            string[] themeNames = { "第一幕 · 炼金地窖", "第二幕 · 血染要塞", "第三幕 · 雨夜外城" };
             for (int i = 0; i < 3; i++)
             {
                 float ax = 0.17f + i * 0.33f;

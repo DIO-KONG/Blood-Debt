@@ -192,16 +192,16 @@ namespace BloodDebt.Editor
             RelicHazardZone zonePrefab = BuildRelicHazardZonePrefab(unlitMat);
             WireRelicsOntoPlayerPrefab(relicConfigs, wavePrefab, zonePrefab);
 
-            // 6. Build 3 ThemeConfigSO assets (T01, T02, T03): restrained Mordecai background light + classic 39036db Viego horror contrast
-            ThemeConfigSO t01 = BuildThemeConfig(
-                "T01_OuterWall",
-                ThemeId.T01_OuterWall,
-                "t01_outer_wall",
-                "第一幕 · 雨夜外城",
-                "Act I · Rain-Swept Outer Wall",
-                new Color(0.014f, 0.017f, 0.028f, 1f),
-                new Color(0.58f, 0.65f, 0.80f, 1f), 0.115f,
-                new Color(0.62f, 0.22f, 0.30f, 1f), 0.085f,
+            // 6. Build 3 ThemeConfigSO assets (Act I Crypt -> Act II Fortress -> Act III Outer Wall):
+            ThemeConfigSO t03 = BuildThemeConfig(
+                "T03_AlchemicalCrypt",
+                ThemeId.T03_AlchemicalCrypt,
+                "t03_alchemical_crypt",
+                "第一幕 · 炼金地窖",
+                "Act I · Alchemical Crypt",
+                new Color(0.009f, 0.017f, 0.016f, 1f),
+                new Color(0.50f, 0.66f, 0.60f, 1f), 0.115f,
+                new Color(0.58f, 0.20f, 0.34f, 1f), 0.085f,
                 40f, 45f, 95f, 35f, 75f, 340f);
 
             ThemeConfigSO t02 = BuildThemeConfig(
@@ -215,18 +215,18 @@ namespace BloodDebt.Editor
                 new Color(0.68f, 0.18f, 0.26f, 1f), 0.080f,
                 48f, 55f, 120f, 45f, 90f, 440f);
 
-            ThemeConfigSO t03 = BuildThemeConfig(
-                "T03_AlchemicalCrypt",
-                ThemeId.T03_AlchemicalCrypt,
-                "t03_alchemical_crypt",
-                "第三幕 · 炼金地窖",
-                "Act III · Alchemical Crypt",
-                new Color(0.009f, 0.017f, 0.016f, 1f),
-                new Color(0.50f, 0.66f, 0.60f, 1f), 0.100f,
-                new Color(0.58f, 0.20f, 0.34f, 1f), 0.075f,
+            ThemeConfigSO t01 = BuildThemeConfig(
+                "T01_OuterWall",
+                ThemeId.T01_OuterWall,
+                "t01_outer_wall",
+                "第三幕 · 雨夜外城",
+                "Act III · Rain-Swept Outer Wall",
+                new Color(0.014f, 0.017f, 0.028f, 1f),
+                new Color(0.58f, 0.65f, 0.80f, 1f), 0.100f,
+                new Color(0.62f, 0.22f, 0.30f, 1f), 0.075f,
                 60f, 65f, 150f, 55f, 110f, 550f);
 
-            ThemeConfigSO[] allThemes = { t01, t02, t03 };
+            ThemeConfigSO[] allThemes = { t03, t02, t01 };
 
             // 7. Build Boot.unity, MainMenu.unity & upgrade Gameplay_Run.unity with Altar UI + multi-theme Session
             BuildBootScene();

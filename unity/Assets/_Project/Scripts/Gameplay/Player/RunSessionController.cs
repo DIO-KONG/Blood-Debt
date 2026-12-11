@@ -28,10 +28,11 @@ namespace BloodDebt.Gameplay.Player
         public int TotalStages => ActiveMode == RunGameMode.SingleStageShowcase ? 1 : (themeConfigs != null && themeConfigs.Length > 0 ? themeConfigs.Length : 1);
         public ThemeConfigSO CurrentThemeConfig { get; private set; }
 
-        private ThemeId _showcaseTheme = ThemeId.T01_OuterWall;
+        private ThemeId _showcaseTheme = ThemeId.T03_AlchemicalCrypt;
         private RunStatsTracker _statsTracker;
         private BossEncounterController _bossController;
         private bool _hasSettledCurrentRun;
+        private bool _hasPlayedOpeningThisSession;
 
         private void Awake()
         {
@@ -56,7 +57,7 @@ namespace BloodDebt.Gameplay.Player
             }
             else
             {
-                StartNewRun(RunLaunchConfig.DefaultSeed, RunGameMode.FullThreeThemeRun, ThemeId.T01_OuterWall);
+                StartNewRun(RunLaunchConfig.DefaultSeed, RunGameMode.FullThreeThemeRun, ThemeId.T03_AlchemicalCrypt);
             }
         }
 
@@ -91,7 +92,7 @@ namespace BloodDebt.Gameplay.Player
             StartNewRun(CurrentRunSeed, ActiveMode, _showcaseTheme);
         }
 
-        public void StartNewRun(int seed, RunGameMode mode, ThemeId showcaseTheme = ThemeId.T01_OuterWall)
+        public void StartNewRun(int seed, RunGameMode mode, ThemeId showcaseTheme = ThemeId.T03_AlchemicalCrypt)
         {
             ResolveSceneDependencies();
             CurrentRunSeed = seed;
@@ -110,6 +111,17 @@ namespace BloodDebt.Gameplay.Player
             }
 
             ThemeConfigSO firstTheme = ResolveThemeForStageIndex(0);
+            if (ActiveMode == RunGameMode.SingleStageShowcase && firstTheme != null && themeConfigs != null)
+            {
+                for (int i = 0; i < themeConfigs.Length; i++)
+                {
+                    if (themeConfigs[i] == firstTheme)
+                    {
+                        CurrentStageIndex = i;
+                        break;
+                    }
+                }
+            }
             CurrentThemeConfig = firstTheme;
             BuildActiveThemeStage(firstTheme);
 
@@ -121,7 +133,7 @@ namespace BloodDebt.Gameplay.Player
 
             ApplyThemePresentation(firstTheme);
             GameEventBus.RaiseThemeStageStarted(
-                firstTheme != null ? firstTheme.themeId : ThemeId.T01_OuterWall,
+                firstTheme != null ? firstTheme.themeId : ThemeId.T03_AlchemicalCrypt,
                 CurrentStageIndex,
                 TotalStages,
                 CurrentRunSeed);
@@ -133,6 +145,13 @@ namespace BloodDebt.Gameplay.Player
                 ? (LocalizationService.CurrentLanguage == GameLanguage.En ? firstTheme.displayNameEn : firstTheme.displayNameZh)
                 : LocalizationService.Get("ACT_01_NAME");
             GameEventBus.RaisePromptChanged(LocalizationService.Format("PROMPT_RUN_START_FMT", modeLabel, themeName, CurrentRunSeed), 4.0f);
+
+            if (ActiveMode == RunGameMode.FullThreeThemeRun && !_hasPlayedOpeningThisSession)
+            {
+                _hasPlayedOpeningThisSession = true;
+                MetaSaveService.MarkCutsceneUnlocked(CutsceneId.Opening);
+                GameEventBus.RaiseCutsceneRequested(CutsceneId.Opening, onlyIfVideoClipReady: true);
+            }
         }
 
         public bool AdvanceAfterAltar()
@@ -173,7 +192,7 @@ namespace BloodDebt.Gameplay.Player
                 {
                     CutsceneId stageCg = nextTheme.themeId == ThemeId.T02_BloodFortress
                         ? CutsceneId.Act2Fortress
-                        : (nextTheme.themeId == ThemeId.T03_AlchemicalCrypt ? CutsceneId.Act3Crypt : CutsceneId.Opening);
+                        : (nextTheme.themeId == ThemeId.T01_OuterWall ? CutsceneId.Act3Crypt : CutsceneId.Opening);
                     if (stageCg == CutsceneId.Act2Fortress || stageCg == CutsceneId.Act3Crypt)
                     {
                         MetaSaveService.MarkCutsceneUnlocked(stageCg);
@@ -316,12 +335,7 @@ namespace BloodDebt.Gameplay.Player
             if (phase == RunPhase.Victory)
             {
                 MetaSaveService.MarkCutsceneUnlocked(CutsceneId.EndingNormal);
-                bool trueEnd = ActiveMode == RunGameMode.FullThreeThemeRun && ActiveOathTier >= BloodOathCatalog.MaxOathTier;
-                if (trueEnd)
-                {
-                    MetaSaveService.MarkCutsceneUnlocked(CutsceneId.EndingTrue);
-                }
-                GameEventBus.RaiseCutsceneRequested(trueEnd ? CutsceneId.EndingTrue : CutsceneId.EndingNormal, onlyIfVideoClipReady: true);
+                GameEventBus.RaiseCutsceneRequested(CutsceneId.EndingNormal, onlyIfVideoClipReady: true);
             }
             GameEventBus.RaiseRunMetaSettled(settlement);
         }

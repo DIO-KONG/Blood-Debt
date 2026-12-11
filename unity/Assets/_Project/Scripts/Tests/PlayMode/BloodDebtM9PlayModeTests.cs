@@ -14,6 +14,7 @@ namespace BloodDebt.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = false;
             Time.timeScale = 1.0f;
             GameEventBus.SetGamePaused(false);
             LocalTimeScaleService.Reset();
@@ -27,8 +28,9 @@ namespace BloodDebt.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator MainMenuCodexAndGallery_NavigateTabsPlayKenBurnsFallbackCutsceneAndSkipCleanly()
+        public IEnumerator MainMenuCodexGalleryAndBackdrop_SwitchBetweenPreClearAndPostClearTakeover()
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = false;
             MetaSaveService.SetDiskPersistenceEnabledForTests(false);
             MetaSaveService.ResetProfileForTests();
             SettingsService.SetDiskPersistenceEnabledForTests(false);
@@ -46,6 +48,8 @@ namespace BloodDebt.Tests.PlayMode
             Assert.IsNotNull(codex);
             Assert.IsNotNull(gallery);
             Assert.IsNotNull(cgPlayer);
+            Assert.IsFalse(backdrop.IsShowingPostClearBackdrop, "Fresh profile must display pre-clear menu backdrop.");
+            Assert.AreEqual("menu", backdrop.ActiveBackdropSprite.name);
 
             // 1. Codex: open, switch all 4 tabs & entries cleanly, then close
             codex.Open();
@@ -62,7 +66,7 @@ namespace BloodDebt.Tests.PlayMode
             yield return null;
             Assert.IsFalse(codex.IsOpen);
 
-            // 2. Gallery: open & play CG_01_Opening (falls back cleanly to Ken Burns if no .mp4 present)
+            // 2. Gallery: play CG_01_Opening multi-slide sequence & toggle language mid-cutscene
             gallery.Open();
             yield return null;
             Assert.IsTrue(gallery.IsOpen);
@@ -70,23 +74,30 @@ namespace BloodDebt.Tests.PlayMode
             yield return null;
 
             Assert.IsTrue(cgPlayer.IsPlaying, "CutscenePlayerController must play Opening reel from Gallery.");
+            Assert.IsTrue(cgPlayer.IsUsingSlideSequence, "Opening reel must play multi-slide CG sequence.");
             Assert.AreEqual(CutsceneId.Opening, cgPlayer.ActiveCutsceneId);
 
-            // Toggle language mid-cutscene -> zero errors
             LocalizationService.SetLanguage(GameLanguage.En);
             yield return null;
             LocalizationService.SetLanguage(GameLanguage.ZhHans);
 
             cgPlayer.SkipImmediate();
             yield return null;
-            Assert.IsFalse(cgPlayer.IsPlaying, "SkipImmediate must end cutscene cleanly.");
+            Assert.IsFalse(cgPlayer.IsPlaying);
             gallery.Close();
-            Assert.IsFalse(gallery.IsOpen);
+
+            // 3. Clearing campaign permanently switches MainMenu backdrop to ending_viego_killed_mordcai
+            MetaSaveService.MarkCutsceneUnlocked(CutsceneId.EndingNormal);
+            yield return null;
+            Assert.IsTrue(MetaSaveService.HasClearedCampaign);
+            Assert.IsTrue(backdrop.IsShowingPostClearBackdrop, "Post-clear campaign must replace MainMenu backdrop.");
+            Assert.AreEqual("ending_viego_killed_mordcai", backdrop.ActiveBackdropSprite.name);
         }
 
         [UnityTest]
-        public IEnumerator GameplayCutscenePlayer_UnlocksCutscenesOnStageTransitionAndPausesCleanlyOnManualPlay()
+        public IEnumerator FullCampaignCgFlow_PlaysOpeningAct2StrobeAct3AndSingleEndingThenReplacesMenuBackdrop()
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = false;
             MetaSaveService.SetDiskPersistenceEnabledForTests(false);
             MetaSaveService.ResetProfileForTests();
             SettingsService.SetDiskPersistenceEnabledForTests(false);
@@ -96,36 +107,60 @@ namespace BloodDebt.Tests.PlayMode
             AsyncOperation op = SceneManager.LoadSceneAsync("Gameplay_Run", LoadSceneMode.Single);
             while (!op.isDone) yield return null;
             yield return null;
-            yield return new WaitForFixedUpdate();
 
             RunSessionController session = Object.FindAnyObjectByType<RunSessionController>();
-            IntroSequencePresenter intro = Object.FindAnyObjectByType<IntroSequencePresenter>();
             CutscenePlayerController cgPlayer = Object.FindAnyObjectByType<CutscenePlayerController>(FindObjectsInactive.Include);
-
             Assert.IsNotNull(session);
             Assert.IsNotNull(cgPlayer);
-            if (intro != null && intro.IsIntroActive) intro.SkipIntro();
 
-            Assert.IsFalse(MetaSaveService.IsCutsceneUnlocked(CutsceneId.Act2Fortress));
-
-            // Advance from Act I -> Act II unlocks Act2Fortress in MetaSaveService
-            Assert.IsTrue(session.AdvanceAfterAltar());
-            yield return null;
-            Assert.IsTrue(MetaSaveService.IsCutsceneUnlocked(CutsceneId.Act2Fortress),
-                "Advancing into Act II must unlock CutsceneId.Act2Fortress.");
-
-            // Play Act2Fortress explicitly on Gameplay_Run -> freezes Time.timeScale & restores cleanly on skip
-            Assert.IsTrue(cgPlayer.PlayCutsceneById(CutsceneId.Act2Fortress));
-            yield return null;
-            Assert.IsTrue(cgPlayer.IsPlaying);
+            // 1. Before Act I (Crypt): Opening CG auto-plays & freezes gameplay cleanly
+            Assert.IsTrue(cgPlayer.IsPlaying, "Launching FullThreeThemeRun must auto-play Act I Opening CG.");
+            Assert.IsTrue(cgPlayer.IsUsingSlideSequence);
+            Assert.AreEqual(CutsceneId.Opening, cgPlayer.ActiveCutsceneId);
+            Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, session.Stitcher.CurrentThemeId, "Act I must be Alchemical Crypt.");
             Assert.AreEqual(0f, Time.timeScale, 0.01f);
-            Assert.IsTrue(GameEventBus.IsGamePaused);
-
             cgPlayer.SkipImmediate();
             yield return null;
-            Assert.IsFalse(cgPlayer.IsPlaying);
             Assert.AreEqual(1.0f, Time.timeScale, 0.01f);
-            Assert.IsFalse(GameEventBus.IsGamePaused);
+
+            // 2. Act I -> Act II (Fortress): Act II madness strobe CG auto-plays
+            Assert.IsTrue(session.AdvanceAfterAltar());
+            yield return null;
+            Assert.AreEqual(ThemeId.T02_BloodFortress, session.Stitcher.CurrentThemeId);
+            Assert.IsTrue(cgPlayer.IsPlaying);
+            Assert.AreEqual(CutsceneId.Act2Fortress, cgPlayer.ActiveCutsceneId);
+            Assert.IsTrue(MetaSaveService.IsCutsceneUnlocked(CutsceneId.Act2Fortress));
+            cgPlayer.SkipImmediate();
+            yield return null;
+
+            // 3. Act II -> Act III (Outer Wall): Act III outer portcullis CG auto-plays
+            Assert.IsTrue(session.AdvanceAfterAltar());
+            yield return null;
+            Assert.AreEqual(ThemeId.T01_OuterWall, session.Stitcher.CurrentThemeId, "Act III must be Outer Wall.");
+            Assert.IsTrue(cgPlayer.IsPlaying);
+            Assert.AreEqual(CutsceneId.Act3Crypt, cgPlayer.ActiveCutsceneId);
+            Assert.IsTrue(MetaSaveService.IsCutsceneUnlocked(CutsceneId.Act3Crypt));
+            cgPlayer.SkipImmediate();
+            yield return null;
+
+            // 4. Victory triggers single ending (EndingNormal) and unlocks MainMenu takeover
+            session.Player.CompleteFinalVictory();
+            yield return null;
+            Assert.IsTrue(cgPlayer.IsPlaying);
+            Assert.AreEqual(CutsceneId.EndingNormal, cgPlayer.ActiveCutsceneId);
+            Assert.IsTrue(MetaSaveService.HasClearedCampaign);
+            cgPlayer.SkipImmediate();
+            yield return null;
+            Assert.AreEqual(1.0f, Time.timeScale, 0.01f);
+
+            // 5. Return to MainMenu verifies ending_viego_killed_mordcai backdrop is active
+            AsyncOperation menuOp = SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Single);
+            while (!menuOp.isDone) yield return null;
+            yield return null;
+            MenuBackdropVideoController backdrop = Object.FindAnyObjectByType<MenuBackdropVideoController>();
+            Assert.IsNotNull(backdrop);
+            Assert.IsTrue(backdrop.IsShowingPostClearBackdrop);
+            Assert.AreEqual("ending_viego_killed_mordcai", backdrop.ActiveBackdropSprite.name);
         }
     }
 }

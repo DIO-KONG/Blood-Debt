@@ -8,8 +8,8 @@ namespace BloodDebt.Gameplay.Enemies
 {
     /// <summary>
     /// Tracks the named Act Boss encounter inside the EliteArena chunk of each Act:
-    /// Act I (Gavin, Warden of the Portcullis), Act II (Twin Wardens of the Cloister),
-    /// Act III (Konrad von Draken, Rebel Commander). Drives top Boss HUD, Phase 2 summons/enrage, and gold bounty.
+    /// Act I Crypt (Gavin, Warden of the Crypt), Act II Fortress (Twin Wardens of the Cloister),
+    /// Act III Outer Wall (Konrad von Draken, Rebel Commander). Drives top Boss HUD, Phase 2 summons/enrage, and gold bounty.
     /// </summary>
     public class BossEncounterController : MonoBehaviour
     {
@@ -101,10 +101,10 @@ namespace BloodDebt.Gameplay.Enemies
 
             switch (_themeId)
             {
-                case ThemeId.T01_OuterWall:
-                    _titleKey = "BOSS_T01_TITLE";
-                    _subtitleKey = "BOSS_T01_SUBTITLE";
-                    _p2BarkKey = "BOSS_T01_P2_BARK";
+                case ThemeId.T03_AlchemicalCrypt:
+                    _titleKey = "BOSS_T03_TITLE";
+                    _subtitleKey = "BOSS_T03_SUBTITLE";
+                    _p2BarkKey = "BOSS_T03_P2_BARK";
                     break;
                 case ThemeId.T02_BloodFortress:
                     _titleKey = "BOSS_T02_TITLE";
@@ -112,9 +112,9 @@ namespace BloodDebt.Gameplay.Enemies
                     _p2BarkKey = "BOSS_T02_P2_BARK";
                     break;
                 default:
-                    _titleKey = "BOSS_T03_TITLE";
-                    _subtitleKey = "BOSS_T03_SUBTITLE";
-                    _p2BarkKey = "BOSS_T03_P2_BARK";
+                    _titleKey = "BOSS_T01_TITLE";
+                    _subtitleKey = "BOSS_T01_SUBTITLE";
+                    _p2BarkKey = "BOSS_T01_P2_BARK";
                     break;
             }
 
@@ -129,11 +129,11 @@ namespace BloodDebt.Gameplay.Enemies
                 if (enemy == null || enemy.Config == null) continue;
 
                 string eid = enemy.Config.entityId;
-                bool isBossMember = eid == "blood_knight" || (_themeId != ThemeId.T01_OuterWall && eid == "blood_priest");
+                bool isBossMember = eid == "blood_knight" || (_themeId == ThemeId.T02_BloodFortress && eid == "blood_priest");
                 if (!isBossMember) continue;
 
                 float scaleFactor = eid == "blood_knight"
-                    ? (_themeId == ThemeId.T03_AlchemicalCrypt ? 1.20f : 1.14f)
+                    ? (_themeId == ThemeId.T01_OuterWall ? 1.20f : 1.14f)
                     : 1.10f;
                 Vector3 sc = eGo.transform.localScale;
                 float sign = sc.x < 0f ? -1f : 1f;
@@ -180,7 +180,7 @@ namespace BloodDebt.Gameplay.Enemies
 
             if (!IsPhase2Triggered)
             {
-                float threshold = _themeId == ThemeId.T03_AlchemicalCrypt ? 0.50f : 0.55f;
+                float threshold = _themeId == ThemeId.T01_OuterWall ? 0.50f : 0.55f;
                 bool halfHp = hpSum <= _maxCombinedHp * threshold;
                 bool twinDown = _bossActors.Count > 1 && aliveCount < _bossActors.Count;
                 if (halfHp || twinDown)
@@ -227,20 +227,20 @@ namespace BloodDebt.Gameplay.Enemies
                 EnemyBase actor = _bossActors[i];
                 if (actor != null && actor.IsAlive)
                 {
-                    float shieldFrac = _themeId == ThemeId.T03_AlchemicalCrypt ? 0.18f : 0.14f;
-                    float spdMult = _themeId == ThemeId.T01_OuterWall ? 1.22f : 1.28f;
+                    float shieldFrac = _themeId == ThemeId.T01_OuterWall ? 0.18f : 0.14f;
+                    float spdMult = _themeId == ThemeId.T03_AlchemicalCrypt ? 1.22f : 1.28f;
                     actor.ApplyBloodPriestBuff(shieldFrac, spdMult, 10f);
                 }
             }
 
             if (_stitcher != null)
             {
-                if (_themeId == ThemeId.T01_OuterWall)
+                if (_themeId == ThemeId.T03_AlchemicalCrypt)
                 {
                     _stitcher.SpawnReinforcementEnemy("blood_thrall", new Vector3(_arenaMinX + 5.5f, _arenaFloorY, 0f), _themeConfig);
                     _stitcher.SpawnReinforcementEnemy("blood_thrall", new Vector3(_arenaMaxX - 5.5f, _arenaFloorY, 0f), _themeConfig);
                 }
-                else if (_themeId == ThemeId.T03_AlchemicalCrypt)
+                else if (_themeId == ThemeId.T01_OuterWall)
                 {
                     _stitcher.SpawnReinforcementEnemy("blood_thrall", new Vector3(_arenaMinX + 6.0f, _arenaFloorY, 0f), _themeConfig);
                     _stitcher.SpawnReinforcementEnemy("blood_bat", new Vector3(_arenaCenterX - 3.5f, _arenaFloorY + 4.5f, 0f), _themeConfig);

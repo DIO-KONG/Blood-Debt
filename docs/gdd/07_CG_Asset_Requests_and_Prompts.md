@@ -1,6 +1,16 @@
 # 《血债》（*Blood Debt*）第 07 卷：全屏 16:9 叙事插画淡入淡出过场规范与提示词手册（Google Flow × Nano Banana 3）
 
-> **文档定位**：本手册彻底淘汰了易崩坏的 AI 视频与局促的漫画分格拼页，正式确立 **M9 全屏 `16:9` 暗黑哥特叙事插画 · 淡入淡出序列演出（Fade-In / Crossfade Slideshow）** 方案——对标 *Elden Ring* 开场静画、*Darkest Dungeon* 序幕画卷与 *Blasphemous* 祭坛叙事演出。  
+> [!IMPORTANT]
+> **✅ 定稿接入实录（2026-12-11 · 全 12 张实拍 CG 已实装至 Unity 并验收全绿）**
+> 1. **主菜单背景与通关接管（`CG_00_MenuLoop`）**：常态展示 `design/raw_assets/CG/menu.jpg`；通关唯一终局后**永久替换为主菜单背景 `ending_viego_killed_mordcai.jpg`**（佛耶戈夺舍莫德凯降临）。
+> 2. **三幕关卡顺序对调（第一幕 ↔ 第三幕）**：调整为 **`第一幕 炼金地窖 (T03)` $\rightarrow$ `第二幕 血染要塞 (T02)` $\rightarrow$ `第三幕 雨夜外城 (T01)`**，匹配完整的“地窖血契醒王 $\rightarrow$ 钟楼回忆狂乱 $\rightarrow$ 外城铁闸讨债 $\rightarrow$ 古王夺舍降世”剧情闭环。
+> 3. **全流程 5 幕 CG 实装编排**：
+>    - **第一幕前（`CG_01_Opening`）**：`king_tomb.jpg` $\rightarrow$ `Mordecai_found_the_tomb.jpg` $\rightarrow$ `feed_blood.jpg` $\rightarrow$ `contract.jpg`（4 幕平滑淡入淡出）。
+>    - **第二幕前（`CG_02_Act2Fortress`）**：以 **`towwer_entence.jpg` ↔ `queue_dead.jpg` 高频交替闪烁＋穿插 `menu.jpg` 闪屏＋屏震**演绎佛耶戈精神分裂与狂乱，最后定格于 `viego_visiting_his_sad_place.jpg`（11 拍节奏）。
+>    - **第三幕前（`CG_03_Act3Crypt`）**：`mordcai_people_get_killed.jpg` $\rightarrow$ `mordcai_in_bodies.jpg` $\rightarrow$ `castle_entrence.jpg`（3 幕平滑淡入淡出）。
+>    - **唯一结局（`CG_04_EndingNormal`）**：`ending_viego_killed_mordcai.jpg`（血仇得报后佛耶戈彻底侵占莫德凯躯壳、踏入长夜搜寻伊苏尔德灵魂）。
+
+> **文档定位**（以下保留原提示词参考档案）：本手册正式确立 **M9 全屏 `16:9` 暗黑哥特叙事插画 · 淡入淡出序列演出（Fade-In / Crossfade Slideshow）** 方案——对标 *Elden Ring* 开场静画、*Darkest Dungeon* 序幕画卷与 *Blasphemous* 祭坛叙事演出。  
 > **四大铁律**：
 > 1. **100% 统一 `16:9` 全屏画幅**：全部 18 张图片均为完整 `16:9` 宽银幕构图，导出无框 `.png` 至 `unity/Assets/_Project/Art/CutsceneSlides/`，Unity 以平滑淡入/交叉叠化（Crossfade）+ 极轻微推进运镜播放，不缩进任何窄格。
 > 2. **严禁正面怼脸，角色只准“背面 / 侧背面 / 严格正侧面”**：用大远景背影与剪影侧面拉出古堡的压迫感与史诗感，完美呼应《血债》横版 2D 动作剪影美学。

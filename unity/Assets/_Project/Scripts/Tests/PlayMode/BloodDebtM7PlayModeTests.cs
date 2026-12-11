@@ -23,6 +23,7 @@ namespace BloodDebt.Tests.PlayMode
 
         private IEnumerator LoadGameplayRun(int seed = 20260701, int oathTier = 0)
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = true;
             SettingsService.SetDiskPersistenceEnabledForTests(false);
             SettingsService.MarkTutorialCompleted(true, save: false);
             GameEventBus.SetGamePaused(false);
@@ -58,6 +59,7 @@ namespace BloodDebt.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = false;
             Time.timeScale = 1.0f;
             GameEventBus.SetGamePaused(false);
             GameEventBus.SetLightingComparisonMode(false);

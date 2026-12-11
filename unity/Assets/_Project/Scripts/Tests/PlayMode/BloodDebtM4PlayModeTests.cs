@@ -27,9 +27,17 @@ namespace BloodDebt.Tests.PlayMode
         private MicroBarkPresenter _barks;
         private AltarDraftPresenter _altarUi;
 
-        private IEnumerator LoadGameplayRun(int seed = 20260320)
+        private IEnumerator LoadGameplayRun(int seed = 20260320, bool showcaseOuterWall = false)
         {
-            RunLaunchConfig.ConfigureFullRun(seed);
+            CutscenePlayerController.SuppressAutoPlayForTests = true;
+            if (showcaseOuterWall)
+            {
+                RunLaunchConfig.ConfigureShowcase(ThemeId.T01_OuterWall, seed);
+            }
+            else
+            {
+                RunLaunchConfig.ConfigureFullRun(seed);
+            }
             AsyncOperation op = SceneManager.LoadSceneAsync("Gameplay_Run", LoadSceneMode.Single);
             while (!op.isDone) yield return null;
             yield return null;
@@ -60,6 +68,7 @@ namespace BloodDebt.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = false;
             if (_input != null) _input.ClearSimulatedOverrides();
             LocalizationService.SetLanguage(GameLanguage.ZhHans);
             RunLaunchConfig.ResetToDefaults();
@@ -70,7 +79,7 @@ namespace BloodDebt.Tests.PlayMode
         [UnityTest]
         public IEnumerator LanternShatterLightingVolumeAndDualBgm_ProduceSharpAudiovisualContrast()
         {
-            yield return LoadGameplayRun();
+            yield return LoadGameplayRun(showcaseOuterWall: true);
 
             Assert.AreEqual(PlayerForm.Mordecai, _player.CurrentForm);
             Assert.Greater(_audio.HunterBgmWeight, _audio.ViegoBgmWeight, "Mordecai must favor Hunter BGM track.");

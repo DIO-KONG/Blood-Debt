@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: T03_AlchemicalCrypt
   m_EditorClassIdentifier: BloodDebt.Level::BloodDebt.Level.ThemeConfigSO
   themeId: 2
-  displayNameZh: "\u7B2C\u4E09\u5E55 \xB7 \u70BC\u91D1\u5730\u7A96"
-  displayNameEn: "Act III \xB7 Alchemical Crypt"
+  displayNameZh: "\u7B2C\u4E00\u5E55 \xB7 \u70BC\u91D1\u5730\u7A96"
+  displayNameEn: "Act I \xB7 Alchemical Crypt"
   parallaxFarSprite: {fileID: 21300000, guid: 1c79b233b3014416e98209c91101671a, type: 3}
   parallaxMidSprite: {fileID: 21300000, guid: 6c796f408f89d42568224f3526e2c470, type: 3}
   cameraBackgroundColor: {r: 0.009, g: 0.017, b: 0.016, a: 1}
   mordecaiAmbientColor: {r: 0.5, g: 0.66, b: 0.6, a: 1}
-  mordecaiAmbientIntensity: 0.1
+  mordecaiAmbientIntensity: 0.115
   viegoAmbientColor: {r: 0.58, g: 0.2, b: 0.34, a: 1}
-  viegoAmbientIntensity: 0.075
+  viegoAmbientIntensity: 0.085
   slotPools:
   - slotType: 0
     variantPrefabs:
@@ -53,14 +53,14 @@ MonoBehaviour:
     - {fileID: 7376608742605061093, guid: 8f6c1e4debffe40399c534bebc8b1b34, type: 3}
   enemyHpTable:
   - entityId: blood_thrall
-    maxHp: 60
+    maxHp: 40
   - entityId: inquisitor
-    maxHp: 65
+    maxHp: 45
   - entityId: silver_sentinel
-    maxHp: 150
+    maxHp: 95
   - entityId: blood_bat
-    maxHp: 55
+    maxHp: 35
   - entityId: blood_priest
-    maxHp: 110
+    maxHp: 75
   - entityId: blood_knight
-    maxHp: 550
+    maxHp: 340

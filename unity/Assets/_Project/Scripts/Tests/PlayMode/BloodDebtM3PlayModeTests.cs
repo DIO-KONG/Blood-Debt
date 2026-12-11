@@ -23,8 +23,9 @@ namespace BloodDebt.Tests.PlayMode
         private PlayerCombat _combat;
         private AltarDraftPresenter _altarUi;
 
-        private IEnumerator LoadGameplaySceneWithRun(int seed, RunGameMode mode, ThemeId showcaseTheme = ThemeId.T01_OuterWall)
+        private IEnumerator LoadGameplaySceneWithRun(int seed, RunGameMode mode, ThemeId showcaseTheme = ThemeId.T03_AlchemicalCrypt)
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = true;
             if (mode == RunGameMode.FullThreeThemeRun)
             {
                 RunLaunchConfig.ConfigureFullRun(seed);
@@ -61,6 +62,7 @@ namespace BloodDebt.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = false;
             if (_input != null) _input.ClearSimulatedOverrides();
             RunLaunchConfig.ResetToDefaults();
             LocalTimeScaleService.Reset();
@@ -202,7 +204,7 @@ namespace BloodDebt.Tests.PlayMode
             // 3. BloodKnight: Super Armor ignores normal stagger, heavy cleave
             BloodKnightAI knight = Object.FindAnyObjectByType<BloodKnightAI>();
             Assert.IsNotNull(knight, "Expected BloodKnightAI in EliteArena");
-            Assert.AreEqual(340f, knight.MaxHp, 0.5f);
+            Assert.AreEqual(550f, knight.MaxHp, 0.5f);
 
             _player.ForceSetStateForTest(10, 95f);
             _motor.ResetMotor(knight.transform.position + new Vector3(-1.9f, 0f, 0f), 1);
@@ -328,6 +330,7 @@ namespace BloodDebt.Tests.PlayMode
         [UnityTest]
         public IEnumerator BootToMainMenuToThreeThemeFullRun_TransitionsCleanlyThroughVictoryAndRestart()
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = true;
             // 1. Load Boot -> auto-transitions to MainMenu
             AsyncOperation bootOp = SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Single);
             while (!bootOp.isDone) yield return null;
@@ -355,7 +358,7 @@ namespace BloodDebt.Tests.PlayMode
             BindSceneActors();
             Assert.AreEqual(RunGameMode.FullThreeThemeRun, _session.ActiveMode);
             Assert.AreEqual(0, _session.CurrentStageIndex);
-            Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
+            Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _session.Stitcher.CurrentThemeId);
             Assert.AreEqual(991188, _session.CurrentRunSeed);
 
             // Grant gold & spend 2 bullets to verify gold persists AND Altar/Stage transition does NOT refill ammo
@@ -386,7 +389,7 @@ namespace BloodDebt.Tests.PlayMode
             Assert.IsNotNull(t02Knight);
             Assert.AreEqual(440f, t02Knight.MaxHp, 0.5f, "Theme 02 BloodKnight must scale to 440 HP.");
 
-            // Clear Act II Altar -> Act III Alchemical Crypt
+            // Clear Act II Altar -> Act III Outer Wall
             SacredAltar altar2 = Object.FindAnyObjectByType<SacredAltar>();
             _motor.ResetMotor(altar2.transform.position, 1);
             yield return new WaitForFixedUpdate();
@@ -398,14 +401,14 @@ namespace BloodDebt.Tests.PlayMode
             yield return new WaitForFixedUpdate();
 
             Assert.AreEqual(2, _session.CurrentStageIndex);
-            Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _session.Stitcher.CurrentThemeId);
+            Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
             Assert.AreEqual(RunPhase.Playing, _player.CurrentRunPhase);
             Assert.AreEqual(2, _player.RelicInventory.OwnedCount);
             BloodKnightAI t03Knight = Object.FindAnyObjectByType<BloodKnightAI>();
             Assert.IsNotNull(t03Knight);
-            Assert.AreEqual(550f, t03Knight.MaxHp, 0.5f, "Theme 03 BloodKnight must scale to 550 HP.");
+            Assert.AreEqual(550f, t03Knight.MaxHp, 0.5f, "Act III OuterWall BloodKnight must scale to 550 HP.");
 
-            // Clear Act III Altar -> Final Victory & clean [R] restart to Act I
+            // Clear Act III Altar -> Final Victory & clean [R] restart to Act I (Crypt)
             SacredAltar altar3 = Object.FindAnyObjectByType<SacredAltar>();
             _motor.ResetMotor(altar3.transform.position, 1);
             yield return new WaitForFixedUpdate();
@@ -417,14 +420,14 @@ namespace BloodDebt.Tests.PlayMode
 
             Assert.AreEqual(RunPhase.Victory, _player.CurrentRunPhase);
 
-            // Restart cleanly to Act I with zero gold & zero relics
+            // Restart cleanly to Act I (Crypt) with zero gold & zero relics
             _input.SimulatePress(PlayerInputCommand.Restart);
             yield return null;
             yield return new WaitForFixedUpdate();
 
             Assert.AreEqual(RunPhase.Playing, _player.CurrentRunPhase);
             Assert.AreEqual(0, _session.CurrentStageIndex);
-            Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
+            Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _session.Stitcher.CurrentThemeId);
             Assert.AreEqual(0, _player.Gold);
             Assert.AreEqual(0, _player.RelicInventory.OwnedCount);
         }

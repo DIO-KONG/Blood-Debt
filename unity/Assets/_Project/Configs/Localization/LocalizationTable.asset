@@ -21,18 +21,18 @@ MonoBehaviour:
     speaker: 2
     zh: "\u300C\u591A\u7F8E\u5999\u7684\u6068\u610F\u2026\u2026\u5E26\u6211\u8D70\u8FDB\u90A3\u5EA7\u56DE\u5ECA\u5427\uFF0C\u730E\u4EBA\uFF0C\u6211\u7684\u738B\u540E<b>\u4F0A\u82CF\u5C14\u5FB7</b>\u8FD8\u7B49\u5728\u8840\u6CCA\u91CC\u3002\u300D"
     en: '"What exquisite hatred... Carry me into those halls, hunter. My queen, <b>Isolde</b>, still waits in the blood."'
-  - key: STAGE_T01_ENTER
-    speaker: 1
-    zh: "\u300C\u94C1\u95F8\u5F53\u5E74\u843D\u5728\u8FD9\u91CC\u3002\u4ECA\u665A\uFF0C\u6211\u6765\u8BA8\u8D26\u3002\u300D"
-    en: '"The iron gate dropped right here. Tonight, I collect."'
-  - key: STAGE_T02_ENTER
-    speaker: 2
-    zh: "\u300C\u771F\u6000\u5FF5\u8FD9\u5EA7\u56DE\u5ECA\u7684\u77F3\u5473\u2026\u2026\u53EF\u90A3\u7FA4\u53DB\u5F92\uFF0C\u7ADF\u628A\u6211\u7684\u738B\u5EA7\u64E6\u5F97\u8FD9\u4E48\u810F\u3002\u300D"
-    en: '"How I missed the stone of these cloisters... yet those traitors have sullied my throne."'
   - key: STAGE_T03_ENTER
     speaker: 1
-    zh: "\u300C\u4F60\u88AB\u9489\u6B7B\u7684\u5730\u65B9\u5C31\u5728\u4E0B\u9762\u3002\u522B\u6025\uFF0C\u4ED6\u4EEC\u4E00\u4E2A\u90FD\u9003\u4E0D\u6389\u3002\u300D"
-    en: "\"The vault where they nailed you down lies below. Patience\u2014none of them leave alive.\""
+    zh: "\u300C\u53E4\u738B\u88AB\u5723\u94F6\u9489\u6B7B\u5728\u8FD9\u91CC\u3002\u653E\u8840\u9192\u738B\uFF0C\u8BA8\u7B2C\u4E00\u7B14\u8D26\u3002\u300D"
+    en: '"The old king lay nailed beneath these vaults. Spill blood, awaken the pact."'
+  - key: STAGE_T02_ENTER
+    speaker: 2
+    zh: "\u300C\u771F\u6000\u5FF5\u8FD9\u5EA7\u949F\u697C\u56DE\u5ECA\u2026\u2026\u53EF\u90A3\u7FA4\u53DB\u5F92\uFF0C\u66FE\u5728\u6B64\u5C06\u4F0A\u82CF\u5C14\u5FB7\u63A8\u5165\u8840\u6CCA\u3002\u300D"
+    en: '"How I remember these belfry stones... where traitors spilled Isolde''s blood."'
+  - key: STAGE_T01_ENTER
+    speaker: 1
+    zh: "\u300C\u5916\u57CE\u94C1\u95F8\u5C31\u5728\u773C\u524D\u3002\u5EB7\u62C9\u5FB7\u4E0E\u5927\u4E3B\u6559\u7684\u8840\u8D26\uFF0C\u5C31\u5728\u4ECA\u591C\u7B97\u6E05\u3002\u300D"
+    en: '"The outer iron portcullis stands ahead. Tonight, Konrad and Valerius pay in full."'
   - key: BARK_DEBT_READY_01
     speaker: 2
     zh: "\u300C\u54E6\u2026\u2026\u591A\u6D53\u7A20\u3001\u591A\u6EDA\u70EB\u7684\u8840\u6C14\u3002\u6211\u7684\u6307\u5C16\u5DF2\u7ECF\u5728\u53D1\u6296\u4E86\u3002\u300D"
@@ -139,24 +139,24 @@ MonoBehaviour:
     en: "\u2014 VENGEANCE OF HOUSE VON CARSTEIN \u2014"
   - key: MENU_MODE_FULL
     speaker: 0
-    zh: "\u5B8C\u6574\u4E09\u5E55\u5F81\u9014\uFF08\u5916\u57CE \u2192 \u8981\u585E \u2192 \u5730\u7A96\uFF09"
-    en: "Full Three-Act Pilgrimage (Wall \u2192 Fortress \u2192 Crypt)"
+    zh: "\u5B8C\u6574\u4E09\u5E55\u5F81\u9014\uFF08\u5730\u7A96 \u2192 \u8981\u585E \u2192 \u5916\u57CE\uFF09"
+    en: "Full Three-Act Pilgrimage (Crypt \u2192 Fortress \u2192 Outer Wall)"
   - key: MENU_MODE_SHOWCASE
     speaker: 0
     zh: "\u5355\u5E55\u8BD5\u70BC\u6A21\u5F0F"
     en: Single-Act Trial Mode
   - key: MENU_THEME_01
     speaker: 0
-    zh: "\u7B2C\u4E00\u5E55 \xB7 \u96E8\u591C\u5916\u57CE"
-    en: "Act I \xB7 Rain-Swept Outer Wall"
+    zh: "\u7B2C\u4E00\u5E55 \xB7 \u70BC\u91D1\u5730\u7A96"
+    en: "Act I \xB7 Alchemical Crypt"
   - key: MENU_THEME_02
     speaker: 0
     zh: "\u7B2C\u4E8C\u5E55 \xB7 \u8840\u67D3\u8981\u585E"
     en: "Act II \xB7 Crimson Fortress"
   - key: MENU_THEME_03
     speaker: 0
-    zh: "\u7B2C\u4E09\u5E55 \xB7 \u70BC\u91D1\u5730\u7A96"
-    en: "Act III \xB7 Alchemical Crypt"
+    zh: "\u7B2C\u4E09\u5E55 \xB7 \u96E8\u591C\u5916\u57CE"
+    en: "Act III \xB7 Rain-Swept Outer Wall"
   - key: MENU_SEED_LABEL
     speaker: 0
     zh: "\u547D\u5B9A\u706B\u5370\uFF1A"
@@ -183,8 +183,8 @@ MonoBehaviour:
     en: 'Language: English'
   - key: MENU_SUMMARY_FULL
     speaker: 0
-    zh: "\u5F53\u524D\u5F81\u9014\uFF1A\u5B8C\u6574\u4E09\u5E55\uFF08\u96E8\u591C\u5916\u57CE \u2192 \u8840\u67D3\u8981\u585E \u2192 \u70BC\u91D1\u5730\u7A96\uFF09  \uFF5C  \u706B\u5370\uFF1A{0}"
-    en: "Pilgrimage: Full Three-Act Run (Outer Wall \u2192 Fortress \u2192 Crypt)  |  Seed: {0}"
+    zh: "\u5F53\u524D\u5F81\u9014\uFF1A\u5B8C\u6574\u4E09\u5E55\uFF08\u70BC\u91D1\u5730\u7A96 \u2192 \u8840\u67D3\u8981\u585E \u2192 \u96E8\u591C\u5916\u57CE\uFF09  \uFF5C  \u706B\u5370\uFF1A{0}"
+    en: "Pilgrimage: Full Three-Act Run (Crypt \u2192 Fortress \u2192 Outer Wall)  |  Seed: {0}"
   - key: MENU_SUMMARY_SHOWCASE
     speaker: 0
     zh: "\u5F53\u524D\u5F81\u9014\uFF1A\u5355\u5E55\u8BD5\u70BC\uFF08{0}\uFF09  \uFF5C  \u706B\u5370\uFF1A{1}"
@@ -363,8 +363,8 @@ MonoBehaviour:
     en: Trial Showcase
   - key: ACT_01_NAME
     speaker: 0
-    zh: "\u7B2C\u4E00\u5E55 \xB7 \u96E8\u591C\u5916\u57CE"
-    en: "Act I \xB7 Outer Wall"
+    zh: "\u7B2C\u4E00\u5E55 \xB7 \u70BC\u91D1\u5730\u7A96"
+    en: "Act I \xB7 Alchemical Crypt"
   - key: PROMPT_RUN_START_FMT
     speaker: 0
     zh: "{0} \xB7 {1}\uFF08\u706B\u5370 {2}\uFF09"
@@ -893,15 +893,15 @@ MonoBehaviour:
     speaker: 0
     zh: "\uFF5C \u3010\u8840\u738B\u51A0\u5195\u8FBE\u6210\u3011\u771F\u7ED3\u5C40\u5DF2\u6C38\u6052\u94ED\u523B\uFF01"
     en: '| [TRUE CROWN] Final Reckoning Cleared!'
-  - key: BOSS_T01_TITLE
+  - key: BOSS_T03_TITLE
     speaker: 0
-    zh: "\u94C1\u95F8\u5904\u5211\u957F \xB7 \u52A0\u6587"
-    en: GAVIN, WARDEN OF THE PORTCULLIS
-  - key: BOSS_T01_SUBTITLE
+    zh: "\u7981\u7A96\u5B88\u5893\u957F \xB7 \u52A0\u6587"
+    en: GAVIN, WARDEN OF THE CRYPT
+  - key: BOSS_T03_SUBTITLE
     speaker: 0
-    zh: "\u7B2C\u4E00\u5E55\u5173\u5E95\u9547\u5B88\u8005 \xB7 \u5916\u57CE\u94C1\u95F8\u8840\u9A91\u58EB"
-    en: "Act I Gatekeeper \xB7 Knight of the Rain-Swept Rampart"
-  - key: BOSS_T01_P2_BARK
+    zh: "\u7B2C\u4E00\u5E55\u5173\u5E95\u9547\u5B88\u8005 \xB7 \u53E4\u738B\u9675\u8840\u9A91\u58EB"
+    en: "Act I Gatekeeper \xB7 Knight of the Sealed Tomb"
+  - key: BOSS_T03_P2_BARK
     speaker: 0
     zh: "\u3010\u52A0\u6587 \xB7 \u4E8C\u9636\u6BB5\u3011\u300C\u5439\u54CD\u89D2\u53F7\uFF0C\u653E\u8840\u4EC6\u6495\u788E\u64C5\u95EF\u8005\uFF01\u300D"
     en: "[Gavin \xB7 Phase II] \"Sound the horn! Release the thralls!\""
@@ -911,24 +911,24 @@ MonoBehaviour:
     en: TWIN WARDENS OF THE CLOISTER
   - key: BOSS_T02_SUBTITLE
     speaker: 0
-    zh: "\u7B2C\u4E8C\u5E55\u5173\u5E95\u9547\u5B88\u8005 \xB7 \u8981\u585E\u5408\u51FB\u53CC\u9996\u9886"
+    zh: "\u7B2C\u4E8C\u5E55\u5173\u5E95\u9547\u5B88\u8005 \xB7 \u949F\u697C\u5408\u51FB\u53CC\u9996\u9886"
     en: "Act II Twin Bosses \xB7 Blood Priest & Fallen Vanguard"
   - key: BOSS_T02_P2_BARK
     speaker: 0
     zh: "\u3010\u7329\u7EA2\u53CC\u5B50 \xB7 \u72C2\u66B4\u3011\u300C\u8840\u8A93\u5171\u9E23\u5DF2\u6210\uFF0C\u4EE5\u5723\u676F\u6B8B\u8840\u71C3\u5C3D\u6B64\u5730\uFF01\u300D"
     en: "[Twin Wardens \xB7 Enraged] \"Blood pact surges\u2014burn them in crimson!\""
-  - key: BOSS_T03_TITLE
+  - key: BOSS_T01_TITLE
     speaker: 0
     zh: "\u5EB7\u62C9\u5FB7\xB7\u51AF\xB7\u5FB7\u62C9\u80AF"
     en: KONRAD VON DRAKEN
-  - key: BOSS_T03_SUBTITLE
+  - key: BOSS_T01_SUBTITLE
     speaker: 0
-    zh: "\u7B2C\u4E09\u5E55\u7EC8\u5C40\u6B7B\u654C \xB7 \u53DB\u519B\u7EDF\u5E05\uFF08\u74E6\u83B1\u91CC\u4E4C\u65AF\u76DF\u7EA6\u62A4\u9635\uFF09"
-    en: "Act III Arch-Nemesis \xB7 Rebel Commander & Crypt Pact"
-  - key: BOSS_T03_P2_BARK
+    zh: "\u7B2C\u4E09\u5E55\u7EC8\u5C40\u6B7B\u654C \xB7 \u5916\u57CE\u94C1\u95F8\u53DB\u519B\u7EDF\u5E05\uFF08\u74E6\u83B1\u91CC\u4E4C\u65AF\u76DF\u7EA6\u62A4\u9635\uFF09"
+    en: "Act III Arch-Nemesis \xB7 Outer Gate Rebel Commander"
+  - key: BOSS_T01_P2_BARK
     speaker: 0
-    zh: "\u3010\u5EB7\u62C9\u5FB7 \xB7 \u51B3\u6B7B\u3011\u300C\u74E6\u83B1\u91CC\u4E4C\u65AF\u7684\u79D8\u5BC6\uFF0C\u7EDD\u4E0D\u4F1A\u843D\u5165\u4EA1\u7075\u624B\u91CC\uFF01\u300D"
-    en: "[Konrad \xB7 Phase II] \"Valerius's secret shall never reach the dead!\""
+    zh: "\u3010\u5EB7\u62C9\u5FB7 \xB7 \u51B3\u6B7B\u3011\u300C\u5916\u57CE\u94C1\u95F8\u7EDD\u4E0D\u4F1A\u653E\u8FC7\u4EFB\u4F55\u4EA1\u9B42\uFF01\u300D"
+    en: "[Konrad \xB7 Phase II] \"The outer portcullis claims every trespasser!\""
   - key: BOSS_PHASE2_TAG
     speaker: 0
     zh: "\u72C2\u66B4\u4E8C\u9636\u6BB5"
@@ -1024,104 +1024,112 @@ MonoBehaviour:
     en: "Title Vigil \xB7 Rain Over Carstein"
   - key: CG_00_DESC
     speaker: 0
-    zh: "\u66B4\u96E8\u53E4\u5821\u57CE\u579B\u4E4B\u4E0A\uFF0C\u5723\u6CB9\u63D0\u706F\u4E0E\u7EEF\u7EA2\u6B8B\u5F71\u7684\u65E0\u58F0\u5BF9\u5CD9\u3002"
-    en: Lantern flame and crimson shadow confronting above the storm-lashed ramparts.
+    zh: "\u66B4\u96E8\u53E4\u5821\u4E4B\u5916\uFF0C\u6301\u706F\u730E\u4EBA\u4E0E\u5723\u94F6\u5E7D\u5F71\u65E0\u58F0\u9065\u671B\uFF1B\u901A\u5173\u540E\u6B64\u5904\u5C06\u88AB\u7834\u8D25\u4E4B\u738B\u6C38\u4E45\u63A5\u7BA1\u3002"
+    en: Above the storm-lashed valley, hunter and phantom gaze at Carstein; replaced permanently upon clearing the campaign.
   - key: CG_01_TITLE
     speaker: 0
-    zh: "\u5E8F\u5E55 \xB7 \u5723\u94F6\u5C01\u8840\u74F6"
-    en: "Opening \xB7 The Shattered Vial"
+    zh: "\u7B2C\u4E00\u5E55\u5E8F\u5E55 \xB7 \u5723\u94F6\u5C01\u5893\u4E0E\u8840\u5951"
+    en: "Act I Opening \xB7 Tomb & Blood Pact"
   - key: CG_01_DESC
     speaker: 0
-    zh: "\u5916\u57CE\u94C1\u95F8\u843D\u4E0B\u7684\u96E8\u591C\uFF0C\u83AB\u5FB7\u51EF\u71C3\u5C3D\u6700\u540E\u8A93\u7EA6\u8FFD\u8BA8\u53DB\u5F92\u3002"
-    en: On the night the portcullis sealed, Mordecai kindled his final oath.
+    zh: "\u83AB\u5FB7\u51EF\u6F5C\u5165\u70BC\u91D1\u5730\u7A96\uFF0C\u4EE5\u5DF1\u8840\u5524\u9192\u56DA\u7981\u767E\u5E74\u7684\u8840\u738B\u4F5B\u8036\u6208\uFF0C\u5171\u8D74\u590D\u4EC7\u4E4B\u8DEF\u3002"
+    en: Mordecai descends into the alchemical crypt, spilling his blood to awaken the chained King Viego.
+  - key: CG_01_LINE1
+    speaker: 0
+    zh: "\u201C\u767E\u5E74\u5723\u94F6\u957F\u9489\u6B7B\u6B7B\u9547\u538B\u7740\u53E4\u738B\u68FA\u6901\u2014\u2014\u76F4\u5230\u590D\u4EC7\u7684\u811A\u6B65\u8E0F\u7834\u4E86\u5730\u7A96\u5BC2\u9759\u3002\u201D"
+    en: "\"For a century silver spikes held the king's sarcophagus\u2014until vengeful boots shattered the silence.\""
+  - key: CG_01_LINE2
+    speaker: 0
+    zh: "\u201C\u6559\u5EF7\u4E0E\u53DB\u519B\u7686\u662F\u4EC7\u654C\u3002\u5355\u51ED\u51E1\u4EBA\u4E4B\u8EAF\uFF0C\u65E0\u6CD5\u53E9\u5F00\u90A3\u5EA7\u8840\u94F8\u8981\u585E\u3002\u201D"
+    en: '"Church and rebel alike owe me blood. Mortal steel alone cannot breach their iron gates."'
+  - key: CG_01_LINE3
+    speaker: 0
+    zh: "\u300C\u996E\u4E0B\u8FD9\u6EF4\u8840\u5427\uFF0C\u53E4\u738B\u2026\u2026\u6211\u5C06\u8EAF\u58F3\u4E0E\u6028\u706B\u732E\u4F5C\u706F\u6CB9\uFF0C\u5E26\u4F60\u6740\u7A7F\u5361\u65AF\u5766\u56E0\u3002\u300D"
+    en: '"Drink, fallen king... Take my blood and hatred as fuel, and tear Castle Carstein apart."'
+  - key: CG_01_LINE4
+    speaker: 0
+    zh: "\u300C\u591A\u7F8E\u5999\u7684\u6068\u610F\u2026\u2026\u70B9\u71C3\u63D0\u706F\u5427\uFF0C\u730E\u4EBA\u3002\u6211\u7684\u738B\u540E\u4F0A\u82CF\u5C14\u5FB7\uFF0C\u8FD8\u5728\u949F\u697C\u56DE\u5ECA\u7B49\u6211\u3002\u300D"
+    en: '"What exquisite hatred... Light your lantern, hunter. My queen, Isolde, waits beyond those halls."'
   - key: CG_02_TITLE
     speaker: 0
-    zh: "\u7B2C\u4E8C\u5E55 \xB7 \u8840\u67D3\u949F\u697C\u56DE\u5ECA"
-    en: "Act II \xB7 Cloister of Blood"
+    zh: "\u7B2C\u4E8C\u5E55\u8F6C\u573A \xB7 \u8840\u67D3\u949F\u697C\u4E0E\u788E\u9B42\u72C2\u4E71"
+    en: "Act II \xB7 Belfry of Fractured Memory"
   - key: CG_02_DESC
     speaker: 0
-    zh: "\u7A7F\u7834\u5916\u57CE\u94C1\u95E8\u8E0F\u5165\u8840\u67D3\u8981\u585E\uFF0C\u738B\u540E\u901D\u53BB\u7684\u8BB0\u5FC6\u5728\u7EA2\u5149\u4E2D\u95EA\u73B0\u3002"
-    en: Beyond the broken outer gate lies the crimson fortress where Isolde's echo lingers.
+    zh: "\u8E0F\u5165\u738B\u540E\u4F0A\u82CF\u5C14\u5FB7\u5F53\u5E74\u9047\u5BB3\u7684\u949F\u697C\uFF0C\u8840\u591C\u60E8\u6B7B\u7684\u8BB0\u5FC6\u4E0E\u5206\u88C2\u72C2\u4E71\u5728\u4F5B\u8036\u6208\u8111\u6D77\u4E2D\u6495\u88C2\u95EA\u56DE\u3002"
+    en: Beyond the belfry gates, fractured visions of Queen Isolde's murder rip through Viego's mind.
   - key: CG_02_LINE1
     speaker: 0
-    zh: "\u201C\u767E\u5E74\u524D\u7684\u949F\u697C\u56DE\u5ECA\u4ECD\u5728\u6DCC\u8840\u2026\u2026\u5EB7\u62C9\u5FB7\u628A\u5979\u7684\u540D\u5B57\u523B\u6210\u4E86\u7981\u4EE4\u3002\u201D"
-    en: '"The belfry cloister still bleeds after a century... Konrad carved her name into a curse."'
+    zh: "\u201C\u63A8\u5F00\u8840\u67D3\u56DE\u5ECA\u94C1\u95E8\u7684\u4E00\u77AC\u2014\u2014\u767E\u5E74\u79EF\u6028\u77AC\u95F4\u541E\u6CA1\u4E86\u53E4\u738B\u4EC5\u5B58\u7684\u7406\u667A\u3002\u201D"
+    en: '"Beyond the bloodstained belfry doors, a century of grief consumes what little reason remains."'
   - key: CG_02_LINE2
     speaker: 0
-    zh: "\u4F5B\u8036\u6208\u4F4E\u7B11\uFF1A\u300C\u90A3\u5C31\u62C6\u4E86\u4ED6\u7684\u949F\u697C\uFF0C\u4E00\u5BF8\u4E00\u5BF8\u627E\u56DE\u6765\u3002\u300D"
-    en: 'Viego whispers: "Then tear down his towers, stone by bloodstained stone."'
+    zh: "\u300C\u53DB\u5F92\uFF01\uFF01\u4F0A\u82CF\u5C14\u5FB7\u7684\u9888\u8840\u2026\u2026\u94C1\u67F1\u540E\u51B7\u773C\u65C1\u89C2\u7684\u7532\u58EB\u2026\u2026\u6211\u5168\u60F3\u8D77\u6765\u4E86\uFF01\uFF01\u300D"
+    en: '"Traitors!! Isolde''s spilled blood... silent guards along the pillars... I remember ALL OF IT!!"'
+  - key: CG_02_LINE3
+    speaker: 0
+    zh: "\u300C\u522B\u518D\u538B\u7740\u90A3\u76CF\u7834\u706F\u4E86\u2026\u2026\u6211\u8981\u4EB2\u624B\u62C6\u4E86\u8FD9\u5EA7\u949F\u697C\uFF0C\u628A\u5EB7\u62C9\u5FB7\u632B\u9AA8\u626C\u7070\uFF01\u300D"
+    en: '"Stop choking the lantern flame... I will tear this belfry stone from stone until Konrad burns!"'
   - key: CG_03_TITLE
     speaker: 0
-    zh: "\u7B2C\u4E09\u5E55 \xB7 \u5E7D\u7EFF\u70BC\u91D1\u7981\u7A96"
-    en: "Act III \xB7 Alchemical Crypt"
+    zh: "\u7B2C\u4E09\u5E55\u8F6C\u573A \xB7 \u96E8\u591C\u94C1\u95F8\u4E0E\u80CC\u53DB\u8840\u8D26"
+    en: "Act III \xB7 The Sealed Portcullis"
   - key: CG_03_DESC
     speaker: 0
-    zh: "\u6CBF\u87BA\u65CB\u77F3\u9636\u5760\u5165\u5723\u94F6\u5C01\u7A96\uFF0C\u5927\u4E3B\u6559\u4E0E\u53DB\u4E3B\u7684\u5BC6\u8C0B\u5373\u5C06\u7EC8\u7ED3\u3002"
-    en: Descending the phosphor-lit crypt stairs toward the final reckoning.
+    zh: "\u6740\u81F3\u96E8\u591C\u5916\u57CE\u94C1\u95F8\u2014\u2014\u5F53\u5E74\u5927\u4E3B\u6559\u9501\u95E8\u89C1\u6B7B\u4E0D\u6551\u3001\u888D\u6CFD\u96BE\u6C11\u60E8\u6B7B\u5899\u5916\u7684\u8840\u591C\u5F80\u4E8B\u8FCE\u6765\u6700\u7EC8\u6E05\u7B97\u3002"
+    en: Standing before the outer portcullis where Valerius barred the gate and left Mordecai's kin to slaughter.
   - key: CG_03_LINE1
     speaker: 0
-    zh: "\u201C\u87BA\u65CB\u77F3\u9636\u5C3D\u5934\u662F\u74E6\u83B1\u91CC\u4E4C\u65AF\u7684\u5723\u94F6\u5C01\u68FA\u2014\u2014\u63D0\u706F\u4E5F\u5FEB\u996E\u9971\u4E86\u8840\u3002\u201D"
-    en: "\"At the bottom lies Valerius's silver seal\u2014and the lantern thirsts for one last debt.\""
+    zh: "\u201C\u90A3\u591C\u66B4\u96E8\u503E\u76C6\uFF0C\u5927\u4E3B\u6559\u5728\u57CE\u579B\u51B7\u706B\u70AC\u540E\u4E0B\u4EE4\u6B7B\u9501\u94C1\u95F8\u2014\u2014\u95E8\u5916\u888D\u6CFD\u4E0E\u96BE\u6C11\uFF0C\u65E0\u4E00\u751F\u8FD8\u3002\u201D"
+    en: "\"In pouring storm rain, the Archbishop locked the iron gate from high battlements\u2014leaving every soul outside to die.\""
   - key: CG_03_LINE2
     speaker: 0
-    zh: "\u83AB\u5FB7\u51EF\u62C9\u7D27\u71E7\u53D1\u51FB\u9524\uFF1A\u300C\u5341\u6B65\u4E4B\u5185\uFF0C\u5723\u94F6\u5FC5\u7A7F\u80F8\u819B\u3002\u300D"
-    en: 'Mordecai cocks his flintlock: "Ten paces. Silver answers steel."'
+    zh: "\u300C\u6211\u4ECE\u6218\u53CB\u7684\u5C38\u5806\u91CC\u722C\u4E86\u51FA\u6765\uFF0C\u628A\u6559\u5EF7\u7684\u9A91\u58EB\u8A93\u8A00\u70E7\u6210\u4E86\u6CE5\u6C34\u91CC\u7684\u7070\u3002\u300D"
+    en: '"I dragged myself out of my fallen brothers'' corpses and burned my sacred oath into mud."'
+  - key: CG_03_LINE3
+    speaker: 0
+    zh: "\u300C\u5927\u4E3B\u6559\u4E0E\u5EB7\u62C9\u5FB7\u5C31\u5728\u90A3\u6247\u6B7B\u95E8\u540E\u9762\u3002\u4ECA\u665A\uFF0C\u6240\u6709\u4EBA\uFF0C\u90FD\u5F97\u6B7B\u3002\u300D"
+    en: '"Valerius and Konrad hide behind that iron gate. Tonight, every last one of them pays."'
   - key: CG_04_TITLE
     speaker: 0
-    zh: "\u7EC8\u5C40 \xB7 \u6B8B\u706F\u6C38\u591C"
-    en: "Ending \xB7 Vigil Unending"
+    zh: "\u7EC8\u5C40 \xB7 \u7834\u8D25\u4E4B\u738B\u91CD\u4E34\u4E16\u95F4"
+    en: "Finale \xB7 Rise of the Ruined King"
   - key: CG_04_DESC
     speaker: 0
-    zh: "\u53DB\u5F92\u867D\u5DF2\u4F0F\u8BDB\uFF0C\u63D0\u706F\u4ECD\u5728\u707C\u70E7\u8840\u8A93\uFF0C\u730E\u4EBA\u4E0E\u53E4\u738B\u7684\u5171\u751F\u672A\u5B8C\u5F85\u7EED\u3002"
-    en: "The traitors lie fallen, yet the lantern burns on\u2014hunter and king still bound."
+    zh: "\u8840\u4EC7\u5F97\u62A5\uFF0C\u63D0\u706F\u538B\u5236\u5F7B\u5E95\u788E\u88C2\uFF1B\u4F5B\u8036\u6208\u593A\u53D6\u83AB\u5FB7\u51EF\u7684\u8EAF\u58F3\uFF0C\u5411\u4E16\u754C\u5BA3\u6218\u5BFB\u627E\u4F0A\u82CF\u5C14\u5FB7\u7684\u7075\u9B42\u3002"
+    en: Vengeance paid, the lantern shatters; Viego claims Mordecai's body to scour the world for Isolde's soul.
   - key: CG_04_LINE1
     speaker: 0
-    zh: "\u201C\u74E6\u83B1\u91CC\u4E4C\u65AF\u4E0E\u5EB7\u62C9\u5FB7\u4F0F\u8BDB\u4E86\uFF0C\u4F46\u73BB\u7483\u706F\u7F69\u91CC\u7684\u773C\u795E\u8FD8\u672A\u95ED\u4E0A\u2026\u2026\u201D"
-    en: '"Valerius and Konrad have fallen, yet the eyes behind the lantern glass refuse to close..."'
+    zh: "\u201C\u6240\u6709\u80CC\u53DB\u8005\u7686\u5DF2\u4F0F\u8BDB\u3002\u6267\u5FF5\u71C3\u5C3D\u7684\u4E00\u606F\uFF0C\u63D0\u706F\u5F7B\u5E95\u5D29\u89E3\u2014\u2014\u51E1\u4EBA\u7684\u8EAF\u58F3\uFF0C\u5F52\u5C5E\u4E8E\u53E4\u738B\u4E86\u3002\u201D"
+    en: "\"Every traitor lies dead. With Mordecai's hatred spent, the lantern breaks\u2014and his vessel belongs to the King.\""
   - key: CG_04_LINE2
     speaker: 0
-    zh: "\u300C\u522B\u7184\u706F\uFF0C\u83AB\u5FB7\u51EF\u3002\u771F\u6B63\u7684\u957F\u591C\u624D\u521A\u521A\u5F00\u59CB\u3002\u300D"
-    en: '"Keep the flame lit, Mordecai. The longest night has only begun."'
-  - key: CG_05_TITLE
-    speaker: 0
-    zh: "\u771F\u7ED3\u5C40 \xB7 \u8840\u503A\u7EC8\u507F\uFF08Oath V\uFF09"
-    en: "True Ending \xB7 Blood Debt Settled"
-  - key: CG_05_DESC
-    speaker: 0
-    zh: "\u8840\u738B\u51A0\u5195\u5F52\u4E8E\u5C18\u57C3\uFF0C\u4F0A\u82CF\u5C14\u5FB7\u7684\u6E29\u67D4\u4F59\u6656\u6563\u5C3D\u957F\u591C\uFF0C\u63D0\u706F\u9996\u6B21\u771F\u6B63\u7184\u706D\u3002"
-    en: The Crown shatters to dust; Isolde's warm embers scatter the storm, and the lantern finally rests.
-  - key: CG_05_LINE1
-    speaker: 0
-    zh: "\u201C\u5361\u65AF\u5766\u56E0\u6700\u540E\u7684\u51A0\u5195\u5316\u4F5C\u5FAE\u5C18\uFF0C\u5979\u7684\u53D1\u7C2A\u4E0D\u518D\u51B0\u51B7\u3002\u201D"
-    en: '"Carstein''s last crown turns to ash; her silver hairpin grows warm once more."'
-  - key: CG_05_LINE2
-    speaker: 0
-    zh: "\u83AB\u5FB7\u51EF\u5439\u706D\u63D0\u706F\uFF0C\u72EC\u81EA\u8D70\u5411\u4E45\u8FDD\u7684\u9ECE\u660E\uFF1A\u300C\u503A\u5DF2\u6E05\uFF0C\u5B89\u606F\u5427\uFF0C\u965B\u4E0B\u3002\u300D"
-    en: 'Mordecai exhales the flame and steps into dawn: "The debt is paid. Rest now, my King."'
+    zh: "\u300C\u8840\u503A\u5DF2\u6E05\uFF0C\u730E\u4EBA\u3002\u73B0\u5728\u8F6E\u5230\u6574\u4E2A\u4E16\u754C\u2026\u2026\u66FF\u6211\u627E\u56DE\u4F0A\u82CF\u5C14\u5FB7\u7684\u7075\u9B42\u4E86\u3002\u300D"
+    en: '"Your debt is paid, hunter. Now let the whole world bleed... until Isolde''s soul returns to my hands."'
   - key: GALLERY_TITLE
     speaker: 0
     zh: "\u8BB0 \u5FC6 \u56DE \u5ECA \xB7 \u5F71 \u50CF \u5178 \u85CF"
     en: "MEMORY GALLERY \xB7 CHRONICLE REELS"
   - key: GALLERY_SUMMARY_FMT
     speaker: 0
-    zh: "\u5DF2\u89E3\u9501\u8BB0\u5FC6\u7247\u6BB5\uFF1A{0} / {1}   \uFF08\u5C06 Google Flow .mp4 \u653E\u5165 Video/CG \u76EE\u5F55\u5373\u53EF\u65E0\u7F1D\u66FF\u6362\u4E3A\u9AD8\u6E05\u52A8\u753B\uFF09"
-    en: 'Unlocked Reels: {0} / {1}   (Drop Google Flow .mp4 into Video/CG to auto-upgrade from artwork fallback)'
+    zh: "\u5DF2\u89E3\u9501\u8BB0\u5FC6\u7AE0\u8282\uFF1A{0} / {1}   \uFF08\u5DF2\u5B9E\u88C5\u5168\u5C4F\u52A8\u6001\u53D9\u4E8B CG \xB7 \u7EC8\u5C40\u901A\u5173\u540E\u4E3B\u83DC\u5355\u5C06\u6C38\u4E45\u5F02\u53D8\uFF09"
+    en: "Unlocked Chapters: {0} / {1}   (Full-Screen Narrative CG Ready \xB7 Victory Permanently Alters Main Menu)"
   - key: GALLERY_LOCKED_CARD
     speaker: 0
     zh: "\u672A\u89E3\u9501\u8BB0\u5FC6"
     en: Locked Memory
   - key: GALLERY_BADGE_LOCKED
     speaker: 0
-    zh: "\u901A\u5173\u5BF9\u5E94\u5E55/\u5384\u5146\u89E3\u9501"
-    en: Play Campaign / Oath V to Unlock
+    zh: "\u63A8\u8FDB\u5BF9\u5E94\u5173\u5361\u6216\u901A\u5173\u89E3\u9501"
+    en: Progress Campaign to Unlock
   - key: GALLERY_BADGE_MP4
     speaker: 0
-    zh: "\u9AD8\u6E05 CG \u5DF2\u88C5\u586B \xB7 \u70B9\u51FB\u64AD\u653E"
-    en: "HD Video Ready \xB7 Click to Play"
+    zh: "\u5168\u5C4F CG \u5DF2\u88C5\u586B \xB7 \u70B9\u51FB\u64AD\u653E"
+    en: "Full CG Ready \xB7 Click to Play"
   - key: GALLERY_BADGE_KENBURNS
     speaker: 0
-    zh: "\u539F\u753B\u52A8\u6001\u8FD0\u955C\u9884\u89C8 \xB7 \u70B9\u51FB\u64AD\u653E"
-    en: "Artwork Ken Burns Preview \xB7 Play"
+    zh: "\u539F\u753B\u8FD0\u955C\u9884\u89C8 \xB7 \u70B9\u51FB\u64AD\u653E"
+    en: "Artwork Preview \xB7 Play"
   - key: CODEX_TITLE
     speaker: 0
     zh: "\u8840 \u503A \u624B \u672D \xB7 \u6863 \u6848 \u56FE \u9274"
@@ -1312,13 +1320,13 @@ MonoBehaviour:
     en: Pool Relic | Periodic Lantern Shield
   - key: CODEX_LORE_SUB_0
     speaker: 0
-    zh: "\u7B2C\u4E00\u5E55 \xB7 \u96E8\u591C\u5916\u57CE \u6B8B\u7891"
-    en: "Act I \xB7 Outer Wall Tablet"
+    zh: "\u7B2C\u4E09\u5E55 \xB7 \u96E8\u591C\u5916\u57CE \u6B8B\u7891"
+    en: "Act III \xB7 Outer Wall Tablet"
   - key: CODEX_LORE_SUB_1
     speaker: 0
     zh: "\u7B2C\u4E8C\u5E55 \xB7 \u8840\u67D3\u8981\u585E \u5BC6\u672D"
     en: "Act II \xB7 Crimson Fortress Ledger"
   - key: CODEX_LORE_SUB_2
     speaker: 0
-    zh: "\u7B2C\u4E09\u5E55 \xB7 \u70BC\u91D1\u5730\u7A96 \u624B\u8BB0"
-    en: "Act III \xB7 Alchemical Crypt Folio"
+    zh: "\u7B2C\u4E00\u5E55 \xB7 \u70BC\u91D1\u5730\u7A96 \u624B\u8BB0"
+    en: "Act I \xB7 Alchemical Crypt Folio"

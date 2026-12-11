@@ -33,6 +33,7 @@ namespace BloodDebt.Core
         private const string DefaultFileName = "blood_debt_profile.json";
         public const int UpgradeCount = 6;
         public const int MaxUpgradeLevel = 3;
+        public const int ActiveCutsceneCount = 5;
 
         private static readonly int[][] UpgradeCosts =
         {
@@ -68,6 +69,14 @@ namespace BloodDebt.Core
         public static int TotalVictories { get { LoadIfNeeded(); return _data.totalVictories; } }
         public static int TotalKillsCareer { get { LoadIfNeeded(); return _data.totalKillsCareer; } }
         public static bool TrueEndingUnlocked { get { LoadIfNeeded(); return _data.trueEndingUnlocked; } }
+        public static bool HasClearedCampaign
+        {
+            get
+            {
+                LoadIfNeeded();
+                return _data.totalVictories > 0 || _data.highestClearedOath >= 0 || IsCutsceneUnlocked(CutsceneId.EndingNormal);
+            }
+        }
         public static int DiscoveredLoreCount
         {
             get
@@ -105,7 +114,8 @@ namespace BloodDebt.Core
             {
                 LoadIfNeeded();
                 int count = 0;
-                for (int i = 0; i < _data.unlockedCutscenes.Length; i++)
+                int limit = Mathf.Min(ActiveCutsceneCount, _data.unlockedCutscenes.Length);
+                for (int i = 0; i < limit; i++)
                 {
                     if (_data.unlockedCutscenes[i]) count++;
                 }

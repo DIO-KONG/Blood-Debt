@@ -171,9 +171,10 @@ namespace BloodDebt.UI
             if (backLabel != null) backLabel.text = LocalizationService.Get("SET_BACK");
 
             int unlocked = MetaSaveService.UnlockedCutsceneCount;
+            int total = cutsceneScripts != null && cutsceneScripts.Length > 0 ? cutsceneScripts.Length : MetaSaveService.ActiveCutsceneCount;
             if (statusSummaryText != null)
             {
-                statusSummaryText.text = LocalizationService.Format("GALLERY_SUMMARY_FMT", unlocked, 6);
+                statusSummaryText.text = LocalizationService.Format("GALLERY_SUMMARY_FMT", unlocked, total);
             }
 
             if (cardButtons == null) return;
@@ -185,7 +186,7 @@ namespace BloodDebt.UI
                 if (!active) continue;
 
                 bool isUnlocked = MetaSaveService.IsCutsceneUnlocked(script.cutsceneId);
-                bool hasVideo = script.videoClip != null;
+                bool hasMedia = script.HasPlayableMedia;
                 if (cardButtons[i] != null) cardButtons[i].interactable = isUnlocked;
 
                 if (cardThumbnails != null && i < cardThumbnails.Length && cardThumbnails[i] != null)
@@ -203,7 +204,7 @@ namespace BloodDebt.UI
                 {
                     cardBadgeLabels[i].text = !isUnlocked
                         ? LocalizationService.Get("GALLERY_BADGE_LOCKED")
-                        : (hasVideo ? LocalizationService.Get("GALLERY_BADGE_MP4") : LocalizationService.Get("GALLERY_BADGE_KENBURNS"));
+                        : (hasMedia ? LocalizationService.Get("GALLERY_BADGE_MP4") : LocalizationService.Get("GALLERY_BADGE_KENBURNS"));
                 }
             }
         }

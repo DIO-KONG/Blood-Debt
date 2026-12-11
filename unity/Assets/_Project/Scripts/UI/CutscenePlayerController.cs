@@ -9,17 +9,20 @@ using UnityEngine.Video;
 namespace BloodDebt.UI
 {
     /// <summary>
-    /// Full-screen CG cutscene player supporting hardware-decoded VideoClip playback with live bilingual
-    /// subtitles, plus automatic Ken Burns concept-art fallback when no .mp4 asset is loaded yet.
+    /// Full-screen CG cutscene player supporting multi-slide crossfade/flicker sequences (16:9),
+    /// optional hardware-decoded VideoClip playback, live bilingual subtitles, and single-art Ken Burns fallback.
     /// Lives on an always-active canvas host so OnCutsceneRequested is always received cleanly.
     /// </summary>
     public class CutscenePlayerController : MonoBehaviour
     {
+        public static bool SuppressAutoPlayForTests { get; set; }
+
         [SerializeField] private CutsceneScriptSO[] cutsceneScripts;
         [SerializeField] private bool pauseGameplayWhilePlaying;
         [SerializeField] private GameObject overlayRoot;
         [SerializeField] private RawImage videoRawImage;
         [SerializeField] private Image fallbackArtImage;
+        [SerializeField] private Image slideFrontImage;
         [SerializeField] private TextMeshProUGUI titleBannerText;
         [SerializeField] private TextMeshProUGUI subtitleText;
         [SerializeField] private TextMeshProUGUI skipHintText;
@@ -33,7 +36,9 @@ namespace BloodDebt.UI
         private CutsceneScriptSO _activeScript;
         private Action _onCompleteCallback;
         private float _elapsedSec;
+        private float _slideTransitionElapsed;
         private float _holdSkipTimerSec;
+        private int _activeSlideIndex = -1;
         private bool _isPlaying;
         private bool _pausedByMe;
         private bool _videoPrepared;
@@ -42,6 +47,8 @@ namespace BloodDebt.UI
 
         public bool IsPlaying => _isPlaying;
         public bool IsUsingVideoClip => _isPlaying && _activeScript != null && _activeScript.videoClip != null;
+        public bool IsUsingSlideSequence => _isPlaying && _activeScript != null && _activeScript.videoClip == null && _activeScript.HasPlayableSlides;
+        public int ActiveSlideIndex => _activeSlideIndex;
         public CutsceneId ActiveCutsceneId => _activeScript != null ? _activeScript.cutsceneId : CutsceneId.MenuLoop;
 
         private void Awake()
@@ -98,13 +105,15 @@ namespace BloodDebt.UI
             TextMeshProUGUI subTxt,
             TextMeshProUGUI skipTxt,
             Image skipRing,
-            Button skipBtn)
+            Button skipBtn,
+            Image frontImg = null)
         {
             cutsceneScripts = scripts;
             pauseGameplayWhilePlaying = pauseGameplay;
             overlayRoot = root;
             videoRawImage = videoRaw;
             fallbackArtImage = fallbackImg;
+            slideFrontImage = frontImg;
             titleBannerText = titleTxt;
             subtitleText = subTxt;
             skipHintText = skipTxt;
@@ -136,10 +145,11 @@ namespace BloodDebt.UI
             return false;
         }
 
-        private void HandleCutsceneRequested(CutsceneId id, bool onlyIfVideoClipReady)
+        private void HandleCutsceneRequested(CutsceneId id, bool onlyIfReady)
         {
+            if (SuppressAutoPlayForTests) return;
             if (!TryGetScript(id, out CutsceneScriptSO script)) return;
-            if (onlyIfVideoClipReady && script.videoClip == null) return;
+            if (onlyIfReady && !script.HasPlayableMedia) return;
             PlayCutscene(script, null);
         }
 
@@ -161,7 +171,9 @@ namespace BloodDebt.UI
             _activeScript = script;
             _onCompleteCallback = onComplete;
             _elapsedSec = 0f;
+            _slideTransitionElapsed = 0f;
             _holdSkipTimerSec = 0f;
+            _activeSlideIndex = -1;
             _isPlaying = true;
             _videoPrepared = false;
 
@@ -190,16 +202,40 @@ namespace BloodDebt.UI
             if (script.videoClip != null)
             {
                 if (fallbackArtImage != null) fallbackArtImage.gameObject.SetActive(false);
+                if (slideFrontImage != null) slideFrontImage.gameObject.SetActive(false);
                 if (videoRawImage != null) videoRawImage.gameObject.SetActive(true);
                 StartVideoClip(script.videoClip);
             }
-            else
+            else if (script.HasPlayableSlides)
             {
                 if (videoRawImage != null) videoRawImage.gameObject.SetActive(false);
                 if (fallbackArtImage != null)
                 {
+                    fallbackArtImage.gameObject.SetActive(false);
+                    fallbackArtImage.sprite = null;
+                    fallbackArtImage.color = Color.white;
+                    fallbackArtImage.preserveAspect = true;
+                    fallbackArtImage.rectTransform.localScale = Vector3.one;
+                    fallbackArtImage.rectTransform.anchoredPosition = Vector2.zero;
+                }
+                if (slideFrontImage != null)
+                {
+                    slideFrontImage.gameObject.SetActive(true);
+                    slideFrontImage.preserveAspect = true;
+                    slideFrontImage.rectTransform.localScale = Vector3.one;
+                    slideFrontImage.rectTransform.anchoredPosition = Vector2.zero;
+                }
+                ApplySlideBeatIndex(0, isFirstBeat: true);
+            }
+            else
+            {
+                if (videoRawImage != null) videoRawImage.gameObject.SetActive(false);
+                if (slideFrontImage != null) slideFrontImage.gameObject.SetActive(false);
+                if (fallbackArtImage != null)
+                {
                     fallbackArtImage.gameObject.SetActive(true);
                     fallbackArtImage.sprite = script.fallbackArtwork;
+                    fallbackArtImage.color = Color.white;
                     fallbackArtImage.preserveAspect = true;
                     fallbackArtImage.rectTransform.localScale = Vector3.one;
                     fallbackArtImage.rectTransform.anchoredPosition = Vector2.zero;
@@ -251,6 +287,7 @@ namespace BloodDebt.UI
         private void FinishCutscene()
         {
             _isPlaying = false;
+            _activeSlideIndex = -1;
             if (_videoPlayer != null && _videoPlayer.isPlaying)
             {
                 _videoPlayer.Stop();
@@ -309,6 +346,16 @@ namespace BloodDebt.UI
                     _elapsedSec = (float)_videoPlayer.time;
                 }
             }
+            else if (_activeScript.HasPlayableSlides)
+            {
+                float dur = Mathf.Max(2.5f, _activeScript.fallbackDurationSec);
+                TickSlideSequence(dt, dur);
+                if (_elapsedSec >= dur)
+                {
+                    FinishCutscene();
+                    return;
+                }
+            }
             else
             {
                 float dur = Mathf.Max(2.5f, _activeScript.fallbackDurationSec);
@@ -328,6 +375,92 @@ namespace BloodDebt.UI
 
             RefreshSubtitleLine();
             TickHoldToSkip(dt);
+        }
+
+        private void TickSlideSequence(float dt, float totalDurationSec)
+        {
+            CutsceneSlideBeat[] beats = _activeScript.slideBeats;
+            int targetIdx = 0;
+            for (int i = 0; i < beats.Length; i++)
+            {
+                if (_elapsedSec >= beats[i].startSec)
+                {
+                    targetIdx = i;
+                }
+            }
+
+            if (targetIdx != _activeSlideIndex)
+            {
+                ApplySlideBeatIndex(targetIdx, isFirstBeat: _activeSlideIndex < 0);
+            }
+            else
+            {
+                _slideTransitionElapsed += dt;
+            }
+
+            CutsceneSlideBeat beat = beats[_activeSlideIndex];
+            Image activeImg = slideFrontImage != null ? slideFrontImage : fallbackArtImage;
+            if (activeImg == null) return;
+
+            float nextStart = (_activeSlideIndex + 1 < beats.Length)
+                ? beats[_activeSlideIndex + 1].startSec
+                : totalDurationSec;
+            float beatDur = Mathf.Max(0.15f, nextStart - beat.startSec);
+            float beatT = Mathf.Clamp01((_elapsedSec - beat.startSec) / beatDur);
+
+            float s0 = beat.scaleStart > 0.1f ? beat.scaleStart : 1.0f;
+            float s1 = beat.scaleEnd > 0.1f ? beat.scaleEnd : s0;
+            float scale = Mathf.Lerp(s0, s1, beatT);
+            activeImg.rectTransform.localScale = new Vector3(scale, scale, 1f);
+
+            Vector2 pan = Vector2.Lerp(beat.panStart, beat.panEnd, beatT);
+            if (beat.shakeIntensity > 0.01f)
+            {
+                pan += new Vector2(Mathf.Sin(_elapsedSec * 73f), Mathf.Cos(_elapsedSec * 97f)) * beat.shakeIntensity;
+            }
+            activeImg.rectTransform.anchoredPosition = pan;
+
+            Color baseTint = beat.tint.a > 0.01f ? beat.tint : Color.white;
+            float alpha = beat.fadeInSec <= 0.01f
+                ? 1f
+                : Mathf.Clamp01(_slideTransitionElapsed / beat.fadeInSec);
+            activeImg.color = new Color(baseTint.r, baseTint.g, baseTint.b, alpha * baseTint.a);
+        }
+
+        private void ApplySlideBeatIndex(int targetIdx, bool isFirstBeat)
+        {
+            CutsceneSlideBeat[] beats = _activeScript.slideBeats;
+            if (beats == null || targetIdx < 0 || targetIdx >= beats.Length) return;
+
+            CutsceneSlideBeat beat = beats[targetIdx];
+            if (!isFirstBeat && slideFrontImage != null && fallbackArtImage != null && slideFrontImage.sprite != null)
+            {
+                fallbackArtImage.gameObject.SetActive(true);
+                fallbackArtImage.sprite = slideFrontImage.sprite;
+                fallbackArtImage.color = new Color(slideFrontImage.color.r, slideFrontImage.color.g, slideFrontImage.color.b, 1f);
+                fallbackArtImage.rectTransform.localScale = slideFrontImage.rectTransform.localScale;
+                fallbackArtImage.rectTransform.anchoredPosition = slideFrontImage.rectTransform.anchoredPosition;
+            }
+            else if (isFirstBeat && fallbackArtImage != null && slideFrontImage != null)
+            {
+                fallbackArtImage.gameObject.SetActive(false);
+            }
+
+            _activeSlideIndex = targetIdx;
+            _slideTransitionElapsed = 0f;
+
+            Image activeImg = slideFrontImage != null ? slideFrontImage : fallbackArtImage;
+            if (activeImg != null)
+            {
+                activeImg.gameObject.SetActive(true);
+                activeImg.sprite = beat.sprite != null ? beat.sprite : _activeScript.fallbackArtwork;
+                Color baseTint = beat.tint.a > 0.01f ? beat.tint : Color.white;
+                float startAlpha = beat.fadeInSec <= 0.01f ? baseTint.a : 0f;
+                activeImg.color = new Color(baseTint.r, baseTint.g, baseTint.b, startAlpha);
+                float s0 = beat.scaleStart > 0.1f ? beat.scaleStart : 1.0f;
+                activeImg.rectTransform.localScale = new Vector3(s0, s0, 1f);
+                activeImg.rectTransform.anchoredPosition = beat.panStart;
+            }
         }
 
         private void RefreshSubtitleLine()

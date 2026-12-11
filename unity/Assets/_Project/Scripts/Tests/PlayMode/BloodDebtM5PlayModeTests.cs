@@ -30,6 +30,7 @@ namespace BloodDebt.Tests.PlayMode
 
         private IEnumerator LoadGameplayRun(int seed = 20260320)
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = true;
             GameEventBus.SetLightingComparisonMode(false);
             RunLaunchConfig.ConfigureFullRun(seed);
             AsyncOperation op = SceneManager.LoadSceneAsync("Gameplay_Run", LoadSceneMode.Single);
@@ -65,6 +66,7 @@ namespace BloodDebt.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
+            CutscenePlayerController.SuppressAutoPlayForTests = false;
             if (_input != null) _input.ClearSimulatedOverrides();
             GameEventBus.SetLightingComparisonMode(false);
             LocalizationService.SetLanguage(GameLanguage.ZhHans);
@@ -145,8 +147,8 @@ namespace BloodDebt.Tests.PlayMode
             _demoOverlay.TriggerF5GrantOrUpgradeAllRelics();
             Assert.AreEqual(3, _player.RelicInventory.GetLevel(RelicId.BoilingBloodwave));
 
-            // F4: Seamless theme cycle T01 -> T02 -> T03 -> T01
-            Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
+            // F4: Seamless theme cycle T03 -> T02 -> T01 -> T03
+            Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _session.Stitcher.CurrentThemeId);
             _demoOverlay.TriggerF4JumpNextTheme();
             yield return null;
             Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
@@ -154,13 +156,13 @@ namespace BloodDebt.Tests.PlayMode
 
             _demoOverlay.TriggerF4JumpNextTheme();
             yield return null;
-            Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _session.Stitcher.CurrentThemeId);
-            Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _weather.ActiveWeatherTheme);
+            Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
+            Assert.AreEqual(ThemeId.T01_OuterWall, _weather.ActiveWeatherTheme);
 
             _demoOverlay.TriggerF4JumpNextTheme();
             yield return null;
-            Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
-            Assert.AreEqual(ThemeId.T01_OuterWall, _weather.ActiveWeatherTheme);
+            Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _session.Stitcher.CurrentThemeId);
+            Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _weather.ActiveWeatherTheme);
 
             // F9 panel visibility toggle
             Assert.IsTrue(_demoOverlay.IsPanelVisible);
@@ -179,12 +181,12 @@ namespace BloodDebt.Tests.PlayMode
 
             ThemeId[] expectedCycle =
             {
-                ThemeId.T01_OuterWall,
-                ThemeId.T02_BloodFortress,
                 ThemeId.T03_AlchemicalCrypt,
-                ThemeId.T01_OuterWall,
                 ThemeId.T02_BloodFortress,
-                ThemeId.T03_AlchemicalCrypt
+                ThemeId.T01_OuterWall,
+                ThemeId.T03_AlchemicalCrypt,
+                ThemeId.T02_BloodFortress,
+                ThemeId.T01_OuterWall
             };
 
             for (int cycleStep = 0; cycleStep < expectedCycle.Length; cycleStep++)
@@ -235,10 +237,10 @@ namespace BloodDebt.Tests.PlayMode
                 }
             }
 
-            // Final clean full-run restart resets decals & stage cleanly back to T01
+            // Final clean full-run restart resets decals & stage cleanly back to T03 (Act I Crypt)
             _session.StartNewRun(20260320, RunGameMode.FullThreeThemeRun);
             yield return null;
-            Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
+            Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _session.Stitcher.CurrentThemeId);
             Assert.AreEqual(0, _bloodPool.ActiveCount, "Run restart must cleanly clear all 300 pooled decals.");
         }
 

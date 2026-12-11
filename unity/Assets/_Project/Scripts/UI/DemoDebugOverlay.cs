@@ -165,7 +165,7 @@ namespace BloodDebt.UI
             if (_session == null) return;
             GameEventBus.RaiseUiClickTriggered();
             ThemeId nextTheme = _session.DebugCycleToNextThemeStage();
-            string actKey = nextTheme == ThemeId.T01_OuterWall
+            string actKey = nextTheme == ThemeId.T03_AlchemicalCrypt
                 ? "MENU_THEME_01"
                 : (nextTheme == ThemeId.T02_BloodFortress ? "MENU_THEME_02" : "MENU_THEME_03");
             GameEventBus.RaisePromptChanged(

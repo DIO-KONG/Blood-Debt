@@ -15,17 +15,63 @@ MonoBehaviour:
   cutsceneId: 1
   videoFileName: cg_opening.mp4
   videoClip: {fileID: 0}
-  fallbackArtwork: {fileID: 21300000, guid: ed7dbe72b15a542fcb7d089bff2de4de, type: 3}
-  fallbackDurationSec: 6.5
+  fallbackArtwork: {fileID: 21300000, guid: 98e10fd6a8c774c3691eb14a1103168b, type: 3}
+  postClearMenuSprite: {fileID: 0}
+  fallbackDurationSec: 14.5
   loopBackgroundOnly: 0
   titleLocKey: CG_01_TITLE
   descLocKey: CG_01_DESC
+  slideBeats:
+  - sprite: {fileID: 21300000, guid: 929ea5eb24b094d25a36daaed1011850, type: 3}
+    startSec: 0
+    fadeInSec: 0.7
+    scaleStart: 1
+    scaleEnd: 1.045
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: 8537677b03d0a40ee92076b0a425ee99, type: 3}
+    startSec: 3.4
+    fadeInSec: 0.7
+    scaleStart: 1
+    scaleEnd: 1.045
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: eca35de5dbe84408baf6000429d5901d, type: 3}
+    startSec: 6.8
+    fadeInSec: 0.7
+    scaleStart: 1
+    scaleEnd: 1.045
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: 98e10fd6a8c774c3691eb14a1103168b, type: 3}
+    startSec: 10.4
+    fadeInSec: 0.75
+    scaleStart: 1.01
+    scaleEnd: 1.06
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
   subtitleLines:
   - startSec: 0.2
     endSec: 3.2
-    locKey: INTRO_01
+    locKey: CG_01_LINE1
+    speakerColor: {r: 0.9, g: 0.76, b: 0.44, a: 1}
+  - startSec: 3.5
+    endSec: 6.6
+    locKey: CG_01_LINE2
     speakerColor: {r: 0.92, g: 0.9, b: 0.85, a: 1}
-  - startSec: 3.4
-    endSec: 6.4
-    locKey: INTRO_02
+  - startSec: 6.9
+    endSec: 10.2
+    locKey: CG_01_LINE3
+    speakerColor: {r: 0.92, g: 0.9, b: 0.85, a: 1}
+  - startSec: 10.5
+    endSec: 14.3
+    locKey: CG_01_LINE4
     speakerColor: {r: 0.94, g: 0.24, b: 0.3, a: 1}

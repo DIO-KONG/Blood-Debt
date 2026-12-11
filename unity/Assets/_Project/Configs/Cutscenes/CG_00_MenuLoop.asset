@@ -15,9 +15,20 @@ MonoBehaviour:
   cutsceneId: 0
   videoFileName: cg_menu_loop.mp4
   videoClip: {fileID: 0}
-  fallbackArtwork: {fileID: 21300000, guid: 8dc5fc897d74e47e7b5560e651cdaae2, type: 3}
+  fallbackArtwork: {fileID: 21300000, guid: 96ff4f6d7876a4ea9b489856d06e1823, type: 3}
+  postClearMenuSprite: {fileID: 21300000, guid: 1e92e32f7a9f946f98e948e9ff75eb16, type: 3}
   fallbackDurationSec: 6
   loopBackgroundOnly: 1
   titleLocKey: CG_00_TITLE
   descLocKey: CG_00_DESC
+  slideBeats:
+  - sprite: {fileID: 21300000, guid: 96ff4f6d7876a4ea9b489856d06e1823, type: 3}
+    startSec: 0
+    fadeInSec: 0.65
+    scaleStart: 1
+    scaleEnd: 1.05
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
   subtitleLines: []
