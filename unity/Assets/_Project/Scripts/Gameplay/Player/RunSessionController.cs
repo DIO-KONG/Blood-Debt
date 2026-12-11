@@ -168,6 +168,18 @@ namespace BloodDebt.Gameplay.Player
                     ? (LocalizationService.CurrentLanguage == GameLanguage.En ? nextTheme.displayNameEn : nextTheme.displayNameZh)
                     : string.Empty;
                 GameEventBus.RaisePromptChanged(LocalizationService.Format("PROMPT_STAGE_ENTER", themeName, CurrentStageIndex + 1, TotalStages), 4.0f);
+
+                if (nextTheme != null)
+                {
+                    CutsceneId stageCg = nextTheme.themeId == ThemeId.T02_BloodFortress
+                        ? CutsceneId.Act2Fortress
+                        : (nextTheme.themeId == ThemeId.T03_AlchemicalCrypt ? CutsceneId.Act3Crypt : CutsceneId.Opening);
+                    if (stageCg == CutsceneId.Act2Fortress || stageCg == CutsceneId.Act3Crypt)
+                    {
+                        MetaSaveService.MarkCutsceneUnlocked(stageCg);
+                        GameEventBus.RaiseCutsceneRequested(stageCg, onlyIfVideoClipReady: true);
+                    }
+                }
                 return true;
             }
 
@@ -301,6 +313,16 @@ namespace BloodDebt.Gameplay.Player
                 phase == RunPhase.Victory,
                 ActiveMode,
                 ActiveOathTier);
+            if (phase == RunPhase.Victory)
+            {
+                MetaSaveService.MarkCutsceneUnlocked(CutsceneId.EndingNormal);
+                bool trueEnd = ActiveMode == RunGameMode.FullThreeThemeRun && ActiveOathTier >= BloodOathCatalog.MaxOathTier;
+                if (trueEnd)
+                {
+                    MetaSaveService.MarkCutsceneUnlocked(CutsceneId.EndingTrue);
+                }
+                GameEventBus.RaiseCutsceneRequested(trueEnd ? CutsceneId.EndingTrue : CutsceneId.EndingNormal, onlyIfVideoClipReady: true);
+            }
             GameEventBus.RaiseRunMetaSettled(settlement);
         }
     }

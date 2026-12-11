@@ -26,6 +26,7 @@ namespace BloodDebt.Core
             public int[] upgradeLevels = new int[6];
             public bool[] unlockedNewRelics = new bool[3]; // RelicId 3, 4, 5
             public bool[] discoveredLoreTablets = new bool[3]; // T01, T02, T03 environmental tablets
+            public bool[] unlockedCutscenes = { true, true, false, false, false, false }; // CutsceneId 0..5
             public bool trueEndingUnlocked = false;
         }
 
@@ -93,6 +94,39 @@ namespace BloodDebt.Core
             if (tabletIndex < 0 || tabletIndex >= _data.discoveredLoreTablets.Length) return false;
             if (_data.discoveredLoreTablets[tabletIndex]) return false;
             _data.discoveredLoreTablets[tabletIndex] = true;
+            Save();
+            OnMetaProfileChanged?.Invoke();
+            return true;
+        }
+
+        public static int UnlockedCutsceneCount
+        {
+            get
+            {
+                LoadIfNeeded();
+                int count = 0;
+                for (int i = 0; i < _data.unlockedCutscenes.Length; i++)
+                {
+                    if (_data.unlockedCutscenes[i]) count++;
+                }
+                return count;
+            }
+        }
+
+        public static bool IsCutsceneUnlocked(CutsceneId id)
+        {
+            LoadIfNeeded();
+            int idx = (int)id;
+            return idx >= 0 && idx < _data.unlockedCutscenes.Length && _data.unlockedCutscenes[idx];
+        }
+
+        public static bool MarkCutsceneUnlocked(CutsceneId id)
+        {
+            LoadIfNeeded();
+            int idx = (int)id;
+            if (idx < 0 || idx >= _data.unlockedCutscenes.Length) return false;
+            if (_data.unlockedCutscenes[idx]) return false;
+            _data.unlockedCutscenes[idx] = true;
             Save();
             OnMetaProfileChanged?.Invoke();
             return true;
@@ -427,6 +461,23 @@ namespace BloodDebt.Core
                     Array.Copy(d.discoveredLoreTablets, fixedLore, Mathf.Min(d.discoveredLoreTablets.Length, 3));
                 }
                 d.discoveredLoreTablets = fixedLore;
+            }
+
+            if (d.unlockedCutscenes == null || d.unlockedCutscenes.Length != 6)
+            {
+                var fixedCg = new bool[] { true, true, false, false, false, false };
+                if (d.unlockedCutscenes != null)
+                {
+                    Array.Copy(d.unlockedCutscenes, fixedCg, Mathf.Min(d.unlockedCutscenes.Length, 6));
+                }
+                fixedCg[0] = true;
+                fixedCg[1] = true;
+                d.unlockedCutscenes = fixedCg;
+            }
+            else
+            {
+                d.unlockedCutscenes[0] = true;
+                d.unlockedCutscenes[1] = true;
             }
         }
     }

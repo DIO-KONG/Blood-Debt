@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2702206e1f1084e82877109337508ae0, type: 3}
+  m_Name: CG_05_EndingTrue
+  m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.CutsceneScriptSO
+  cutsceneId: 5
+  videoFileName: cg_ending_true.mp4
+  videoClip: {fileID: 0}
+  fallbackArtwork: {fileID: 21300000, guid: 8dc5fc897d74e47e7b5560e651cdaae2, type: 3}
+  fallbackDurationSec: 6.5
+  loopBackgroundOnly: 0
+  titleLocKey: CG_05_TITLE
+  descLocKey: CG_05_DESC
+  subtitleLines:
+  - startSec: 0.2
+    endSec: 3.2
+    locKey: CG_05_LINE1
+    speakerColor: {r: 0.9, g: 0.76, b: 0.44, a: 1}
+  - startSec: 3.4
+    endSec: 6.4
+    locKey: CG_05_LINE2
+    speakerColor: {r: 0.92, g: 0.9, b: 0.85, a: 1}

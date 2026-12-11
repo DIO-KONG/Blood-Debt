@@ -49,6 +49,14 @@ namespace BloodDebt.UI
         [SerializeField] private TextMeshProUGUI sanctumButtonLabel;
         [SerializeField] private BloodPactSanctumView sanctumPanel;
 
+        [Header("M9 Codex & Gallery")]
+        [SerializeField] private UnityEngine.UI.Button codexButton;
+        [SerializeField] private TextMeshProUGUI codexButtonLabel;
+        [SerializeField] private CodexPresenter codexPanel;
+        [SerializeField] private UnityEngine.UI.Button galleryButton;
+        [SerializeField] private TextMeshProUGUI galleryButtonLabel;
+        [SerializeField] private GalleryPresenter galleryPanel;
+
         [SerializeField] private Sprite activeButtonSprite;
         [SerializeField] private Sprite inactiveButtonSprite;
 
@@ -87,6 +95,14 @@ namespace BloodDebt.UI
             {
                 sanctumPanel.OnBackRequested += HandleSettingsClosed;
             }
+            if (codexPanel != null)
+            {
+                codexPanel.OnBackRequested += HandleSettingsClosed;
+            }
+            if (galleryPanel != null)
+            {
+                galleryPanel.OnBackRequested += HandleSettingsClosed;
+            }
             RefreshVisuals();
             FocusStartButton();
         }
@@ -102,6 +118,14 @@ namespace BloodDebt.UI
             if (sanctumPanel != null)
             {
                 sanctumPanel.OnBackRequested -= HandleSettingsClosed;
+            }
+            if (codexPanel != null)
+            {
+                codexPanel.OnBackRequested -= HandleSettingsClosed;
+            }
+            if (galleryPanel != null)
+            {
+                galleryPanel.OnBackRequested -= HandleSettingsClosed;
             }
         }
 
@@ -206,6 +230,35 @@ namespace BloodDebt.UI
             RefreshVisuals();
         }
 
+        public void WireM9CodexAndGallery(
+            UnityEngine.UI.Button codexBtn,
+            TextMeshProUGUI codexLbl,
+            CodexPresenter codexView,
+            UnityEngine.UI.Button galleryBtn,
+            TextMeshProUGUI galleryLbl,
+            GalleryPresenter galleryView)
+        {
+            codexButton = codexBtn;
+            codexButtonLabel = codexLbl;
+            codexPanel = codexView;
+            galleryButton = galleryBtn;
+            galleryButtonLabel = galleryLbl;
+            galleryPanel = galleryView;
+
+            BindListeners();
+            if (codexPanel != null)
+            {
+                codexPanel.OnBackRequested -= HandleSettingsClosed;
+                codexPanel.OnBackRequested += HandleSettingsClosed;
+            }
+            if (galleryPanel != null)
+            {
+                galleryPanel.OnBackRequested -= HandleSettingsClosed;
+                galleryPanel.OnBackRequested += HandleSettingsClosed;
+            }
+            RefreshVisuals();
+        }
+
         private void BindListeners()
         {
             if (fullRunModeButton != null)
@@ -289,6 +342,24 @@ namespace BloodDebt.UI
                 {
                     GameEventBus.RaiseUiClickTriggered();
                     if (sanctumPanel != null) sanctumPanel.Open();
+                });
+            }
+            if (codexButton != null)
+            {
+                codexButton.onClick.RemoveAllListeners();
+                codexButton.onClick.AddListener(() =>
+                {
+                    GameEventBus.RaiseUiClickTriggered();
+                    if (codexPanel != null) codexPanel.Open();
+                });
+            }
+            if (galleryButton != null)
+            {
+                galleryButton.onClick.RemoveAllListeners();
+                galleryButton.onClick.AddListener(() =>
+                {
+                    GameEventBus.RaiseUiClickTriggered();
+                    if (galleryPanel != null) galleryPanel.Open();
                 });
             }
         }
@@ -415,6 +486,8 @@ namespace BloodDebt.UI
             {
                 sanctumButtonLabel.text = LocalizationService.Format("MENU_SANCTUM_BTN_FMT", MetaSaveService.BloodRemnants);
             }
+            if (codexButtonLabel != null) codexButtonLabel.text = LocalizationService.Get("MENU_CODEX_BTN");
+            if (galleryButtonLabel != null) galleryButtonLabel.text = LocalizationService.Get("MENU_GALLERY_BTN");
 
             if (oathGroup != null)
             {

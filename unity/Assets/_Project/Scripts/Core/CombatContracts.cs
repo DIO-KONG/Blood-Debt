@@ -89,6 +89,16 @@ namespace BloodDebt.Core
         LoreTablet = 2
     }
 
+    public enum CutsceneId
+    {
+        MenuLoop = 0,
+        Opening = 1,
+        Act2Fortress = 2,
+        Act3Crypt = 3,
+        EndingNormal = 4,
+        EndingTrue = 5
+    }
+
     public enum RunPhase
     {
         Playing = 0,

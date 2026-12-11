@@ -1006,3 +1006,319 @@ MonoBehaviour:
     speaker: 0
     zh: "\u5730\u7A96\u8150\u8680\u5F3A\u9178\u6C60"
     en: Alchemical Acid Vat
+  - key: MENU_CODEX_BTN
+    speaker: 0
+    zh: "\u8840\u503A\u624B\u672D"
+    en: Codex
+  - key: MENU_GALLERY_BTN
+    speaker: 0
+    zh: "\u8BB0\u5FC6\u56DE\u5ECA"
+    en: Gallery
+  - key: CG_SKIP_HINT
+    speaker: 0
+    zh: "\u957F\u6309 [Space] \u6216 [Esc] \u8DF3\u8FC7"
+    en: Hold [Space] / [Esc] to Skip
+  - key: CG_00_TITLE
+    speaker: 0
+    zh: "\u8840\u591C\u6B8B\u7891 \xB7 \u4E3B\u5E55\u666F"
+    en: "Title Vigil \xB7 Rain Over Carstein"
+  - key: CG_00_DESC
+    speaker: 0
+    zh: "\u66B4\u96E8\u53E4\u5821\u57CE\u579B\u4E4B\u4E0A\uFF0C\u5723\u6CB9\u63D0\u706F\u4E0E\u7EEF\u7EA2\u6B8B\u5F71\u7684\u65E0\u58F0\u5BF9\u5CD9\u3002"
+    en: Lantern flame and crimson shadow confronting above the storm-lashed ramparts.
+  - key: CG_01_TITLE
+    speaker: 0
+    zh: "\u5E8F\u5E55 \xB7 \u5723\u94F6\u5C01\u8840\u74F6"
+    en: "Opening \xB7 The Shattered Vial"
+  - key: CG_01_DESC
+    speaker: 0
+    zh: "\u5916\u57CE\u94C1\u95F8\u843D\u4E0B\u7684\u96E8\u591C\uFF0C\u83AB\u5FB7\u51EF\u71C3\u5C3D\u6700\u540E\u8A93\u7EA6\u8FFD\u8BA8\u53DB\u5F92\u3002"
+    en: On the night the portcullis sealed, Mordecai kindled his final oath.
+  - key: CG_02_TITLE
+    speaker: 0
+    zh: "\u7B2C\u4E8C\u5E55 \xB7 \u8840\u67D3\u949F\u697C\u56DE\u5ECA"
+    en: "Act II \xB7 Cloister of Blood"
+  - key: CG_02_DESC
+    speaker: 0
+    zh: "\u7A7F\u7834\u5916\u57CE\u94C1\u95E8\u8E0F\u5165\u8840\u67D3\u8981\u585E\uFF0C\u738B\u540E\u901D\u53BB\u7684\u8BB0\u5FC6\u5728\u7EA2\u5149\u4E2D\u95EA\u73B0\u3002"
+    en: Beyond the broken outer gate lies the crimson fortress where Isolde's echo lingers.
+  - key: CG_02_LINE1
+    speaker: 0
+    zh: "\u201C\u767E\u5E74\u524D\u7684\u949F\u697C\u56DE\u5ECA\u4ECD\u5728\u6DCC\u8840\u2026\u2026\u5EB7\u62C9\u5FB7\u628A\u5979\u7684\u540D\u5B57\u523B\u6210\u4E86\u7981\u4EE4\u3002\u201D"
+    en: '"The belfry cloister still bleeds after a century... Konrad carved her name into a curse."'
+  - key: CG_02_LINE2
+    speaker: 0
+    zh: "\u4F5B\u8036\u6208\u4F4E\u7B11\uFF1A\u300C\u90A3\u5C31\u62C6\u4E86\u4ED6\u7684\u949F\u697C\uFF0C\u4E00\u5BF8\u4E00\u5BF8\u627E\u56DE\u6765\u3002\u300D"
+    en: 'Viego whispers: "Then tear down his towers, stone by bloodstained stone."'
+  - key: CG_03_TITLE
+    speaker: 0
+    zh: "\u7B2C\u4E09\u5E55 \xB7 \u5E7D\u7EFF\u70BC\u91D1\u7981\u7A96"
+    en: "Act III \xB7 Alchemical Crypt"
+  - key: CG_03_DESC
+    speaker: 0
+    zh: "\u6CBF\u87BA\u65CB\u77F3\u9636\u5760\u5165\u5723\u94F6\u5C01\u7A96\uFF0C\u5927\u4E3B\u6559\u4E0E\u53DB\u4E3B\u7684\u5BC6\u8C0B\u5373\u5C06\u7EC8\u7ED3\u3002"
+    en: Descending the phosphor-lit crypt stairs toward the final reckoning.
+  - key: CG_03_LINE1
+    speaker: 0
+    zh: "\u201C\u87BA\u65CB\u77F3\u9636\u5C3D\u5934\u662F\u74E6\u83B1\u91CC\u4E4C\u65AF\u7684\u5723\u94F6\u5C01\u68FA\u2014\u2014\u63D0\u706F\u4E5F\u5FEB\u996E\u9971\u4E86\u8840\u3002\u201D"
+    en: "\"At the bottom lies Valerius's silver seal\u2014and the lantern thirsts for one last debt.\""
+  - key: CG_03_LINE2
+    speaker: 0
+    zh: "\u83AB\u5FB7\u51EF\u62C9\u7D27\u71E7\u53D1\u51FB\u9524\uFF1A\u300C\u5341\u6B65\u4E4B\u5185\uFF0C\u5723\u94F6\u5FC5\u7A7F\u80F8\u819B\u3002\u300D"
+    en: 'Mordecai cocks his flintlock: "Ten paces. Silver answers steel."'
+  - key: CG_04_TITLE
+    speaker: 0
+    zh: "\u7EC8\u5C40 \xB7 \u6B8B\u706F\u6C38\u591C"
+    en: "Ending \xB7 Vigil Unending"
+  - key: CG_04_DESC
+    speaker: 0
+    zh: "\u53DB\u5F92\u867D\u5DF2\u4F0F\u8BDB\uFF0C\u63D0\u706F\u4ECD\u5728\u707C\u70E7\u8840\u8A93\uFF0C\u730E\u4EBA\u4E0E\u53E4\u738B\u7684\u5171\u751F\u672A\u5B8C\u5F85\u7EED\u3002"
+    en: "The traitors lie fallen, yet the lantern burns on\u2014hunter and king still bound."
+  - key: CG_04_LINE1
+    speaker: 0
+    zh: "\u201C\u74E6\u83B1\u91CC\u4E4C\u65AF\u4E0E\u5EB7\u62C9\u5FB7\u4F0F\u8BDB\u4E86\uFF0C\u4F46\u73BB\u7483\u706F\u7F69\u91CC\u7684\u773C\u795E\u8FD8\u672A\u95ED\u4E0A\u2026\u2026\u201D"
+    en: '"Valerius and Konrad have fallen, yet the eyes behind the lantern glass refuse to close..."'
+  - key: CG_04_LINE2
+    speaker: 0
+    zh: "\u300C\u522B\u7184\u706F\uFF0C\u83AB\u5FB7\u51EF\u3002\u771F\u6B63\u7684\u957F\u591C\u624D\u521A\u521A\u5F00\u59CB\u3002\u300D"
+    en: '"Keep the flame lit, Mordecai. The longest night has only begun."'
+  - key: CG_05_TITLE
+    speaker: 0
+    zh: "\u771F\u7ED3\u5C40 \xB7 \u8840\u503A\u7EC8\u507F\uFF08Oath V\uFF09"
+    en: "True Ending \xB7 Blood Debt Settled"
+  - key: CG_05_DESC
+    speaker: 0
+    zh: "\u8840\u738B\u51A0\u5195\u5F52\u4E8E\u5C18\u57C3\uFF0C\u4F0A\u82CF\u5C14\u5FB7\u7684\u6E29\u67D4\u4F59\u6656\u6563\u5C3D\u957F\u591C\uFF0C\u63D0\u706F\u9996\u6B21\u771F\u6B63\u7184\u706D\u3002"
+    en: The Crown shatters to dust; Isolde's warm embers scatter the storm, and the lantern finally rests.
+  - key: CG_05_LINE1
+    speaker: 0
+    zh: "\u201C\u5361\u65AF\u5766\u56E0\u6700\u540E\u7684\u51A0\u5195\u5316\u4F5C\u5FAE\u5C18\uFF0C\u5979\u7684\u53D1\u7C2A\u4E0D\u518D\u51B0\u51B7\u3002\u201D"
+    en: '"Carstein''s last crown turns to ash; her silver hairpin grows warm once more."'
+  - key: CG_05_LINE2
+    speaker: 0
+    zh: "\u83AB\u5FB7\u51EF\u5439\u706D\u63D0\u706F\uFF0C\u72EC\u81EA\u8D70\u5411\u4E45\u8FDD\u7684\u9ECE\u660E\uFF1A\u300C\u503A\u5DF2\u6E05\uFF0C\u5B89\u606F\u5427\uFF0C\u965B\u4E0B\u3002\u300D"
+    en: 'Mordecai exhales the flame and steps into dawn: "The debt is paid. Rest now, my King."'
+  - key: GALLERY_TITLE
+    speaker: 0
+    zh: "\u8BB0 \u5FC6 \u56DE \u5ECA \xB7 \u5F71 \u50CF \u5178 \u85CF"
+    en: "MEMORY GALLERY \xB7 CHRONICLE REELS"
+  - key: GALLERY_SUMMARY_FMT
+    speaker: 0
+    zh: "\u5DF2\u89E3\u9501\u8BB0\u5FC6\u7247\u6BB5\uFF1A{0} / {1}   \uFF08\u5C06 Google Flow .mp4 \u653E\u5165 Video/CG \u76EE\u5F55\u5373\u53EF\u65E0\u7F1D\u66FF\u6362\u4E3A\u9AD8\u6E05\u52A8\u753B\uFF09"
+    en: 'Unlocked Reels: {0} / {1}   (Drop Google Flow .mp4 into Video/CG to auto-upgrade from artwork fallback)'
+  - key: GALLERY_LOCKED_CARD
+    speaker: 0
+    zh: "\u672A\u89E3\u9501\u8BB0\u5FC6"
+    en: Locked Memory
+  - key: GALLERY_BADGE_LOCKED
+    speaker: 0
+    zh: "\u901A\u5173\u5BF9\u5E94\u5E55/\u5384\u5146\u89E3\u9501"
+    en: Play Campaign / Oath V to Unlock
+  - key: GALLERY_BADGE_MP4
+    speaker: 0
+    zh: "\u9AD8\u6E05 CG \u5DF2\u88C5\u586B \xB7 \u70B9\u51FB\u64AD\u653E"
+    en: "HD Video Ready \xB7 Click to Play"
+  - key: GALLERY_BADGE_KENBURNS
+    speaker: 0
+    zh: "\u539F\u753B\u52A8\u6001\u8FD0\u955C\u9884\u89C8 \xB7 \u70B9\u51FB\u64AD\u653E"
+    en: "Artwork Ken Burns Preview \xB7 Play"
+  - key: CODEX_TITLE
+    speaker: 0
+    zh: "\u8840 \u503A \u624B \u672D \xB7 \u6863 \u6848 \u56FE \u9274"
+    en: "BLOOD DEBT CODEX \xB7 ARCHIVE"
+  - key: CODEX_TAB_CHAR
+    speaker: 0
+    zh: "\u53CC\u738B\u4E0E\u5BBF\u654C"
+    en: Characters
+  - key: CODEX_TAB_BESTIARY
+    speaker: 0
+    zh: "\u5815\u843D\u654C\u9635"
+    en: Bestiary
+  - key: CODEX_TAB_RELICS
+    speaker: 0
+    zh: "\u516D\u5927\u5723\u7269"
+    en: Relics
+  - key: CODEX_TAB_LORE
+    speaker: 0
+    zh: "\u6B8B\u7891\u624B\u7A3F"
+    en: Lore Tablets
+  - key: CODEX_ENTRY_LOCKED
+    speaker: 0
+    zh: "\uFF1F\uFF1F\uFF1F \xB7 \u5C1A\u5F85\u63ED\u6653"
+    en: "??? \xB7 Uncharted Record"
+  - key: CODEX_LOCKED_SUB
+    speaker: 0
+    zh: "\u5C1A\u672A\u5728\u8840\u591C\u5F81\u9014\u4E2D\u89E3\u9501\u6216\u94ED\u8BFB\u8BE5\u8BB0\u5F55"
+    en: Not yet unlocked during your campaign
+  - key: CODEX_LOCKED_BODY
+    speaker: 0
+    zh: "\u63D0\u793A\uFF1A\u901A\u8FC7\u300C\u8840\u8A93\u796D\u53F0\u300D\u89E3\u9501\u5BF9\u5E94\u5723\u7269\u3001\u6216\u4E8E\u5404\u5E55\u5F00\u7AEF\u5BFB\u83B7\u53D1\u5149\u53E4\u65E7\u77F3\u7891\u6309 [E] \u94ED\u8BFB\u540E\uFF0C\u6B64\u5904\u6863\u6848\u5C06\u6C38\u4E45\u4EAE\u8D77\u3002"
+    en: 'Tip: Unlock pool Relics at the Blood Sanctum or inspect glowing Lore Tablets [E] at Act entrances to reveal this folio.'
+  - key: CX_CHAR_MORDECAI_T
+    speaker: 0
+    zh: "\u730E\u4EBA \xB7 \u83AB\u5FB7\u51EF"
+    en: "Mordecai \xB7 Lantern Hunter"
+  - key: CX_CHAR_MORDECAI_S
+    speaker: 0
+    zh: "\u53CC\u751F\u5951\u7EA6\u73B0\u4E16\u8F7D\u4F53 / \u5723\u94F6\u71E7\u53D1\u624B\u4E0E\u957F\u5251"
+    en: "Living Vessel \xB7 Steel Blade & Silver Flintlock"
+  - key: CX_CHAR_MORDECAI_B
+    speaker: 0
+    zh: "\u51FA\u8EAB\u5317\u5883\u5B88\u591C\u6559\u56E2\u7684\u51B7\u5CFB\u730E\u624B\u3002\u5DE6\u8170\u60AC\u70BC\u91D1\u9752\u94DC\u63D0\u706F\uFF0C\u53F3\u808B\u85CF\u77ED\u67C4\u5723\u94F6\u71E7\u53D1\u94F3\u3002\u4ED6\u65E2\u501F\u63D0\u706F\u9547\u538B\u53E4\u738B\u72C2\u6027\uFF0C\u53C8\u88AB\u8FEB\u4EE5\u9C9C\u8840\u5582\u517B\u706F\u706B\uFF0C\u5728\u79E9\u5E8F\u4E0E\u5931\u63A7\u7684\u5200\u5C16\u4E0A\u72EC\u884C\u3002"
+    en: A grim witch-hunter raised by the northern vigil order. Bearing an alchemical bronze lantern and a silver flintlock, he cages an ancient king's wrath inside glass while feeding it blood to survive.
+  - key: CX_CHAR_VIEGO_T
+    speaker: 0
+    zh: "\u8840\u738B \xB7 \u4F5B\u8036\u6208\xB7\u5361\u65AF\u5766\u56E0"
+    en: "Viego von Carstein \xB7 Blood King"
+  - key: CX_CHAR_VIEGO_S
+    speaker: 0
+    zh: "\u7834\u788E\u53E4\u738B / \u8840\u503A\u6CB8\u817E\u66B4\u8D70\u5F62\u6001"
+    en: "Shattered Sovereign \xB7 Awakened Blood Frenzy"
+  - key: CX_CHAR_VIEGO_B
+    speaker: 0
+    zh: "\u66FE\u7EDF\u5FA1\u9ED1\u94C1\u57CE\u90A6\u7684\u5361\u65AF\u5766\u56E0\u672B\u4EE3\u541B\u738B\u3002\u738B\u540E\u6B7B\u4E8E\u6559\u5EF7\u9634\u8C0B\u540E\uFF0C\u4ED6\u5728\u7EDD\u671B\u4E2D\u4EE5\u8EAB\u8EAF\u5316\u4F5C\u6D3B\u4F53\u5723\u676F\u3002\u4E00\u65E6\u63D0\u706F\u788E\u88C2\uFF0C\u4ED6\u4FBF\u6495\u788E\u9ED1\u888D\u4EE5\u767E\u6218\u8840\u722A\u626B\u5E73\u4E00\u5207\u6321\u8DEF\u53DB\u5F92\u3002"
+    en: Last sovereign of Carstein's iron bastion. After his queen fell to Inquisition treachery, he became a living chalice of vengeance. When the lantern shatters, crimson claws carve straight through shields.
+  - key: CX_CHAR_ISOLDE_T
+    speaker: 0
+    zh: "\u738B\u540E \xB7 \u4F0A\u82CF\u5C14\u5FB7\xB7\u51AF\xB7\u5361\u65AF\u5766\u56E0"
+    en: Isolde von Carstein
+  - key: CX_CHAR_ISOLDE_S
+    speaker: 0
+    zh: "\u901D\u53BB\u7684\u5361\u65AF\u5766\u56E0\u738B\u540E / \u4E00\u5207\u8840\u503A\u7684\u8D77\u70B9"
+    en: "Fallen Queen \xB7 Origin of the Blood Debt"
+  - key: CX_CHAR_ISOLDE_B
+    speaker: 0
+    zh: "\u4F0A\u82CF\u5C14\u5FB7\xB7\u51AF\xB7\u5361\u65AF\u5766\u56E0\u5E76\u975E\u75C5\u901D\u3002\u767E\u5E74\u524D\u5979\u5728\u8981\u585E\u56DE\u5ECA\u906D\u6559\u5EF7\u622A\u6740\uFF0C\u5FC3\u810F\u88AB\u953B\u5165\u7B2C\u4E00\u76CF\u5723\u6CB9\u796D\u575B\u3002\u5979\u7559\u5728\u8840\u8A93\u4E2D\u7684\u6E29\u67D4\u4F59\u97F5\uFF0C\u662F\u83AB\u5FB7\u51EF\u552F\u4E00\u5C1A\u672A\u5F7B\u5E95\u75AF\u72C2\u7684\u951A\u70B9\u3002"
+    en: Isolde von Carstein did not perish of illness. Ambushed in the fortress cloister by the Inquisition, her heart kindled the first Sacred Altar. Her faint ember keeps the Pact from consuming Mordecai whole.
+  - key: CX_CHAR_VALERIUS_T
+    speaker: 0
+    zh: "\u5927\u4E3B\u6559 \xB7 \u74E6\u83B1\u91CC\u4E4C\u65AF\xB7\u535A\u5C14\u5409\u4E9A"
+    en: Archbishop Valerius Borgia
+  - key: CX_CHAR_VALERIUS_S
+    speaker: 0
+    zh: "\u5723\u94F6\u5BA1\u5224\u6559\u56E2\u6700\u9AD8\u67A2\u673A / \u5BC6\u5951\u7B56\u5212\u8005"
+    en: "Supreme Prelate \xB7 Architect of the Silver Pact"
+  - key: CX_CHAR_VALERIUS_B
+    speaker: 0
+    zh: "\u74E6\u83B1\u91CC\u4E4C\u65AF\xB7\u535A\u5C14\u5409\u4E9A\u5BA3\u79F0\u4EE5\u5723\u94F6\u51C0\u5316\u8840\u591C\uFF0C\u5B9E\u5219\u5229\u7528\u5BA1\u5224\u9A91\u58EB\u5C01\u9501\u53E4\u5821\uFF0C\u4F01\u56FE\u5728\u70BC\u91D1\u5730\u7A96\u5C3D\u5934\u6536\u5272\u6EE1\u76C8\u5341\u5C42\u7684\u53E4\u738B\u8840\u503A\uFF0C\u91CD\u5851\u7531\u6559\u5EF7\u72EC\u88C1\u7684\u65B0\u4E16\u7EAA\u3002"
+    en: "Valerius Borgia preaches silver salvation while sealing the castle behind iron gates\u2014seeking to harvest the fully boiled Blood Debt at the bottom of the alchemical crypt."
+  - key: CX_CHAR_KONRAD_T
+    speaker: 0
+    zh: "\u53DB\u4E3B \xB7 \u5EB7\u62C9\u5FB7\xB7\u51AF\xB7\u5FB7\u62C9\u80AF"
+    en: Lord Konrad von Draken
+  - key: CX_CHAR_KONRAD_S
+    speaker: 0
+    zh: "\u7B2C\u4E09\u5E55\u7EC8\u5C40\u6B7B\u654C / \u7BE1\u4F4D\u8840\u7FFC\u7EDF\u5E05"
+    en: "Act III Arch-Nemesis \xB7 Usurper Commander"
+  - key: CX_CHAR_KONRAD_B
+    speaker: 0
+    zh: "\u5EB7\u62C9\u5FB7\xB7\u51AF\xB7\u5FB7\u62C9\u80AF\u539F\u662F\u5361\u65AF\u5766\u56E0\u6700\u53D7\u4FE1\u4EFB\u7684\u8FD1\u536B\u4F2F\u7235\uFF0C\u5374\u4E0E\u5927\u4E3B\u6559\u91CC\u5E94\u5916\u5408\u6253\u5F00\u57CE\u95E8\u3002\u4ED6\u4F69\u6234\u7BE1\u593A\u6765\u7684\u8840\u7EB9\u62AB\u98CE\u76D8\u8E1E\u5728\u70BC\u91D1\u5730\u7A96\u6DF1\u5904\uFF0C\u9759\u5019\u65E7\u738B\u524D\u6765\u7B97\u6E05\u6700\u540E\u8840\u8D26\u3002"
+    en: Once Carstein's most trusted count, Konrad von Draken unbarred the citadel gates for Borgia's silver blades. Waiting deep inside the alchemical crypt, he guards the final reckoning.
+  - key: CX_MOB_THRALL_T
+    speaker: 0
+    zh: "\u8840\u5974\u6B65\u5352"
+    en: Blood Thrall
+  - key: CX_MOB_THRALL_S
+    speaker: 0
+    zh: "\u6742\u5175 \uFF5C \u51FB\u6740 +1 \u8840\u503A \uFF5C \u63D0\u706F\u56DE\u8840\u6E90"
+    en: Swarm | +1 Blood Debt | Basic Prey
+  - key: CX_MOB_THRALL_B
+    speaker: 0
+    zh: "\u5931\u53BB\u795E\u667A\u7684\u57CE\u5821\u5B88\u5175\u4E0E\u519C\u5974\uFF0C\u6325\u821E\u751F\u9508\u77ED\u5251\u6251\u5411\u4EFB\u4F55\u5149\u4EAE\u3002\u867D\u5A01\u80C1\u4E0D\u9AD8\uFF0C\u5374\u662F\u7EF4\u6301\u4F5B\u8036\u6208\u8FDE\u6740\u6B62\u8840\u9501\u3001\u5F15\u7206\u9ED1\u706B\u836F\u6876\u94FE\u6761\u7684\u91CD\u8981\u8840\u6E90\u3002"
+    en: Frenzied castle levies drawn to lantern light. Fragile alone, yet vital fodder for keeping Viego's Kill-Stanch timer frozen.
+  - key: CX_MOB_INQ_T
+    speaker: 0
+    zh: "\u6559\u5EF7\u706B\u94F3\u624B"
+    en: Silver Inquisitor
+  - key: CX_MOB_INQ_S
+    speaker: 0
+    zh: "\u9AD8\u5371\u8FDC\u7A0B \uFF5C \u552F\u4E00\u6389\u843D\u94F6\u5F39\u8865\u7ED9"
+    en: Ranged Marksman | Only Enemy Ammo Drop
+  - key: CX_MOB_INQ_B
+    speaker: 0
+    zh: "\u76D8\u8E1E\u9AD8\u53F0\u7684\u5F02\u7AEF\u5BA1\u5224\u5F29\u94F3\u624B\uFF0C\u62C9\u51FA\u9192\u76EE\u7329\u7EA2\u6FC0\u5149\u7784\u51C6\u7EBF\u3002\u730E\u4EBA\u9700\u4EE5\u4E8C\u6BB5\u8DC3\u6216\u7CBE\u51C6\u94F6\u5F39\u4F18\u5148\u70B9\u6740\u2014\u2014\u51FB\u6740\u6559\u5EF7\u706B\u94F3\u624B\u662F\u91CE\u6218\u4E2D\u8865\u5145\u5723\u94F6\u5F39\u836F\u7684\u5173\u952E\u9014\u5F84\u3002"
+    en: Elevated marksmen projecting crisp red laser sights. Eliminating Inquisitors is the sole combat way to replenish Silver Bullets.
+  - key: CX_MOB_SENTINEL_T
+    speaker: 0
+    zh: "\u5723\u94F6\u91CD\u76FE\u536B"
+    en: Silver Sentinel
+  - key: CX_MOB_SENTINEL_S
+    speaker: 0
+    zh: "\u524D\u6392\u94C1\u58C1 \uFF5C \u6B63\u9762\u514D\u75AB\u65A9\u51FB \uFF5C \u9700\u7834\u76FE\u6216\u94F6\u5F39"
+    en: Heavy Shield | Blocks Front Slashes
+  - key: CX_MOB_SENTINEL_B
+    speaker: 0
+    zh: "\u624B\u6301\u6D47\u94F8\u5723\u94F6\u65B9\u76FE\u7684\u6559\u5EF7\u91CD\u88C5\u9A91\u58EB\u3002\u83AB\u5FB7\u51EF\u6B63\u9762\u5288\u780D\u4F1A\u88AB\u6E05\u8106\u9707\u5F00\uFF1B\u552F\u6709\u7FFB\u6EDA\u7ED5\u80CC\u3001\u503E\u6CFB\u5723\u94F6\u5F39\uFF0C\u6216\u9760\u72C2\u66B4\u8840\u722A\u4E0E\u7206\u7834\u51B2\u51FB\u4ECE\u6B63\u9762\u786C\u751F\u751F\u6495\u788E\u5176\u76FE\u724C\u3002"
+    en: Armored bulwarks deflecting frontal slashes with silver clang. Flank via Roll, pierce with Silver Bullets, or shatter head-on in Viego frenzy.
+  - key: CX_MOB_BAT_T
+    speaker: 0
+    zh: "\u7329\u7EA2\u8840\u8760"
+    en: Crimson Blood Bat
+  - key: CX_MOB_BAT_S
+    speaker: 0
+    zh: "\u7A7A\u4E2D\u88AD\u6270 \uFF5C \u6EDE\u7A7A\u9884\u8B66\u4FEF\u51B2"
+    en: Aerial Stalker | Telegraph Dive
+  - key: CX_MOB_BAT_B
+    speaker: 0
+    zh: "\u6816\u606F\u4E8E\u5916\u57CE\u579B\u53E3\u4E0E\u62F1\u9876\u6697\u5F71\u4E2D\u7684\u55DC\u8840\u5DE8\u8760\u3002\u60AC\u505C\u84C4\u529B\u540E\u4F1A\u6CBF\u659C\u7EBF\u9AD8\u901F\u4FEF\u51B2\uFF0C\u903C\u8FEB\u73A9\u5BB6\u5584\u7528\u8DF3\u8DC3\u65A9\u51FB\u6216\u9AD8\u53F0\u53CD\u5236\u3002"
+    en: Winged predators clinging beneath battlements and vaulted arches, diving diagonally after a brief hover telegraph.
+  - key: CX_MOB_PRIEST_T
+    speaker: 0
+    zh: "\u7329\u7EA2\u8840\u796D\u53F8"
+    en: Crimson Blood Priest
+  - key: CX_MOB_PRIEST_S
+    speaker: 0
+    zh: "\u6838\u5FC3\u8F85\u52A9 \uFF5C \u8D50\u4E88\u53CB\u519B +35% \u8840\u76FE\u4E0E\u52A0\u901F"
+    en: Support Caster | Grants +35% Blood Shield
+  - key: CX_MOB_PRIEST_B
+    speaker: 0
+    zh: "\u548F\u5531\u8840\u4EEA\u7684\u5815\u843D\u795E\u5B98\uFF0C\u5B9A\u671F\u4E3A\u5468\u56F4 8 \u683C\u5185\u53CB\u519B\u7F69\u4E0A\u7329\u7EA2\u62A4\u76FE\u4E0E\u72C2\u66B4\u79FB\u901F\u3002\u4E00\u65E6\u8BA9\u796D\u53F8\u957F\u671F\u5B58\u6D3B\uFF0C\u91CD\u7532\u9A91\u58EB\u5C06\u53D8\u5F97\u6781\u96BE\u51FB\u7A7F\u3002"
+    en: Rites-chanting cultists enveloping nearby allies in Crimson Blood Shields and speed buffs. High-priority target.
+  - key: CX_MOB_KNIGHT_T
+    speaker: 0
+    zh: "\u91CD\u7532\u8840\u9A91 \xB7 \u5173\u5E95\u9996\u9886\u4F53"
+    en: Armored Blood Knight
+  - key: CX_MOB_KNIGHT_S
+    speaker: 0
+    zh: "\u9738\u4F53\u5927\u5251\u7CBE\u82F1 \uFF5C \u4E09\u5E55\u5B88\u5173\u9996\u9886\u6838\u5FC3"
+    en: Super-Armor Champion | Act Boss Core
+  - key: CX_MOB_KNIGHT_B
+    speaker: 0
+    zh: "\u8EAB\u62AB\u767E\u70BC\u9ED1\u94C1\u91CD\u7532\u7684\u65E0\u5934/\u9762\u7532\u5251\u8C6A\u3002\u5E38\u89C4\u8F7B\u51FB\u65E0\u6CD5\u6253\u65AD\u5176\u5DE8\u5251\u6A2A\u626B\uFF0C\u4F4E\u4E8E\u4E03\u6210\u8840\u540E\u66F4\u4F1A\u8FDE\u7EED\u5288\u51FA\u4E24\u6BB5\u91CD\u65A9\u3002\u9700\u9760\u8FC7\u8F7D\u7206\u88C2 Lv.2 \u7834\u9632\u6216\u51B2\u523A\u7ED5\u8EAB\u5E94\u5BF9\u3002"
+    en: Towering greatsword champions boasting super-armor and enraged two-hit combo cleaves below 70% HP.
+  - key: CX_REL_0_S
+    speaker: 0
+    zh: "\u521D\u59CB\u5723\u7269 \uFF5C \u4E3B\u52A8\u6454\u706F AOE + \u8840\u76FE\u8F6C\u5316"
+    en: Starter Relic | Active Shatter Blast + Shield
+  - key: CX_REL_1_S
+    speaker: 0
+    zh: "\u521D\u59CB\u5723\u7269 \uFF5C \u706B\u94F3\u8D2F\u7A7F\u76F4\u7EBF + \u53CC\u500D\u8840\u503A"
+    en: Starter Relic | Line Pierce + Double Debt
+  - key: CX_REL_2_S
+    speaker: 0
+    zh: "\u521D\u59CB\u5723\u7269 \uFF5C \u8840\u722A\u53D1\u5C04\u7A7F\u5C4F\u5251\u6C14\u6CE2"
+    en: Starter Relic | Viego Ranged Bloodwave
+  - key: CX_REL_3_S
+    speaker: 0
+    zh: "\u53EF\u89E3\u9501\u5723\u7269 \uFF5C \u5723\u94F6\u5F39\u547D\u4E2D\u5F15\u53D1\u706B\u836F\u8303\u56F4\u7206\u7834"
+    en: Pool Relic | Explosive Flintlock Splash
+  - key: CX_REL_4_S
+    speaker: 0
+    zh: "\u53EF\u89E3\u9501\u5723\u7269 \uFF5C \u8840\u5F71\u51B2\u523A\u7A7F\u602A\u5F15\u7206\u5EF6\u8FDF\u6B8B\u523A"
+    en: Pool Relic | Dash Impale + Cooldown Refund
+  - key: CX_REL_5_S
+    speaker: 0
+    zh: "\u53EF\u89E3\u9501\u5723\u7269 \uFF5C \u6301\u706F\u671F\u95F4\u5468\u671F\u6027\u51DD\u7ED3\u5723\u6CB9\u62A4\u76FE"
+    en: Pool Relic | Periodic Lantern Shield
+  - key: CODEX_LORE_SUB_0
+    speaker: 0
+    zh: "\u7B2C\u4E00\u5E55 \xB7 \u96E8\u591C\u5916\u57CE \u6B8B\u7891"
+    en: "Act I \xB7 Outer Wall Tablet"
+  - key: CODEX_LORE_SUB_1
+    speaker: 0
+    zh: "\u7B2C\u4E8C\u5E55 \xB7 \u8840\u67D3\u8981\u585E \u5BC6\u672D"
+    en: "Act II \xB7 Crimson Fortress Ledger"
+  - key: CODEX_LORE_SUB_2
+    speaker: 0
+    zh: "\u7B2C\u4E09\u5E55 \xB7 \u70BC\u91D1\u5730\u7A96 \u624B\u8BB0"
+    en: "Act III \xB7 Alchemical Crypt Folio"

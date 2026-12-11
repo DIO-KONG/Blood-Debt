@@ -33,6 +33,7 @@ namespace BloodDebt.Core
         public static event Action<RunMetaSettlement> OnRunMetaSettled;
         public static event Action<int, string, string> OnLoreTabletOpened;
         public static event Action<bool, string, string, float, float, float, bool> OnBossEncounterStateChanged;
+        public static event Action<CutsceneId, bool> OnCutsceneRequested;
 
         public static bool IsLightingComparisonModeActive { get; private set; }
         public static bool IsGamePaused { get; private set; }
@@ -146,6 +147,9 @@ namespace BloodDebt.Core
             bool isPhase2)
             => OnBossEncounterStateChanged?.Invoke(active, title, subtitle, currentHp, maxHp, shieldHp, isPhase2);
 
+        public static void RaiseCutsceneRequested(CutsceneId id, bool onlyIfVideoClipReady = false)
+            => OnCutsceneRequested?.Invoke(id, onlyIfVideoClipReady);
+
         public static void ClearAll()
         {
             OnFormChanged = null;
@@ -174,6 +178,7 @@ namespace BloodDebt.Core
             OnRunMetaSettled = null;
             OnLoreTabletOpened = null;
             OnBossEncounterStateChanged = null;
+            OnCutsceneRequested = null;
             IsLightingComparisonModeActive = false;
             IsGamePaused = false;
             IsUsingGamepad = false;

@@ -100,7 +100,9 @@ namespace BloodDebt.Editor
 
             EnsureM4VolumeProfile(BloodDebtProjectSetup.DefaultVolumeProfilePath);
 
-            // 3. Bilingual LocalizationTableSO + 6 RelicConfigs (so all 6 Relic texts bake into CJK SDF!)
+            // 3. Bilingual LocalizationTableSO + 6 RelicConfigs + M9 Codex Art & Cutscenes (so all M6-M9 texts bake into CJK SDF!)
+            Dictionary<string, Sprite> codexArt = BloodDebtM9Setup.ImportCodexConceptArt();
+            CutsceneScriptSO[] cutscenes = BloodDebtM9Setup.BuildCutsceneScriptAssets(codexArt);
             BloodDebtM7Setup.BuildAndWireSixRelicConfigs(RelicsConfigDir, $"{PlayerPrefabDir}/PlayerRoot.prefab");
             LocalizationTableSO locTable = BuildLocalizationTable();
             UpdateRelicEnglishTextsAndLore();
@@ -119,8 +121,8 @@ namespace BloodDebt.Editor
 
             // 6. Upgrade Boot, MainMenu & Gameplay_Run
             UpgradeBootScene(locTable);
-            UpgradeMainMenuScene(locTable, cjkFont, audioBank, uiKit);
-            UpgradeGameplayRunScene(locTable, cjkFont, audioBank, pixelVfxPrefab, ghostPrefab, weatherMat, litMat, vfxSprites, uiKit);
+            UpgradeMainMenuScene(locTable, cjkFont, audioBank, uiKit, cutscenes, codexArt);
+            UpgradeGameplayRunScene(locTable, cjkFont, audioBank, pixelVfxPrefab, ghostPrefab, weatherMat, litMat, vfxSprites, uiKit, cutscenes);
 
             // 7. Generate & pack all 6 Built-in SpriteAtlas V2 atlases (anti-seam pixel settings)
             string atlasSummary = SpriteAtlasV2Prebuild.GenerateAndPackAllAtlases(EditorUserBuildSettings.activeBuildTarget, packForPreview: true);
@@ -690,6 +692,7 @@ namespace BloodDebt.Editor
             list.AddRange(BloodDebtM6Setup.GetM6LocalizationEntries());
             list.AddRange(BloodDebtM7Setup.GetM7LocalizationEntries());
             list.AddRange(BloodDebtM8Setup.GetM8LocalizationEntries());
+            list.AddRange(BloodDebtM9Setup.GetM9LocalizationEntries());
 
             LocalizationTableSO table = AssetDatabase.LoadAssetAtPath<LocalizationTableSO>(LocalizationTableAssetPath);
             if (table == null)
@@ -1138,7 +1141,13 @@ namespace BloodDebt.Editor
             EditorSceneManager.SaveScene(scene, $"{ScenesDir}/Boot.unity");
         }
 
-        private static void UpgradeMainMenuScene(LocalizationTableSO locTable, TMP_FontAsset cjkFont, AudioBankSO audioBank, UiSpriteKit uiKit)
+        private static void UpgradeMainMenuScene(
+            LocalizationTableSO locTable,
+            TMP_FontAsset cjkFont,
+            AudioBankSO audioBank,
+            UiSpriteKit uiKit,
+            CutsceneScriptSO[] cutscenes,
+            Dictionary<string, Sprite> codexArt)
         {
             Scene scene = EditorSceneManager.OpenScene($"{ScenesDir}/MainMenu.unity", OpenSceneMode.Single);
 
@@ -1243,6 +1252,10 @@ namespace BloodDebt.Editor
                 canvasGo, presenter, cjkFont,
                 uiKit.Panel, uiKit.Card, uiKit.BtnDark, uiKit.BtnCrimson, uiKit.Divider);
 
+            BloodDebtM9Setup.WireMainMenuM9Ui(
+                canvasGo, presenter, cutscenes, codexArt, cjkFont,
+                uiKit.Panel, uiKit.Card, uiKit.BtnDark, uiKit.BtnCrimson, uiKit.BarFill, uiKit.Divider);
+
             EnsureEventSystem();
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, $"{ScenesDir}/MainMenu.unity");
@@ -1257,7 +1270,8 @@ namespace BloodDebt.Editor
             Material weatherMat,
             Material litMat,
             Dictionary<string, Sprite[]> vfxSprites,
-            UiSpriteKit uiKit)
+            UiSpriteKit uiKit,
+            CutsceneScriptSO[] cutscenes)
         {
             Scene scene = EditorSceneManager.OpenScene($"{ScenesDir}/Gameplay_Run.unity", OpenSceneMode.Single);
 
@@ -1345,6 +1359,9 @@ namespace BloodDebt.Editor
             BloodDebtM8Setup.WireGameplayRunM8Ui(
                 systemsGo, uiCanvasGo, cjkFont,
                 uiKit.Panel, uiKit.BarFrame, uiKit.BarFill, uiKit.BtnCrimson, uiKit.Divider);
+            BloodDebtM9Setup.WireGameplayRunM9Ui(
+                uiCanvasGo, cutscenes, cjkFont,
+                uiKit.Panel, uiKit.BtnCrimson, uiKit.BarFill);
             EnsureEventSystem();
 
             EditorUtility.SetDirty(systemsGo);

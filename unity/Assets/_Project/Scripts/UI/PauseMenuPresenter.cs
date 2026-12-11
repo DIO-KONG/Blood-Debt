@@ -45,8 +45,10 @@ namespace BloodDebt.UI
         private DualFormHFSM _player;
         private IntroSequencePresenter _intro;
         private LoreModalView _loreModal;
+        private CutscenePlayerController _cutscenePlayer;
         private bool _introWasActivePrevFrame;
         private bool _loreWasOpenPrevFrame;
+        private bool _cutsceneWasPlayingPrevFrame;
         private TMP_FontAsset _clonedFont;
         private TMP_FontAsset _cjkFallback;
 
@@ -174,6 +176,7 @@ namespace BloodDebt.UI
             if (_session == null) _session = FindAnyObjectByType<RunSessionController>();
             if (_intro == null) _intro = FindAnyObjectByType<IntroSequencePresenter>();
             if (_loreModal == null) _loreModal = FindAnyObjectByType<LoreModalView>();
+            if (_cutscenePlayer == null) _cutscenePlayer = FindAnyObjectByType<CutscenePlayerController>();
         }
 
         private void Update()
@@ -181,14 +184,17 @@ namespace BloodDebt.UI
             ResolveRefs();
             bool introActiveNow = _intro != null && _intro.IsIntroActive;
             bool loreOpenNow = _loreModal != null && _loreModal.IsOpen;
+            bool cutscenePlayingNow = _cutscenePlayer != null && _cutscenePlayer.IsPlaying;
 
             bool escPressed = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
             bool startPressed = Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame;
 
             if (escPressed || startPressed)
             {
-                // Avoid consuming [Esc] that dismissed the opening intro or Lore Tablet modal
-                if (!introActiveNow && !_introWasActivePrevFrame && !loreOpenNow && !_loreWasOpenPrevFrame)
+                // Avoid consuming [Esc] that dismissed the opening intro, Lore modal, or active CG cutscene
+                if (!introActiveNow && !_introWasActivePrevFrame &&
+                    !loreOpenNow && !_loreWasOpenPrevFrame &&
+                    !cutscenePlayingNow && !_cutsceneWasPlayingPrevFrame)
                 {
                     if (IsPaused)
                     {
@@ -210,6 +216,7 @@ namespace BloodDebt.UI
 
             _introWasActivePrevFrame = introActiveNow;
             _loreWasOpenPrevFrame = loreOpenNow;
+            _cutsceneWasPlayingPrevFrame = cutscenePlayingNow;
         }
 
         public void PauseGame()
