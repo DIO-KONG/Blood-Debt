@@ -265,6 +265,11 @@ namespace BloodDebt.Level
                 {
                     initializable.ApplyThemeMaxHp(themedHp);
                 }
+                BloodOathModifiers oath = BloodOathCatalog.GetModifiers(RunLaunchConfig.OathTier);
+                if (oath.OathTier > 0)
+                {
+                    initializable.ApplyOathModifiers(oath.EnemyHpMultiplier, oath.EnemyDamageMultiplier, oath.EnemyWindupMultiplier);
+                }
             }
             _spawnedEnemies.Add(enemyGo);
         }

@@ -11,13 +11,15 @@ namespace BloodDebt.Core
         public static RunGameMode Mode { get; private set; } = RunGameMode.FullThreeThemeRun;
         public static ThemeId ShowcaseTheme { get; private set; } = ThemeId.T01_OuterWall;
         public static int Seed { get; private set; } = DefaultSeed;
+        public static int OathTier { get; private set; }
         public static bool IsConfigured { get; private set; }
 
-        public static void ConfigureFullRun(int seed)
+        public static void ConfigureFullRun(int seed, int oathTier = 0)
         {
             Mode = RunGameMode.FullThreeThemeRun;
             ShowcaseTheme = ThemeId.T01_OuterWall;
             Seed = seed;
+            OathTier = UnityEngine.Mathf.Clamp(oathTier, 0, BloodOathCatalog.MaxOathTier);
             IsConfigured = true;
         }
 
@@ -26,6 +28,7 @@ namespace BloodDebt.Core
             Mode = RunGameMode.SingleStageShowcase;
             ShowcaseTheme = themeId;
             Seed = seed;
+            OathTier = 0;
             IsConfigured = true;
         }
 
@@ -34,6 +37,7 @@ namespace BloodDebt.Core
             Mode = RunGameMode.FullThreeThemeRun;
             ShowcaseTheme = ThemeId.T01_OuterWall;
             Seed = DefaultSeed;
+            OathTier = 0;
             IsConfigured = false;
         }
     }

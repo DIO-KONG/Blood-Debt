@@ -570,7 +570,8 @@ namespace BloodDebt.Presentation
             }
 
             float brightnessOffset = SettingsService.BrightnessOffset;
-            float ambientBrightnessMult = Mathf.Clamp(1f + brightnessOffset * 0.85f, 0.45f, 2.2f);
+            float oathAmbientMult = BloodOathCatalog.GetModifiers(RunLaunchConfig.OathTier).AmbientDarknessMultiplier;
+            float ambientBrightnessMult = Mathf.Clamp(1f + brightnessOffset * 0.85f, 0.45f, 2.2f) * oathAmbientMult;
 
             if (globalLight2D != null)
             {

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3a3b8b790d584114bb03951af3d30a9, type: 3}
+  m_Name: ConsecratedOilAegis
+  m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.RelicConfigSO
+  relicId: 5
+  displayNameZh: "\u5723\u6CB9\u5E87\u62A4"
+  displayNameEn: Consecrated Oil Aegis
+  accentColor: {r: 0.98, g: 0.8, b: 0.34, a: 1}
+  upgradeCostLv2: 60
+  upgradeCostLv3: 110
+  descLv1Zh: "\u6301\u706F\u671F\u95F4\u6BCF\u9694 18 \u79D2\u51DD\u7ED3 18 \u70B9\u5723\u6CB9\u62A4\u76FE\uFF08\u4E0A\u9650 45% \u751F\u547D\uFF09\u3002"
+  descLv2Zh: "\u5145\u80FD\u7F29\u77ED\u81F3 14 \u79D2\uFF0C\u6BCF\u6B21\u62A4\u76FE\u5347\u81F3 28 \u70B9\u3002"
+  descLv3Zh: "\u5145\u80FD\u7F29\u77ED\u81F3 10 \u79D2\uFF0C\u6BCF\u6B21\u62A4\u76FE\u5347\u81F3 40 \u70B9\uFF0C\u6781\u5927\u5E45\u63D0\u5347\u63A2\u7D22\u5BB9\u9519\u3002"
+  descLv1En: While Mordecai holds the lantern, gain 18 Shield every 18s (45% HP cap).
+  descLv2En: Recharge drops to 14s and Shield rises to 28.
+  descLv3En: Recharge drops to 10s and Shield rises to 40.
+  loreFootnoteKey: RELIC_LORE_AEGIS
+  lv1:
+    radiusOrRange: 0
+    baseDamage: 18
+    stackDamageScale: 0
+    damageMultiplier: 0
+    hpThreshold: 0
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0.45
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 18
+    zoneTickDamage: 0
+    killGraceOverrideSec: 0
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0
+  lv2:
+    radiusOrRange: 0
+    baseDamage: 28
+    stackDamageScale: 0
+    damageMultiplier: 0
+    hpThreshold: 0
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0.45
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 14
+    zoneTickDamage: 0
+    killGraceOverrideSec: 0
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0
+  lv3:
+    radiusOrRange: 0
+    baseDamage: 40
+    stackDamageScale: 0
+    damageMultiplier: 0
+    hpThreshold: 0
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0.45
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 10
+    zoneTickDamage: 0
+    killGraceOverrideSec: 0
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0

@@ -42,6 +42,9 @@ namespace BloodDebt.Gameplay.Enemies
         protected ContactFilter2D SolidFilter;
         protected ContactFilter2D PlayerFilter;
 
+        protected float OathDamageMultiplier = 1f;
+        protected float OathWindupMultiplier = 1f;
+
         private Color _baseTint = Color.white;
         private Color _flashTint = Color.white;
         private float _appliedScale = 1f;
@@ -115,6 +118,15 @@ namespace BloodDebt.Gameplay.Enemies
             BloodShieldHp = 0f;
         }
 
+        public virtual void ApplyOathModifiers(float hpMultiplier, float damageMultiplier, float windupMultiplier)
+        {
+            float cleanHpMult = Mathf.Max(0.25f, hpMultiplier);
+            CurrentMaxHp = Mathf.Round(CurrentMaxHp * cleanHpMult);
+            CurrentHp = CurrentMaxHp;
+            OathDamageMultiplier = Mathf.Max(0.25f, damageMultiplier);
+            OathWindupMultiplier = Mathf.Clamp(windupMultiplier, 0.40f, 2.0f);
+        }
+
         protected virtual void InitializeFromConfig()
         {
             if (config == null) return;
@@ -123,6 +135,8 @@ namespace BloodDebt.Gameplay.Enemies
             BloodShieldHp = 0f;
             SpeedBuffTimerSec = 0f;
             SpeedBuffMultiplier = 1f;
+            OathDamageMultiplier = 1f;
+            OathWindupMultiplier = 1f;
             _telegraphTimerSec = 0f;
             _telegraphDurationSec = 0f;
             IsAlive = true;

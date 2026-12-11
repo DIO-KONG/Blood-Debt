@@ -697,3 +697,199 @@ MonoBehaviour:
     speaker: 0
     zh: "\u5821\u5792\u5B88\u519B\u5229\u5203\u7EDD\u6740"
     en: Struck Down in Melee
+  - key: MENU_SANCTUM_BTN_FMT
+    speaker: 0
+    zh: "\u8840\u8A93\u796D\u53F0 \xB7 \u6B8B\u8840 {0}"
+    en: "Blood Sanctum \xB7 {0}"
+  - key: MENU_CROWN_TAG
+    speaker: 0
+    zh: " \u3010\u8840\u738B\u51A0\u5195\u3011"
+    en: ' [CROWNED]'
+  - key: MENU_OATH_TITLE_FMT
+    speaker: 0
+    zh: "\u8840\u8A93\u5384\u5146\uFF1A{0}\uFF08\u5DF2\u89E3\u9501\u6700\u9AD8 {1} \u9636\uFF09{2}"
+    en: 'Blood Oath: {0} (Unlocked up to {1}){2}'
+  - key: OATH_TITLE_0
+    speaker: 0
+    zh: "\u51E1\u80CE\u4E4B\u591C\uFF080\u9636\uFF09"
+    en: "Oath 0 \xB7 Mortal Night"
+  - key: OATH_TITLE_1
+    speaker: 0
+    zh: "\u8165\u98CE\u9AA4\u8D77\uFF08I\u9636\uFF09"
+    en: "Oath I \xB7 Rising Gore"
+  - key: OATH_TITLE_2
+    speaker: 0
+    zh: "\u5723\u94F6\u91CD\u94F8\uFF08II\u9636\uFF09"
+    en: "Oath II \xB7 Reforged Silver"
+  - key: OATH_TITLE_3
+    speaker: 0
+    zh: "\u6CB8\u8840\u7126\u6E34\uFF08III\u9636\uFF09"
+    en: "Oath III \xB7 Boiling Thirst"
+  - key: OATH_TITLE_4
+    speaker: 0
+    zh: "\u566C\u706F\u9ED1\u591C\uFF08IV\u9636\uFF09"
+    en: "Oath IV \xB7 Devouring Dark"
+  - key: OATH_TITLE_5
+    speaker: 0
+    zh: "\u8840\u503A\u7EC8\u507F\uFF08V\u9636\uFF09"
+    en: "Oath V \xB7 Final Reckoning"
+  - key: OATH_DESC_0
+    speaker: 0
+    zh: "\u6807\u51C6\u57FA\u7EBF\u96BE\u5EA6\uFF0C\u6B8B\u8840\u7CBE\u534E\u500D\u7387 1.0\xD7\u3002\u5B8C\u6574\u901A\u5173\u540E\u89E3\u9501 I \u9636\u5384\u5146\u4E0E\u65B0\u5723\u7269\u5165\u6C60\u3002"
+    en: Standard baseline difficulty (1.0x Remnants). Clear full 3 acts to unlock Oath I & new pool Relic.
+  - key: OATH_DESC_1
+    speaker: 0
+    zh: "\u654C\u8840+20%\uFF5C\u524D\u6447-12%\uFF5C\u953B\u9020+10G\uFF5C\u6B8B\u8840 1.25\xD7\u3002\u901A\u5173\u89E3\u9501 II \u9636\u3002"
+    en: Enemy HP +20% | Windup -12% | Forge +10G | Remnants 1.25x.
+  - key: OATH_DESC_2
+    speaker: 0
+    zh: "\u654C\u8840+35%\uFF5C\u654C\u4F24+8%\uFF5C\u524D\u6447-16%\uFF5C\u5931\u8840+5%\uFF5C\u6B8B\u8840 1.50\xD7\u3002"
+    en: Enemy HP +35% | Dmg +8% | Windup -16% | Bleed +5% | Remnants 1.50x.
+  - key: OATH_DESC_3
+    speaker: 0
+    zh: "\u654C\u8840+50%\uFF5C\u654C\u4F24+15%\uFF5C\u5931\u8840+20%\uFF5C\u796D\u575B\u4EC5\u56DE60%\uFF5C\u6B8B\u8840 1.75\xD7\u3002"
+    en: Enemy HP +50% | Dmg +15% | Bleed +20% | Altar Floor 60% | Remnants 1.75x.
+  - key: OATH_DESC_4
+    speaker: 0
+    zh: "\u654C\u8840+65%\uFF5C\u654C\u4F24+22%\uFF5C\u5931\u8840+25%\uFF5C\u73AF\u5883\u5149\u518D\u964D15%\uFF5C\u6B8B\u8840 2.00\xD7\u3002"
+    en: Enemy HP +65% | Dmg +22% | Bleed +25% | Dark -15% | Remnants 2.00x.
+  - key: OATH_DESC_5
+    speaker: 0
+    zh: "\u654C\u8840+85%\uFF5C\u654C\u4F24+35%\uFF5C\u5931\u8840+30%\uFF5C\u953B\u9020+25G\uFF5C\u6B8B\u8840 2.50\xD7\uFF08\u901A\u5173\u89E3\u9501\u771F\u7ED3\u5C40\uFF09"
+    en: Enemy HP +85% | Dmg +35% | Bleed +30% | Forge +25G | Remnants 2.50x (Unlocks True Crown).
+  - key: SANCTUM_TITLE
+    speaker: 0
+    zh: "\u8840 \u8A93 \u796D \u53F0 \xB7 \u6C38 \u6052 \u5951 \u7EA6"
+    en: BLOOD PACT SANCTUM
+  - key: SANCTUM_NONE_CLEARED
+    speaker: 0
+    zh: "\u5C1A\u672A\u5B8C\u6210\u4E09\u5E55\u8BA8\u503A"
+    en: No Clear Yet
+  - key: SANCTUM_BALANCE_FMT
+    speaker: 0
+    zh: "\u6301\u6709\u6B8B\u8840\u7CBE\u534E\uFF1A{0}   \uFF5C   \u6700\u9AD8\u901A\u5173\uFF1A{1}   \uFF5C   \u80DC\u5229 {2} \u6B21"
+    en: 'Blood Remnants: {0}   |   Best Clear: {1}   |   Victories: {2}'
+  - key: SANCTUM_UPG_ROW_FMT
+    speaker: 0
+    zh: '{0} [{1}/{2}]
+
+      <size=14>{3}</size>'
+    en: '{0} [{1}/{2}]
+
+      <size=14>{3}</size>'
+  - key: SANCTUM_BUY_COST_FMT
+    speaker: 0
+    zh: "\u5F3A\u5316\uFF08{0} \u7CBE\u534E\uFF09"
+    en: Forge ({0})
+  - key: SANCTUM_MAXED
+    speaker: 0
+    zh: "\u5DF2\u81F3\u5706\u6EE1"
+    en: MAXED
+  - key: SANCTUM_REL_OWNED_FMT
+    speaker: 0
+    zh: "{0}\uFF08\u5DF2\u5165\u5723\u7269\u6C60\uFF09"
+    en: '{0} (Unlocked)'
+  - key: SANCTUM_REL_BUY_FMT
+    speaker: 0
+    zh: "\u89E3\u9501\uFF1A{0}\uFF08{1} \u7CBE\u534E\uFF09"
+    en: Unlock {0} ({1})
+  - key: SANCTUM_REFUND_ALL
+    speaker: 0
+    zh: "\u6D17\u70B9\u91CD\u7F6E\uFF08\u5168\u989D\u8FD4\u8FD8\uFF09"
+    en: Respec All (100% Refund)
+  - key: META_UPG_NAME_0
+    speaker: 0
+    zh: "\u94F8\u94C1\u63D0\u706F\u589E\u5BB9"
+    en: Cast-Iron Lantern Capacity
+  - key: META_UPG_DESC_0
+    speaker: 0
+    zh: "\u5F00\u5C40\u6700\u5927\u751F\u547D\u503C +15/+30/+50\uFF0C\u5723\u6CB9\u796D\u575B\u56DE\u8840\u5E95\u7EBF\u989D\u5916 +5%/+10%/+15%\u3002"
+    en: +15/+30/+50 Max HP and +5%/+10%/+15% Sacred Altar vitality floor.
+  - key: META_UPG_NAME_1
+    speaker: 0
+    zh: "\u9ED1\u706B\u836F\u5F39\u888B"
+    en: Blackpowder Pouch
+  - key: META_UPG_DESC_1
+    speaker: 0
+    zh: "\u83AB\u5FB7\u51EF\u5723\u94F6\u5F39\u5323\u4E0A\u9650\u7531 5 \u53D1\u6C38\u4E45\u6269\u5145\u81F3 6/7/8 \u53D1\u3002"
+    en: Expands Flintlock ammo cap from 5 to 6 / 7 / 8 Silver Bullets.
+  - key: META_UPG_NAME_2
+    speaker: 0
+    zh: "\u53E4\u8840\u5171\u9E23"
+    en: Ancient Blood Resonance
+  - key: META_UPG_DESC_2
+    speaker: 0
+    zh: "\u6BCF\u5E55\u5F00\u5C40\u81EA\u5E26 2/4/6 \u5C42\u8840\u503A\uFF0C\u4F5B\u8036\u6208\u51FB\u6740\u6B62\u8840\u9501\u989D\u5916\u5EF6\u957F +0.10/0.20/0.35\u79D2\u3002"
+    en: Start each act with 2/4/6 Blood Debt and +0.10/0.20/0.35s Kill-Stanch.
+  - key: META_UPG_NAME_3
+    speaker: 0
+    zh: "\u8D2A\u5A6A\u730E\u624B"
+    en: Greedy Hunter
+  - key: META_UPG_DESC_3
+    speaker: 0
+    zh: "\u5F00\u542F\u730E\u4EBA\u5B9D\u7BB1\u91D1\u5E01\u6536\u76CA +15%/+30%/+50%\uFF1B\u6EE1\u7EA7\u6BCF\u6B21\u5F00\u7BB1\u5FC5\u989D\u5916\u83B7\u8D60 +1 \u7CBE\u534E\u3002"
+    en: +15%/+30%/+50% Chest Gold; Lv.3 grants +1 Bonus Remnant per chest.
+  - key: META_UPG_NAME_4
+    speaker: 0
+    zh: "\u6FD2\u6B7B\u6267\u5FF5"
+    en: Last Stand Resolve
+  - key: META_UPG_DESC_4
+    speaker: 0
+    zh: "\u6FD2\u6B7B\u5F3A\u884C\u63A5\u7BA1\u989D\u5916\u83B7 15% \u8840\u76FE\uFF08Lv.1\uFF09\u3001\u8840\u7EBF\u4E0B\u9650+10%\uFF08Lv.2\uFF09\u3001\u524D2\u79D2\u514D\u75AB\u5931\u8840\uFF08Lv.3\uFF09\u3002"
+    en: Last Stand adds 15% Shield (Lv.1), +10% HP floor (Lv.2), 2s bleed immunity (Lv.3).
+  - key: META_UPG_NAME_5
+    speaker: 0
+    zh: "\u5723\u6CB9\u4F59\u97F5"
+    en: Sacred Oil Echo
+  - key: META_UPG_DESC_5
+    speaker: 0
+    zh: "\u6BCF\u5E55\u5F00\u5C40\u81EA\u5E26 15/25/35 \u70B9\u62A4\u76FE\uFF0C\u5E76\u89E3\u9501\u5723\u6CB9\u796D\u575B\u5723\u7269\u6289\u62E9 1/1/2 \u6B21\u514D\u8D39\u91CD\u62BD\u3002"
+    en: Start each act with 15/25/35 Shield & unlock 1/1/2 Altar Draft Rerolls.
+  - key: META_REL_NAME_0
+    speaker: 0
+    zh: "\u9ED1\u706B\u836F\u7206\u88C2\u5F39"
+    en: Blackpowder Shrapnel
+  - key: META_REL_NAME_1
+    speaker: 0
+    zh: "\u8840\u5F71\u6B8B\u523A"
+    en: Crimson Phantom Spikes
+  - key: META_REL_NAME_2
+    speaker: 0
+    zh: "\u5723\u6CB9\u5E87\u62A4"
+    en: Consecrated Oil Aegis
+  - key: RELIC_LORE_SHRAPNEL
+    speaker: 0
+    zh: "<i>\u201C\u6559\u5EF7\u706B\u836F\u5E93\u5077\u51FA\u7684\u7C97\u7C92\u9ED1\u706B\u836F\uFF0C\u70B8\u54CD\u65F6\u8FDE\u57CE\u579B\u90FD\u5728\u98A4\u6296\u3002\u201D</i>"
+    en: "<i>\"Coarse blackpowder stolen from the Inquisition armory\u2014shatters bones in the blast.\"</i>"
+  - key: RELIC_LORE_SPIKES
+    speaker: 0
+    zh: "<i>\u201C\u63A0\u8FC7\u5589\u5499\u7684\u7329\u7EA2\u6B8B\u5F71\uFF0C\u5728\u534A\u79D2\u540E\u5C06\u53DB\u5F92\u5F7B\u5E95\u9489\u7A7F\u3002\u201D</i>"
+    en: "<i>\"A crimson shadow slicing past the throat\u2014spikes erupt half a heartbeat later.\"</i>"
+  - key: RELIC_LORE_AEGIS
+    speaker: 0
+    zh: "<i>\u201C\u63D0\u706F\u5185\u6B8B\u5B58\u7684\u7EAF\u6B63\u5723\u6CB9\uFF0C\u4F1A\u66FF\u6301\u706F\u8005\u6321\u4F4F\u6697\u5904\u98DE\u6765\u7684\u51B7\u7BAD\u3002\u201D</i>"
+    en: <i>"Pure consecrated oil within the lantern deflects blades meant for the hunter."</i>
+  - key: ALTAR_REROLL_FMT
+    speaker: 0
+    zh: "\u91CD\u62BD\u5723\u7269\uFF08\u5269\u4F59 {0} \u6B21\uFF09"
+    en: Reroll Echoes ({0} Left)
+  - key: FCT_AEGIS_SHIELD
+    speaker: 0
+    zh: "\u5723\u76FE"
+    en: AEGIS
+  - key: LEDGER_REMNANTS_FMT
+    speaker: 0
+    zh: "\u672C\u6B21\u6B8B\u8840\u7CBE\u534E +{0}\uFF08\u603B\u8BA1 {1}\uFF09"
+    en: Blood Remnants +{0} (Total {1})
+  - key: LEDGER_UNLOCK_OATH_FMT
+    speaker: 0
+    zh: "\uFF5C \u3010\u65B0\u5384\u5146\u89E3\u9501\u3011{0}"
+    en: '| [UNLOCKED] {0}'
+  - key: LEDGER_UNLOCK_REL_FMT
+    speaker: 0
+    zh: "\uFF5C \u3010\u65B0\u5723\u7269\u5165\u6C60\u3011{0}"
+    en: '| [NEW RELIC] {0}'
+  - key: LEDGER_TRUE_END
+    speaker: 0
+    zh: "\uFF5C \u3010\u8840\u738B\u51A0\u5195\u8FBE\u6210\u3011\u771F\u7ED3\u5C40\u5DF2\u6C38\u6052\u94ED\u523B\uFF01"
+    en: '| [TRUE CROWN] Final Reckoning Cleared!'

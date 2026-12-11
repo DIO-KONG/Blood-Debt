@@ -96,7 +96,8 @@ namespace BloodDebt.Level
                 ? _chestSeed
                 : Mathf.RoundToInt(transform.position.x * 100f) ^ Mathf.RoundToInt(transform.position.y * 31f);
             var rng = new System.Random(seed);
-            int gold = isGreedTier ? (50 + rng.Next(0, 21)) : (30 + rng.Next(0, 21));
+            int rawGold = isGreedTier ? (50 + rng.Next(0, 21)) : (30 + rng.Next(0, 21));
+            int gold = Mathf.RoundToInt(rawGold * MetaSaveService.ChestGoldMultiplier);
 
             player.GrantChestRewards(gold, 0.25f, true);
             GameEventBus.RaiseChestOpened(isGreedTier);

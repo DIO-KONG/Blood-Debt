@@ -36,7 +36,20 @@ namespace BloodDebt.Core
     {
         OverloadShatter = 0,
         PiercingSilver = 1,
-        BoilingBloodwave = 2
+        BoilingBloodwave = 2,
+        BlackpowderShrapnel = 3,
+        CrimsonPhantomSpikes = 4,
+        ConsecratedOilAegis = 5
+    }
+
+    public enum MetaUpgradeId
+    {
+        LanternCapacity = 0,
+        BlackpowderPouch = 1,
+        AncientBloodResonance = 2,
+        GreedyHunter = 3,
+        LastStandWill = 4,
+        SacredOilEcho = 5
     }
 
     public enum RunGameMode
@@ -147,6 +160,35 @@ namespace BloodDebt.Core
         public string KilledBySourceKey;
     }
 
+    public struct BloodOathModifiers
+    {
+        public int OathTier;
+        public float EnemyHpMultiplier;
+        public float EnemyDamageMultiplier;
+        public float EnemyWindupMultiplier;
+        public float DrainRateMultiplier;
+        public int ForgeCostPenaltyGold;
+        public float AltarHealFloorOverride;
+        public float AmbientDarknessMultiplier;
+        public float RemnantsRewardMultiplier;
+    }
+
+    public struct RunMetaSettlement
+    {
+        public int BaseRemnants;
+        public int StageBonusRemnants;
+        public int VictoryBonusRemnants;
+        public int ChestBonusRemnants;
+        public float OathMultiplier;
+        public int TotalRemnantsEarned;
+        public int NewBalance;
+        public bool UnlockedNewOath;
+        public int NewlyUnlockedOathTier;
+        public bool UnlockedNewRelic;
+        public RelicId NewlyUnlockedRelicId;
+        public bool UnlockedTrueEnding;
+    }
+
     public struct DoorBreachContext
     {
         public Vector2 Position;
@@ -181,5 +223,6 @@ namespace BloodDebt.Core
     {
         void ApplyConfigOverride(EnemyConfigSO configOverride);
         void ApplyThemeMaxHp(float maxHpOverride);
+        void ApplyOathModifiers(float hpMultiplier, float damageMultiplier, float windupMultiplier);
     }
 }

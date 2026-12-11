@@ -55,6 +55,9 @@ namespace BloodDebt.UI
         [SerializeField] private TextMeshProUGUI healFullLabel;
         [SerializeField] private UnityEngine.UI.Button proceedButton;
         [SerializeField] private TextMeshProUGUI proceedLabel;
+        [SerializeField] private UnityEngine.UI.Button rerollButton;
+        [SerializeField] private TextMeshProUGUI rerollLabel;
+        [SerializeField] private GameObject[] forgeRelicRowObjects;
 
         private DualFormHFSM _player;
         private RunSessionController _session;
@@ -64,8 +67,11 @@ namespace BloodDebt.UI
         private readonly AltarDraftOptionKind[] _optionKinds = new AltarDraftOptionKind[2];
         private readonly RelicId[] _optionRelics = new RelicId[2];
         private ThemeId _completedTheme;
+        private int _rerollsRemaining;
+        private int _rerollSpinCount;
 
         public AltarFlowStep CurrentStep { get; private set; } = AltarFlowStep.Hidden;
+        public int RerollsRemaining => _rerollsRemaining;
         public RelicId DraftOption0Relic => _optionRelics[0];
         public RelicId DraftOption1Relic => _optionRelics[1];
         public AltarDraftOptionKind DraftOption0Kind => _optionKinds[0];
@@ -151,6 +157,23 @@ namespace BloodDebt.UI
             HidePanel();
         }
 
+        public void WireM7Altar(
+            UnityEngine.UI.Button rerollBtn,
+            TextMeshProUGUI rerollLbl,
+            GameObject[] forgeRows,
+            UnityEngine.UI.Button[] allForgeBtns,
+            TextMeshProUGUI[] allForgeLabels,
+            TextMeshProUGUI[] allForgeCosts)
+        {
+            rerollButton = rerollBtn;
+            rerollLabel = rerollLbl;
+            forgeRelicRowObjects = forgeRows;
+            if (allForgeBtns != null) forgeRelicButtons = allForgeBtns;
+            if (allForgeLabels != null) forgeRelicLabels = allForgeLabels;
+            if (allForgeCosts != null) forgeRelicCostTexts = allForgeCosts;
+            BindButtonCallbacks();
+        }
+
         private void BindButtonCallbacks()
         {
             if (draftButton0 != null)
@@ -182,6 +205,11 @@ namespace BloodDebt.UI
             {
                 proceedButton.onClick.RemoveAllListeners();
                 proceedButton.onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); CompleteAltarAndProceed(); });
+            }
+            if (rerollButton != null)
+            {
+                rerollButton.onClick.RemoveAllListeners();
+                rerollButton.onClick.AddListener(() => { GameEventBus.RaiseUiClickTriggered(); TryRerollDraft(); });
             }
         }
 
@@ -229,7 +257,9 @@ namespace BloodDebt.UI
         private void OpenDraftStep()
         {
             CurrentStep = AltarFlowStep.DraftUnlock;
-            BuildDeterministicDraftOptions();
+            _rerollsRemaining = MetaSaveService.AltarRerollCount;
+            _rerollSpinCount = 0;
+            BuildDeterministicDraftOptions(excludeCurrent: false);
             if (altarRootPanel != null) altarRootPanel.SetActive(true);
             RefreshUI();
             if (EventSystem.current != null && draftButton0 != null && draftButton0.gameObject.activeInHierarchy)
@@ -238,14 +268,32 @@ namespace BloodDebt.UI
             }
         }
 
-        private void BuildDeterministicDraftOptions()
+        public bool TryRerollDraft()
+        {
+            if (CurrentStep != AltarFlowStep.DraftUnlock || _rerollsRemaining <= 0)
+            {
+                return false;
+            }
+            ResolveRuntimeRefs();
+            _rerollsRemaining--;
+            _rerollSpinCount++;
+            BuildDeterministicDraftOptions(excludeCurrent: true);
+            RefreshUI();
+            return true;
+        }
+
+        private void BuildDeterministicDraftOptions(bool excludeCurrent = false)
         {
             int seed = _session != null ? _session.CurrentRunSeed : RunLaunchConfig.DefaultSeed;
-            var rng = new System.Random(unchecked(seed ^ (((int)_completedTheme + 1) * 4099)));
+            var rng = new System.Random(unchecked(seed ^ (((int)_completedTheme + 1) * 4099) ^ (_rerollSpinCount * 10007)));
             var unowned = new RelicId[2];
-            int unownedCount = _player != null && _player.RelicInventory != null
-                ? _player.RelicInventory.FillDraftChoices(unowned, rng)
-                : 0;
+            int unownedCount = 0;
+            if (_player != null && _player.RelicInventory != null)
+            {
+                unownedCount = excludeCurrent
+                    ? _player.RelicInventory.FillDraftChoicesExcluding(unowned, rng, _optionRelics[0], _optionRelics[1])
+                    : _player.RelicInventory.FillDraftChoices(unowned, rng);
+            }
 
             if (unownedCount >= 2)
             {
@@ -276,9 +324,10 @@ namespace BloodDebt.UI
             if (_player == null || _player.RelicInventory == null) return RelicId.OverloadShatter;
             RelicId best = RelicId.OverloadShatter;
             int bestLv = int.MaxValue;
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < PlayerRelicInventory.RelicSlotCount; i++)
             {
                 RelicId id = (RelicId)i;
+                if (!MetaSaveService.IsRelicUnlockedInPool(id)) continue;
                 int lv = _player.RelicInventory.GetLevel(id);
                 if (lv > 0 && lv < 3 && lv < bestLv)
                 {
@@ -440,18 +489,37 @@ namespace BloodDebt.UI
             {
                 RenderDraftOption(0, draftTitle0, draftDesc0, draftFootnote0, lang);
                 RenderDraftOption(1, draftTitle1, draftDesc1, draftFootnote1, lang);
+                if (rerollButton != null)
+                {
+                    bool canShowReroll = MetaSaveService.AltarRerollCount > 0;
+                    rerollButton.gameObject.SetActive(canShowReroll);
+                    rerollButton.interactable = _rerollsRemaining > 0;
+                    if (rerollLabel != null)
+                    {
+                        rerollLabel.text = LocalizationService.Format("ALTAR_REROLL_FMT", _rerollsRemaining);
+                    }
+                }
                 return;
             }
 
             PlayerRelicInventory inv = _player != null ? _player.RelicInventory : null;
             if (forgeRelicLabels != null)
             {
-                for (int i = 0; i < forgeRelicLabels.Length && i < 3; i++)
+                int slotCount = Mathf.Min(forgeRelicLabels.Length, PlayerRelicInventory.RelicSlotCount);
+                for (int i = 0; i < slotCount; i++)
                 {
                     RelicId id = (RelicId)i;
+                    bool unlockedInPool = MetaSaveService.IsRelicUnlockedInPool(id);
+                    int lv = inv != null ? inv.GetLevel(id) : 0;
+                    if (forgeRelicRowObjects != null && i < forgeRelicRowObjects.Length && forgeRelicRowObjects[i] != null)
+                    {
+                        // Keep 3 starter rows visible cleanly on Oath 0; show rows 3..5 once unlocked/owned
+                        bool visible = i < 3 || unlockedInPool || lv > 0;
+                        forgeRelicRowObjects[i].SetActive(visible);
+                    }
+
                     RelicConfigSO cfg = inv != null ? inv.GetConfig(id) : null;
                     string rName = cfg != null ? cfg.GetDisplayName(lang) : id.ToString();
-                    int lv = inv != null ? inv.GetLevel(id) : 0;
                     int cost = inv != null ? inv.GetUpgradeCost(id) : 0;
 
                     if (forgeRelicLabels[i] != null)
@@ -460,7 +528,7 @@ namespace BloodDebt.UI
                             ? LocalizationService.Get("ALTAR_TIER_LOCKED")
                             : (lv >= 3 ? LocalizationService.Get("ALTAR_TIER_MAX") : LocalizationService.Format("ALTAR_TIER_STEP_FMT", lv, lv + 1));
                         string nextDesc = cfg != null ? cfg.GetLevelDesc(Mathf.Min(3, Mathf.Max(1, lv + 1)), lang) : string.Empty;
-                        forgeRelicLabels[i].text = $"{rName} ({tierTxt})\n<size=14>{nextDesc}</size>";
+                        forgeRelicLabels[i].text = $"{rName} ({tierTxt})\n<size=13>{nextDesc}</size>";
                     }
                     if (forgeRelicCostTexts != null && i < forgeRelicCostTexts.Length && forgeRelicCostTexts[i] != null)
                     {

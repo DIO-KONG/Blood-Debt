@@ -55,7 +55,7 @@ namespace BloodDebt.Gameplay.Enemies
 
                         if (Mathf.Abs(dx) <= config.attackRange && Mathf.Abs(TargetPlayer.position.y - transform.position.y) <= 2.4f && CooldownTimerSec <= 0f)
                         {
-                            BeginCleaveWindup(config.windupSec, comboIndex: 0);
+                            BeginCleaveWindup(config.windupSec * OathWindupMultiplier, comboIndex: 0);
                             Rb.linearVelocity = new Vector2(0f, vy * worldScale);
                             break;
                         }
@@ -112,7 +112,7 @@ namespace BloodDebt.Gameplay.Enemies
                             TargetPlayer != null && Mathf.Abs(TargetPlayer.position.x - transform.position.x) <= config.attackRange * 1.25f)
                         {
                             SetFacing(TargetPlayer.position.x >= transform.position.x ? 1 : -1);
-                            BeginCleaveWindup(Mathf.Max(0.26f, config.windupSec * 0.68f), comboIndex: 1);
+                            BeginCleaveWindup(Mathf.Max(0.26f, config.windupSec * OathWindupMultiplier * 0.68f), comboIndex: 1);
                         }
                         else
                         {
@@ -159,7 +159,7 @@ namespace BloodDebt.Gameplay.Enemies
                 {
                     dmg.ReceiveDamage(new DamageRequest
                     {
-                        Amount = config.attackDamage,
+                        Amount = config.attackDamage * OathDamageMultiplier,
                         HitPoint = _cleaveHits[i].ClosestPoint(center),
                         HitDirection = new Vector2(FacingDir, 0f),
                         Kind = AttackKind.EnemyMelee,

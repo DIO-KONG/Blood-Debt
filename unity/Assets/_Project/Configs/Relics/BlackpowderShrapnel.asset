@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3a3b8b790d584114bb03951af3d30a9, type: 3}
+  m_Name: BlackpowderShrapnel
+  m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.RelicConfigSO
+  relicId: 3
+  displayNameZh: "\u9ED1\u706B\u836F\u7206\u88C2\u5F39"
+  displayNameEn: Blackpowder Shrapnel
+  accentColor: {r: 1, g: 0.56, b: 0.2, a: 1}
+  upgradeCostLv2: 60
+  upgradeCostLv3: 110
+  descLv1Zh: "\u71E7\u53D1\u706B\u94F3\u547D\u4E2D\u654C\u4EBA\u5F15\u53D1 2.2 \u683C\u9ED1\u706B\u836F\u8303\u56F4\u6E85\u5C04\u7206\u70B8\uFF0824 \u4F24\uFF09\u3002"
+  descLv2Zh: "\u6E85\u5C04\u534A\u5F84\u6269\u81F3 2.8 \u683C\u3001\u4F24\u5BB3\u5347\u81F3 36 \u70B9\u3002"
+  descLv3Zh: "\u534A\u5F84\u6269\u81F3 3.5 \u683C\uFF0852 \u4F24\uFF09\u5E76\u9644\u5E26\u6B63\u9762\u7834\u76FE\u51B2\u51FB\u3002"
+  descLv1En: Flintlock hits detonate a 2.2u blackpowder blast (24 splash dmg).
+  descLv2En: Blast radius grows to 2.8u and deals 36 splash dmg.
+  descLv3En: 3.5u blast (52 dmg) that breaks frontal heavy shields.
+  loreFootnoteKey: RELIC_LORE_SHRAPNEL
+  lv1:
+    radiusOrRange: 2.2
+    baseDamage: 24
+    stackDamageScale: 0
+    damageMultiplier: 0
+    hpThreshold: 0
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 0
+    zoneTickDamage: 0
+    killGraceOverrideSec: 0
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0
+  lv2:
+    radiusOrRange: 2.8
+    baseDamage: 36
+    stackDamageScale: 0
+    damageMultiplier: 0
+    hpThreshold: 0
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 0
+    zoneTickDamage: 0
+    killGraceOverrideSec: 0
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0
+  lv3:
+    radiusOrRange: 3.5
+    baseDamage: 52
+    stackDamageScale: 0
+    damageMultiplier: 0
+    hpThreshold: 0
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 0
+    zoneTickDamage: 0
+    killGraceOverrideSec: 0
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0

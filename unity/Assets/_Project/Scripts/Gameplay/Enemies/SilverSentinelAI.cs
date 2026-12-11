@@ -133,8 +133,9 @@ namespace BloodDebt.Gameplay.Enemies
                             _state = State.Windup;
                             _stateTimerSec = 0f;
                             _didSlam = false;
-                            AnimDriver.PlayOneShot("attack", config.windupSec + config.activeSec + config.recoverySec, forceRestart: true);
-                            BeginAttackTelegraph(config.windupSec);
+                            float windup = config.windupSec * OathWindupMultiplier;
+                            AnimDriver.PlayOneShot("attack", windup + config.activeSec + config.recoverySec, forceRestart: true);
+                            BeginAttackTelegraph(windup);
                             Rb.linearVelocity = new Vector2(0f, vy * worldScale);
                             break;
                         }
@@ -168,7 +169,7 @@ namespace BloodDebt.Gameplay.Enemies
 
                 case State.Windup:
                     Rb.linearVelocity = new Vector2(0f, vy * worldScale);
-                    if (_stateTimerSec >= config.windupSec)
+                    if (_stateTimerSec >= config.windupSec * OathWindupMultiplier)
                     {
                         _state = State.ActiveSlam;
                         _stateTimerSec = 0f;
@@ -212,7 +213,7 @@ namespace BloodDebt.Gameplay.Enemies
                 {
                     dmg.ReceiveDamage(new DamageRequest
                     {
-                        Amount = config.attackDamage,
+                        Amount = config.attackDamage * OathDamageMultiplier,
                         HitPoint = _slamHits[i].ClosestPoint(center),
                         HitDirection = new Vector2(FacingDir, 0f),
                         Kind = AttackKind.EnemyMelee,

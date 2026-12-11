@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3a3b8b790d584114bb03951af3d30a9, type: 3}
+  m_Name: CrimsonPhantomSpikes
+  m_EditorClassIdentifier: BloodDebt.Core::BloodDebt.Core.RelicConfigSO
+  relicId: 4
+  displayNameZh: "\u8840\u5F71\u6B8B\u523A"
+  displayNameEn: Crimson Phantom Spikes
+  accentColor: {r: 0.92, g: 0.14, b: 0.28, a: 1}
+  upgradeCostLv2: 60
+  upgradeCostLv3: 110
+  descLv1Zh: "\u4F5B\u8036\u6208\u8840\u5F71\u51B2\u523A\u7A7F\u602A\u65F6\u5F15\u7206 28 \u4F24\u7329\u7EA2\u7A7F\u523A\uFF08\u53D7\u8840\u503A\u52A0\u6210\uFF09\u3002"
+  descLv2Zh: "\u7A7F\u523A\u57FA\u7840\u4F24\u5BB3\u5347\u81F3 44 \u5E76\u53EF\u76F4\u63A5\u6B63\u9762\u6495\u788E\u91CD\u76FE\u3002"
+  descLv3Zh: "\u7A7F\u523A\u57FA\u7840\u4F24\u5BB3\u5347\u81F3 64\uFF0C\u51B2\u523A\u51FB\u6740\u7ACB\u5373\u7F29\u51CF 35% \u51B2\u523A\u51B7\u5374\u3002"
+  descLv1En: Viego Dash impales passed enemies for 28 damage (scales with Debt).
+  descLv2En: Impale damage rises to 44 and pierces heavy shields.
+  descLv3En: 64 impale dmg; dash kills reduce Dash cooldown by 35%.
+  loreFootnoteKey: RELIC_LORE_SPIKES
+  lv1:
+    radiusOrRange: 0
+    baseDamage: 28
+    stackDamageScale: 0
+    damageMultiplier: 0
+    hpThreshold: 0
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 0
+    zoneTickDamage: 0
+    killGraceOverrideSec: 0
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0
+  lv2:
+    radiusOrRange: 0
+    baseDamage: 44
+    stackDamageScale: 0
+    damageMultiplier: 0
+    hpThreshold: 0
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 0
+    zoneTickDamage: 0
+    killGraceOverrideSec: 0
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0
+  lv3:
+    radiusOrRange: 0
+    baseDamage: 64
+    stackDamageScale: 0
+    damageMultiplier: 0
+    hpThreshold: 0
+    shieldPerHitFrac: 0
+    shieldCapFrac: 0
+    eliteStaggerSec: 0
+    drainImmunitySec: 0
+    zoneDurationSec: 0
+    zoneTickDamage: 0
+    killGraceOverrideSec: 0
+    multiHitRefundThreshold: 0
+    shrapnelRadius: 0
+    shrapnelBonusStacks: 0

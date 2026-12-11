@@ -22,15 +22,28 @@ namespace BloodDebt.Gameplay.Player
         public DualFormHFSM Player => player;
         public RunGameMode ActiveMode { get; private set; } = RunGameMode.FullThreeThemeRun;
         public int CurrentRunSeed { get; private set; } = RunLaunchConfig.DefaultSeed;
+        public int ActiveOathTier { get; private set; }
         public int CurrentStageIndex { get; private set; }
         public int TotalStages => ActiveMode == RunGameMode.SingleStageShowcase ? 1 : (themeConfigs != null && themeConfigs.Length > 0 ? themeConfigs.Length : 1);
         public ThemeConfigSO CurrentThemeConfig { get; private set; }
 
         private ThemeId _showcaseTheme = ThemeId.T01_OuterWall;
+        private RunStatsTracker _statsTracker;
+        private bool _hasSettledCurrentRun;
 
         private void Awake()
         {
             ResolveSceneDependencies();
+        }
+
+        private void OnEnable()
+        {
+            GameEventBus.OnRunPhaseChanged += HandleRunPhaseChanged;
+        }
+
+        private void OnDisable()
+        {
+            GameEventBus.OnRunPhaseChanged -= HandleRunPhaseChanged;
         }
 
         private void Start()
@@ -67,6 +80,7 @@ namespace BloodDebt.Gameplay.Player
             if (playerInput == null && player != null) playerInput = player.GetComponent<PlayerInputStateMachine>();
             if (parallaxController == null) parallaxController = FindAnyObjectByType<ParallaxController>();
             if (poolManager == null) poolManager = FindAnyObjectByType<PoolManager>();
+            if (_statsTracker == null) _statsTracker = FindAnyObjectByType<RunStatsTracker>();
         }
 
         public void StartOrRestartRun()
@@ -80,7 +94,9 @@ namespace BloodDebt.Gameplay.Player
             CurrentRunSeed = seed;
             ActiveMode = mode;
             _showcaseTheme = showcaseTheme;
+            ActiveOathTier = mode == RunGameMode.FullThreeThemeRun ? RunLaunchConfig.OathTier : 0;
             CurrentStageIndex = 0;
+            _hasSettledCurrentRun = false;
 
             LocalTimeScaleService.Reset();
             Time.timeScale = 1.0f;
@@ -261,6 +277,23 @@ namespace BloodDebt.Gameplay.Player
             {
                 StartOrRestartRun();
             }
+        }
+
+        private void HandleRunPhaseChanged(RunPhase phase)
+        {
+            if (_hasSettledCurrentRun || (phase != RunPhase.Victory && phase != RunPhase.Defeat))
+            {
+                return;
+            }
+            _hasSettledCurrentRun = true;
+            ResolveSceneDependencies();
+            RunStatsSnapshot snap = _statsTracker != null ? _statsTracker.GetSnapshot() : default;
+            RunMetaSettlement settlement = MetaSaveService.SettleCompletedRun(
+                snap,
+                phase == RunPhase.Victory,
+                ActiveMode,
+                ActiveOathTier);
+            GameEventBus.RaiseRunMetaSettled(settlement);
         }
     }
 }

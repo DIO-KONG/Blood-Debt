@@ -26,9 +26,16 @@ namespace BloodDebt.Gameplay.Player
             ? formulaConfig.EvaluateSpeedMultiplier(CurrentStacks)
             : (CurrentStacks < 8 ? 1f + 0.015f * CurrentStacks : 1f + 0.025f * CurrentStacks);
 
-        public float DrainFractionPerSec => formulaConfig != null
-            ? formulaConfig.EvaluateDrainFractionPerSec(CurrentStacks)
-            : 0.045f + 0.0045f * CurrentStacks;
+        public float DrainFractionPerSec
+        {
+            get
+            {
+                float baseRate = formulaConfig != null
+                    ? formulaConfig.EvaluateDrainFractionPerSec(CurrentStacks)
+                    : 0.045f + 0.0045f * CurrentStacks;
+                return baseRate * BloodOathCatalog.GetModifiers(RunLaunchConfig.OathTier).DrainRateMultiplier;
+            }
+        }
 
         public void SetConfig(BloodDebtFormulaConfigSO cfg)
         {
@@ -133,7 +140,7 @@ namespace BloodDebt.Gameplay.Player
             float healFrac = formulaConfig != null
                 ? (grantsMajorKillHeal ? formulaConfig.killHealEliteFraction : formulaConfig.killHealNormalFraction)
                 : (grantsMajorKillHeal ? 0.20f : 0.12f);
-            float baseFreeze = formulaConfig != null ? formulaConfig.killGraceFreezeSec : 0.65f;
+            float baseFreeze = (formulaConfig != null ? formulaConfig.killGraceFreezeSec : 0.65f) + MetaSaveService.BonusKillGraceSec;
             float freezeSec = killGraceOverrideSec > 0f ? Mathf.Max(baseFreeze, killGraceOverrideSec) : baseFreeze;
 
             // Refresh freeze duration without stacking cumulatively.
@@ -147,9 +154,11 @@ namespace BloodDebt.Gameplay.Player
         public float ApplyLastStandShatter(float maxHp)
         {
             int bonus = formulaConfig != null ? formulaConfig.lastStandBonusStacks : 5;
-            float floorFrac = formulaConfig != null ? formulaConfig.lastStandHpFloorFraction : 0.20f;
+            float baseFloor = formulaConfig != null ? formulaConfig.lastStandHpFloorFraction : 0.20f;
+            float floorFrac = Mathf.Min(0.75f, baseFloor + MetaSaveService.LastStandBonusFloorFrac);
             AddStacks(bonus, allowOverflow: true);
-            DrainFreezeRemainingSec = Mathf.Max(DrainFreezeRemainingSec, 0.45f);
+            float immunity = 0.45f + MetaSaveService.LastStandPostShatterImmunitySec;
+            DrainFreezeRemainingSec = Mathf.Max(DrainFreezeRemainingSec, immunity);
             return maxHp * floorFrac;
         }
     }

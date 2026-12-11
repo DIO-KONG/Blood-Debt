@@ -100,7 +100,8 @@ namespace BloodDebt.Editor
 
             EnsureM4VolumeProfile(BloodDebtProjectSetup.DefaultVolumeProfilePath);
 
-            // 3. Bilingual LocalizationTableSO + Relic EN Descriptions
+            // 3. Bilingual LocalizationTableSO + 6 RelicConfigs (so all 6 Relic texts bake into CJK SDF!)
+            BloodDebtM7Setup.BuildAndWireSixRelicConfigs(RelicsConfigDir, $"{PlayerPrefabDir}/PlayerRoot.prefab");
             LocalizationTableSO locTable = BuildLocalizationTable();
             UpdateRelicEnglishTextsAndLore();
 
@@ -687,6 +688,7 @@ namespace BloodDebt.Editor
             };
 
             list.AddRange(BloodDebtM6Setup.GetM6LocalizationEntries());
+            list.AddRange(BloodDebtM7Setup.GetM7LocalizationEntries());
 
             LocalizationTableSO table = AssetDatabase.LoadAssetAtPath<LocalizationTableSO>(LocalizationTableAssetPath);
             if (table == null)
@@ -1236,6 +1238,10 @@ namespace BloodDebt.Editor
                 canvasGo, presenter, cjkFont,
                 uiKit.Panel, uiKit.BtnDark, uiKit.BtnCrimson, uiKit.BarFrame, uiKit.BarFill, uiKit.Divider);
 
+            BloodDebtM7Setup.WireMainMenuM7Ui(
+                canvasGo, presenter, cjkFont,
+                uiKit.Panel, uiKit.Card, uiKit.BtnDark, uiKit.BtnCrimson, uiKit.Divider);
+
             EnsureEventSystem();
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, $"{ScenesDir}/MainMenu.unity");
@@ -1332,6 +1338,9 @@ namespace BloodDebt.Editor
             BloodDebtM6Setup.WireGameplayRunM6Ui(
                 systemsGo, uiCanvasGo, hud, cjkFont,
                 uiKit.Panel, uiKit.Card, uiKit.BtnDark, uiKit.BtnCrimson, uiKit.BarFrame, uiKit.BarFill, uiKit.Divider);
+            BloodDebtM7Setup.WireGameplayRunM7Ui(
+                uiCanvasGo, hud, uiCanvasGo.GetComponent<AltarDraftPresenter>(), cjkFont,
+                uiKit.Card, uiKit.BtnDark, uiKit.BtnCrimson, uiKit.BulletPip);
             EnsureEventSystem();
 
             EditorUtility.SetDirty(systemsGo);

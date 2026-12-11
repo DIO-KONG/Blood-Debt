@@ -72,6 +72,8 @@ namespace BloodDebt.UI
         private SacredAltar _activeAltar;
         private int _currentKillStreak;
         private float _streakPunchTimerSec;
+        private RunMetaSettlement _lastSettlement;
+        private bool _hasLastSettlement;
 
         private static readonly Color MordecaiHpColor = new Color(0.84f, 0.24f, 0.26f, 1f);
         private static readonly Color ViegoHpColor = new Color(0.96f, 0.14f, 0.24f, 1f);
@@ -100,6 +102,7 @@ namespace BloodDebt.UI
             GameEventBus.OnPromptChanged += HandlePromptChanged;
             GameEventBus.OnRunPhaseChanged += HandleRunPhaseChanged;
             GameEventBus.OnKillStreakChanged += HandleKillStreakChanged;
+            GameEventBus.OnRunMetaSettled += HandleRunMetaSettled;
             LocalizationService.OnLanguageChanged += HandleLanguageChanged;
             RefreshAllLocalizedLabels();
         }
@@ -122,6 +125,7 @@ namespace BloodDebt.UI
             GameEventBus.OnPromptChanged -= HandlePromptChanged;
             GameEventBus.OnRunPhaseChanged -= HandleRunPhaseChanged;
             GameEventBus.OnKillStreakChanged -= HandleKillStreakChanged;
+            GameEventBus.OnRunMetaSettled -= HandleRunMetaSettled;
             LocalizationService.OnLanguageChanged -= HandleLanguageChanged;
         }
 
@@ -335,6 +339,11 @@ namespace BloodDebt.UI
             {
                 if (bulletPips[i] != null)
                 {
+                    bool slotActive = i < max;
+                    if (bulletPips[i].gameObject.activeSelf != slotActive)
+                    {
+                        bulletPips[i].gameObject.SetActive(slotActive);
+                    }
                     bulletPips[i].color = i < current ? BulletFullColor : BulletEmptyColor;
                 }
             }
@@ -360,6 +369,10 @@ namespace BloodDebt.UI
             _currentStageIndex = stageIndex;
             _totalStages = totalStages;
             _currentSeed = seed;
+            if (stageIndex == 0)
+            {
+                _hasLastSettlement = false;
+            }
             _activeAltar = Object.FindAnyObjectByType<SacredAltar>();
             RefreshStageSeedText();
         }
@@ -371,7 +384,16 @@ namespace BloodDebt.UI
                 ? "HUD_ACT_01"
                 : (_currentThemeId == ThemeId.T02_BloodFortress ? "HUD_ACT_02" : "HUD_ACT_03");
             string actName = LocalizationService.Get(actKey);
-            stageSeedText.text = LocalizationService.Format("HUD_STAGE_SEED_FMT", _currentStageIndex + 1, _totalStages, actName, _currentSeed);
+            string baseLine = LocalizationService.Format("HUD_STAGE_SEED_FMT", _currentStageIndex + 1, _totalStages, actName, _currentSeed);
+            if (RunLaunchConfig.OathTier > 0)
+            {
+                string oathName = LocalizationService.Get(BloodOathCatalog.GetTitleKey(RunLaunchConfig.OathTier));
+                stageSeedText.text = $"{baseLine}  ｜  {oathName}";
+            }
+            else
+            {
+                stageSeedText.text = baseLine;
+            }
         }
 
         private void HandleRelicsChanged()
@@ -385,10 +407,7 @@ namespace BloodDebt.UI
             }
 
             PlayerRelicInventory inv = _player.RelicInventory;
-            int lv0 = inv.GetLevel(RelicId.OverloadShatter);
-            int lv1 = inv.GetLevel(RelicId.PiercingSilver);
-            int lv2 = inv.GetLevel(RelicId.BoilingBloodwave);
-            if (lv0 + lv1 + lv2 == 0)
+            if (inv.OwnedCount == 0)
             {
                 relicsText.text = LocalizationService.Get("HUD_RELICS_EMPTY");
                 return;
@@ -397,25 +416,15 @@ namespace BloodDebt.UI
             GameLanguage lang = LocalizationService.CurrentLanguage;
             string txt = LocalizationService.Get("HUD_RELICS_PREFIX");
             bool first = true;
-            if (lv0 > 0)
+            for (int i = 0; i < PlayerRelicInventory.RelicSlotCount; i++)
             {
-                RelicConfigSO c = inv.GetConfig(RelicId.OverloadShatter);
-                string rName = c != null ? c.GetDisplayName(lang) : RelicId.OverloadShatter.ToString();
-                txt += LocalizationService.Format("HUD_RELICS_ITEM_FMT", rName, lv0);
+                RelicId id = (RelicId)i;
+                int lv = inv.GetLevel(id);
+                if (lv <= 0) continue;
+                RelicConfigSO c = inv.GetConfig(id);
+                string rName = c != null ? c.GetDisplayName(lang) : id.ToString();
+                txt += (first ? "" : " · ") + LocalizationService.Format("HUD_RELICS_ITEM_FMT", rName, lv);
                 first = false;
-            }
-            if (lv1 > 0)
-            {
-                RelicConfigSO c = inv.GetConfig(RelicId.PiercingSilver);
-                string rName = c != null ? c.GetDisplayName(lang) : RelicId.PiercingSilver.ToString();
-                txt += (first ? "" : " · ") + LocalizationService.Format("HUD_RELICS_ITEM_FMT", rName, lv1);
-                first = false;
-            }
-            if (lv2 > 0)
-            {
-                RelicConfigSO c = inv.GetConfig(RelicId.BoilingBloodwave);
-                string rName = c != null ? c.GetDisplayName(lang) : RelicId.BoilingBloodwave.ToString();
-                txt += (first ? "" : " · ") + LocalizationService.Format("HUD_RELICS_ITEM_FMT", rName, lv2);
             }
             relicsText.text = txt;
         }
@@ -448,6 +457,16 @@ namespace BloodDebt.UI
             if (EventSystem.current != null && endRestartButton != null)
             {
                 EventSystem.current.SetSelectedGameObject(endRestartButton.gameObject);
+            }
+        }
+
+        private void HandleRunMetaSettled(RunMetaSettlement settlement)
+        {
+            _lastSettlement = settlement;
+            _hasLastSettlement = true;
+            if (endBannerPanel != null && endBannerPanel.activeSelf)
+            {
+                RefreshEndBannerText();
             }
         }
 
@@ -506,6 +525,31 @@ namespace BloodDebt.UI
                     string causeKey = string.IsNullOrEmpty(s.KilledBySourceKey) ? "CAUSE_ENEMY_MELEE" : s.KilledBySourceKey;
                     causeLine = "\n" + LocalizationService.Format("LEDGER_CAUSE_FMT", LocalizationService.Get(causeKey));
                 }
+                string metaLine = string.Empty;
+                if (_hasLastSettlement)
+                {
+                    metaLine = "\n" + LocalizationService.Format(
+                        "LEDGER_REMNANTS_FMT",
+                        _lastSettlement.TotalRemnantsEarned,
+                        _lastSettlement.NewBalance);
+                    if (_lastSettlement.UnlockedNewOath)
+                    {
+                        string oName = LocalizationService.Get(BloodOathCatalog.GetTitleKey(_lastSettlement.NewlyUnlockedOathTier));
+                        metaLine += "  " + LocalizationService.Format("LEDGER_UNLOCK_OATH_FMT", oName);
+                    }
+                    if (_lastSettlement.UnlockedNewRelic)
+                    {
+                        int relIdx = (int)_lastSettlement.NewlyUnlockedRelicId - 3;
+                        if (relIdx >= 0 && relIdx < 3)
+                        {
+                            metaLine += "  " + LocalizationService.Format("LEDGER_UNLOCK_REL_FMT", LocalizationService.Get($"META_REL_NAME_{relIdx}"));
+                        }
+                    }
+                    if (_lastSettlement.UnlockedTrueEnding)
+                    {
+                        metaLine += "  " + LocalizationService.Get("LEDGER_TRUE_END");
+                    }
+                }
                 endLedgerStatsText.text = LocalizationService.Format(
                     "LEDGER_BODY_FMT",
                     timeStr,
@@ -516,7 +560,7 @@ namespace BloodDebt.UI
                     s.DoorsBreached,
                     s.ChestsOpened,
                     s.ChestsSmashed,
-                    s.TotalGoldEarned) + causeLine;
+                    s.TotalGoldEarned) + causeLine + metaLine;
             }
         }
 

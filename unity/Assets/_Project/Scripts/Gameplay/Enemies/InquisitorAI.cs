@@ -88,7 +88,7 @@ namespace BloodDebt.Gameplay.Enemies
                         SetFacing(TargetPlayer.position.x >= transform.position.x ? 1 : -1);
                     }
                     UpdateAimLine();
-                    if (_stateTimerSec >= config.windupSec)
+                    if (_stateTimerSec >= config.windupSec * OathWindupMultiplier)
                     {
                         if (aimLineRenderer != null) aimLineRenderer.enabled = false;
                         _state = State.ShootRecovery;
@@ -145,7 +145,7 @@ namespace BloodDebt.Gameplay.Enemies
                 : Instantiate(projectilePrefab, muzzle, Quaternion.identity);
             if (bolt != null)
             {
-                bolt.Launch(muzzle, dir, config.projectileSpeed, config.attackDamage, _pool, projectilePrefab);
+                bolt.Launch(muzzle, dir, config.projectileSpeed, config.attackDamage * OathDamageMultiplier, _pool, projectilePrefab);
             }
         }
 

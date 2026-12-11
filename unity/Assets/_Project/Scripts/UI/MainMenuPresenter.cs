@@ -38,6 +38,17 @@ namespace BloodDebt.UI
         [SerializeField] private UnityEngine.UI.Button settingsButton;
         [SerializeField] private TextMeshProUGUI settingsButtonLabel;
         [SerializeField] private SettingsPanelView settingsPanel;
+
+        [Header("M7 Blood Oath & Sanctum")]
+        [SerializeField] private GameObject oathGroup;
+        [SerializeField] private UnityEngine.UI.Button oathPrevButton;
+        [SerializeField] private UnityEngine.UI.Button oathNextButton;
+        [SerializeField] private TextMeshProUGUI oathTitleText;
+        [SerializeField] private TextMeshProUGUI oathDescText;
+        [SerializeField] private UnityEngine.UI.Button sanctumButton;
+        [SerializeField] private TextMeshProUGUI sanctumButtonLabel;
+        [SerializeField] private BloodPactSanctumView sanctumPanel;
+
         [SerializeField] private Sprite activeButtonSprite;
         [SerializeField] private Sprite inactiveButtonSprite;
 
@@ -47,6 +58,7 @@ namespace BloodDebt.UI
         public RunGameMode SelectedMode { get; private set; } = RunGameMode.FullThreeThemeRun;
         public ThemeId SelectedShowcaseTheme { get; private set; } = ThemeId.T01_OuterWall;
         public int CurrentSeed { get; private set; } = RunLaunchConfig.DefaultSeed;
+        public int SelectedOathTier { get; private set; }
 
         private static readonly Color ActiveBtnColor = new Color(1.0f, 0.96f, 0.94f, 1.0f);
         private static readonly Color InactiveBtnColor = new Color(0.84f, 0.80f, 0.76f, 0.96f);
@@ -55,18 +67,25 @@ namespace BloodDebt.UI
 
         private void Awake()
         {
+            MetaSaveService.LoadIfNeeded();
             CjkTmpFontInstaller.Install(this, out _clonedFont, out _cjkFallback);
             BindListeners();
             SetMode(RunGameMode.FullThreeThemeRun);
             SetSeed(RunLaunchConfig.IsConfigured ? RunLaunchConfig.Seed : RunLaunchConfig.DefaultSeed);
+            SetOathTier(RunLaunchConfig.IsConfigured ? RunLaunchConfig.OathTier : 0);
         }
 
         private void OnEnable()
         {
             LocalizationService.OnLanguageChanged += HandleLanguageChanged;
+            MetaSaveService.OnMetaProfileChanged += HandleMetaChanged;
             if (settingsPanel != null)
             {
                 settingsPanel.OnBackRequested += HandleSettingsClosed;
+            }
+            if (sanctumPanel != null)
+            {
+                sanctumPanel.OnBackRequested += HandleSettingsClosed;
             }
             RefreshVisuals();
             FocusStartButton();
@@ -75,9 +94,14 @@ namespace BloodDebt.UI
         private void OnDisable()
         {
             LocalizationService.OnLanguageChanged -= HandleLanguageChanged;
+            MetaSaveService.OnMetaProfileChanged -= HandleMetaChanged;
             if (settingsPanel != null)
             {
                 settingsPanel.OnBackRequested -= HandleSettingsClosed;
+            }
+            if (sanctumPanel != null)
+            {
+                sanctumPanel.OnBackRequested -= HandleSettingsClosed;
             }
         }
 
@@ -154,6 +178,34 @@ namespace BloodDebt.UI
             RefreshVisuals();
         }
 
+        public void WireM7MetaAndOath(
+            GameObject oathGrp,
+            UnityEngine.UI.Button prevBtn,
+            UnityEngine.UI.Button nextBtn,
+            TextMeshProUGUI oathTitle,
+            TextMeshProUGUI oathDesc,
+            UnityEngine.UI.Button sanctumBtn,
+            TextMeshProUGUI sanctumLbl,
+            BloodPactSanctumView sanctumView)
+        {
+            oathGroup = oathGrp;
+            oathPrevButton = prevBtn;
+            oathNextButton = nextBtn;
+            oathTitleText = oathTitle;
+            oathDescText = oathDesc;
+            sanctumButton = sanctumBtn;
+            sanctumButtonLabel = sanctumLbl;
+            sanctumPanel = sanctumView;
+
+            BindListeners();
+            if (sanctumPanel != null)
+            {
+                sanctumPanel.OnBackRequested -= HandleSettingsClosed;
+                sanctumPanel.OnBackRequested += HandleSettingsClosed;
+            }
+            RefreshVisuals();
+        }
+
         private void BindListeners()
         {
             if (fullRunModeButton != null)
@@ -212,6 +264,45 @@ namespace BloodDebt.UI
                     if (settingsPanel != null) settingsPanel.Open();
                 });
             }
+            if (oathPrevButton != null)
+            {
+                oathPrevButton.onClick.RemoveAllListeners();
+                oathPrevButton.onClick.AddListener(() =>
+                {
+                    GameEventBus.RaiseUiClickTriggered();
+                    SetOathTier(SelectedOathTier - 1);
+                });
+            }
+            if (oathNextButton != null)
+            {
+                oathNextButton.onClick.RemoveAllListeners();
+                oathNextButton.onClick.AddListener(() =>
+                {
+                    GameEventBus.RaiseUiClickTriggered();
+                    SetOathTier(SelectedOathTier + 1);
+                });
+            }
+            if (sanctumButton != null)
+            {
+                sanctumButton.onClick.RemoveAllListeners();
+                sanctumButton.onClick.AddListener(() =>
+                {
+                    GameEventBus.RaiseUiClickTriggered();
+                    if (sanctumPanel != null) sanctumPanel.Open();
+                });
+            }
+        }
+
+        private void HandleMetaChanged()
+        {
+            RefreshVisuals();
+        }
+
+        public void SetOathTier(int tier)
+        {
+            int maxUnlocked = MetaSaveService.HighestUnlockedOath;
+            SelectedOathTier = Mathf.Clamp(tier, 0, maxUnlocked);
+            RefreshVisuals();
         }
 
         private void HandleSettingsClosed()
@@ -283,7 +374,7 @@ namespace BloodDebt.UI
 
             if (SelectedMode == RunGameMode.FullThreeThemeRun)
             {
-                RunLaunchConfig.ConfigureFullRun(CurrentSeed);
+                RunLaunchConfig.ConfigureFullRun(CurrentSeed, SelectedOathTier);
             }
             else
             {
@@ -320,6 +411,32 @@ namespace BloodDebt.UI
             if (quitButtonLabel != null) quitButtonLabel.text = LocalizationService.Get("MENU_QUIT_GAME");
             if (languageToggleLabel != null) languageToggleLabel.text = LocalizationService.Get("MENU_LANG_BTN");
             if (settingsButtonLabel != null) settingsButtonLabel.text = LocalizationService.Get("MENU_SETTINGS_BTN");
+            if (sanctumButtonLabel != null)
+            {
+                sanctumButtonLabel.text = LocalizationService.Format("MENU_SANCTUM_BTN_FMT", MetaSaveService.BloodRemnants);
+            }
+
+            if (oathGroup != null)
+            {
+                oathGroup.SetActive(SelectedMode == RunGameMode.FullThreeThemeRun);
+            }
+            if (SelectedMode == RunGameMode.FullThreeThemeRun)
+            {
+                int maxUnlocked = MetaSaveService.HighestUnlockedOath;
+                SelectedOathTier = Mathf.Clamp(SelectedOathTier, 0, maxUnlocked);
+                if (oathPrevButton != null) oathPrevButton.interactable = SelectedOathTier > 0;
+                if (oathNextButton != null) oathNextButton.interactable = SelectedOathTier < maxUnlocked;
+                if (oathTitleText != null)
+                {
+                    string oName = LocalizationService.Get(BloodOathCatalog.GetTitleKey(SelectedOathTier));
+                    string crown = MetaSaveService.TrueEndingUnlocked ? LocalizationService.Get("MENU_CROWN_TAG") : string.Empty;
+                    oathTitleText.text = LocalizationService.Format("MENU_OATH_TITLE_FMT", oName, maxUnlocked, crown);
+                }
+                if (oathDescText != null)
+                {
+                    oathDescText.text = LocalizationService.Get(BloodOathCatalog.GetDescKey(SelectedOathTier));
+                }
+            }
 
             if (showcaseThemeLabels != null)
             {

@@ -36,7 +36,7 @@ namespace BloodDebt.Gameplay.Player
         private float _tracerTimerSec;
 
         public int CurrentAmmo { get; private set; }
-        public int MaxAmmo => config != null ? config.maxSilverBullets : 5;
+        public int MaxAmmo => (config != null ? config.maxSilverBullets : 5) + MetaSaveService.BonusMaxAmmo;
 
         private void Awake()
         {
@@ -412,6 +412,13 @@ namespace BloodDebt.Gameplay.Player
                     });
 
                     // Standard flintlock stops on first enemy; Piercing Silver pierces every enemy along the line!
+                    if (relics != null && relics.GetLevel(RelicId.BlackpowderShrapnel) > 0)
+                    {
+                        int bpLv = relics.GetLevel(RelicId.BlackpowderShrapnel);
+                        RelicConfigSO bpCfg = relics.GetConfig(RelicId.BlackpowderShrapnel);
+                        TriggerBlackpowderShrapnelSplash(hit.point, bpLv, bpCfg, targetKey, debtSystem, ref goldEarned, ref playerHp, playerMaxHp);
+                    }
+
                     if (silverLv <= 0)
                     {
                         break;
@@ -515,6 +522,13 @@ namespace BloodDebt.Gameplay.Player
 
                 if (rep.Outcome == DamageOutcome.Hit || rep.Outcome == DamageOutcome.Killed)
                 {
+                    if (goldEarned > 0 || rep.Outcome == DamageOutcome.Killed)
+                    {
+                        if (debtSystem != null && rep.Outcome == DamageOutcome.Killed)
+                        {
+                            // Already added stacks above
+                        }
+                    }
                     CombatFeedbackBus.RaiseCombatHit(new HitContext
                     {
                         Point = col.ClosestPoint(center),
@@ -525,6 +539,157 @@ namespace BloodDebt.Gameplay.Player
                         ShieldBroken = rep.ShieldWasBroken,
                         HitstopSec = 0f,
                         ImpulseForce = 0.18f,
+                        AppliedDamage = rep.AppliedDamage,
+                        BloodDebtReward = rep.Outcome == DamageOutcome.Killed ? Mathf.Max(1, rep.BloodDebtReward) : 0
+                    });
+                }
+            }
+        }
+
+        private void TriggerBlackpowderShrapnelSplash(
+            Vector2 center,
+            int relicLevel,
+            RelicConfigSO cfg,
+            EntityId primaryTargetId,
+            BloodDebtSystem debtSystem,
+            ref int goldEarned,
+            ref float playerHp,
+            float playerMaxHp)
+        {
+            RelicLevelParams p = cfg != null ? cfg.GetParamsForLevel(relicLevel) : default;
+            float radius = p.radiusOrRange > 0f ? p.radiusOrRange : (relicLevel >= 3 ? 3.5f : (relicLevel == 2 ? 2.8f : 2.2f));
+            float dmg = p.baseDamage > 0f ? p.baseDamage : (relicLevel >= 3 ? 52f : (relicLevel == 2 ? 36f : 24f));
+
+            int hits = Physics2D.OverlapBox(center, new Vector2(radius * 2f, radius * 2f), 0f, _enemyBoxFilter, _shrapnelBuffer);
+            _shrapnelHitIds.Clear();
+            for (int i = 0; i < hits; i++)
+            {
+                Collider2D col = _shrapnelBuffer[i];
+                if (col == null) continue;
+                IDamageable target = col.GetComponentInParent<IDamageable>();
+                if (target == null || !target.IsAlive) continue;
+
+                EntityId id = ((Component)target).GetEntityId();
+                if (id == primaryTargetId || !_shrapnelHitIds.Add(id)) continue;
+
+                Vector2 hitPt = col.ClosestPoint(center);
+                if (Vector2.Distance(center, hitPt) > radius) continue;
+
+                DamageReport rep = target.ReceiveDamage(new DamageRequest
+                {
+                    Amount = dmg,
+                    HitPoint = hitPt,
+                    HitDirection = ((Vector2)col.transform.position - center).normalized,
+                    Kind = AttackKind.RelicOverloadShatter,
+                    BloodDebtStacks = debtSystem != null ? debtSystem.CurrentStacks : 0,
+                    CanBreakFrontShield = relicLevel >= 3,
+                    HitstopSec = 0.015f,
+                    KnockbackSpeed = 4.2f
+                });
+
+                if (rep.Outcome == DamageOutcome.Hit || rep.Outcome == DamageOutcome.Killed)
+                {
+                    if (rep.Outcome == DamageOutcome.Killed)
+                    {
+                        goldEarned += rep.GoldReward;
+                        if (rep.AmmoReward > 0 && RefundBullets(rep.AmmoReward))
+                        {
+                            GameEventBus.RaisePromptChanged(LocalizationService.Get("PROMPT_BULLET_REFUND"), 1.5f);
+                        }
+                        if (debtSystem != null)
+                        {
+                            playerHp = debtSystem.NotifyEnemyKilled(false, rep.GrantsMajorKillHeal, rep.BloodDebtReward, playerHp, playerMaxHp);
+                        }
+                    }
+
+                    CombatFeedbackBus.RaiseCombatHit(new HitContext
+                    {
+                        Point = hitPt,
+                        Direction = ((Vector2)col.transform.position - center).normalized,
+                        Kind = AttackKind.RelicOverloadShatter,
+                        Outcome = rep.Outcome,
+                        IsElite = rep.TargetIsElite,
+                        ShieldBroken = rep.ShieldWasBroken,
+                        HitstopSec = 0.015f,
+                        ImpulseForce = 0.25f,
+                        AppliedDamage = rep.AppliedDamage,
+                        BloodDebtReward = rep.Outcome == DamageOutcome.Killed ? Mathf.Max(1, rep.BloodDebtReward) : 0
+                    });
+                }
+            }
+        }
+
+        public void ExecuteDashImpaleSweep(
+            Vector2 center,
+            int facingDir,
+            int spikesLevel,
+            RelicConfigSO cfg,
+            BloodDebtSystem debtSystem,
+            HashSet<EntityId> dashHitIds,
+            ref float playerHp,
+            float playerMaxHp,
+            out int goldEarned,
+            out bool gotDashKill)
+        {
+            goldEarned = 0;
+            gotDashKill = false;
+            if (spikesLevel <= 0 || dashHitIds == null) return;
+
+            RelicLevelParams p = cfg != null ? cfg.GetParamsForLevel(spikesLevel) : default;
+            float dmg = p.baseDamage > 0f ? p.baseDamage : (spikesLevel >= 3 ? 64f : (spikesLevel == 2 ? 44f : 28f));
+            float mult = debtSystem != null ? debtSystem.AttackMultiplier : 1f;
+            float finalDmg = dmg * mult;
+
+            int count = Physics2D.OverlapBox(center, new Vector2(1.45f, 1.85f), 0f, _enemyBoxFilter, _overlapBuffer);
+            for (int i = 0; i < count; i++)
+            {
+                Collider2D col = _overlapBuffer[i];
+                if (col == null) continue;
+                IDamageable target = col.GetComponentInParent<IDamageable>();
+                if (target == null || !target.IsAlive) continue;
+
+                EntityId id = ((Component)target).GetEntityId();
+                if (!dashHitIds.Add(id)) continue;
+
+                Vector2 hitPt = col.ClosestPoint(center);
+                DamageReport rep = target.ReceiveDamage(new DamageRequest
+                {
+                    Amount = finalDmg,
+                    HitPoint = hitPt,
+                    HitDirection = new Vector2(facingDir, 0f),
+                    Kind = AttackKind.ViegoClaw,
+                    BloodDebtStacks = debtSystem != null ? debtSystem.CurrentStacks : 0,
+                    CanBreakFrontShield = spikesLevel >= 2,
+                    HitstopSec = 0f,
+                    KnockbackSpeed = 3.5f
+                });
+
+                if (rep.Outcome == DamageOutcome.Hit || rep.Outcome == DamageOutcome.Killed)
+                {
+                    if (debtSystem != null)
+                    {
+                        debtSystem.NotifyMeleeHit(true, rep.TargetIsElite || rep.TargetIsHighArmor);
+                    }
+                    if (rep.Outcome == DamageOutcome.Killed)
+                    {
+                        gotDashKill = true;
+                        goldEarned += rep.GoldReward;
+                        if (debtSystem != null)
+                        {
+                            playerHp = debtSystem.NotifyEnemyKilled(true, rep.GrantsMajorKillHeal, rep.BloodDebtReward, playerHp, playerMaxHp);
+                        }
+                    }
+
+                    CombatFeedbackBus.RaiseCombatHit(new HitContext
+                    {
+                        Point = hitPt,
+                        Direction = new Vector2(facingDir, 0f),
+                        Kind = AttackKind.ViegoClaw,
+                        Outcome = rep.Outcome,
+                        IsElite = rep.TargetIsElite,
+                        ShieldBroken = rep.ShieldWasBroken,
+                        HitstopSec = 0f,
+                        ImpulseForce = rep.Outcome == DamageOutcome.Killed ? 0.35f : 0.16f,
                         AppliedDamage = rep.AppliedDamage,
                         BloodDebtReward = rep.Outcome == DamageOutcome.Killed ? Mathf.Max(1, rep.BloodDebtReward) : 0
                     });

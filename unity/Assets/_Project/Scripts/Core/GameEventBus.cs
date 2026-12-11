@@ -30,6 +30,7 @@ namespace BloodDebt.Core
         public static event Action<string> OnPlayerKilledBy;
         public static event Action<UnityEngine.Vector2, string, int> OnFloatingStatusRequested;
         public static event Action<bool> OnInputDeviceChanged;
+        public static event Action<RunMetaSettlement> OnRunMetaSettled;
 
         public static bool IsLightingComparisonModeActive { get; private set; }
         public static bool IsGamePaused { get; private set; }
@@ -127,6 +128,9 @@ namespace BloodDebt.Core
             OnInputDeviceChanged?.Invoke(usingGamepad);
         }
 
+        public static void RaiseRunMetaSettled(in RunMetaSettlement settlement)
+            => OnRunMetaSettled?.Invoke(settlement);
+
         public static void ClearAll()
         {
             OnFormChanged = null;
@@ -152,6 +156,7 @@ namespace BloodDebt.Core
             OnPlayerKilledBy = null;
             OnFloatingStatusRequested = null;
             OnInputDeviceChanged = null;
+            OnRunMetaSettled = null;
             IsLightingComparisonModeActive = false;
             IsGamePaused = false;
             IsUsingGamepad = false;

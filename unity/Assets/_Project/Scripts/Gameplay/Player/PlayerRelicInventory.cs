@@ -1,16 +1,18 @@
 using System;
+using System.Collections.Generic;
 using BloodDebt.Core;
 using UnityEngine;
 
 namespace BloodDebt.Gameplay.Player
 {
     /// <summary>
-    /// Tracks Lv.1-Lv.3 ownership for the 3 core transformative relics on PlayerRoot
-    /// with deterministic Altar draft and Greed Chest unlock helpers.
+    /// Tracks Lv.1-Lv.3 ownership for up to 6 transformative relics on PlayerRoot
+    /// with MetaSaveService pool-unlock awareness, deterministic Altar draft, Reroll exclusion,
+    /// and Blood Oath forge cost scaling.
     /// </summary>
     public class PlayerRelicInventory : MonoBehaviour
     {
-        public const int RelicSlotCount = 3;
+        public const int RelicSlotCount = 6;
 
         [SerializeField] private RelicConfigSO[] relicConfigs;
 
@@ -29,7 +31,20 @@ namespace BloodDebt.Gameplay.Player
             }
         }
 
-        public bool AllOwned => OwnedCount >= RelicSlotCount;
+        public bool AllOwned
+        {
+            get
+            {
+                for (int i = 0; i < _levels.Length; i++)
+                {
+                    if (MetaSaveService.IsRelicUnlockedInPool((RelicId)i) && _levels[i] <= 0)
+                    {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
 
         public bool AllMaxed
         {
@@ -37,7 +52,10 @@ namespace BloodDebt.Gameplay.Player
             {
                 for (int i = 0; i < _levels.Length; i++)
                 {
-                    if (_levels[i] < 3) return false;
+                    if (MetaSaveService.IsRelicUnlockedInPool((RelicId)i) && _levels[i] < 3)
+                    {
+                        return false;
+                    }
                 }
                 return true;
             }
@@ -74,11 +92,9 @@ namespace BloodDebt.Gameplay.Player
             int lv = GetLevel(id);
             if (lv <= 0 || lv >= 3) return 0;
             RelicConfigSO cfg = GetConfig(id);
-            if (cfg != null)
-            {
-                return cfg.GetUpgradeCostToNextLevel(lv);
-            }
-            return lv == 1 ? 60 : 110;
+            int baseCost = cfg != null ? cfg.GetUpgradeCostToNextLevel(lv) : (lv == 1 ? 60 : 110);
+            int oathPenalty = BloodOathCatalog.GetModifiers(RunLaunchConfig.OathTier).ForgeCostPenaltyGold;
+            return baseCost + oathPenalty;
         }
 
         public void ResetAll()
@@ -114,13 +130,26 @@ namespace BloodDebt.Gameplay.Player
             return true;
         }
 
+        public void GetOwnedRelicIds(List<RelicId> results)
+        {
+            if (results == null) return;
+            results.Clear();
+            for (int i = 0; i < _levels.Length; i++)
+            {
+                if (_levels[i] > 0)
+                {
+                    results.Add((RelicId)i);
+                }
+            }
+        }
+
         public bool TryUnlockRandomUnowned(System.Random rng, out RelicId unlockedId)
         {
             Span<int> candidates = stackalloc int[RelicSlotCount];
             int count = 0;
             for (int i = 0; i < _levels.Length; i++)
             {
-                if (_levels[i] == 0)
+                if (_levels[i] == 0 && MetaSaveService.IsRelicUnlockedInPool((RelicId)i))
                 {
                     candidates[count++] = i;
                 }
@@ -139,21 +168,38 @@ namespace BloodDebt.Gameplay.Player
 
         public int FillDraftChoices(RelicId[] outBuffer, System.Random rng)
         {
+            return FillDraftChoicesInternal(outBuffer, rng, useExclusions: false, RelicId.OverloadShatter, RelicId.OverloadShatter);
+        }
+
+        public int FillDraftChoicesExcluding(RelicId[] outBuffer, System.Random rng, RelicId excludeA, RelicId excludeB)
+        {
+            int excludedCount = FillDraftChoicesInternal(outBuffer, rng, useExclusions: true, excludeA, excludeB);
+            if (excludedCount > 0) return excludedCount;
+            return FillDraftChoicesInternal(outBuffer, rng, useExclusions: false, excludeA, excludeB);
+        }
+
+        private int FillDraftChoicesInternal(RelicId[] outBuffer, System.Random rng, bool useExclusions, RelicId excludeA, RelicId excludeB)
+        {
             if (outBuffer == null || outBuffer.Length == 0) return 0;
 
             Span<int> candidates = stackalloc int[RelicSlotCount];
             int count = 0;
             for (int i = 0; i < _levels.Length; i++)
             {
-                if (_levels[i] == 0)
+                RelicId rid = (RelicId)i;
+                if (_levels[i] != 0 || !MetaSaveService.IsRelicUnlockedInPool(rid))
                 {
-                    candidates[count++] = i;
+                    continue;
                 }
+                if (useExclusions && (rid == excludeA || rid == excludeB))
+                {
+                    continue;
+                }
+                candidates[count++] = i;
             }
 
             if (count == 0) return 0;
 
-            // Deterministic Fisher-Yates shuffle
             for (int i = count - 1; i > 0; i--)
             {
                 int j = rng != null ? rng.Next(0, i + 1) : 0;

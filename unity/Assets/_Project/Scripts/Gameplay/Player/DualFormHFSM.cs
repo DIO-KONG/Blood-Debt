@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using BloodDebt.Core;
 using BloodDebt.Gameplay.Animation;
 using BloodDebt.Gameplay.Input;
@@ -58,6 +59,8 @@ namespace BloodDebt.Gameplay.Player
         // Post-swing combo chain tracking (allows brief idle/run gap without breaking combo feel)
         private int _comboStepIndex;
         private float _comboExpireAtUnscaled;
+        private float _aegisCooldownTimerSec;
+        private readonly HashSet<EntityId> _dashImpaledIds = new HashSet<EntityId>(8);
 
         private float _lanternBaseIntensity = 2.35f;
 
@@ -65,7 +68,7 @@ namespace BloodDebt.Gameplay.Player
         public PlayerActionState CurrentState { get; private set; } = PlayerActionState.Idle;
         public RunPhase CurrentRunPhase { get; private set; } = RunPhase.Playing;
         public float CurrentHp { get; private set; } = 100f;
-        public float MaxHp => config != null ? config.maxHp : 100f;
+        public float MaxHp => (config != null ? config.maxHp : 100f) + MetaSaveService.BonusMaxHp;
         public float CurrentShieldHp { get; private set; }
         public int Gold { get; private set; }
         public PlayerRelicInventory RelicInventory => _relics;
@@ -147,6 +150,12 @@ namespace BloodDebt.Gameplay.Player
 
             _motor.ResetMotor(spawnPos, facing: 1);
             _debt.ResetDebt();
+            if (MetaSaveService.StartingBloodDebtPerStage > 0)
+            {
+                _debt.AddStacks(MetaSaveService.StartingBloodDebtPerStage, allowOverflow: false);
+            }
+            CurrentShieldHp = MetaSaveService.StageStartShieldHp;
+            _aegisCooldownTimerSec = 2.0f;
             _combat.RefillAmmoToFull();
             if (_relics != null) _relics.ResetAll();
             _input.FlushAllBuffers();
@@ -165,7 +174,8 @@ namespace BloodDebt.Gameplay.Player
         {
             CurrentRunPhase = RunPhase.Playing;
             CurrentForm = PlayerForm.Mordecai;
-            CurrentShieldHp = 0f;
+            CurrentShieldHp = MetaSaveService.StageStartShieldHp;
+            _aegisCooldownTimerSec = 2.0f;
             _dodgeCooldownTimerSec = 0f;
             _mordecaiMeleeFatigueTimerSec = 0f;
             _mordecaiShootFatigueTimerSec = 0f;
@@ -177,6 +187,10 @@ namespace BloodDebt.Gameplay.Player
 
             _motor.ResetMotor(spawnPos, facing: 1);
             _debt.ResetDebt();
+            if (MetaSaveService.StartingBloodDebtPerStage > 0)
+            {
+                _debt.AddStacks(MetaSaveService.StartingBloodDebtPerStage, allowOverflow: false);
+            }
             GameEventBus.RaiseAmmoChanged(_combat.CurrentAmmo, _combat.MaxAmmo);
             _input.FlushAllBuffers();
 
@@ -270,6 +284,35 @@ namespace BloodDebt.Gameplay.Player
                 {
                     DieFromBleedOrDamage("CAUSE_BLOOD_DRAIN");
                     return;
+                }
+            }
+
+            // Relic #6: Consecrated Oil Aegis periodically grants protective Shield in Mordecai form
+            if (CurrentForm == PlayerForm.Mordecai && _relics != null && CurrentState != PlayerActionState.Death)
+            {
+                int aegisLv = _relics.GetLevel(RelicId.ConsecratedOilAegis);
+                if (aegisLv > 0)
+                {
+                    RelicConfigSO aCfg = _relics.GetConfig(RelicId.ConsecratedOilAegis);
+                    RelicLevelParams aParams = aCfg != null ? aCfg.GetParamsForLevel(aegisLv) : default;
+                    float interval = aParams.zoneDurationSec > 0f ? aParams.zoneDurationSec : (aegisLv >= 3 ? 10f : (aegisLv == 2 ? 14f : 18f));
+                    float shieldAdd = aParams.baseDamage > 0f ? aParams.baseDamage : (aegisLv >= 3 ? 40f : (aegisLv == 2 ? 28f : 18f));
+                    float shieldCap = MaxHp * (aParams.shieldCapFrac > 0f ? aParams.shieldCapFrac : 0.45f);
+
+                    _aegisCooldownTimerSec -= Time.deltaTime;
+                    if (_aegisCooldownTimerSec <= 0f)
+                    {
+                        _aegisCooldownTimerSec = interval;
+                        if (CurrentShieldHp < shieldCap - 0.5f)
+                        {
+                            CurrentShieldHp = Mathf.Min(shieldCap, CurrentShieldHp + shieldAdd);
+                            GameEventBus.RaiseShieldChanged(CurrentShieldHp, MaxHp);
+                            GameEventBus.RaiseFloatingStatus(
+                                (Vector2)transform.position + new Vector2(0f, 2.2f),
+                                LocalizationService.Get("FCT_AEGIS_SHIELD"),
+                                5);
+                        }
+                    }
                 }
             }
 
@@ -418,6 +461,35 @@ namespace BloodDebt.Gameplay.Player
                     }
                     _motor.SetDodgeLayer(true);
                     _motor.SweepForwardDoorBreach(_motor.FacingDirection, dashSpeed);
+                    if (_relics != null)
+                    {
+                        int spikesLv = _relics.GetLevel(RelicId.CrimsonPhantomSpikes);
+                        if (spikesLv > 0)
+                        {
+                            float hpBeforeDash = CurrentHp;
+                            _combat.ExecuteDashImpaleSweep(
+                                (Vector2)transform.position + new Vector2(_motor.FacingDirection * 0.45f, 1.0f),
+                                _motor.FacingDirection,
+                                spikesLv,
+                                _relics.GetConfig(RelicId.CrimsonPhantomSpikes),
+                                _debt,
+                                _dashImpaledIds,
+                                ref hpBeforeDash,
+                                MaxHp,
+                                out int dashGold,
+                                out bool gotDashKill);
+                            if (!Mathf.Approximately(hpBeforeDash, CurrentHp))
+                            {
+                                CurrentHp = hpBeforeDash;
+                                GameEventBus.RaiseHealthChanged(CurrentHp, MaxHp, _debt.IsDrainFrozen);
+                            }
+                            AddGold(dashGold);
+                            if (gotDashKill && spikesLv >= 3)
+                            {
+                                _dodgeCooldownTimerSec *= 0.65f;
+                            }
+                        }
+                    }
                     _motor.SetHorizontalOverride(_motor.FacingDirection * dashSpeed);
                     _motor.IntegrateMovementStep(0f, suspendGravity: true);
                     break;
@@ -853,6 +925,7 @@ namespace BloodDebt.Gameplay.Player
 
         private void StartViegoDash()
         {
+            _dashImpaledIds.Clear();
             float dur = config.dashDurationSec;
             float speed = config.dashDistance / Mathf.Max(0.05f, dur);
             _dodgeCooldownTimerSec = config.dashCooldownSec;
@@ -1006,6 +1079,11 @@ namespace BloodDebt.Gameplay.Player
             if (nextHp <= 0f && CurrentForm == PlayerForm.Mordecai)
             {
                 CurrentHp = _debt.ApplyLastStandShatter(MaxHp);
+                if (MetaSaveService.HasLastStandStageRefresh)
+                {
+                    CurrentShieldHp = Mathf.Max(CurrentShieldHp, MaxHp * 0.15f);
+                    GameEventBus.RaiseShieldChanged(CurrentShieldHp, MaxHp);
+                }
                 _postHitInvulnSec = config.transformAnimDurationSec + 0.35f;
                 GameEventBus.RaiseHealthChanged(CurrentHp, MaxHp, _debt.IsDrainFrozen);
                 BeginLanternShatter(isForcedLastStand: true);
@@ -1136,7 +1214,11 @@ namespace BloodDebt.Gameplay.Player
             CurrentShieldHp = 0f;
             _debt.ClearStacks();
 
-            float floorFrac = _debt.Config != null ? _debt.Config.altarRekindleHpFloorFraction : 0.70f;
+            BloodOathModifiers oath = BloodOathCatalog.GetModifiers(RunLaunchConfig.OathTier);
+            float baseFloor = oath.AltarHealFloorOverride > 0f
+                ? oath.AltarHealFloorOverride
+                : (_debt.Config != null ? _debt.Config.altarRekindleHpFloorFraction : 0.70f);
+            float floorFrac = Mathf.Min(0.95f, baseFloor + MetaSaveService.BonusAltarHpFloor);
             CurrentHp = Mathf.Max(CurrentHp, MaxHp * floorFrac);
             _mordecaiMeleeFatigueTimerSec = 0f;
             _mordecaiShootFatigueTimerSec = 0f;

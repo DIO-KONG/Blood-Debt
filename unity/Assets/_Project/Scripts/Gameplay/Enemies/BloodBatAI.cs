@@ -55,7 +55,7 @@ namespace BloodDebt.Gameplay.Enemies
                             _stateTimerSec = 0f;
                             _didDiveHit = false;
                             AnimDriver.PlayLoop("hover", 1.35f);
-                            BeginAttackTelegraph(config.windupSec);
+                            BeginAttackTelegraph(config.windupSec * OathWindupMultiplier);
                             TriggerFlash(new Color(1f, 0.35f, 0.40f, 1f), 0.14f);
                             Rb.linearVelocity = new Vector2(0f, 1.6f * worldScale);
                             break;
@@ -90,7 +90,7 @@ namespace BloodDebt.Gameplay.Enemies
                     }
                     // Slight coil upward before diving
                     Rb.linearVelocity = new Vector2(-FacingDir * 1.1f * worldScale, 1.3f * worldScale);
-                    if (_stateTimerSec >= config.windupSec)
+                    if (_stateTimerSec >= config.windupSec * OathWindupMultiplier)
                     {
                         _state = BatState.DiveStrike;
                         _stateTimerSec = 0f;
@@ -156,7 +156,7 @@ namespace BloodDebt.Gameplay.Enemies
                 {
                     dmg.ReceiveDamage(new DamageRequest
                     {
-                        Amount = config.attackDamage,
+                        Amount = config.attackDamage * OathDamageMultiplier,
                         HitPoint = _diveHits[i].ClosestPoint(transform.position),
                         HitDirection = new Vector2(FacingDir, _diveDir.y).normalized,
                         Kind = AttackKind.EnemyMelee,
