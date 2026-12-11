@@ -1,0 +1,54 @@
+{
+  "clip_id": "boss_konrad_anim_slash",
+  "entity_id": "boss_konrad",
+  "action": "slash",
+  "frame_count": 13,
+  "cell_w": 448,
+  "cell_h": 336,
+  "hd_cell_w": 896,
+  "hd_cell_h": 672,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
+  "pivot_px": [
+    224,
+    36
+  ],
+  "pivot_norm": [
+    0.5,
+    0.107143
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/enemies/boss_konrad/motions/boss_konrad_anim_slash.mp4",
+  "stretch_ratio_restored": 2.7079,
+  "selected_source_frames": [
+    0,
+    7,
+    14,
+    20,
+    26,
+    32,
+    36,
+    43,
+    49,
+    56,
+    62,
+    68,
+    75
+  ],
+  "frame_durations_ms": [
+    107.7,
+    107.7,
+    92.3,
+    92.3,
+    92.3,
+    61.5,
+    107.7,
+    92.3,
+    107.7,
+    92.3,
+    92.3,
+    107.7,
+    110.8
+  ],
+  "total_duration_sec": 1.2646
+}

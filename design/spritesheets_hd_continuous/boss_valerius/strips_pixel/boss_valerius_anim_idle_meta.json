@@ -1,0 +1,48 @@
+{
+  "clip_id": "boss_valerius_anim_idle",
+  "entity_id": "boss_valerius",
+  "action": "idle",
+  "frame_count": 10,
+  "cell_w": 416,
+  "cell_h": 320,
+  "hd_cell_w": 832,
+  "hd_cell_h": 640,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
+  "pivot_px": [
+    208,
+    36
+  ],
+  "pivot_norm": [
+    0.5,
+    0.1125
+  ],
+  "is_loop": true,
+  "source_video": "design/raw_assets/enemies/boss_valerius/motions/boss_valerius_anim_idle.mp4",
+  "stretch_ratio_restored": 1.0,
+  "selected_source_frames": [
+    10,
+    15,
+    21,
+    26,
+    32,
+    37,
+    42,
+    48,
+    53,
+    59
+  ],
+  "frame_durations_ms": [
+    138.9,
+    166.7,
+    138.9,
+    166.7,
+    138.9,
+    138.9,
+    166.7,
+    138.9,
+    166.7,
+    138.9
+  ],
+  "total_duration_sec": 1.5002
+}

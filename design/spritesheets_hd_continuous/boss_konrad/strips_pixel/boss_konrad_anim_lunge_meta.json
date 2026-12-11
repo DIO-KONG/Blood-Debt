@@ -1,0 +1,58 @@
+{
+  "clip_id": "boss_konrad_anim_lunge",
+  "entity_id": "boss_konrad",
+  "action": "lunge",
+  "frame_count": 15,
+  "cell_w": 448,
+  "cell_h": 336,
+  "hd_cell_w": 896,
+  "hd_cell_h": 672,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
+  "pivot_px": [
+    224,
+    36
+  ],
+  "pivot_norm": [
+    0.5,
+    0.107143
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/enemies/boss_konrad/motions/boss_konrad_anim_lunge.mp4",
+  "stretch_ratio_restored": 1.5336,
+  "selected_source_frames": [
+    3,
+    9,
+    16,
+    22,
+    27,
+    31,
+    36,
+    41,
+    46,
+    50,
+    53,
+    58,
+    64,
+    69,
+    75
+  ],
+  "frame_durations_ms": [
+    163.0,
+    190.1,
+    163.0,
+    135.8,
+    108.7,
+    135.8,
+    135.8,
+    135.8,
+    108.7,
+    81.5,
+    135.8,
+    163.0,
+    135.8,
+    163.0,
+    163.0
+  ],
+  "total_duration_sec": 2.1188
+}

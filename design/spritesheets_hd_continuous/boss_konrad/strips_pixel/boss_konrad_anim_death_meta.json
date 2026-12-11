@@ -1,0 +1,54 @@
+{
+  "clip_id": "boss_konrad_anim_death",
+  "entity_id": "boss_konrad",
+  "action": "death",
+  "frame_count": 13,
+  "cell_w": 448,
+  "cell_h": 336,
+  "hd_cell_w": 896,
+  "hd_cell_h": 672,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
+  "pivot_px": [
+    224,
+    36
+  ],
+  "pivot_norm": [
+    0.5,
+    0.107143
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/enemies/boss_konrad/motions/boss_konrad_anim_death.mp4",
+  "stretch_ratio_restored": 1.2816,
+  "selected_source_frames": [
+    0,
+    6,
+    13,
+    20,
+    27,
+    33,
+    39,
+    46,
+    53,
+    58,
+    62,
+    68,
+    75
+  ],
+  "frame_durations_ms": [
+    195.0,
+    227.5,
+    227.5,
+    227.5,
+    195.0,
+    195.0,
+    227.5,
+    227.5,
+    162.5,
+    130.0,
+    195.0,
+    227.5,
+    380.2
+  ],
+  "total_duration_sec": 2.8177
+}

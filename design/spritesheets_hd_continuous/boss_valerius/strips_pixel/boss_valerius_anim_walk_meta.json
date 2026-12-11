@@ -1,0 +1,52 @@
+{
+  "clip_id": "boss_valerius_anim_walk",
+  "entity_id": "boss_valerius",
+  "action": "walk",
+  "frame_count": 12,
+  "cell_w": 416,
+  "cell_h": 320,
+  "hd_cell_w": 832,
+  "hd_cell_h": 640,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
+  "pivot_px": [
+    208,
+    36
+  ],
+  "pivot_norm": [
+    0.5,
+    0.1125
+  ],
+  "is_loop": true,
+  "source_video": "design/raw_assets/enemies/boss_valerius/motions/boss_valerius_anim_walk.mp4",
+  "stretch_ratio_restored": 1.202,
+  "selected_source_frames": [
+    23,
+    26,
+    29,
+    32,
+    36,
+    39,
+    42,
+    45,
+    48,
+    52,
+    55,
+    58
+  ],
+  "frame_durations_ms": [
+    102.6,
+    102.6,
+    102.6,
+    136.8,
+    102.6,
+    102.6,
+    102.6,
+    102.6,
+    136.8,
+    102.6,
+    102.6,
+    102.6
+  ],
+  "total_duration_sec": 1.2996
+}

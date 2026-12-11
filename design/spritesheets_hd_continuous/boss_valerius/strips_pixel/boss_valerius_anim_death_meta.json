@@ -1,0 +1,54 @@
+{
+  "clip_id": "boss_valerius_anim_death",
+  "entity_id": "boss_valerius",
+  "action": "death",
+  "frame_count": 13,
+  "cell_w": 416,
+  "cell_h": 320,
+  "hd_cell_w": 832,
+  "hd_cell_h": 640,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
+  "pivot_px": [
+    208,
+    36
+  ],
+  "pivot_norm": [
+    0.5,
+    0.1125
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/enemies/boss_valerius/motions/boss_valerius_anim_death.mp4",
+  "stretch_ratio_restored": 1.456,
+  "selected_source_frames": [
+    0,
+    6,
+    12,
+    17,
+    23,
+    28,
+    33,
+    37,
+    42,
+    45,
+    49,
+    57,
+    61
+  ],
+  "frame_durations_ms": [
+    171.7,
+    171.7,
+    143.0,
+    171.6,
+    143.0,
+    143.0,
+    114.4,
+    143.0,
+    85.8,
+    114.4,
+    228.9,
+    114.4,
+    257.4
+  ],
+  "total_duration_sec": 2.0023
+}

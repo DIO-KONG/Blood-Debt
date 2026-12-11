@@ -1,0 +1,52 @@
+{
+  "clip_id": "boss_konrad_anim_walk",
+  "entity_id": "boss_konrad",
+  "action": "walk",
+  "frame_count": 12,
+  "cell_w": 448,
+  "cell_h": 336,
+  "hd_cell_w": 896,
+  "hd_cell_h": 672,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
+  "pivot_px": [
+    224,
+    36
+  ],
+  "pivot_norm": [
+    0.5,
+    0.107143
+  ],
+  "is_loop": true,
+  "source_video": "design/raw_assets/enemies/boss_konrad/motions/boss_konrad_anim_walk.mp4",
+  "stretch_ratio_restored": 0.947,
+  "selected_source_frames": [
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56
+  ],
+  "frame_durations_ms": [
+    88.0,
+    88.0,
+    88.0,
+    88.0,
+    88.0,
+    132.0,
+    88.0,
+    88.0,
+    88.0,
+    88.0,
+    88.0,
+    88.0
+  ],
+  "total_duration_sec": 1.1
+}

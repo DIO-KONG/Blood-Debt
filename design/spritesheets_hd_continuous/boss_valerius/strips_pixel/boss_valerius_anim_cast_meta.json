@@ -1,0 +1,54 @@
+{
+  "clip_id": "boss_valerius_anim_cast",
+  "entity_id": "boss_valerius",
+  "action": "cast",
+  "frame_count": 13,
+  "cell_w": 416,
+  "cell_h": 320,
+  "hd_cell_w": 832,
+  "hd_cell_h": 640,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
+  "pivot_px": [
+    208,
+    36
+  ],
+  "pivot_norm": [
+    0.5,
+    0.1125
+  ],
+  "is_loop": false,
+  "source_video": "design/raw_assets/enemies/boss_valerius/motions/boss_valerius_anim_cast.mp4",
+  "stretch_ratio_restored": 1.8,
+  "selected_source_frames": [
+    3,
+    9,
+    15,
+    22,
+    28,
+    34,
+    39,
+    44,
+    48,
+    54,
+    60,
+    65,
+    71
+  ],
+  "frame_durations_ms": [
+    138.9,
+    138.9,
+    162.0,
+    138.9,
+    138.9,
+    115.7,
+    115.7,
+    92.6,
+    138.9,
+    138.9,
+    115.7,
+    138.9,
+    166.7
+  ],
+  "total_duration_sec": 1.7407
+}

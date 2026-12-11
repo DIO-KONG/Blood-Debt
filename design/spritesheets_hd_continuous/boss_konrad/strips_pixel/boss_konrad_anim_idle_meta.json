@@ -1,0 +1,48 @@
+{
+  "clip_id": "boss_konrad_anim_idle",
+  "entity_id": "boss_konrad",
+  "action": "idle",
+  "frame_count": 10,
+  "cell_w": 448,
+  "cell_h": 336,
+  "hd_cell_w": 896,
+  "hd_cell_h": 672,
+  "ppu_pixel": 64,
+  "ppu_hd": 128,
+  "pivot_px": [
+    224,
+    36
+  ],
+  "pivot_norm": [
+    0.5,
+    0.107143
+  ],
+  "is_loop": true,
+  "source_video": "design/raw_assets/enemies/boss_konrad/motions/boss_konrad_anim_idle.mp4",
+  "stretch_ratio_restored": 1.0,
+  "selected_source_frames": [
+    16,
+    21,
+    26,
+    32,
+    37,
+    42,
+    47,
+    52,
+    58,
+    63
+  ],
+  "frame_durations_ms": [
+    144.2,
+    144.2,
+    173.1,
+    144.2,
+    144.2,
+    144.2,
+    144.2,
+    173.1,
+    144.2,
+    144.2
+  ],
+  "total_duration_sec": 1.4998
+}
