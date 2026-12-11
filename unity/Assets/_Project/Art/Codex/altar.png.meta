@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 273c33a7691074c6b8f35ce9d15c6071
+guid: e65a2919d1f8b4a359424fc8e14c7d44
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1918017075319291801
-    second: inquisitor_0
+      213: -7606817706087733107
+    second: altar_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: inquisitor_0
+      name: altar_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 848
-        height: 1264
+        x: 190
+        y: 45
+        width: 388
+        height: 678
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 760c570d1a5d165e0800000000000000
-      internalID: -1918017075319291801
+      spriteID: d882d7559972f6690800000000000000
+      internalID: -7606817706087733107
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      inquisitor_0: -1918017075319291801
+      altar_0: -7606817706087733107
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -156,23 +156,12 @@ namespace BloodDebt.Editor
             string projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
             string rawRoot = Path.Combine(projectRoot, "design", "raw_assets");
 
+            // Copy only non-green landscape/environment backdrops from design/raw_assets/
             var sources = new (string key, string relSrc)[]
             {
-                ("mordecai", "characters/mordecai/refs/mordecai_ref_side_profile.jpg"),
-                ("mordecai_slam", "characters/mordecai/anchors/mordecai_anchor_lantern_slam.jpg"),
-                ("viego", "characters/viego/refs/viego_ref_side_profile.jpg"),
-                ("viego_dash", "characters/viego/anchors/viego_anchor_blood_dash.jpg"),
-                ("thrall", "enemies/blood_thrall/refs/blood_thrall_ref_side_profile.jpg"),
-                ("inquisitor", "enemies/inquisitor/refs/inquisitor_ref_side_profile.jpg"),
-                ("sentinel", "enemies/silver_sentinel/refs/silver_sentinel_ref_side_profile.jpg"),
-                ("bat", "enemies/blood_bat/refs/blood_bat_ref_side_profile.jpg"),
-                ("priest", "enemies/blood_priest/refs/blood_priest_ref_side_profile.jpg"),
-                ("knight", "enemies/blood_knight/refs/blood_knight_ref_side_profile.jpg"),
                 ("t01_far", "environments/t01_outer_wall/env_t01_outer_wall_far.jpg"),
                 ("t02_far", "environments/t02_blood_fortress/env_t02_blood_fortress_far.jpg"),
-                ("t03_far", "environments/t03_alchemical_crypt/env_t03_alchemical_crypt_far.jpg"),
-                ("altar", "props/prop_sacred_altar_idle.jpg"),
-                ("chest", "props/prop_chest_closed.jpg")
+                ("t03_far", "environments/t03_alchemical_crypt/env_t03_alchemical_crypt_far.jpg")
             };
 
             bool copiedAny = false;
@@ -236,9 +225,21 @@ namespace BloodDebt.Editor
                 if (sp != null) sprites[kv.Key] = sp;
             }
 
-            // Dedicated transparent portraits + 6 Relic Icons imported by build_remaining_art.py
+            // Dedicated chroma-keyed transparent Codex portraits/props + Isolde + 6 Relic Icons (from build_remaining_art.py)
             var extraCodexSprites = new (string key, string assetPath)[]
             {
+                ("mordecai", $"{CodexArtDir}/mordecai.png"),
+                ("mordecai_slam", $"{CodexArtDir}/mordecai_slam.png"),
+                ("viego", $"{CodexArtDir}/viego.png"),
+                ("viego_dash", $"{CodexArtDir}/viego_dash.png"),
+                ("thrall", $"{CodexArtDir}/thrall.png"),
+                ("inquisitor", $"{CodexArtDir}/inquisitor.png"),
+                ("sentinel", $"{CodexArtDir}/sentinel.png"),
+                ("bat", $"{CodexArtDir}/bat.png"),
+                ("priest", $"{CodexArtDir}/priest.png"),
+                ("knight", $"{CodexArtDir}/knight.png"),
+                ("altar", $"{CodexArtDir}/altar.png"),
+                ("chest", $"{CodexArtDir}/chest.png"),
                 ("isolde", $"{CodexArtDir}/isolde.jpg"),
                 ("boss_valerius", $"{CodexArtDir}/boss_valerius.png"),
                 ("boss_konrad", $"{CodexArtDir}/boss_konrad.png"),

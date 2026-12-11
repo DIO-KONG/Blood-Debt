@@ -185,23 +185,30 @@ def main() -> None:
     for d in (codex_dir, relics_dir, props_dir, ui_dir):
         d.mkdir(parents=True, exist_ok=True)
 
-    # 1. Codex Portraits
+    # 1. Codex Portraits & Keyed Concept Art
     shutil.copy2(RAW_DIR / "codex" / "codex_isolde.jpg", codex_dir / "isolde.jpg")
     print(f"[build_remaining_art] Copied {codex_dir / 'isolde.jpg'}")
 
-    valerius_rgba = chroma_key_green(
-        load_rgb(RAW_DIR / "enemies" / "boss_valerius" / "refs" / "boss_valerius_ref_side_profile.jpg"),
-        preserve_cyan_halo=True,
-    )
-    fit_centered_rgba(valerius_rgba, 768, 1024, 0.06).save(codex_dir / "boss_valerius.png")
-    print(f"[build_remaining_art] Exported {codex_dir / 'boss_valerius.png'}")
-
-    konrad_rgba = chroma_key_green(
-        load_rgb(RAW_DIR / "enemies" / "boss_konrad" / "refs" / "boss_konrad_ref_side_profile.jpg"),
-        preserve_cyan_halo=False,
-    )
-    fit_centered_rgba(konrad_rgba, 768, 1024, 0.06).save(codex_dir / "boss_konrad.png")
-    print(f"[build_remaining_art] Exported {codex_dir / 'boss_konrad.png'}")
+    codex_green_sources = [
+        ("boss_valerius.png", "enemies/boss_valerius/refs/boss_valerius_ref_side_profile.jpg", 768, 1024, True),
+        ("boss_konrad.png", "enemies/boss_konrad/refs/boss_konrad_ref_side_profile.jpg", 768, 1024, False),
+        ("mordecai.png", "characters/mordecai/refs/mordecai_ref_side_profile.jpg", 768, 1024, False),
+        ("viego.png", "characters/viego/refs/viego_ref_side_profile.jpg", 768, 1024, False),
+        ("thrall.png", "enemies/blood_thrall/refs/blood_thrall_ref_side_profile.jpg", 768, 1024, False),
+        ("inquisitor.png", "enemies/inquisitor/refs/inquisitor_ref_side_profile.jpg", 768, 1024, False),
+        ("sentinel.png", "enemies/silver_sentinel/refs/silver_sentinel_ref_side_profile.jpg", 768, 1024, False),
+        ("bat.png", "enemies/blood_bat/refs/blood_bat_ref_side_profile.jpg", 768, 1024, False),
+        ("priest.png", "enemies/blood_priest/refs/blood_priest_ref_side_profile.jpg", 768, 1024, False),
+        ("knight.png", "enemies/blood_knight/refs/blood_knight_ref_side_profile.jpg", 768, 1024, False),
+        ("mordecai_slam.png", "characters/mordecai/anchors/mordecai_anchor_lantern_slam.jpg", 1024, 640, False),
+        ("viego_dash.png", "characters/viego/anchors/viego_anchor_blood_dash.jpg", 1024, 640, False),
+        ("altar.png", "props/prop_sacred_altar_idle.jpg", 768, 768, False),
+        ("chest.png", "props/prop_chest_closed.jpg", 768, 768, False),
+    ]
+    for dst_name, rel_src, tw, th, preserve_cyan in codex_green_sources:
+        rgba = chroma_key_green(load_rgb(RAW_DIR / rel_src), preserve_cyan_halo=preserve_cyan)
+        fit_centered_rgba(rgba, tw, th, 0.06).save(codex_dir / dst_name)
+        print(f"[build_remaining_art] Exported {codex_dir / dst_name}")
 
     # 2. Six Relic Icons (512x512 transparent RGBA)
     relic_names = [

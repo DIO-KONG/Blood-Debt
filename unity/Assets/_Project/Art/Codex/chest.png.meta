@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f629545e9c8dd4af78e99fe266fbf850
+guid: 4227ea37386da4d00ab5f4a82adbd96b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8298188322268619366
-    second: mordecai_0
+      213: -6834524911116659543
+    second: chest_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: mordecai_0
+      name: chest_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 848
-        height: 1264
+        x: 45
+        y: 132
+        width: 678
+        height: 505
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 662ad1c3056192370800000000000000
-      internalID: 8298188322268619366
+      spriteID: 9a45550edc3e621a0800000000000000
+      internalID: -6834524911116659543
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      mordecai_0: 8298188322268619366
+      chest_0: -6834524911116659543
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

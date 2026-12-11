@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c393bd4196eda405b9893eb8c23c4088
+guid: 34e36922e222547749371f86094d2fec
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1858847914581851720
-    second: viego_dash_0
+      213: -697763020151794088
+    second: bat_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: viego_dash_0
+      name: bat_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1376
-        height: 768
+        x: 45
+        y: 116
+        width: 678
+        height: 792
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 84e70286454fbc910800000000000000
-      internalID: 1858847914581851720
+      spriteID: 856d276ea3c0156f0800000000000000
+      internalID: -697763020151794088
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      viego_dash_0: 1858847914581851720
+      bat_0: -697763020151794088
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

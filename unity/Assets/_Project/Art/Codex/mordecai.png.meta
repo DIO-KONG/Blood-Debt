@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b1e6372fd3a7d4efe80768debc457b5c
+guid: c581c266a250b449ab8646ee41a28cfd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7606817706087733107
-    second: altar_0
+      213: 8298188322268619366
+    second: mordecai_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: altar_0
+      name: mordecai_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1024
-        height: 1024
+        x: 123
+        y: 61
+        width: 522
+        height: 903
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d882d7559972f6690800000000000000
-      internalID: -7606817706087733107
+      spriteID: 662ad1c3056192370800000000000000
+      internalID: 8298188322268619366
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      altar_0: -7606817706087733107
+      mordecai_0: 8298188322268619366
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

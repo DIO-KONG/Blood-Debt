@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8d16fdda4a49a4eaeb73559d75ed48d8
+guid: 05106388f0ab140f38706974d3cfe48e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1148741063652509348
-    second: thrall_0
+      213: 4495478712733764576
+    second: knight_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: thrall_0
+      name: knight_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 848
-        height: 1264
+        x: 97
+        y: 61
+        width: 574
+        height: 903
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c597612c61ade00f0800000000000000
-      internalID: -1148741063652509348
+      spriteID: 0eb83d73216236e30800000000000000
+      internalID: 4495478712733764576
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      thrall_0: -1148741063652509348
+      knight_0: 4495478712733764576
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

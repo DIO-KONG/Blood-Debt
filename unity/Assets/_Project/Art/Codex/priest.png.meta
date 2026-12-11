@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ed7dbe72b15a542fcb7d089bff2de4de
+guid: a63c8847150d3434dbd27468e28983ea
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5082144987188206882
-    second: mordecai_slam_0
+      213: -827016883341640748
+    second: priest_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: mordecai_slam_0
+      name: priest_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1376
-        height: 768
+        x: 123
+        y: 61
+        width: 521
+        height: 903
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ed26d9d7f089879b0800000000000000
-      internalID: -5082144987188206882
+      spriteID: 4dbbb2db688d584f0800000000000000
+      internalID: -827016883341640748
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      mordecai_slam_0: -5082144987188206882
+      priest_0: -827016883341640748
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
