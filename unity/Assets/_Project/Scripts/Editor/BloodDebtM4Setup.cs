@@ -500,11 +500,11 @@ namespace BloodDebt.Editor
                     "「古王被圣银钉死在这里。放血醒王，讨第一笔账。」",
                     "\"The old king lay nailed beneath these vaults. Spill blood, awaken the pact.\""),
                 E("STAGE_T02_ENTER", BarkSpeaker.Viego,
-                    "「真怀念这座钟楼回廊……可那群叛徒，曾在此将伊苏尔德推入血泊。」",
-                    "\"How I remember these belfry stones... where traitors spilled Isolde's blood.\""),
+                    "「真怀念这座钟楼要塞……康拉德与大主教的血账，就在伊苏尔德倒下的地方算清。」",
+                    "\"How I remember this belfry fortress... Konrad and Valerius pay right where Isolde fell.\""),
                 E("STAGE_T01_ENTER", BarkSpeaker.Mordecai,
-                    "「外城铁闸就在眼前。康拉德与大主教的血账，就在今夜算清。」",
-                    "\"The outer iron portcullis stands ahead. Tonight, Konrad and Valerius pay in full.\""),
+                    "「外城铁闸就在眼前。当年锁门见死不救的血账，先从这里讨起。」",
+                    "\"The outer iron portcullis stands ahead. First we collect on the gate they barred.\""),
 
                 // GDD Vol.1 §7.2 Micro-Barks (12s cooldown)
                 E("BARK_DEBT_READY_01", BarkSpeaker.Viego,
@@ -581,18 +581,18 @@ namespace BloodDebt.Editor
                 // MainMenu (100% Pure Chinese / Pure English)
                 E("MENU_TITLE", BarkSpeaker.None, "血   债", "BLOOD DEBT"),
                 E("MENU_SUBTITLE", BarkSpeaker.None, "—— 卡斯坦因血夜讨债录 ——", "— VENGEANCE OF HOUSE VON CARSTEIN —"),
-                E("MENU_MODE_FULL", BarkSpeaker.None, "完整三幕征途（地窖 → 要塞 → 外城）", "Full Three-Act Pilgrimage (Crypt → Fortress → Outer Wall)"),
+                E("MENU_MODE_FULL", BarkSpeaker.None, "完整三幕征途（地窖 → 外城 → 要塞）", "Full Three-Act Pilgrimage (Crypt → Outer Wall → Fortress)"),
                 E("MENU_MODE_SHOWCASE", BarkSpeaker.None, "单幕试炼模式", "Single-Act Trial Mode"),
                 E("MENU_THEME_01", BarkSpeaker.None, "第一幕 · 炼金地窖", "Act I · Alchemical Crypt"),
-                E("MENU_THEME_02", BarkSpeaker.None, "第二幕 · 血染要塞", "Act II · Crimson Fortress"),
-                E("MENU_THEME_03", BarkSpeaker.None, "第三幕 · 雨夜外城", "Act III · Rain-Swept Outer Wall"),
+                E("MENU_THEME_02", BarkSpeaker.None, "第二幕 · 雨夜外城", "Act II · Rain-Swept Outer Wall"),
+                E("MENU_THEME_03", BarkSpeaker.None, "第三幕 · 血染要塞", "Act III · Crimson Fortress"),
                 E("MENU_SEED_LABEL", BarkSpeaker.None, "命定火印：", "Fate Seed:"),
                 E("MENU_SEED_PLACEHOLDER", BarkSpeaker.None, "输入数字火印…", "Enter numeric seed..."),
                 E("MENU_RANDOM_SEED", BarkSpeaker.None, "重铸", "Roll"),
                 E("MENU_START_GAME", BarkSpeaker.None, "踏入血夜 · 开启征途", "Enter the Blood Night"),
                 E("MENU_QUIT_GAME", BarkSpeaker.None, "暂离尘世", "Quit"),
                 E("MENU_LANG_BTN", BarkSpeaker.None, "界面语言：简体中文", "Language: English"),
-                E("MENU_SUMMARY_FULL", BarkSpeaker.None, "当前征途：完整三幕（炼金地窖 → 血染要塞 → 雨夜外城）  ｜  火印：{0}", "Pilgrimage: Full Three-Act Run (Crypt → Fortress → Outer Wall)  |  Seed: {0}"),
+                E("MENU_SUMMARY_FULL", BarkSpeaker.None, "当前征途：完整三幕（炼金地窖 → 雨夜外城 → 血染要塞）  ｜  火印：{0}", "Pilgrimage: Full Three-Act Run (Crypt → Outer Wall → Fortress)  |  Seed: {0}"),
                 E("MENU_SUMMARY_SHOWCASE", BarkSpeaker.None, "当前征途：单幕试炼（{0}）  ｜  火印：{1}", "Pilgrimage: Single-Act Trial ({0})  |  Seed: {1}"),
 
                 // HUD (100% Pure Chinese / Pure English)

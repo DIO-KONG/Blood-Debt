@@ -299,7 +299,9 @@ namespace BloodDebt.UI
             if (entryArtworkImage != null)
             {
                 entryArtworkImage.sprite = selected.artwork;
-                entryArtworkImage.color = selUnlocked ? Color.white : new Color(0.18f, 0.16f, 0.18f, 0.85f);
+                entryArtworkImage.color = selected.artwork == null
+                    ? Color.clear
+                    : (selUnlocked ? Color.white : new Color(0.18f, 0.16f, 0.18f, 0.85f));
             }
             if (entryTitleText != null)
             {

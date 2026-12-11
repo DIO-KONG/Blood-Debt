@@ -78,87 +78,40 @@ namespace BloodDebt.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator ThemeHazards_ExplosiveBarrelBrazierAndAlchemyPool_WorkAcrossThreeThemes()
+        public IEnumerator ThemeHazards_NoTrapWarningsNoBrazierOrAcidDamageAndBarrelDetonates()
         {
-            // 1. Act I (T03_AlchemicalCrypt): AlchemyPoolHazard vial splash damages adjacent enemy + shows puddle visual + omitted from EliteArena
+            // 1. Act I (T03_AlchemicalCrypt): Alchemy stands must have NO AcidPuddleVisual / AlchemyVialGlint
             yield return LoadGameplayRun(20260811, ThemeId.T03_AlchemicalCrypt);
             foreach (GameObject chunk in _session.Stitcher.ActiveChunks)
             {
-                ChunkDescriptor cdesc = chunk != null ? chunk.GetComponent<ChunkDescriptor>() : null;
-                if (cdesc != null && cdesc.slotType == ChunkSlotType.EliteArena)
+                Transform props = chunk != null ? chunk.transform.Find("_Props") : null;
+                if (props == null) continue;
+                for (int i = 0; i < props.childCount; i++)
                 {
-                    Assert.IsNull(chunk.GetComponentInChildren<AlchemyPoolHazard>(true), "EliteArena must not spawn active AlchemyPoolHazard.");
+                    Transform prop = props.GetChild(i);
+                    Assert.IsNull(prop.Find("AcidPuddleVisual"), "Toxic acid puddle visual/damage must be removed.");
+                    Assert.IsNull(prop.Find("AlchemyVialGlint"), "Alchemy vial glint marker must be removed.");
                 }
             }
 
-            AlchemyPoolHazard alchemy = Object.FindAnyObjectByType<AlchemyPoolHazard>();
-            BloodThrallAI thrall3 = Object.FindAnyObjectByType<BloodThrallAI>();
-            Assert.IsNotNull(alchemy, "T03 must contain at least one AlchemyPoolHazard.");
-            Assert.IsNotNull(alchemy.transform.Find("AcidPuddleVisual"), "AlchemyPoolHazard must create AcidPuddleVisual.");
-            Assert.IsNotNull(thrall3);
-
-            thrall3.transform.position = alchemy.transform.position + new Vector3(1.5f, 0f, 0f);
-            float hpBeforeAcid = thrall3.Hp;
-            _motor.ResetMotor(alchemy.transform.position + new Vector3(-2.2f, 0f, 0f), 1);
-            yield return new WaitForFixedUpdate();
-            _input.SimulatePress(PlayerInputCommand.SecondaryAttack);
-            yield return new WaitForSeconds(0.20f);
-
-            Assert.IsTrue(alchemy.IsVialSplashed, "Player attack must splash AlchemyPoolHazard vial.");
-            Assert.IsTrue(!thrall3.IsAlive || thrall3.Hp < hpBeforeAcid, "Alchemy vial splash must damage adjacent enemy.");
-
-            // 2. Act II (T02_BloodFortress): BrazierFlameHazard active surge damages adjacent enemy + displays telegraph & flame pillar + omitted from EliteArena
-            _session.DebugCycleToNextThemeStage();
-            yield return null;
-            yield return new WaitForFixedUpdate();
-            Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
-            foreach (GameObject chunk in _session.Stitcher.ActiveChunks)
-            {
-                ChunkDescriptor cdesc = chunk != null ? chunk.GetComponent<ChunkDescriptor>() : null;
-                if (cdesc != null && cdesc.slotType == ChunkSlotType.EliteArena)
-                {
-                    Assert.IsNull(chunk.GetComponentInChildren<BrazierFlameHazard>(true), "EliteArena must not spawn active BrazierFlameHazard.");
-                }
-            }
-
-            BrazierFlameHazard brazier = Object.FindAnyObjectByType<BrazierFlameHazard>();
-            BloodThrallAI thrall2 = Object.FindAnyObjectByType<BloodThrallAI>();
-            Assert.IsNotNull(brazier, "T02 must contain at least one BrazierFlameHazard.");
-            Assert.IsNotNull(thrall2);
-
-            brazier.ForcePhaseForTest(BrazierPhase.Telegraph);
-            yield return null;
-            Transform telZone = brazier.transform.Find("BrazierTelegraphZone");
-            Assert.IsNotNull(telZone, "BrazierFlameHazard must create BrazierTelegraphZone.");
-            Assert.IsTrue(telZone.gameObject.activeSelf, "Telegraph phase must show BrazierTelegraphZone.");
-
-            thrall2.transform.position = brazier.transform.position + new Vector3(0.1f, 0.2f, 0f);
-            yield return new WaitForFixedUpdate();
-            float hpBeforeFlame = thrall2.Hp;
-            brazier.ForcePhaseForTest(BrazierPhase.Active);
-            yield return null;
-            Transform flamePillar = brazier.transform.Find("BrazierFlamePillar");
-            Assert.IsNotNull(flamePillar, "BrazierFlameHazard must create BrazierFlamePillar.");
-            Assert.IsTrue(flamePillar.gameObject.activeSelf, "Active phase must show BrazierFlamePillar.");
-
-            Assert.Greater(brazier.FlameDamageTicksDealt, 0, "BrazierFlameHazard Active pulse must hit overlapping target.");
-            Assert.Less(thrall2.Hp, hpBeforeFlame, "Brazier flame surge must scorch nearby enemy.");
-
-            // 3. Act III (T01_OuterWall): ExplosiveBarrelHazard detonates on flintlock shot and damages adjacent enemy; Spikes show visual warnings
+            // 2. Act II (T01_OuterWall): SpikeHazardZone must have NO _SpikeWarnings; ExplosiveBarrelHazard has NO glowing markers and still detonates cleanly
             _session.DebugCycleToNextThemeStage();
             yield return null;
             yield return new WaitForFixedUpdate();
             Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
+
             SpikeHazardZone[] spikes1 = Object.FindObjectsByType<SpikeHazardZone>();
-            Assert.Greater(spikes1.Length, 0, "T01 GreedVault should still contain a warned SpikeHazardZone.");
+            Assert.Greater(spikes1.Length, 0, "T01 GreedVault should still contain natural SpikeHazardZone.");
             foreach (SpikeHazardZone sp in spikes1)
             {
-                Assert.IsNotNull(sp.transform.Find("_SpikeWarnings"), "SpikeHazardZone must create _SpikeWarnings visual markers.");
+                Assert.IsNull(sp.transform.Find("_SpikeWarnings"), "SpikeHazardZone must NOT create conspicuous _SpikeWarnings markers.");
             }
 
             ExplosiveBarrelHazard barrel = Object.FindAnyObjectByType<ExplosiveBarrelHazard>();
             BloodThrallAI thrall1 = Object.FindAnyObjectByType<BloodThrallAI>();
             Assert.IsNotNull(barrel, "T01 must contain at least one ExplosiveBarrelHazard.");
+            Assert.IsNull(barrel.transform.Find("BarrelFuseSpark"), "ExplosiveBarrelHazard must NOT show floating diamond fuse marker.");
+            Assert.IsNull(barrel.transform.Find("BarrelWarningLight"), "ExplosiveBarrelHazard must NOT spawn bright warning light.");
             Assert.IsNotNull(thrall1);
 
             thrall1.transform.position = barrel.transform.position + new Vector3(1.6f, 0f, 0f);
@@ -170,6 +123,23 @@ namespace BloodDebt.Tests.PlayMode
 
             Assert.IsTrue(barrel.IsDetonated, "Flintlock shot must detonate ExplosiveBarrelHazard.");
             Assert.IsTrue(!thrall1.IsAlive || thrall1.Hp < hpBeforeBlast, "Barrel detonation must damage nearby enemy.");
+
+            // 3. Act III (T02_BloodFortress): Braziers must have NO BrazierTelegraphZone or BrazierFlamePillar damage
+            _session.DebugCycleToNextThemeStage();
+            yield return null;
+            yield return new WaitForFixedUpdate();
+            Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
+            foreach (GameObject chunk in _session.Stitcher.ActiveChunks)
+            {
+                Transform props = chunk != null ? chunk.transform.Find("_Props") : null;
+                if (props == null) continue;
+                for (int i = 0; i < props.childCount; i++)
+                {
+                    Transform prop = props.GetChild(i);
+                    Assert.IsNull(prop.Find("BrazierTelegraphZone"), "Brazier telegraph hazard must be removed.");
+                    Assert.IsNull(prop.Find("BrazierFlamePillar"), "Brazier flame surge hazard must be removed.");
+                }
+            }
         }
 
         [UnityTest]
@@ -248,11 +218,19 @@ namespace BloodDebt.Tests.PlayMode
             Assert.IsTrue(_boss.IsBossDefeated, "Slaying all tracked Boss actors must mark Boss defeated.");
             Assert.GreaterOrEqual(_player.Gold, goldBeforeKill + 50, "Defeating Act Boss must grant +50 Gold bounty.");
 
-            // Cycle to Act II -> Twin Wardens tracks 2 Boss actors (BloodKnight + BloodPriest)
+            // Cycle to Act II (T01 Outer Wall) -> Portcullis Warden tracks 1 Boss actor (BloodKnight)
             _session.DebugCycleToNextThemeStage();
             yield return null;
+            Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
             Assert.IsTrue(_boss.IsConfigured);
-            Assert.AreEqual(2, _boss.TrackedBossCount, "Act II Twin Wardens must track both BloodKnight and BloodPriest.");
+            Assert.AreEqual(1, _boss.TrackedBossCount, "Act II Portcullis Warden must track BloodKnight.");
+
+            // Cycle to Act III (T02 Blood Fortress) -> Final Duo tracks 2 Boss actors (Konrad & Valerius)
+            _session.DebugCycleToNextThemeStage();
+            yield return null;
+            Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
+            Assert.IsTrue(_boss.IsConfigured);
+            Assert.AreEqual(2, _boss.TrackedBossCount, "Act III Fortress Duo must track both BloodKnight and BloodPriest.");
         }
 
         [UnityTest]

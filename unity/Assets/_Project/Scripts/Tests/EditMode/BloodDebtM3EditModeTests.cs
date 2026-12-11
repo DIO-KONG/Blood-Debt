@@ -17,8 +17,8 @@ namespace BloodDebt.Tests.EditMode
             string[] paths =
             {
                 "Assets/_Project/Configs/Themes/T03_AlchemicalCrypt.asset",
-                "Assets/_Project/Configs/Themes/T02_BloodFortress.asset",
-                "Assets/_Project/Configs/Themes/T01_OuterWall.asset"
+                "Assets/_Project/Configs/Themes/T01_OuterWall.asset",
+                "Assets/_Project/Configs/Themes/T02_BloodFortress.asset"
             };
             float[] expectedKnightHp = { 340f, 440f, 550f };
             float[] expectedPriestHp = { 75f, 90f, 110f };

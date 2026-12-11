@@ -3,11 +3,11 @@
 > [!IMPORTANT]
 > **✅ 定稿接入实录（2026-12-11 · 全 12 张实拍 CG 已实装至 Unity 并验收全绿）**
 > 1. **主菜单背景与通关接管（`CG_00_MenuLoop`）**：常态展示 `design/raw_assets/CG/menu.jpg`；通关唯一终局后**永久替换为主菜单背景 `ending_viego_killed_mordcai.jpg`**（佛耶戈夺舍莫德凯降临）。
-> 2. **三幕关卡顺序对调（第一幕 ↔ 第三幕）**：调整为 **`第一幕 炼金地窖 (T03)` $\rightarrow$ `第二幕 血染要塞 (T02)` $\rightarrow$ `第三幕 雨夜外城 (T01)`**，匹配完整的“地窖血契醒王 $\rightarrow$ 钟楼回忆狂乱 $\rightarrow$ 外城铁闸讨债 $\rightarrow$ 古王夺舍降世”剧情闭环。
+> 2. **三幕最终关卡顺序（`地窖 → 外城 → 要塞`）**：调整为 **`第一幕 炼金地窖 (T03)` $\rightarrow$ `第二幕 雨夜外城 (T01)` $\rightarrow$ `第三幕 血染要塞 (T02)`**，先下地窖醒王，再攻外城铁闸算旧账，终入血染要塞钟楼斩杀康拉德与大主教。
 > 3. **全流程 5 幕 CG 实装编排**：
 >    - **第一幕前（`CG_01_Opening`）**：`king_tomb.jpg` $\rightarrow$ `Mordecai_found_the_tomb.jpg` $\rightarrow$ `feed_blood.jpg` $\rightarrow$ `contract.jpg`（4 幕平滑淡入淡出）。
->    - **第二幕前（`CG_02_Act2Fortress`）**：以 **`towwer_entence.jpg` ↔ `queue_dead.jpg` 高频交替闪烁＋穿插 `menu.jpg` 闪屏＋屏震**演绎佛耶戈精神分裂与狂乱，最后定格于 `viego_visiting_his_sad_place.jpg`（11 拍节奏）。
->    - **第三幕前（`CG_03_Act3Crypt`）**：`mordcai_people_get_killed.jpg` $\rightarrow$ `mordcai_in_bodies.jpg` $\rightarrow$ `castle_entrence.jpg`（3 幕平滑淡入淡出）。
+>    - **第二幕前（`CG_02_Act2Fortress`）**：`mordcai_people_get_killed.jpg` $\rightarrow$ `mordcai_in_bodies.jpg` $\rightarrow$ `castle_entrence.jpg`（3 幕平滑淡入淡出）。
+>    - **第三幕前（`CG_03_Act3Crypt`）**：以 **`towwer_entence.jpg` ↔ `queue_dead.jpg` 高频交替闪烁＋穿插 `menu.jpg` 闪屏＋屏震**演绎佛耶戈精神分裂与狂乱，最后定格于 `viego_visiting_his_sad_place.jpg`（11 拍节奏）。
 >    - **唯一结局（`CG_04_EndingNormal`）**：`ending_viego_killed_mordcai.jpg`（血仇得报后佛耶戈彻底侵占莫德凯躯壳、踏入长夜搜寻伊苏尔德灵魂）。
 
 > **文档定位**（以下保留原提示词参考档案）：本手册正式确立 **M9 全屏 `16:9` 暗黑哥特叙事插画 · 淡入淡出序列演出（Fade-In / Crossfade Slideshow）** 方案——对标 *Elden Ring* 开场静画、*Darkest Dungeon* 序幕画卷与 *Blasphemous* 祭坛叙事演出。  

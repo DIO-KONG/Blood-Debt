@@ -32,6 +32,7 @@ namespace BloodDebt.UI
         private int _chestSmashToggle;
         private int _prevDebtStacks;
         private PlayerForm _currentForm = PlayerForm.Mordecai;
+        private ThemeId _currentThemeId = ThemeId.T03_AlchemicalCrypt;
 
         public string CurrentBarkKey { get; private set; } = string.Empty;
         public bool IsShowingBark => _displayTimerSec > 0f && !string.IsNullOrEmpty(CurrentBarkKey);
@@ -101,24 +102,31 @@ namespace BloodDebt.UI
             _pendingFollowUpKey = null;
         }
 
+        private static string GetStageEnterBarkKey(ThemeId themeId)
+        {
+            switch (themeId)
+            {
+                case ThemeId.T03_AlchemicalCrypt: return "STAGE_T03_ENTER";
+                case ThemeId.T01_OuterWall: return "STAGE_T01_ENTER";
+                default: return "STAGE_T02_ENTER";
+            }
+        }
+
         private void HandleIntroCompleted()
         {
-            TriggerBark("STAGE_T01_ENTER", bypassCooldown: true, durationSec: 4.2f);
+            TriggerBark(GetStageEnterBarkKey(_currentThemeId), bypassCooldown: true, durationSec: 4.2f);
         }
 
         private void HandleThemeStageStarted(ThemeId themeId, int stageIndex, int totalStages, int seed)
         {
             _prevDebtStacks = 0;
             _currentForm = PlayerForm.Mordecai;
+            _currentThemeId = themeId;
             _pendingFollowUpTimerSec = 0f;
             _pendingFollowUpKey = null;
-            if (stageIndex == 1)
+            if (stageIndex >= 1)
             {
-                TriggerBark("STAGE_T02_ENTER", bypassCooldown: true, durationSec: 4.4f);
-            }
-            else if (stageIndex >= 2)
-            {
-                TriggerBark("STAGE_T03_ENTER", bypassCooldown: true, durationSec: 4.4f);
+                TriggerBark(GetStageEnterBarkKey(themeId), bypassCooldown: true, durationSec: 4.4f);
             }
         }
 

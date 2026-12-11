@@ -190,9 +190,9 @@ namespace BloodDebt.Gameplay.Player
 
                 if (nextTheme != null)
                 {
-                    CutsceneId stageCg = nextTheme.themeId == ThemeId.T02_BloodFortress
+                    CutsceneId stageCg = nextTheme.themeId == ThemeId.T01_OuterWall
                         ? CutsceneId.Act2Fortress
-                        : (nextTheme.themeId == ThemeId.T01_OuterWall ? CutsceneId.Act3Crypt : CutsceneId.Opening);
+                        : (nextTheme.themeId == ThemeId.T02_BloodFortress ? CutsceneId.Act3Crypt : CutsceneId.Opening);
                     if (stageCg == CutsceneId.Act2Fortress || stageCg == CutsceneId.Act3Crypt)
                     {
                         MetaSaveService.MarkCutsceneUnlocked(stageCg);

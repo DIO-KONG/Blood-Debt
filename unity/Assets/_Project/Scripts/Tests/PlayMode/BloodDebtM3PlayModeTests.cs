@@ -204,7 +204,7 @@ namespace BloodDebt.Tests.PlayMode
             // 3. BloodKnight: Super Armor ignores normal stagger, heavy cleave
             BloodKnightAI knight = Object.FindAnyObjectByType<BloodKnightAI>();
             Assert.IsNotNull(knight, "Expected BloodKnightAI in EliteArena");
-            Assert.AreEqual(550f, knight.MaxHp, 0.5f);
+            Assert.AreEqual(440f, knight.MaxHp, 0.5f);
 
             _player.ForceSetStateForTest(10, 95f);
             _motor.ResetMotor(knight.transform.position + new Vector3(-1.9f, 0f, 0f), 1);
@@ -378,18 +378,18 @@ namespace BloodDebt.Tests.PlayMode
             yield return null;
             yield return new WaitForFixedUpdate();
 
-            // Verify Act II (T02_BloodFortress) streamed in-scene with preserved gold, ammo & relics + T02 scaled HP (440 HP knight)
+            // Verify Act II (T01_OuterWall) streamed in-scene with preserved gold, ammo & relics + T01 scaled HP (440 HP knight)
             Assert.AreEqual(1, _session.CurrentStageIndex);
-            Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
+            Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
             Assert.AreEqual(RunPhase.Playing, _player.CurrentRunPhase);
-            Assert.AreEqual(120, _player.Gold, "Gold must persist into Theme 02.");
+            Assert.AreEqual(120, _player.Gold, "Gold must persist into Act II.");
             Assert.AreEqual(3, _combat.CurrentAmmo, "Altar & stage transition must NOT replenish silver bullets.");
-            Assert.AreEqual(1, _player.RelicInventory.OwnedCount, "Drafted Relic must persist into Theme 02.");
-            BloodKnightAI t02Knight = Object.FindAnyObjectByType<BloodKnightAI>();
-            Assert.IsNotNull(t02Knight);
-            Assert.AreEqual(440f, t02Knight.MaxHp, 0.5f, "Theme 02 BloodKnight must scale to 440 HP.");
+            Assert.AreEqual(1, _player.RelicInventory.OwnedCount, "Drafted Relic must persist into Act II.");
+            BloodKnightAI act2Knight = Object.FindAnyObjectByType<BloodKnightAI>();
+            Assert.IsNotNull(act2Knight);
+            Assert.AreEqual(440f, act2Knight.MaxHp, 0.5f, "Act II OuterWall BloodKnight must scale to 440 HP.");
 
-            // Clear Act II Altar -> Act III Outer Wall
+            // Clear Act II Altar -> Act III Blood Fortress
             SacredAltar altar2 = Object.FindAnyObjectByType<SacredAltar>();
             _motor.ResetMotor(altar2.transform.position, 1);
             yield return new WaitForFixedUpdate();
@@ -401,12 +401,12 @@ namespace BloodDebt.Tests.PlayMode
             yield return new WaitForFixedUpdate();
 
             Assert.AreEqual(2, _session.CurrentStageIndex);
-            Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
+            Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
             Assert.AreEqual(RunPhase.Playing, _player.CurrentRunPhase);
             Assert.AreEqual(2, _player.RelicInventory.OwnedCount);
-            BloodKnightAI t03Knight = Object.FindAnyObjectByType<BloodKnightAI>();
-            Assert.IsNotNull(t03Knight);
-            Assert.AreEqual(550f, t03Knight.MaxHp, 0.5f, "Act III OuterWall BloodKnight must scale to 550 HP.");
+            BloodKnightAI act3Knight = Object.FindAnyObjectByType<BloodKnightAI>();
+            Assert.IsNotNull(act3Knight);
+            Assert.AreEqual(550f, act3Knight.MaxHp, 0.5f, "Act III BloodFortress BloodKnight must scale to 550 HP.");
 
             // Clear Act III Altar -> Final Victory & clean [R] restart to Act I (Crypt)
             SacredAltar altar3 = Object.FindAnyObjectByType<SacredAltar>();

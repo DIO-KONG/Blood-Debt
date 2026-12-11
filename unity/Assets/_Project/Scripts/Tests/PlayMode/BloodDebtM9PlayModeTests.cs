@@ -123,20 +123,20 @@ namespace BloodDebt.Tests.PlayMode
             yield return null;
             Assert.AreEqual(1.0f, Time.timeScale, 0.01f);
 
-            // 2. Act I -> Act II (Fortress): Act II madness strobe CG auto-plays
+            // 2. Act I -> Act II (Outer Wall): Act II Outer Gate CG auto-plays
             Assert.IsTrue(session.AdvanceAfterAltar());
             yield return null;
-            Assert.AreEqual(ThemeId.T02_BloodFortress, session.Stitcher.CurrentThemeId);
+            Assert.AreEqual(ThemeId.T01_OuterWall, session.Stitcher.CurrentThemeId, "Act II must be Outer Wall.");
             Assert.IsTrue(cgPlayer.IsPlaying);
             Assert.AreEqual(CutsceneId.Act2Fortress, cgPlayer.ActiveCutsceneId);
             Assert.IsTrue(MetaSaveService.IsCutsceneUnlocked(CutsceneId.Act2Fortress));
             cgPlayer.SkipImmediate();
             yield return null;
 
-            // 3. Act II -> Act III (Outer Wall): Act III outer portcullis CG auto-plays
+            // 3. Act II -> Act III (Blood Fortress): Act III Belfry madness strobe CG auto-plays
             Assert.IsTrue(session.AdvanceAfterAltar());
             yield return null;
-            Assert.AreEqual(ThemeId.T01_OuterWall, session.Stitcher.CurrentThemeId, "Act III must be Outer Wall.");
+            Assert.AreEqual(ThemeId.T02_BloodFortress, session.Stitcher.CurrentThemeId, "Act III must be Blood Fortress.");
             Assert.IsTrue(cgPlayer.IsPlaying);
             Assert.AreEqual(CutsceneId.Act3Crypt, cgPlayer.ActiveCutsceneId);
             Assert.IsTrue(MetaSaveService.IsCutsceneUnlocked(CutsceneId.Act3Crypt));

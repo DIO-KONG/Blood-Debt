@@ -66,8 +66,8 @@ namespace BloodDebt.UI
         private static readonly ThemeId[] CampaignThemeOrder =
         {
             ThemeId.T03_AlchemicalCrypt,
-            ThemeId.T02_BloodFortress,
-            ThemeId.T01_OuterWall
+            ThemeId.T01_OuterWall,
+            ThemeId.T02_BloodFortress
         };
 
         public RunGameMode SelectedMode { get; private set; } = RunGameMode.FullThreeThemeRun;
@@ -539,7 +539,7 @@ namespace BloodDebt.UI
                 {
                     string act = SelectedShowcaseTheme == ThemeId.T03_AlchemicalCrypt
                         ? LocalizationService.Get("MENU_THEME_01")
-                        : (SelectedShowcaseTheme == ThemeId.T02_BloodFortress
+                        : (SelectedShowcaseTheme == ThemeId.T01_OuterWall
                             ? LocalizationService.Get("MENU_THEME_02")
                             : LocalizationService.Get("MENU_THEME_03"));
                     modeSummaryText.text = LocalizationService.Format("MENU_SUMMARY_SHOWCASE", act, CurrentSeed);

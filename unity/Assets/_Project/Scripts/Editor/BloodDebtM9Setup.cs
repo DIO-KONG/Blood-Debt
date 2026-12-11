@@ -44,17 +44,17 @@ namespace BloodDebt.Editor
                 L("CG_01_LINE3", "「饮下这滴血吧，古王……我将躯壳与怨火献作灯油，带你杀穿卡斯坦因。」", "\"Drink, fallen king... Take my blood and hatred as fuel, and tear Castle Carstein apart.\""),
                 L("CG_01_LINE4", "「多美妙的恨意……点燃提灯吧，猎人。我的王后伊苏尔德，还在钟楼回廊等我。」", "\"What exquisite hatred... Light your lantern, hunter. My queen, Isolde, waits beyond those halls.\""),
 
-                L("CG_02_TITLE", "第二幕转场 · 血染钟楼与碎魂狂乱", "Act II · Belfry of Fractured Memory"),
-                L("CG_02_DESC", "踏入王后伊苏尔德当年遇害的钟楼，血夜惨死的记忆与分裂狂乱在佛耶戈脑海中撕裂闪回。", "Beyond the belfry gates, fractured visions of Queen Isolde's murder rip through Viego's mind."),
-                L("CG_02_LINE1", "“推开血染回廊铁门的一瞬——百年积怨瞬间吞没了古王仅存的理智。”", "\"Beyond the bloodstained belfry doors, a century of grief consumes what little reason remains.\""),
-                L("CG_02_LINE2", "「叛徒！！伊苏尔德的颈血……铁柱后冷眼旁观的甲士……我全想起来了！！」", "\"Traitors!! Isolde's spilled blood... silent guards along the pillars... I remember ALL OF IT!!\""),
-                L("CG_02_LINE3", "「别再压着那盏破灯了……我要亲手拆了这座钟楼，把康拉德挫骨扬灰！」", "\"Stop choking the lantern flame... I will tear this belfry stone from stone until Konrad burns!\""),
+                L("CG_02_TITLE", "第二幕转场 · 雨夜铁闸与背叛血账", "Act II · The Sealed Portcullis"),
+                L("CG_02_DESC", "杀至雨夜外城铁闸——当年大主教锁门见死不救、袍泽难民惨死墙外的血夜往事迎来最终清算。", "Standing before the outer portcullis where Valerius barred the gate and left Mordecai's kin to slaughter."),
+                L("CG_02_LINE1", "“那夜暴雨倾盆，大主教在城垛冷火炬后下令死锁铁闸——门外袍泽与难民，无一生还。”", "\"In pouring storm rain, the Archbishop locked the iron gate from high battlements—leaving every soul outside to die.\""),
+                L("CG_02_LINE2", "「我从战友的尸堆里爬了出来，把教廷的骑士誓言烧成了泥水里的灰。」", "\"I dragged myself out of my fallen brothers' corpses and burned my sacred oath into mud.\""),
+                L("CG_02_LINE3", "「外城铁闸就在眼前。先从这扇死门讨回第一笔叛徒血账。」", "\"The outer portcullis lies just ahead. Tonight we claim the first debt of their betrayal.\""),
 
-                L("CG_03_TITLE", "第三幕转场 · 雨夜铁闸与背叛血账", "Act III · The Sealed Portcullis"),
-                L("CG_03_DESC", "杀至雨夜外城铁闸——当年大主教锁门见死不救、袍泽难民惨死墙外的血夜往事迎来最终清算。", "Standing before the outer portcullis where Valerius barred the gate and left Mordecai's kin to slaughter."),
-                L("CG_03_LINE1", "“那夜暴雨倾盆，大主教在城垛冷火炬后下令死锁铁闸——门外袍泽与难民，无一生还。”", "\"In pouring storm rain, the Archbishop locked the iron gate from high battlements—leaving every soul outside to die.\""),
-                L("CG_03_LINE2", "「我从战友的尸堆里爬了出来，把教廷的骑士誓言烧成了泥水里的灰。」", "\"I dragged myself out of my fallen brothers' corpses and burned my sacred oath into mud.\""),
-                L("CG_03_LINE3", "「大主教与康拉德就在那扇死门后面。今晚，所有人，都得死。」", "\"Valerius and Konrad hide behind that iron gate. Tonight, every last one of them pays.\""),
+                L("CG_03_TITLE", "第三幕转场 · 血染钟楼与碎魂狂乱", "Act III · Belfry of Fractured Memory"),
+                L("CG_03_DESC", "攻入王后伊苏尔德当年遇害的血染要塞钟楼，血夜惨死的记忆与分裂狂乱在佛耶戈脑海中撕裂闪回。", "Storming the crimson fortress belfry where Queen Isolde fell, fractured visions of her murder rip through Viego's mind."),
+                L("CG_03_LINE1", "“推开血染回廊铁门的一瞬——百年积怨瞬间吞没了古王仅存的理智。”", "\"Beyond the bloodstained belfry doors, a century of grief consumes what little reason remains.\""),
+                L("CG_03_LINE2", "「叛徒！！伊苏尔德的颈血……铁柱后冷眼旁观的甲士……我全想起来了！！」", "\"Traitors!! Isolde's spilled blood... silent guards along the pillars... I remember ALL OF IT!!\""),
+                L("CG_03_LINE3", "「大主教与康拉德就躲在钟楼深处。别再压着破灯了——把他们挫骨扬灰！」", "\"Valerius and Konrad hide deep inside this belfry. Drop the lantern—burn them to ash!\""),
 
                 L("CG_04_TITLE", "终局 · 破败之王重临世间", "Finale · Rise of the Ruined King"),
                 L("CG_04_DESC", "血仇得报，提灯压制彻底碎裂；佛耶戈夺取莫德凯的躯壳，向世界宣战寻找伊苏尔德的灵魂。", "Vengeance paid, the lantern shatters; Viego claims Mordecai's body to scour the world for Isolde's soul."),
@@ -94,12 +94,12 @@ namespace BloodDebt.Editor
                     "Isolde von Carstein did not perish of illness. Ambushed in the fortress cloister by the Inquisition, her heart kindled the first Sacred Altar. Her faint ember keeps the Pact from consuming Mordecai whole."),
                 L("CX_CHAR_VALERIUS_T", "大主教 · 瓦莱里乌斯·博尔吉亚", "Archbishop Valerius Borgia"),
                 L("CX_CHAR_VALERIUS_S", "圣银审判教团最高枢机 / 密契策划者", "Supreme Prelate · Architect of the Silver Pact"),
-                L("CX_CHAR_VALERIUS_B", "瓦莱里乌斯·博尔吉亚宣称以圣银净化血夜，实则利用审判骑士封锁古堡，企图在炼金地窖尽头收割满盈十层的古王血债，重塑由教廷独裁的新世纪。",
-                    "Valerius Borgia preaches silver salvation while sealing the castle behind iron gates—seeking to harvest the fully boiled Blood Debt at the bottom of the alchemical crypt."),
+                L("CX_CHAR_VALERIUS_B", "瓦莱里乌斯·博尔吉亚宣称以圣银净化血夜，实则利用审判骑士封锁外城铁闸，并与康拉德盘踞血染要塞深处，企图收割满盈十层的古王血债。",
+                    "Valerius Borgia preaches silver salvation while sealing the outer portcullis, waiting beside Konrad inside the crimson fortress to harvest the boiled Blood Debt."),
                 L("CX_CHAR_KONRAD_T", "叛主 · 康拉德·冯·德拉肯", "Lord Konrad von Draken"),
                 L("CX_CHAR_KONRAD_S", "第三幕终局死敌 / 篡位血翼统帅", "Act III Arch-Nemesis · Usurper Commander"),
-                L("CX_CHAR_KONRAD_B", "康拉德·冯·德拉肯原是卡斯坦因最受信任的近卫伯爵，却与大主教里应外合打开城门。他佩戴篡夺来的血纹披风盘踞在炼金地窖深处，静候旧王前来算清最后血账。",
-                    "Once Carstein's most trusted count, Konrad von Draken unbarred the citadel gates for Borgia's silver blades. Waiting deep inside the alchemical crypt, he guards the final reckoning."),
+                L("CX_CHAR_KONRAD_B", "康拉德·冯·德拉肯原是卡斯坦因最受信任的近卫伯爵，却在钟楼截杀王后、与大主教里应外合打开城门。他佩戴篡夺来的血纹披风盘踞在血染要塞深处，静候旧王前来算清最后血账。",
+                    "Once Carstein's most trusted count, Konrad von Draken ambushed Queen Isolde beneath the belfry and unbarred the gates for Borgia. Waiting inside the crimson fortress, he guards the final reckoning."),
 
                 // Codex Bestiary (6)
                 L("CX_MOB_THRALL_T", "血奴步卒", "Blood Thrall"),
@@ -128,6 +128,9 @@ namespace BloodDebt.Editor
                     "Towering greatsword champions boasting super-armor and enraged two-hit combo cleaves below 70% HP."),
 
                 // Codex Relics (6)
+                L("RELIC_OVERLOAD_NAME", "过载爆裂", "Overload Shatter"),
+                L("RELIC_SILVER_NAME", "贯通银弹", "Piercing Silver"),
+                L("RELIC_WAVE_NAME", "沸血波纹", "Boiling Bloodwave"),
                 L("CX_REL_0_S", "初始圣物 ｜ 主动摔灯 AOE + 血盾转化", "Starter Relic | Active Shatter Blast + Shield"),
                 L("CX_REL_1_S", "初始圣物 ｜ 火铳贯穿直线 + 双倍血债", "Starter Relic | Line Pierce + Double Debt"),
                 L("CX_REL_2_S", "初始圣物 ｜ 血爪发射穿屏剑气波", "Starter Relic | Viego Ranged Bloodwave"),
@@ -135,9 +138,9 @@ namespace BloodDebt.Editor
                 L("CX_REL_4_S", "可解锁圣物 ｜ 血影冲刺穿怪引爆延迟残刺", "Pool Relic | Dash Impale + Cooldown Refund"),
                 L("CX_REL_5_S", "可解锁圣物 ｜ 持灯期间周期性凝结圣油护盾", "Pool Relic | Periodic Lantern Shield"),
 
-                // Codex Tablets Subtitle (Act I Crypt -> Act II Fortress -> Act III Outer Wall)
-                L("CODEX_LORE_SUB_0", "第三幕 · 雨夜外城 残碑", "Act III · Outer Wall Tablet"),
-                L("CODEX_LORE_SUB_1", "第二幕 · 血染要塞 密札", "Act II · Crimson Fortress Ledger"),
+                // Codex Tablets Subtitle (Act I Crypt -> Act II Outer Wall -> Act III Fortress)
+                L("CODEX_LORE_SUB_0", "第二幕 · 雨夜外城 残碑", "Act II · Outer Wall Tablet"),
+                L("CODEX_LORE_SUB_1", "第三幕 · 血染要塞 密札", "Act III · Crimson Fortress Ledger"),
                 L("CODEX_LORE_SUB_2", "第一幕 · 炼金地窖 手记", "Act I · Alchemical Crypt Folio")
             };
         }
@@ -192,6 +195,22 @@ namespace BloodDebt.Editor
                 }
             }
 
+            string placeholderUnity = $"{CodexArtDir}/transparent_placeholder.png";
+            string placeholderAbs = Path.Combine(Application.dataPath, "_Project", "Art", "Codex", "transparent_placeholder.png");
+            if (!File.Exists(placeholderAbs) || new FileInfo(placeholderAbs).Length < 32)
+            {
+                var tex = new Texture2D(16, 16, TextureFormat.RGBA32, mipChain: false);
+                var clearPixels = new Color32[16 * 16];
+                for (int p = 0; p < clearPixels.Length; p++) clearPixels[p] = new Color32(0, 0, 0, 0);
+                tex.SetPixels32(clearPixels);
+                tex.Apply(updateMipmaps: false, makeNoLongerReadable: false);
+                byte[] png = ImageConversion.EncodeToPNG(tex);
+                UnityEngine.Object.DestroyImmediate(tex);
+                File.WriteAllBytes(placeholderAbs, png);
+                copiedAny = true;
+            }
+            destPaths["transparent_placeholder"] = placeholderUnity;
+
             if (copiedAny)
             {
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
@@ -206,7 +225,9 @@ namespace BloodDebt.Editor
                     bool dirty = false;
                     if (imp.textureType != TextureImporterType.Sprite) { imp.textureType = TextureImporterType.Sprite; dirty = true; }
                     if (imp.spriteImportMode != SpriteImportMode.Single) { imp.spriteImportMode = SpriteImportMode.Single; dirty = true; }
-                    if (imp.filterMode != FilterMode.Bilinear) { imp.filterMode = FilterMode.Bilinear; dirty = true; }
+                    if (!imp.alphaIsTransparency) { imp.alphaIsTransparency = true; dirty = true; }
+                    FilterMode targetFilter = kv.Key == "transparent_placeholder" ? FilterMode.Point : FilterMode.Bilinear;
+                    if (imp.filterMode != targetFilter) { imp.filterMode = targetFilter; dirty = true; }
                     if (imp.maxTextureSize != 1024) { imp.maxTextureSize = 1024; dirty = true; }
                     if (dirty) imp.SaveAndReimport();
                 }
@@ -391,23 +412,53 @@ namespace BloodDebt.Editor
                 };
             });
 
-            // Before Act II (Fortress): rapid strobe alternating towwer_entence <-> queue_dead + menu flashes -> viego_visiting_his_sad_place
+            // Before Act II (Outer Wall): mordcai_people_get_killed -> mordcai_in_bodies -> castle_entrence
             var cg2 = CreateOrUpdateCutscene($"{CutscenesConfigDir}/CG_02_Act2Fortress.asset", so =>
+            {
+                Sprite sKilled = GetSlide("people_killed", "t01_far");
+                Sprite sBodies = GetSlide("in_bodies", "mordecai");
+                Sprite sGate = GetSlide("castle_entrance", "t01_far");
+
+                so.cutsceneId = CutsceneId.Act2Fortress;
+                so.videoFileName = "cg_act2_fortress.mp4";
+                so.videoClip = FindClip(so.videoFileName);
+                so.fallbackArtwork = sGate;
+                so.postClearMenuSprite = null;
+                so.fallbackDurationSec = 12.0f;
+                so.loopBackgroundOnly = false;
+                so.titleLocKey = "CG_02_TITLE";
+                so.descLocKey = "CG_02_DESC";
+                so.slideBeats = new[]
+                {
+                    Beat(sKilled, 0.0f, 0.70f, 1.00f, 1.045f),
+                    Beat(sBodies, 4.0f, 0.70f, 1.00f, 1.05f),
+                    Beat(sGate, 8.0f, 0.70f, 1.01f, 1.06f)
+                };
+                so.subtitleLines = new[]
+                {
+                    new CutsceneSubtitleLine { startSec = 0.2f, endSec = 3.8f, locKey = "CG_02_LINE1", speakerColor = gold },
+                    new CutsceneSubtitleLine { startSec = 4.1f, endSec = 7.8f, locKey = "CG_02_LINE2", speakerColor = bone },
+                    new CutsceneSubtitleLine { startSec = 8.1f, endSec = 11.8f, locKey = "CG_02_LINE3", speakerColor = bone }
+                };
+            });
+
+            // Before Act III (Fortress Belfry): rapid strobe alternating towwer_entence <-> queue_dead + menu flashes -> viego_visiting_his_sad_place
+            var cg3 = CreateOrUpdateCutscene($"{CutscenesConfigDir}/CG_03_Act3Crypt.asset", so =>
             {
                 Sprite sTower = GetSlide("tower_entrance", "t02_far");
                 Sprite sQueen = GetSlide("queen_dead", "t02_far");
                 Sprite sMenu = GetSlide("menu", "t01_far");
                 Sprite sSad = GetSlide("viego_sad_place", "viego");
 
-                so.cutsceneId = CutsceneId.Act2Fortress;
-                so.videoFileName = "cg_act2_fortress.mp4";
+                so.cutsceneId = CutsceneId.Act3Crypt;
+                so.videoFileName = "cg_act3_crypt.mp4";
                 so.videoClip = FindClip(so.videoFileName);
                 so.fallbackArtwork = sSad;
                 so.postClearMenuSprite = null;
                 so.fallbackDurationSec = 10.8f;
                 so.loopBackgroundOnly = false;
-                so.titleLocKey = "CG_02_TITLE";
-                so.descLocKey = "CG_02_DESC";
+                so.titleLocKey = "CG_03_TITLE";
+                so.descLocKey = "CG_03_DESC";
                 so.slideBeats = new[]
                 {
                     Beat(sTower, 0.00f, 0.60f, 1.00f, 1.03f, 0f),
@@ -424,39 +475,9 @@ namespace BloodDebt.Editor
                 };
                 so.subtitleLines = new[]
                 {
-                    new CutsceneSubtitleLine { startSec = 0.15f, endSec = 2.15f, locKey = "CG_02_LINE1", speakerColor = gold },
-                    new CutsceneSubtitleLine { startSec = 2.25f, endSec = 6.25f, locKey = "CG_02_LINE2", speakerColor = crimson },
-                    new CutsceneSubtitleLine { startSec = 6.50f, endSec = 10.60f, locKey = "CG_02_LINE3", speakerColor = crimson }
-                };
-            });
-
-            // Before Act III (Outer Wall): mordcai_people_get_killed -> mordcai_in_bodies -> castle_entrence
-            var cg3 = CreateOrUpdateCutscene($"{CutscenesConfigDir}/CG_03_Act3Crypt.asset", so =>
-            {
-                Sprite sKilled = GetSlide("people_killed", "t01_far");
-                Sprite sBodies = GetSlide("in_bodies", "mordecai");
-                Sprite sGate = GetSlide("castle_entrance", "t01_far");
-
-                so.cutsceneId = CutsceneId.Act3Crypt;
-                so.videoFileName = "cg_act3_crypt.mp4";
-                so.videoClip = FindClip(so.videoFileName);
-                so.fallbackArtwork = sGate;
-                so.postClearMenuSprite = null;
-                so.fallbackDurationSec = 12.0f;
-                so.loopBackgroundOnly = false;
-                so.titleLocKey = "CG_03_TITLE";
-                so.descLocKey = "CG_03_DESC";
-                so.slideBeats = new[]
-                {
-                    Beat(sKilled, 0.0f, 0.70f, 1.00f, 1.045f),
-                    Beat(sBodies, 4.0f, 0.70f, 1.00f, 1.05f),
-                    Beat(sGate, 8.0f, 0.70f, 1.01f, 1.06f)
-                };
-                so.subtitleLines = new[]
-                {
-                    new CutsceneSubtitleLine { startSec = 0.2f, endSec = 3.8f, locKey = "CG_03_LINE1", speakerColor = gold },
-                    new CutsceneSubtitleLine { startSec = 4.1f, endSec = 7.8f, locKey = "CG_03_LINE2", speakerColor = bone },
-                    new CutsceneSubtitleLine { startSec = 8.1f, endSec = 11.8f, locKey = "CG_03_LINE3", speakerColor = bone }
+                    new CutsceneSubtitleLine { startSec = 0.15f, endSec = 2.15f, locKey = "CG_03_LINE1", speakerColor = gold },
+                    new CutsceneSubtitleLine { startSec = 2.25f, endSec = 6.25f, locKey = "CG_03_LINE2", speakerColor = crimson },
+                    new CutsceneSubtitleLine { startSec = 6.50f, endSec = 10.60f, locKey = "CG_03_LINE3", speakerColor = crimson }
                 };
             });
 
@@ -725,12 +746,12 @@ namespace BloodDebt.Editor
             Sprite GetArt(string k) => art != null && art.TryGetValue(k, out Sprite sp) ? sp : null;
             CodexItemData[] items =
             {
-                // Category 0: Characters (5)
+                // Category 0: Characters (5 - unillustrated characters use transparent placeholder)
                 new CodexItemData { categoryIndex = 0, titleKey = "CX_CHAR_MORDECAI_T", subtitleKey = "CX_CHAR_MORDECAI_S", bodyKey = "CX_CHAR_MORDECAI_B", artwork = GetArt("mordecai"), unlockKind = CodexUnlockKind.AlwaysUnlocked },
                 new CodexItemData { categoryIndex = 0, titleKey = "CX_CHAR_VIEGO_T", subtitleKey = "CX_CHAR_VIEGO_S", bodyKey = "CX_CHAR_VIEGO_B", artwork = GetArt("viego"), unlockKind = CodexUnlockKind.AlwaysUnlocked },
-                new CodexItemData { categoryIndex = 0, titleKey = "CX_CHAR_ISOLDE_T", subtitleKey = "CX_CHAR_ISOLDE_S", bodyKey = "CX_CHAR_ISOLDE_B", artwork = GetArt("t02_far"), unlockKind = CodexUnlockKind.AlwaysUnlocked },
-                new CodexItemData { categoryIndex = 0, titleKey = "CX_CHAR_VALERIUS_T", subtitleKey = "CX_CHAR_VALERIUS_S", bodyKey = "CX_CHAR_VALERIUS_B", artwork = GetArt("priest"), unlockKind = CodexUnlockKind.AlwaysUnlocked },
-                new CodexItemData { categoryIndex = 0, titleKey = "CX_CHAR_KONRAD_T", subtitleKey = "CX_CHAR_KONRAD_S", bodyKey = "CX_CHAR_KONRAD_B", artwork = GetArt("knight"), unlockKind = CodexUnlockKind.AlwaysUnlocked },
+                new CodexItemData { categoryIndex = 0, titleKey = "CX_CHAR_ISOLDE_T", subtitleKey = "CX_CHAR_ISOLDE_S", bodyKey = "CX_CHAR_ISOLDE_B", artwork = GetArt("transparent_placeholder"), unlockKind = CodexUnlockKind.AlwaysUnlocked },
+                new CodexItemData { categoryIndex = 0, titleKey = "CX_CHAR_VALERIUS_T", subtitleKey = "CX_CHAR_VALERIUS_S", bodyKey = "CX_CHAR_VALERIUS_B", artwork = GetArt("transparent_placeholder"), unlockKind = CodexUnlockKind.AlwaysUnlocked },
+                new CodexItemData { categoryIndex = 0, titleKey = "CX_CHAR_KONRAD_T", subtitleKey = "CX_CHAR_KONRAD_S", bodyKey = "CX_CHAR_KONRAD_B", artwork = GetArt("transparent_placeholder"), unlockKind = CodexUnlockKind.AlwaysUnlocked },
 
                 // Category 1: Bestiary (6)
                 new CodexItemData { categoryIndex = 1, titleKey = "CX_MOB_THRALL_T", subtitleKey = "CX_MOB_THRALL_S", bodyKey = "CX_MOB_THRALL_B", artwork = GetArt("thrall"), unlockKind = CodexUnlockKind.AlwaysUnlocked },
@@ -740,18 +761,18 @@ namespace BloodDebt.Editor
                 new CodexItemData { categoryIndex = 1, titleKey = "CX_MOB_PRIEST_T", subtitleKey = "CX_MOB_PRIEST_S", bodyKey = "CX_MOB_PRIEST_B", artwork = GetArt("priest"), unlockKind = CodexUnlockKind.AlwaysUnlocked },
                 new CodexItemData { categoryIndex = 1, titleKey = "CX_MOB_KNIGHT_T", subtitleKey = "CX_MOB_KNIGHT_S", bodyKey = "CX_MOB_KNIGHT_B", artwork = GetArt("knight"), unlockKind = CodexUnlockKind.AlwaysUnlocked },
 
-                // Category 2: Relics (6, reuse existing LocKeys!)
-                new CodexItemData { categoryIndex = 2, titleKey = "RELIC_OVERLOAD_NAME", subtitleKey = "CX_REL_0_S", bodyKey = "RELIC_LORE_OVERLOAD", artwork = GetArt("mordecai_slam"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 0 },
-                new CodexItemData { categoryIndex = 2, titleKey = "RELIC_SILVER_NAME", subtitleKey = "CX_REL_1_S", bodyKey = "RELIC_LORE_SILVER", artwork = GetArt("inquisitor"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 1 },
-                new CodexItemData { categoryIndex = 2, titleKey = "RELIC_WAVE_NAME", subtitleKey = "CX_REL_2_S", bodyKey = "RELIC_LORE_BLOODWAVE", artwork = GetArt("viego_dash"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 2 },
-                new CodexItemData { categoryIndex = 2, titleKey = "META_REL_NAME_0", subtitleKey = "CX_REL_3_S", bodyKey = "RELIC_LORE_SHRAPNEL", artwork = GetArt("chest"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 3 },
-                new CodexItemData { categoryIndex = 2, titleKey = "META_REL_NAME_1", subtitleKey = "CX_REL_4_S", bodyKey = "RELIC_LORE_SPIKES", artwork = GetArt("viego"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 4 },
-                new CodexItemData { categoryIndex = 2, titleKey = "META_REL_NAME_2", subtitleKey = "CX_REL_5_S", bodyKey = "RELIC_LORE_AEGIS", artwork = GetArt("altar"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 5 },
+                // Category 2: Relics (6 - unillustrated icons use transparent placeholder)
+                new CodexItemData { categoryIndex = 2, titleKey = "RELIC_OVERLOAD_NAME", subtitleKey = "CX_REL_0_S", bodyKey = "RELIC_LORE_OVERLOAD", artwork = GetArt("transparent_placeholder"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 0 },
+                new CodexItemData { categoryIndex = 2, titleKey = "RELIC_SILVER_NAME", subtitleKey = "CX_REL_1_S", bodyKey = "RELIC_LORE_SILVER", artwork = GetArt("transparent_placeholder"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 1 },
+                new CodexItemData { categoryIndex = 2, titleKey = "RELIC_WAVE_NAME", subtitleKey = "CX_REL_2_S", bodyKey = "RELIC_LORE_BLOODWAVE", artwork = GetArt("transparent_placeholder"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 2 },
+                new CodexItemData { categoryIndex = 2, titleKey = "META_REL_NAME_0", subtitleKey = "CX_REL_3_S", bodyKey = "RELIC_LORE_SHRAPNEL", artwork = GetArt("transparent_placeholder"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 3 },
+                new CodexItemData { categoryIndex = 2, titleKey = "META_REL_NAME_1", subtitleKey = "CX_REL_4_S", bodyKey = "RELIC_LORE_SPIKES", artwork = GetArt("transparent_placeholder"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 4 },
+                new CodexItemData { categoryIndex = 2, titleKey = "META_REL_NAME_2", subtitleKey = "CX_REL_5_S", bodyKey = "RELIC_LORE_AEGIS", artwork = GetArt("transparent_placeholder"), unlockKind = CodexUnlockKind.PoolRelic, unlockRefIndex = 5 },
 
-                // Category 3: Lore Tablets (3, synced with MetaSaveService.IsLoreTabletDiscovered!)
+                // Category 3: Lore Tablets (3, Act I Crypt -> Act II Outer Wall -> Act III Fortress, synced with MetaSaveService!)
+                new CodexItemData { categoryIndex = 3, titleKey = "LORE_T03_TITLE", subtitleKey = "CODEX_LORE_SUB_2", bodyKey = "LORE_T03_BODY", artwork = GetArt("t03_far"), unlockKind = CodexUnlockKind.LoreTablet, unlockRefIndex = 2 },
                 new CodexItemData { categoryIndex = 3, titleKey = "LORE_T01_TITLE", subtitleKey = "CODEX_LORE_SUB_0", bodyKey = "LORE_T01_BODY", artwork = GetArt("t01_far"), unlockKind = CodexUnlockKind.LoreTablet, unlockRefIndex = 0 },
-                new CodexItemData { categoryIndex = 3, titleKey = "LORE_T02_TITLE", subtitleKey = "CODEX_LORE_SUB_1", bodyKey = "LORE_T02_BODY", artwork = GetArt("t02_far"), unlockKind = CodexUnlockKind.LoreTablet, unlockRefIndex = 1 },
-                new CodexItemData { categoryIndex = 3, titleKey = "LORE_T03_TITLE", subtitleKey = "CODEX_LORE_SUB_2", bodyKey = "LORE_T03_BODY", artwork = GetArt("t03_far"), unlockKind = CodexUnlockKind.LoreTablet, unlockRefIndex = 2 }
+                new CodexItemData { categoryIndex = 3, titleKey = "LORE_T02_TITLE", subtitleKey = "CODEX_LORE_SUB_1", bodyKey = "LORE_T02_BODY", artwork = GetArt("t02_far"), unlockKind = CodexUnlockKind.LoreTablet, unlockRefIndex = 1 }
             };
 
             var comp = overlay.AddComponent<CodexPresenter>();

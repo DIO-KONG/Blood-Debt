@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: T02_BloodFortress
   m_EditorClassIdentifier: BloodDebt.Level::BloodDebt.Level.ThemeConfigSO
   themeId: 1
-  displayNameZh: "\u7B2C\u4E8C\u5E55 \xB7 \u8840\u67D3\u8981\u585E"
-  displayNameEn: "Act II \xB7 Crimson Fortress"
+  displayNameZh: "\u7B2C\u4E09\u5E55 \xB7 \u8840\u67D3\u8981\u585E"
+  displayNameEn: "Act III \xB7 Crimson Fortress"
   parallaxFarSprite: {fileID: 21300000, guid: 8365ccc792a5340809d4173fa0de839c, type: 3}
   parallaxMidSprite: {fileID: 21300000, guid: d89d2daa04db0488d9c8663f3b68e1e3, type: 3}
   cameraBackgroundColor: {r: 0.018, g: 0.009, b: 0.013, a: 1}
   mordecaiAmbientColor: {r: 0.64, g: 0.5, b: 0.54, a: 1}
-  mordecaiAmbientIntensity: 0.108
+  mordecaiAmbientIntensity: 0.1
   viegoAmbientColor: {r: 0.68, g: 0.18, b: 0.26, a: 1}
-  viegoAmbientIntensity: 0.08
+  viegoAmbientIntensity: 0.075
   slotPools:
   - slotType: 0
     variantPrefabs:
@@ -53,14 +53,14 @@ MonoBehaviour:
     - {fileID: 6066708132863388993, guid: b7b02ccf050ca41578e6fc552383b2e1, type: 3}
   enemyHpTable:
   - entityId: blood_thrall
-    maxHp: 48
+    maxHp: 60
   - entityId: inquisitor
-    maxHp: 55
+    maxHp: 65
   - entityId: silver_sentinel
-    maxHp: 120
+    maxHp: 150
   - entityId: blood_bat
-    maxHp: 45
+    maxHp: 55
   - entityId: blood_priest
-    maxHp: 90
+    maxHp: 110
   - entityId: blood_knight
-    maxHp: 440
+    maxHp: 550

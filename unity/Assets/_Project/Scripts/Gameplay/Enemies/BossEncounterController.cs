@@ -8,8 +8,8 @@ namespace BloodDebt.Gameplay.Enemies
 {
     /// <summary>
     /// Tracks the named Act Boss encounter inside the EliteArena chunk of each Act:
-    /// Act I Crypt (Gavin, Warden of the Crypt), Act II Fortress (Twin Wardens of the Cloister),
-    /// Act III Outer Wall (Konrad von Draken, Rebel Commander). Drives top Boss HUD, Phase 2 summons/enrage, and gold bounty.
+    /// Act I Crypt (Gavin, Warden of the Crypt), Act II Outer Wall (Warden of the Outer Portcullis),
+    /// Act III Crimson Fortress (Konrad von Draken &amp; Archbishop Valerius). Drives top Boss HUD, Phase 2 summons/enrage, and gold bounty.
     /// </summary>
     public class BossEncounterController : MonoBehaviour
     {
@@ -133,8 +133,8 @@ namespace BloodDebt.Gameplay.Enemies
                 if (!isBossMember) continue;
 
                 float scaleFactor = eid == "blood_knight"
-                    ? (_themeId == ThemeId.T01_OuterWall ? 1.20f : 1.14f)
-                    : 1.10f;
+                    ? (_themeId == ThemeId.T02_BloodFortress ? 1.20f : 1.14f)
+                    : 1.12f;
                 Vector3 sc = eGo.transform.localScale;
                 float sign = sc.x < 0f ? -1f : 1f;
                 eGo.transform.localScale = new Vector3(sign * scaleFactor, scaleFactor, 1f);
@@ -180,7 +180,7 @@ namespace BloodDebt.Gameplay.Enemies
 
             if (!IsPhase2Triggered)
             {
-                float threshold = _themeId == ThemeId.T01_OuterWall ? 0.50f : 0.55f;
+                float threshold = _themeId == ThemeId.T02_BloodFortress ? 0.50f : 0.55f;
                 bool halfHp = hpSum <= _maxCombinedHp * threshold;
                 bool twinDown = _bossActors.Count > 1 && aliveCount < _bossActors.Count;
                 if (halfHp || twinDown)
@@ -227,7 +227,7 @@ namespace BloodDebt.Gameplay.Enemies
                 EnemyBase actor = _bossActors[i];
                 if (actor != null && actor.IsAlive)
                 {
-                    float shieldFrac = _themeId == ThemeId.T01_OuterWall ? 0.18f : 0.14f;
+                    float shieldFrac = _themeId == ThemeId.T02_BloodFortress ? 0.18f : 0.14f;
                     float spdMult = _themeId == ThemeId.T03_AlchemicalCrypt ? 1.22f : 1.28f;
                     actor.ApplyBloodPriestBuff(shieldFrac, spdMult, 10f);
                 }
@@ -243,6 +243,11 @@ namespace BloodDebt.Gameplay.Enemies
                 else if (_themeId == ThemeId.T01_OuterWall)
                 {
                     _stitcher.SpawnReinforcementEnemy("blood_thrall", new Vector3(_arenaMinX + 6.0f, _arenaFloorY, 0f), _themeConfig);
+                    _stitcher.SpawnReinforcementEnemy("blood_bat", new Vector3(_arenaCenterX - 3.5f, _arenaFloorY + 4.5f, 0f), _themeConfig);
+                    _stitcher.SpawnReinforcementEnemy("blood_bat", new Vector3(_arenaCenterX + 3.5f, _arenaFloorY + 4.5f, 0f), _themeConfig);
+                }
+                else if (_themeId == ThemeId.T02_BloodFortress)
+                {
                     _stitcher.SpawnReinforcementEnemy("blood_bat", new Vector3(_arenaCenterX - 3.5f, _arenaFloorY + 4.5f, 0f), _themeConfig);
                     _stitcher.SpawnReinforcementEnemy("blood_bat", new Vector3(_arenaCenterX + 3.5f, _arenaFloorY + 4.5f, 0f), _themeConfig);
                 }

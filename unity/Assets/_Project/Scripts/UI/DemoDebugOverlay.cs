@@ -167,7 +167,7 @@ namespace BloodDebt.UI
             ThemeId nextTheme = _session.DebugCycleToNextThemeStage();
             string actKey = nextTheme == ThemeId.T03_AlchemicalCrypt
                 ? "MENU_THEME_01"
-                : (nextTheme == ThemeId.T02_BloodFortress ? "MENU_THEME_02" : "MENU_THEME_03");
+                : (nextTheme == ThemeId.T01_OuterWall ? "MENU_THEME_02" : "MENU_THEME_03");
             GameEventBus.RaisePromptChanged(
                 LocalizationService.Format("DEMO_PROMPT_F4", LocalizationService.Get(actKey)),
                 2.6f);

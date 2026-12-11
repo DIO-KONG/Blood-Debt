@@ -27,7 +27,7 @@ namespace BloodDebt.Tests.EditMode
                 "CG_03_Act3Crypt.asset",
                 "CG_04_EndingNormal.asset"
             };
-            int[] minBeatCounts = { 1, 4, 10, 3, 1 };
+            int[] minBeatCounts = { 1, 4, 3, 10, 1 };
 
             for (int i = 0; i < cgFiles.Length; i++)
             {
@@ -77,9 +77,40 @@ namespace BloodDebt.Tests.EditMode
 
             EditorSceneManager.OpenScene("Assets/_Project/Scenes/MainMenu.unity", OpenSceneMode.Single);
             Assert.IsNotNull(Object.FindAnyObjectByType<MenuBackdropVideoController>(FindObjectsInactive.Include));
-            Assert.IsNotNull(Object.FindAnyObjectByType<CodexPresenter>(FindObjectsInactive.Include));
+            CodexPresenter codex = Object.FindAnyObjectByType<CodexPresenter>(FindObjectsInactive.Include);
+            Assert.IsNotNull(codex);
             Assert.IsNotNull(Object.FindAnyObjectByType<GalleryPresenter>(FindObjectsInactive.Include));
             Assert.IsNotNull(Object.FindAnyObjectByType<CutscenePlayerController>(FindObjectsInactive.Include));
+
+            // Validate every Codex entry resolves valid LocalizationKeys and accurate/placeholder artwork
+            SerializedObject codexSo = new SerializedObject(codex);
+            SerializedProperty itemsProp = codexSo.FindProperty("catalogItems");
+            Assert.IsNotNull(itemsProp);
+            Assert.AreEqual(20, itemsProp.arraySize, "Expected 5 Characters + 6 Bestiary + 6 Relics + 3 Lore Tablets = 20 Codex entries.");
+            for (int idx = 0; idx < itemsProp.arraySize; idx++)
+            {
+                SerializedProperty elem = itemsProp.GetArrayElementAtIndex(idx);
+                int cat = elem.FindPropertyRelative("categoryIndex").intValue;
+                string titleKey = elem.FindPropertyRelative("titleKey").stringValue;
+                string subKey = elem.FindPropertyRelative("subtitleKey").stringValue;
+                string bodyKey = elem.FindPropertyRelative("bodyKey").stringValue;
+                Sprite artSp = elem.FindPropertyRelative("artwork").objectReferenceValue as Sprite;
+
+                Assert.IsTrue(table.TryGetEntry(titleKey, out _), $"Codex item {idx} missing titleKey '{titleKey}' in LocalizationTable.");
+                Assert.IsTrue(table.TryGetEntry(subKey, out _), $"Codex item {idx} missing subtitleKey '{subKey}' in LocalizationTable.");
+                Assert.IsTrue(table.TryGetEntry(bodyKey, out _), $"Codex item {idx} missing bodyKey '{bodyKey}' in LocalizationTable.");
+                Assert.IsNotNull(artSp, $"Codex item {idx} ({titleKey}) must have non-null artwork (transparent_placeholder if unillustrated).");
+
+                bool expectPlaceholder = cat == 2 || titleKey == "CX_CHAR_ISOLDE_T" || titleKey == "CX_CHAR_VALERIUS_T" || titleKey == "CX_CHAR_KONRAD_T";
+                if (expectPlaceholder)
+                {
+                    Assert.AreEqual("transparent_placeholder", artSp.name, $"Codex item {idx} ({titleKey}) must use transparent_placeholder.");
+                }
+                else
+                {
+                    Assert.AreNotEqual("transparent_placeholder", artSp.name, $"Codex item {idx} ({titleKey}) should use dedicated reference art.");
+                }
+            }
 
             EditorSceneManager.OpenScene("Assets/_Project/Scenes/Gameplay_Run.unity", OpenSceneMode.Single);
             Assert.IsNotNull(Object.FindAnyObjectByType<CutscenePlayerController>(FindObjectsInactive.Include));

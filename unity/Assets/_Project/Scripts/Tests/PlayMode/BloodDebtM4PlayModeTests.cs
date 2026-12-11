@@ -232,11 +232,11 @@ namespace BloodDebt.Tests.PlayMode
             mainCam.transform.position = prevTarget;
             if (cmBrain != null) cmBrain.enabled = true;
 
-            // 4. Stage advance clears blood pool & swaps weather to T02 Embers
+            // 4. Stage advance clears blood pool & swaps weather to T01 Rain (Act II Outer Wall)
             _session.AdvanceAfterAltar();
             yield return null;
             Assert.AreEqual(0, _bloodPool.ActiveCount, "Stage advance must clear all 300 persistent blood decals.");
-            Assert.AreEqual(ThemeId.T02_BloodFortress, _weather.ActiveWeatherTheme);
+            Assert.AreEqual(ThemeId.T01_OuterWall, _weather.ActiveWeatherTheme);
         }
 
         [UnityTest]

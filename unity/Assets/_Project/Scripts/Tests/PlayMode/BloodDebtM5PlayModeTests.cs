@@ -147,17 +147,17 @@ namespace BloodDebt.Tests.PlayMode
             _demoOverlay.TriggerF5GrantOrUpgradeAllRelics();
             Assert.AreEqual(3, _player.RelicInventory.GetLevel(RelicId.BoilingBloodwave));
 
-            // F4: Seamless theme cycle T03 -> T02 -> T01 -> T03
+            // F4: Seamless theme cycle T03 -> T01 -> T02 -> T03
             Assert.AreEqual(ThemeId.T03_AlchemicalCrypt, _session.Stitcher.CurrentThemeId);
-            _demoOverlay.TriggerF4JumpNextTheme();
-            yield return null;
-            Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
-            Assert.AreEqual(ThemeId.T02_BloodFortress, _weather.ActiveWeatherTheme);
-
             _demoOverlay.TriggerF4JumpNextTheme();
             yield return null;
             Assert.AreEqual(ThemeId.T01_OuterWall, _session.Stitcher.CurrentThemeId);
             Assert.AreEqual(ThemeId.T01_OuterWall, _weather.ActiveWeatherTheme);
+
+            _demoOverlay.TriggerF4JumpNextTheme();
+            yield return null;
+            Assert.AreEqual(ThemeId.T02_BloodFortress, _session.Stitcher.CurrentThemeId);
+            Assert.AreEqual(ThemeId.T02_BloodFortress, _weather.ActiveWeatherTheme);
 
             _demoOverlay.TriggerF4JumpNextTheme();
             yield return null;
@@ -182,11 +182,11 @@ namespace BloodDebt.Tests.PlayMode
             ThemeId[] expectedCycle =
             {
                 ThemeId.T03_AlchemicalCrypt,
-                ThemeId.T02_BloodFortress,
                 ThemeId.T01_OuterWall,
-                ThemeId.T03_AlchemicalCrypt,
                 ThemeId.T02_BloodFortress,
-                ThemeId.T01_OuterWall
+                ThemeId.T03_AlchemicalCrypt,
+                ThemeId.T01_OuterWall,
+                ThemeId.T02_BloodFortress
             };
 
             for (int cycleStep = 0; cycleStep < expectedCycle.Length; cycleStep++)

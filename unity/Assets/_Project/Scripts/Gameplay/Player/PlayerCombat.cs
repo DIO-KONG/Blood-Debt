@@ -674,14 +674,6 @@ namespace BloodDebt.Gameplay.Player
             {
                 burst = barrel.TryDetonate();
             }
-            else
-            {
-                AlchemyPoolHazard alchemy = col.GetComponentInParent<AlchemyPoolHazard>();
-                if (alchemy != null && !alchemy.IsVialSplashed)
-                {
-                    burst = alchemy.TrySplashVial();
-                }
-            }
 
             if (!burst.Triggered || burst.EnemiesKilled <= 0) return;
 

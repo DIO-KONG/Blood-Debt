@@ -15,50 +15,122 @@ MonoBehaviour:
   cutsceneId: 3
   videoFileName: cg_act3_crypt.mp4
   videoClip: {fileID: 0}
-  fallbackArtwork: {fileID: 21300000, guid: 64c38d08c3e9b47c4999083fbc15a4e4, type: 3}
+  fallbackArtwork: {fileID: 21300000, guid: 2c8770b09fed14699a28b11f985da6b3, type: 3}
   postClearMenuSprite: {fileID: 0}
-  fallbackDurationSec: 12
+  fallbackDurationSec: 10.8
   loopBackgroundOnly: 0
   titleLocKey: CG_03_TITLE
   descLocKey: CG_03_DESC
   slideBeats:
-  - sprite: {fileID: 21300000, guid: 31a28f1b4bb0e491986bee01e05554b0, type: 3}
+  - sprite: {fileID: 21300000, guid: fd8b126ff204f489cb4dda32e38c5197, type: 3}
     startSec: 0
-    fadeInSec: 0.7
+    fadeInSec: 0.6
     scaleStart: 1
-    scaleEnd: 1.045
+    scaleEnd: 1.03
     panStart: {x: 0, y: 0}
     panEnd: {x: 0, y: 0}
     shakeIntensity: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
-  - sprite: {fileID: 21300000, guid: 56ed613a114644704a2168af62b2e68b, type: 3}
-    startSec: 4
-    fadeInSec: 0.7
-    scaleStart: 1
+  - sprite: {fileID: 21300000, guid: b4dbfc362e40646499180a6a2a4c1759, type: 3}
+    startSec: 2.2
+    fadeInSec: 0.05
+    scaleStart: 1.02
+    scaleEnd: 1.04
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 6.5
+    tint: {r: 1, g: 0.82, b: 0.84, a: 1}
+  - sprite: {fileID: 21300000, guid: fd8b126ff204f489cb4dda32e38c5197, type: 3}
+    startSec: 2.55
+    fadeInSec: 0.04
+    scaleStart: 1.01
+    scaleEnd: 1.02
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 4
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - sprite: {fileID: 21300000, guid: b4dbfc362e40646499180a6a2a4c1759, type: 3}
+    startSec: 2.95
+    fadeInSec: 0.04
+    scaleStart: 1.03
     scaleEnd: 1.05
     panStart: {x: 0, y: 0}
     panEnd: {x: 0, y: 0}
-    shakeIntensity: 0
+    shakeIntensity: 9
+    tint: {r: 1, g: 0.82, b: 0.84, a: 1}
+  - sprite: {fileID: 21300000, guid: 96ff4f6d7876a4ea9b489856d06e1823, type: 3}
+    startSec: 3.3
+    fadeInSec: 0.03
+    scaleStart: 1.05
+    scaleEnd: 1.06
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 11
+    tint: {r: 0.88, g: 0.72, b: 0.76, a: 1}
+  - sprite: {fileID: 21300000, guid: b4dbfc362e40646499180a6a2a4c1759, type: 3}
+    startSec: 3.52
+    fadeInSec: 0.04
+    scaleStart: 1.03
+    scaleEnd: 1.06
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 10
+    tint: {r: 1, g: 0.82, b: 0.84, a: 1}
+  - sprite: {fileID: 21300000, guid: fd8b126ff204f489cb4dda32e38c5197, type: 3}
+    startSec: 4.15
+    fadeInSec: 0.04
+    scaleStart: 1.02
+    scaleEnd: 1.03
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 7
     tint: {r: 1, g: 1, b: 1, a: 1}
-  - sprite: {fileID: 21300000, guid: 64c38d08c3e9b47c4999083fbc15a4e4, type: 3}
-    startSec: 8
-    fadeInSec: 0.7
-    scaleStart: 1.01
+  - sprite: {fileID: 21300000, guid: b4dbfc362e40646499180a6a2a4c1759, type: 3}
+    startSec: 4.42
+    fadeInSec: 0.03
+    scaleStart: 1.04
+    scaleEnd: 1.07
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 12
+    tint: {r: 1, g: 0.82, b: 0.84, a: 1}
+  - sprite: {fileID: 21300000, guid: 96ff4f6d7876a4ea9b489856d06e1823, type: 3}
+    startSec: 4.85
+    fadeInSec: 0.03
+    scaleStart: 1.05
+    scaleEnd: 1.07
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 8.5
+    tint: {r: 0.88, g: 0.72, b: 0.76, a: 1}
+  - sprite: {fileID: 21300000, guid: b4dbfc362e40646499180a6a2a4c1759, type: 3}
+    startSec: 5.05
+    fadeInSec: 0.04
+    scaleStart: 1.04
+    scaleEnd: 1.06
+    panStart: {x: 0, y: 0}
+    panEnd: {x: 0, y: 0}
+    shakeIntensity: 9
+    tint: {r: 1, g: 0.82, b: 0.84, a: 1}
+  - sprite: {fileID: 21300000, guid: 2c8770b09fed14699a28b11f985da6b3, type: 3}
+    startSec: 6.4
+    fadeInSec: 0.75
+    scaleStart: 1
     scaleEnd: 1.06
     panStart: {x: 0, y: 0}
     panEnd: {x: 0, y: 0}
     shakeIntensity: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
   subtitleLines:
-  - startSec: 0.2
-    endSec: 3.8
+  - startSec: 0.15
+    endSec: 2.15
     locKey: CG_03_LINE1
     speakerColor: {r: 0.9, g: 0.76, b: 0.44, a: 1}
-  - startSec: 4.1
-    endSec: 7.8
+  - startSec: 2.25
+    endSec: 6.25
     locKey: CG_03_LINE2
-    speakerColor: {r: 0.92, g: 0.9, b: 0.85, a: 1}
-  - startSec: 8.1
-    endSec: 11.8
+    speakerColor: {r: 0.94, g: 0.24, b: 0.3, a: 1}
+  - startSec: 6.5
+    endSec: 10.6
     locKey: CG_03_LINE3
-    speakerColor: {r: 0.92, g: 0.9, b: 0.85, a: 1}
+    speakerColor: {r: 0.94, g: 0.24, b: 0.3, a: 1}
