@@ -118,7 +118,7 @@ namespace BloodDebt.Gameplay.Enemies
             switch (_state)
             {
                 case State.PatrolAdvance:
-                    if (TargetPlayer != null && HorizontalDistToPlayer() <= config.aggroRange && Mathf.Abs(TargetPlayer.position.y - transform.position.y) <= 3.0f)
+                    if (TargetPlayer != null && HorizontalDistToPlayer() <= config.aggroRange && Mathf.Abs(TargetPlayer.position.y - transform.position.y) <= 3.0f && HasLineOfSightToPlayer())
                     {
                         float dx = TargetPlayer.position.x - transform.position.x;
                         int desiredFacing = dx >= 0f ? 1 : -1;

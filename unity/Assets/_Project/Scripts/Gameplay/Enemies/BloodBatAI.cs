@@ -9,7 +9,7 @@ namespace BloodDebt.Gameplay.Enemies
     /// </summary>
     public class BloodBatAI : EnemyBase
     {
-        public enum BatState { HoverPatrol = 0, DiveLock = 1, DiveStrike = 2, Pullback = 3 }
+        public enum BatState { HoverPatrol = 0, DiveLock = 1, DiveStrike = 2, Pullback = 3, DiveRecovery = 4 }
 
         private BatState _state = BatState.HoverPatrol;
         private float _stateTimerSec;
@@ -46,7 +46,7 @@ namespace BloodDebt.Gameplay.Enemies
                     if (TargetPlayer != null && CooldownTimerSec <= 0f)
                     {
                         float dist = HorizontalDistToPlayer();
-                        if (dist <= config.aggroRange && HasFlyingLineOfSight())
+                        if (dist <= config.aggroRange && HasLineOfSightToPlayer())
                         {
                             Vector2 toTarget = ((Vector2)TargetPlayer.position + new Vector2(0f, 1.0f)) - (Vector2)transform.position;
                             SetFacing(toTarget.x >= 0f ? 1 : -1);
@@ -102,7 +102,7 @@ namespace BloodDebt.Gameplay.Enemies
                     float diveSpeed = Mathf.Max(9.5f, EffectiveMoveSpeed);
                     if (IsFlyingBlockedInDirection(_diveDir, 0.55f))
                     {
-                        EnterPullback();
+                        EnterDiveRecovery();
                         break;
                     }
 
@@ -110,11 +110,19 @@ namespace BloodDebt.Gameplay.Enemies
                     if (!_didDiveHit && TryHitPlayerDuringDive())
                     {
                         _didDiveHit = true;
-                        EnterPullback();
+                        EnterDiveRecovery();
                         break;
                     }
 
                     if (_stateTimerSec >= config.activeSec)
+                    {
+                        EnterDiveRecovery();
+                    }
+                    break;
+
+                case BatState.DiveRecovery:
+                    Rb.linearVelocity = Vector2.zero;
+                    if (_stateTimerSec >= config.divePauseSec)
                     {
                         EnterPullback();
                     }
@@ -138,6 +146,14 @@ namespace BloodDebt.Gameplay.Enemies
                     }
                     break;
             }
+        }
+
+        private void EnterDiveRecovery()
+        {
+            _state = BatState.DiveRecovery;
+            _stateTimerSec = 0f;
+            Rb.linearVelocity = Vector2.zero;
+            AnimDriver.PlayLoop("hover");
         }
 
         private void EnterPullback()
@@ -169,18 +185,8 @@ namespace BloodDebt.Gameplay.Enemies
             return false;
         }
 
-        private bool HasFlyingLineOfSight()
-        {
-            if (TargetPlayer == null) return false;
-            Vector2 origin = transform.position;
-            Vector2 dest = (Vector2)TargetPlayer.position + new Vector2(0f, 1.0f);
-            Vector2 delta = dest - origin;
-            float dist = delta.magnitude;
-            if (dist < 0.1f) return true;
-            int mask = (1 << BloodDebtConstants.LayerTerrainSolid) | (1 << BloodDebtConstants.LayerDestructibleDoor);
-            RaycastHit2D hit = Physics2D.Raycast(origin, delta / dist, dist, mask);
-            return hit.collider == null;
-        }
+        protected override Vector2 LineOfSightOrigin => transform.position;
+        protected override float LineOfSightMinDistance => 0.1f;
 
         private bool IsFlyingBlockedInDirection(Vector2 dir, float dist)
         {

@@ -46,7 +46,7 @@ namespace BloodDebt.Gameplay.Enemies
                     _castCycleTimerSec += dtWorld;
 
                     float moveVx = 0f;
-                    bool playerInSightRange = TargetPlayer != null && HorizontalDistToPlayer() <= config.aggroRange;
+                    bool playerInSightRange = TargetPlayer != null && HorizontalDistToPlayer() <= config.aggroRange && HasLineOfSightToPlayer();
                     if (TargetPlayer != null && playerInSightRange)
                     {
                         float dx = TargetPlayer.position.x - transform.position.x;
@@ -99,7 +99,7 @@ namespace BloodDebt.Gameplay.Enemies
 
         private bool HasNearbyLivingAllyOrPlayerInAggro()
         {
-            if (TargetPlayer != null && HorizontalDistToPlayer() <= config.aggroRange)
+            if (TargetPlayer != null && HorizontalDistToPlayer() <= config.aggroRange && HasLineOfSightToPlayer())
             {
                 return true;
             }

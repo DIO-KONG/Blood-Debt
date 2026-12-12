@@ -24,7 +24,7 @@ namespace BloodDebt.Gameplay.Enemies
             switch (_state)
             {
                 case State.Patrol:
-                    if (TargetPlayer != null && dist <= config.aggroRange && Mathf.Abs(TargetPlayer.position.y - transform.position.y) <= 3.2f)
+                    if (TargetPlayer != null && dist <= config.aggroRange && Mathf.Abs(TargetPlayer.position.y - transform.position.y) <= 3.2f && HasLineOfSightToPlayer())
                     {
                         _state = State.Chase;
                         _stateTimerSec = 0f;

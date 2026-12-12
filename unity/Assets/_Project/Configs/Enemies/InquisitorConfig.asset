@@ -19,9 +19,11 @@ MonoBehaviour:
   patrolSpeed: 1.2
   patrolRadius: 2.2
   aggroRange: 11.5
+  enableLineOfSight: 1
   attackRange: 11
   windupSec: 1
   activeSec: 0.12
+  divePauseSec: 0
   recoverySec: 0.32
   cooldownSec: 2.15
   attackDamage: 16

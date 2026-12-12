@@ -77,7 +77,7 @@ namespace BloodDebt.Gameplay.Enemies
             {
                 case KonradState.Stalk:
                     if (TargetPlayer != null && HorizontalDistToPlayer() <= config.aggroRange &&
-                        Mathf.Abs(TargetPlayer.position.y - transform.position.y) <= 4.5f)
+                        Mathf.Abs(TargetPlayer.position.y - transform.position.y) <= 4.5f && HasLineOfSightToPlayer())
                     {
                         float dx = TargetPlayer.position.x - transform.position.x;
                         float absDx = Mathf.Abs(dx);
