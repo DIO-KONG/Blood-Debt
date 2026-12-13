@@ -15,9 +15,13 @@ namespace BloodDebt.Core
         public float patrolSpeed = 1.6f;
         public float patrolRadius = 3.5f;
         public float aggroRange = 8.0f;
+        [Tooltip("Require an unobstructed line to the player. Disable to use range checks only.")]
+        public bool enableLineOfSight = true;
         public float attackRange = 1.5f;
         public float windupSec = 0.35f;
         public float activeSec = 0.14f;
+        [Min(0f), Tooltip("Blood Bat: stationary pause after diving, before pullback.")]
+        public float divePauseSec;
         public float recoverySec = 0.35f;
         public float cooldownSec = 0.90f;
         public float attackDamage = 16f;

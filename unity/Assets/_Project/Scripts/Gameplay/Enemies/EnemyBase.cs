@@ -307,14 +307,18 @@ namespace BloodDebt.Gameplay.Enemies
             return Vector2.Distance(transform.position, TargetPlayer.position);
         }
 
+        protected virtual Vector2 LineOfSightOrigin => (Vector2)transform.position + new Vector2(0f, 1.0f);
+        protected virtual float LineOfSightMinDistance => 0.05f;
+
         protected bool HasLineOfSightToPlayer()
         {
             if (TargetPlayer == null) return false;
-            Vector2 origin = (Vector2)transform.position + new Vector2(0f, 1.0f);
+            if (config != null && !config.enableLineOfSight) return true;
+            Vector2 origin = LineOfSightOrigin;
             Vector2 dest = (Vector2)TargetPlayer.position + new Vector2(0f, 1.0f);
             Vector2 delta = dest - origin;
             float dist = delta.magnitude;
-            if (dist < 0.05f) return true;
+            if (dist < LineOfSightMinDistance) return true;
             int losMask = (1 << BloodDebtConstants.LayerTerrainSolid) | (1 << BloodDebtConstants.LayerDestructibleDoor);
             RaycastHit2D hit = Physics2D.Raycast(origin, delta / dist, dist, losMask);
             return hit.collider == null;
